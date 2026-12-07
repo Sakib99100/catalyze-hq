@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="size" content="1080x1350" />
+  <title>Catalyze carousel slide 1080x1350</title>
+  <link rel="stylesheet" href="brand.css" />
+  <style>
+    html, body { width: 1080px; height: 1350px; }
+    .top { position: absolute; left: 96px; right: 96px; top: 84px; display: flex; justify-content: space-between;
+           align-items: center; }
+    .eyebrow { font-size: 26px; padding: 12px 26px; }
+    .count { font-size: 30px; font-weight: 800; letter-spacing: 0.06em; }
+    .theme-cream .count { color: var(--navy); }
+    .theme-navy .count { color: var(--gold); }
+    .main { position: absolute; left: 96px; right: 96px; top: 210px; bottom: 230px;
+            display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+    .title { font-size: 92px; }
+    .rule { width: 160px; }
+    .subtitle { align-self: flex-start; font-size: 44px; padding: 16px 28px; border-radius: 14px; }
+    .theme-navy .subtitle { padding: 0; }
+    .body { font-size: 42px; }
+    .footer { height: 190px; padding: 0 96px 72px; }
+    .logo { height: 80px; display: flex; align-items: center; }
+    .wordmark { font-size: 38px; }
+    .wordmark small { font-size: 19px; margin-top: 6px; }
+    .footer-right { font-size: 30px; }
+  </style>
+</head>
+<body>
+  <div class="canvas theme-cream" style="width:1080px;height:1350px">
+    <div class="top">
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <div class="count" data-field="count"></div>
+    </div>
+    <div class="main" data-fit="main">
+      <h1 class="title" data-field="title">Slide title</h1>
+      <div class="rule"></div>
+      <div class="subtitle" data-field="subtitle"></div>
+      <p class="body" data-field="body"></p>
+    </div>
+    <div class="footer">
+      <div class="logo">
+        <div class="wordmark">Catalyze Academy<small>Understand Deeper. Connect Faster.</small></div>
+      </div>
+      <!-- e.g. "Swipe →" on middle slides, "WhatsApp 01826446075" on the last -->
+      <div class="footer-right" data-field="footer"></div>
+    </div>
+  </div>
+  <script>/*__DATA__*/</script>
+  <script src="shared.js"></script>
+</body>
+</html>

@@ -4,3 +4,16 @@
 *.wav
 *.mov
 video/test/
+
+# Private customer and lead data (never in git)
+sales/orders.csv
+sales/orders.backup.csv
+academy/leads.csv
+academy/leads.backup.csv
+
+# Test output
+social/test/
+
+# Node / Playwright
+node_modules/
+social/templates/.render-*.html

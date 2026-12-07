@@ -1,24 +1,52 @@
 # Catalyze Academy — HQ
 
-Video production workspace for Catalyze Academy.
+Workspace for all five departments of Catalyze Academy: HQ, Video, Social, Sales (books) and Academy (admissions).
 
-## Rules
+## Global rules
 
+- **Claude prepares; Sakib approves.** Never post, publish, send messages, reply to customers, or handle payments or passwords. Prepare the final files and a short summary, then stop for Sakib's approval.
 - **Never change, add, upgrade or remove tools without asking Sakib first.** That includes winget/npm/pip installs, new skills, and version changes to anything in the Toolchain below.
-- **Never post, publish, send messages or handle payments.** Prepare the final files and a short summary, then stop so Sakib can review and approve.
+- **Real only.** Use only real results, real feedback and real student names (with permission). Never invent testimonials, reviews, results or numbers. If a fact is missing, write `TODO (Sakib)` instead of guessing.
+- **Customer and lead data stays local.** Names, phones and addresses live only in `sales/orders.csv` and `academy/leads.csv`, which are git-ignored. Never copy them into other files, commits, prompts to outside services, or reports (use counts or initials in reports).
+- Every piece of content points to one goal: **trust**, **books** or **admissions** (see Business model).
 - For reels, follow `video/formulas/reel.md`.
+- Each department folder has its own `CLAUDE.md` with its local rules; read it before working there.
+
+## Business model
+
+YouTube lessons + reels build **trust** → past-paper **book sales** (income now) + coaching **admissions** (main goal: the June session).
 
 ## Brand
 
 | | |
 |---|---|
-| Navy | `#002141` (backgrounds) |
-| Gold | `#E3B55B` (headlines, accents) |
-| WhatsApp | 01826446075 |
-| Location | Dhanmondi |
+| Navy | `#002141` (backgrounds, titles on light) |
+| Gold | `#E3B55B` (headlines on navy, accents) |
+| Cream | `#F6F1E7` (light backgrounds) |
 | Motto | "Understand Deeper. Connect Faster." |
+| WhatsApp | 01826446075 |
+| Address | Dhanmondi, Dhaka |
+| Email | catalystacademy.bd@gmail.com |
+| Facebook | facebook.com/catalyzacademy |
+| Instagram | @catalyzeacademy |
+| YouTube | @CatalyzeAcademy |
 
 Brand assets live in `video/brand/` (`logo/`, `fonts/`, `music/`, `sfx/`).
+
+## Departments
+
+| Folder | Department | Main files |
+|---|---|---|
+| `hq/` | HQ | `goals.md`, `kpi.csv`, `decisions.md`, `week-plans/`, `reports/` |
+| `video/` | Video | reels and lessons (see Toolchain) |
+| `social/` | Social | `pillars.md`, `calendar/`, `posts/`, `analytics/`, `templates/` |
+| `sales/` | Books | `orders.csv` (private), `dm-templates/`, `promos/` |
+| `academy/` | Admissions | `offer.md`, `leads.csv` (private), `campaigns/` |
+| `business/` | Shared facts | `academy.md`, `books.md`, `audience.md`, `proof/` |
+
+`business/` is the single source of truth for fees, prices, schedules and proof. Never state a fact in content that isn't there.
+
+Subagents: `.claude/agents/` (manager, social-manager, designer, sales-copy, order-tracker, admissions-marketer). Slash commands: `.claude/skills/`.
 
 ## Toolchain
 
@@ -36,6 +64,7 @@ Set up and tested on 2026-12-08. Machine: Windows 11, Intel i5-8250U (4C/8T), 16
 | PyAV | **15.1.0 (pinned)** | used by faster-whisper; 19.x breaks it (`metadata_errors` error) — do not upgrade |
 | rembg | 2.0.89 (onnxruntime 1.32.0, CPU) | `.venv\Scripts\python.exe` → `rembg.remove(img, session=new_session("u2net_human_seg"))` |
 | numpy / Pillow | 2.5.5 / 13.0.0 | `.venv` |
+| Playwright (npm) | 1.65.2, Chromium 159.0.8154.6 (Chrome for Testing) | `node social/templates/render.mjs <template.html> <data.json> <out.png>` from the workspace root; reinstall with `npm ci` then `npx playwright install chromium` |
 
 Reinstall Python packages: `.venv\Scripts\python.exe -m pip install -r requirements.txt`
 
@@ -46,6 +75,7 @@ Reinstall Python packages: `.venv\Scripts\python.exe -m pip install -r requireme
 - faster-whisper `small` on the CPU: about 13 s to load, then roughly real-time or faster.
 - HyperFrames renders HTML + GSAP to MP4 in a headless browser. A 3 s 1080x1920 clip renders in about 50 s (mostly browser start-up). Brand test: `video/test/engine-test/`.
 - `video/reference/build/` was empty at setup, so HyperFrames was chosen as the animation engine.
+- Playwright is installed in this workspace (`package.json`, `node_modules/`); its Chromium lives in `%LOCALAPPDATA%\ms-playwright`. Templates: `social/templates/` (`post.html` 1080×1350, `story.html` 1080×1920, `carousel.html` 1080×1350). Fonts are Windows system fonts (Segoe UI, Nirmala UI for Bangla) until brand font files are added to `video/brand/fonts/`.
 
 ## Folders
 

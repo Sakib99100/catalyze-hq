@@ -1,0 +1,58 @@
+/* Catalyze Academy brand styles shared by all templates. */
+:root {
+  --navy: #002141;
+  --gold: #e3b55b;
+  --cream: #f6f1e7;
+  --white: #ffffff;
+  --ink-soft: #3a4a5c;
+  /* Brand font: drop a file in video/brand/fonts/ and add @font-face here. Until then, system fonts. */
+  --font-display: "Segoe UI Black", "Segoe UI", "Nirmala UI", Arial, sans-serif;
+  --font-body: "Segoe UI", "Nirmala UI", Arial, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; }
+body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+
+.canvas { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.theme-cream { background: var(--cream); color: var(--navy); }
+.theme-navy  { background: var(--navy);  color: var(--cream); }
+
+[data-field] { white-space: pre-line; }
+[data-field]:empty { display: none; }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--navy);
+  color: var(--gold);
+  border-radius: 999px;
+}
+.theme-navy .eyebrow { background: var(--gold); color: var(--navy); }
+
+.title { font-family: var(--font-display); font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; }
+.theme-cream .title { color: var(--navy); }
+.theme-navy .title  { color: var(--gold); }
+
+/* Gold text is hard to read on cream, so on cream the subtitle sits on a navy band. */
+.subtitle { font-weight: 700; line-height: 1.2; display: inline-block; }
+.theme-cream .subtitle { color: var(--gold); background: var(--navy); }
+.theme-navy .subtitle  { color: var(--cream); }
+
+.body { line-height: 1.35; font-weight: 500; }
+.theme-cream .body { color: var(--ink-soft); }
+.theme-navy .body  { color: var(--cream); }
+
+.rule { height: 8px; background: var(--gold); border-radius: 4px; }
+
+.footer { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; }
+.logo img { display: block; height: 100%; width: auto; }
+.wordmark { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.01em; line-height: 1; }
+.wordmark small { display: block; font-family: var(--font-body); font-weight: 600; letter-spacing: 0.04em; opacity: 0.8; }
+.theme-cream .wordmark { color: var(--navy); }
+.theme-navy .wordmark  { color: var(--gold); }
+.footer-right { text-align: right; font-weight: 700; }
+.theme-cream .footer-right { color: var(--navy); }
+.theme-navy .footer-right  { color: var(--cream); }

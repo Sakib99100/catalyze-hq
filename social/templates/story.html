@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="size" content="1080x1920" />
+  <title>Catalyze story 1080x1920</title>
+  <link rel="stylesheet" href="brand.css" />
+  <style>
+    html, body { width: 1080px; height: 1920px; }
+    /* Keep text out of the top 250px and bottom 340px, where app buttons sit. */
+    .main { position: absolute; left: 96px; right: 96px; top: 260px; bottom: 420px;
+            display: flex; flex-direction: column; justify-content: center; gap: 52px; }
+    .eyebrow { align-self: flex-start; font-size: 34px; padding: 16px 34px; }
+    .title { font-size: 130px; }
+    .rule { width: 200px; }
+    .subtitle { align-self: flex-start; font-size: 58px; padding: 20px 34px; border-radius: 16px; }
+    .theme-navy .subtitle { padding: 0; }
+    .body { font-size: 44px; }
+    .cta { align-self: flex-start; font-size: 44px; font-weight: 800; padding: 26px 48px; border-radius: 999px;
+           background: var(--gold); color: var(--navy); }
+    .footer { height: 340px; padding: 0 96px 150px; align-items: flex-end; }
+    .logo { height: 96px; display: flex; align-items: center; }
+    .wordmark { font-size: 46px; }
+    .wordmark small { font-size: 22px; margin-top: 8px; }
+    .footer-right { font-size: 30px; }
+  </style>
+</head>
+<body>
+  <div class="canvas theme-navy" style="width:1080px;height:1920px">
+    <div class="main" data-fit="main">
+      <div class="eyebrow" data-field="eyebrow"></div>
+      <h1 class="title" data-field="title">Title goes here</h1>
+      <div class="rule"></div>
+      <div class="subtitle" data-field="subtitle"></div>
+      <p class="body" data-field="body"></p>
+      <div class="cta" data-field="cta"></div>
+    </div>
+    <div class="footer">
+      <div class="logo">
+        <div class="wordmark">Catalyze Academy<small>Understand Deeper. Connect Faster.</small></div>
+      </div>
+      <div class="footer-right" data-field="footer"></div>
+    </div>
+  </div>
+  <script>/*__DATA__*/</script>
+  <script src="shared.js"></script>
+</body>
+</html>
