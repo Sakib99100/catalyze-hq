@@ -1,0 +1,7 @@
+av==15.1.0
+ctranslate2==4.9.2
+faster-whisper==1.2.1
+numpy==2.5.5
+onnxruntime==1.32.0
+pillow==13.0.0
+rembg==2.0.89
