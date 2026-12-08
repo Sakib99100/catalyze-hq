@@ -1,44 +1,55 @@
 <template>
+  <!--
+    Catalyze Academy end card — copied from reel_01 (the isotopes reel), measured frame by frame.
+    t = 0 is the start of the navy wipe. Total length 6.5 s (reel_01: 23.79 → 30.30 s).
+    Audio cues (put them in the parent mix): whoosh at −0.17 s, chime at +0.92 s.
+    See ../README.md.
+  -->
   <style>
-    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; }
-    #ec-bg { position: absolute; inset: 0; background: #002141; }
-    #ec-content { position: absolute; left: 0; right: 0; top: 200px; text-align: center; }
-    #ec-logo { display: block; width: 560px; height: 586px; margin: 0 auto; }
-    #ec-m1 { margin-top: 4px; font-size: 54px; font-weight: 700; color: #ffffff; }
-    #ec-m2 { margin-top: 6px; font-size: 54px; font-weight: 700; color: #e2b35a; }
-    #ec-div { width: 420px; height: 2px; margin: 34px auto 30px; background: rgba(226,179,90,0.45); }
-    #ec-syl { font-size: 32px; font-weight: 600; color: #f6f0e7; }
-    #ec-place { margin-top: 10px; font-size: 30px; font-weight: 500; color: rgba(246,240,231,0.85); }
-    #ec-btn { display: inline-block; margin-top: 40px; padding: 26px 70px; border-radius: 999px; background: #e2b35a;
-              font-size: 44px; font-weight: 800; color: #002141; }
-    #ec-dm { margin-top: 22px; font-size: 28px; font-weight: 500; color: rgba(246,240,231,0.85); }
+    #ecr { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", "Segoe UI", sans-serif; }
+    #ec-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #002141; }
+    #ec-logo { position: absolute; left: 253px; top: 228px; width: 574px; height: 500px; transform-origin: 50% 50%; }
+    .ec-t { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; white-space: nowrap; }
+    #ec-m1 { top: 807px; font-size: 62px; font-weight: 700; color: #FFFFFF; }
+    #ec-m2 { top: 887px; font-size: 62px; font-weight: 700; color: #E3B55B; }
+    #ec-div { position: absolute; left: 380px; top: 998px; width: 320px; height: 4px; background: #E3B55B; opacity: 0.72; transform-origin: 50% 50%; }
+    #ec-syl { top: 1037px; font-size: 37px; font-weight: 500; color: #FFFFFF; word-spacing: 6px; }
+    #ec-place { top: 1090px; font-size: 38px; font-weight: 400; color: #C8DEF4; }
+    #ec-btn { position: absolute; left: 160px; top: 1172px; width: 760px; height: 100px; border-radius: 50px; background: #E3B55B;
+              display: flex; align-items: center; justify-content: center; transform-origin: 50% 50%; }
+    #ec-btn span { font-size: 46.5px; font-weight: 700; color: #002141; line-height: 1; }
+    #ec-dm { top: 1292px; font-size: 34.6px; font-weight: 400; color: #C8DEF4; }
   </style>
-  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920"
+  <div id="ecr" data-composition-id="endcard" data-width="1080" data-height="1920"
     data-composition-variables='[{"id":"motto1","type":"string","label":"Motto line 1","default":"Understand Deeper."},{"id":"motto2","type":"string","label":"Motto line 2 (gold)","default":"Connect Faster."},{"id":"syllabus","type":"string","label":"Syllabus line","default":"O Level 5070  ·  IGCSE 0620 Chemistry"},{"id":"place","type":"string","label":"Place","default":"Dhanmondi, Dhaka"},{"id":"button","type":"string","label":"Button","default":"WhatsApp 01826446075"},{"id":"dm","type":"string","label":"Small CTA","default":"DM “BATCH” for batch times &amp; fees"}]'>
-    <div id="ec-bg" class="clip" data-start="0" data-duration="5.6" data-track-index="0"></div>
-    <div id="ec-content" class="clip" data-start="0" data-duration="5.6" data-track-index="1">
-      <img id="ec-logo" src="assets/catalyze-logo-dark.svg" alt="Catalyze Academy" />
-      <div id="ec-m1" data-var-text="motto1">Understand Deeper.</div>
-      <div id="ec-m2" data-var-text="motto2">Connect Faster.</div>
-      <div id="ec-div"></div>
-      <div id="ec-syl" data-var-text="syllabus">O Level 5070  ·  IGCSE 0620 Chemistry</div>
-      <div id="ec-place" data-var-text="place">Dhanmondi, Dhaka</div>
-      <div id="ec-btn" data-var-text="button">WhatsApp 01826446075</div>
-      <div id="ec-dm" data-var-text="dm">DM “BATCH” for batch times &amp; fees</div>
-    </div>
+    <div id="ec-bg"></div>
+    <img id="ec-logo" src="assets/catalyze-logo-dark.svg" alt="Catalyze Academy" />
+    <div id="ec-m1" class="ec-t" data-var-text="motto1">Understand Deeper.</div>
+    <div id="ec-m2" class="ec-t" data-var-text="motto2">Connect Faster.</div>
+    <div id="ec-div"></div>
+    <div id="ec-syl" class="ec-t" data-var-text="syllabus">O Level 5070  ·  IGCSE 0620 Chemistry</div>
+    <div id="ec-place" class="ec-t" data-var-text="place">Dhanmondi, Dhaka</div>
+    <div id="ec-btn"><span data-var-text="button">WhatsApp 01826446075</span></div>
+    <div id="ec-dm" class="ec-t" data-var-text="dm">DM “BATCH” for batch times &amp; fees</div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#ec-bg", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 0);
-    tl.fromTo("#ec-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.7)" }, 0.25);
-    tl.fromTo("#ec-m1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.9);
-    tl.fromTo("#ec-m2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.4);
-    tl.fromTo("#ec-div", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.8);
-    tl.fromTo("#ec-syl", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 1.9);
-    tl.fromTo("#ec-place", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 2.2);
-    tl.fromTo("#ec-btn", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 2.4);
-    tl.fromTo("#ec-dm", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 2.9);
-    tl.fromTo("#ec-btn", { scale: 1 }, { scale: 1.04, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 3.3);
-    window.__timelines["endcard"] = tl;
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // navy wipe up from the bottom (reel_01: sine.inOut, 0.72 s)
+      tl.fromTo("#ec-bg", { yPercent: 100 }, { yPercent: 0, duration: 0.72, ease: "sine.inOut" }, 0);
+      // logo pop (reel_01: from 0, back.out, peaks ~1.10 at +0.33 s, settles at +0.6 s)
+      tl.fromTo("#ec-logo", { scale: 0 }, { scale: 1, duration: 0.6, ease: "back.out(1.7)" }, 0.713);
+      // text: plain fades, 0.3 s
+      tl.fromTo("#ec-m1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.64);
+      tl.fromTo("#ec-m2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.91);
+      tl.fromTo("#ec-div", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power1.inOut" }, 2.31);
+      tl.fromTo("#ec-syl", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.64);
+      tl.fromTo("#ec-place", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.91);
+      // button pop from 0, no fade (peaks ~1.05 at +0.25 s, settles at +0.45 s)
+      tl.fromTo("#ec-btn", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 3.29);
+      tl.fromTo("#ec-dm", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.84);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["endcard"] = tl;
+    })();
   </script>
 </template>

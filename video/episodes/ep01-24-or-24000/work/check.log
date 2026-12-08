@@ -1,0 +1,32 @@
+﻿node.exe : [hyperframes] check: the report is saved to E:\claude  data center\catalyze-hq\video\episodes\ep01-24-or-240
+00\.hyperframes\artifacts\checks\85b6c861-7971-44d0-a83e-1ce31a950fc7.json when the check ends, unless a warning says 
+it could not be saved
+At line:9 char:1
++ & node "E:\claude  data center\catalyze-hq\.claude\skills\hyperframes ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([hyperframes] c...ld not be saved:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[hyperframes] check: starting Chrome
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 140/560
+[hyperframes] check: craft 280/560
+[hyperframes] check: craft 420/560
+[hyperframes] check: craft 560/560
+[hyperframes] check: overlap 6/23
+[hyperframes] check: overlap 12/23
+[hyperframes] check: overlap 18/23
+[hyperframes] check: overlap 23/23
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+[hyperframes] check: report saved to E:\claude  data center\catalyze-hq\video\episodes\ep01-24-or-24000\.hyperframes\ar
+tifacts\checks\85b6c861-7971-44d0-a83e-1ce31a950fc7.json

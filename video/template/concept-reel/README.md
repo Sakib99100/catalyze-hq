@@ -25,7 +25,7 @@ A HyperFrames project that rebuilds Sakib's template reel `video/reference/reel_
    | `#diagram` | labels and counter steps (isotope example) | 6.1–24.7 s |
    | `#rule` | `chip1`, `chip2` (max 34 characters) | 18.3–24.7 s |
    | `#pills` | `pill1`…`pill6`, one summary per beat | 4–24.7 s |
-   | `#endcard` | motto, syllabus, place, button, DM line | 24.7–30.3 s |
+   | `#endcard` | motto, syllabus, place, button, DM line (component: `video/template/endcard/`, wipe starts 23.79 s) | 23.79–30.3 s |
 
    End-card facts come only from `business/academy.md`.
 5. **Retime** if the voice differs from reel_01. Move each host's `data-start`/`data-duration` and the root `data-duration` (variables can't change timing). Inside a scene, the tween times are local, with 0 being that scene's start. Pill windows are in both the `data-start` attributes and the `W` list in `compositions/pills.html`.

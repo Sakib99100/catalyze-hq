@@ -1,0 +1,8 @@
+﻿ok True
+lint warning gsap_repeated_fromto_without_baseline | 2 tl.fromTo() calls target "proxy (unresolved DOM association)" with no stable baseline. The last-authored fromTo "from" values become the element's resting state for any | t= 0 {'x': 0, 'y': 0, 'width': 0, 'height': 0}
+layout info escaped_container | Positioned element renders far outside its offset parent � its coordinates were likely computed in a different frame (canvas/viewport pixels). | t= 11.667 {'x': 388.68, 'y': 703.62, 'width': 81, 'height': 74.25}
+layout info escaped_container | Positioned element renders far outside its offset parent � its coordinates were likely computed in a different frame (canvas/viewport pixels). | t= 19.444 {'x': 320, 'y': 1026, 'width': 260, 'height': 48}
+layout info text_occluded | Text is hidden beneath an opaque element. | t= 50.556 {'x': 148, 'y': 687, 'width': 296.45, 'height': 51}
+layout info text_occluded | Text is hidden beneath an opaque element. | t= 50.556 {'x': 444.45, 'y': 687, 'width': 34.55, 'height': 51}
+layout info text_occluded | Text is hidden beneath an opaque element. | t= 50.556 {'x': 676.25, 'y': 935.08, 'width': 42.2, 'height': 88}
+craft warning text_below_floor | Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and "CaO" renders at 24 px for 4.50 s: set reading text to at least 28 px, or put data-layout- | t= 10 {'x': 427.2, 'y': 1220.51, 'width': 45.6, 'height': 29.46}

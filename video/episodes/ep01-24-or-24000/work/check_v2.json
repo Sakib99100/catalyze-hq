@@ -1,0 +1,744 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"proxy (unresolved DOM association)\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "proxy (unresolved DOM association)",
+        "dataAttributes": {},
+        "sourceFile": "E:\\claude  data center\\catalyze-hq\\video\\episodes\\ep01-24-or-24000\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 18.68s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 8 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\claude  data center\\catalyze-hq\\video\\episodes\\ep01-24-or-24000\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"bg\"> is a timeline element that contains nested <div id=\"glow1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#bg",
+        "dataAttributes": {},
+        "sourceFile": "E:\\claude  data center\\catalyze-hq\\video\\episodes\\ep01-24-or-24000\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"bg\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"stage\"> is a timeline element that contains nested <div id=\"s-hook\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#stage",
+        "dataAttributes": {},
+        "sourceFile": "E:\\claude  data center\\catalyze-hq\\video\\episodes\\ep01-24-or-24000\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"stage\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"logo\"> is a timeline element that contains nested <img id=\"logo-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#logo",
+        "dataAttributes": {},
+        "sourceFile": "E:\\claude  data center\\catalyze-hq\\video\\episodes\\ep01-24-or-24000\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"logo\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"progress\"> is a timeline element that contains nested <div id=\"progress-bar\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#progress",
+        "dataAttributes": {},
+        "sourceFile": "E:\\claude  data center\\catalyze-hq\\video\\episodes\\ep01-24-or-24000\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"progress\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 14,
+    "infoCount": 2,
+    "findings": [
+      {
+        "selector": "#hor",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 221.22,
+          "y": 756,
+          "width": 637.56,
+          "height": 168
+        },
+        "time": 3.511,
+        "rect": {
+          "left": 221.22,
+          "top": 756,
+          "right": 858.78,
+          "bottom": 924,
+          "width": 637.56,
+          "height": 168
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "or 24 000?",
+        "message": "<div> \"or 24 000?\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.511,
+        "lastSeen": 3.511,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.511
+        ]
+      },
+      {
+        "selector": "#qlabel",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 230,
+          "width": 481.02,
+          "height": 37
+        },
+        "time": 10.533,
+        "rect": {
+          "left": 120,
+          "top": 230,
+          "right": 601.02,
+          "bottom": 267,
+          "width": 481.02,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Based on 0620/42 · May/June 2024",
+        "message": "<div> \"Based on 0620/42 · May/June 2024\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.533,
+        "lastSeen": 10.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.533
+        ]
+      },
+      {
+        "selector": "#qcard > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 282,
+          "width": 797.52,
+          "height": 105.59
+        },
+        "time": 10.533,
+        "rect": {
+          "left": 120,
+          "top": 282,
+          "right": 917.52,
+          "bottom": 387.59,
+          "width": 797.52,
+          "height": 105.59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "1.12 g of calcium oxide reacts with excess ammon",
+        "message": "<div> \"1.12 g of calcium oxide reacts with excess ammon\" is outside the safe area: YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.533,
+        "lastSeen": 10.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.533
+        ]
+      },
+      {
+        "selector": "#qeq",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 427.19,
+          "width": 851.3,
+          "height": 65.54
+        },
+        "time": 10.533,
+        "rect": {
+          "left": 120,
+          "top": 427.19,
+          "right": 971.3,
+          "bottom": 492.73,
+          "width": 851.3,
+          "height": 65.54
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CaO + 2NHCl → CaCl + 2NH + HO 4 2 3 2",
+        "message": "<div> \"CaO + 2NHCl → CaCl + 2NH + HO 4 2 3 2\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.533,
+        "lastSeen": 10.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.533
+        ]
+      },
+      {
+        "selector": "#qcard > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 519.03,
+          "width": 810.06,
+          "height": 112.75
+        },
+        "time": 10.533,
+        "rect": {
+          "left": 120,
+          "top": 519.03,
+          "right": 930.06,
+          "bottom": 631.78,
+          "width": 810.06,
+          "height": 112.75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Calculate the volume of ammonia, in, at r.t.p. c",
+        "message": "<div> \"Calculate the volume of ammonia, in, at r.t.p. c\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.533,
+        "lastSeen": 10.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.533
+        ]
+      },
+      {
+        "selector": "#flask > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 491.14,
+          "y": 1375.33,
+          "width": 97.72,
+          "height": 64.14
+        },
+        "time": 10.533,
+        "rect": {
+          "left": 491.14,
+          "top": 1375.33,
+          "right": 588.86,
+          "bottom": 1439.47,
+          "width": 97.72,
+          "height": 64.14
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CaO",
+        "message": "<text> \"CaO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.533,
+        "lastSeen": 10.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.533
+        ]
+      },
+      {
+        "selector": "#wl1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 228,
+          "width": 759.78,
+          "height": 62
+        },
+        "time": 17.556,
+        "rect": {
+          "left": 120,
+          "top": 228,
+          "right": 879.78,
+          "bottom": 290,
+          "width": 759.78,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "n(CaO) = 1.12 ÷ 56 = mol 0.0000",
+        "message": "<div> \"n(CaO) = 1.12 ÷ 56 = mol 0.0000\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.556,
+        "lastSeen": 38.622,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          17.556,
+          24.578,
+          31.6,
+          38.622
+        ]
+      },
+      {
+        "selector": "#i1-mr",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 250.95,
+          "y": 1193.55,
+          "width": 578.1,
+          "height": 70.12
+        },
+        "time": 17.556,
+        "rect": {
+          "left": 250.95,
+          "top": 1193.55,
+          "right": 829.05,
+          "bottom": 1263.67,
+          "width": 578.1,
+          "height": 70.12
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "M(CaO) = 40 + 16 = 56 r",
+        "message": "<div> \"M(CaO) = 40 + 16 = 56 r\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.556,
+        "lastSeen": 17.556,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.556
+        ]
+      },
+      {
+        "selector": "#i2-b > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 736.8,
+          "y": 1013.33,
+          "width": 106.38,
+          "height": 74.75
+        },
+        "time": 24.578,
+        "rect": {
+          "left": 736.8,
+          "top": 1013.33,
+          "right": 843.18,
+          "bottom": 1088.08,
+          "width": 106.38,
+          "height": 74.75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "NH 3",
+        "message": "<div> \"NH 3\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.578,
+        "lastSeen": 24.578,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.578
+        ]
+      },
+      {
+        "selector": "#i2-ratio",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 387.06,
+          "y": 1119.47,
+          "width": 305.87,
+          "height": 190.01
+        },
+        "time": 24.578,
+        "rect": {
+          "left": 387.06,
+          "top": 1119.47,
+          "right": 692.93,
+          "bottom": 1309.48,
+          "width": 305.87,
+          "height": 190.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "1 : 2",
+        "message": "<div> \"1 : 2\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.578,
+        "lastSeen": 24.578,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.578
+        ]
+      },
+      {
+        "selector": "#i3-bhul",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 308.98,
+          "y": 1200,
+          "width": 462.02,
+          "height": 240
+        },
+        "time": 38.622,
+        "rect": {
+          "left": 308.98,
+          "top": 1200,
+          "right": 771,
+          "bottom": 1440,
+          "width": 462.02,
+          "height": 240
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Bhul!",
+        "message": "<div> \"Bhul!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 38.622,
+        "lastSeen": 38.622,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          38.622
+        ]
+      },
+      {
+        "selector": "#box960",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 259.33,
+          "y": 1023.22,
+          "width": 561.34,
+          "height": 150.78
+        },
+        "time": 45.644,
+        "rect": {
+          "left": 259.33,
+          "top": 1023.22,
+          "right": 820.67,
+          "bottom": 1174,
+          "width": 561.34,
+          "height": 150.78
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "= 960 cm 3",
+        "message": "<div> \"= 960 cm 3\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.644,
+        "lastSeen": 45.644,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.644
+        ]
+      },
+      {
+        "selector": "#ec-m1",
+        "dataAttributes": {
+          "data-var-text": "motto1"
+        },
+        "sourceFile": "compositions/endcard.html",
+        "bbox": {
+          "x": 235.95,
+          "y": 800,
+          "width": 608.08,
+          "height": 75
+        },
+        "time": 59.689,
+        "rect": {
+          "left": 235.95,
+          "top": 800,
+          "right": 844.03,
+          "bottom": 875,
+          "width": 608.08,
+          "height": 75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Understand Deeper.",
+        "message": "<div> \"Understand Deeper.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 59.689,
+        "lastSeen": 59.689,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          59.689
+        ]
+      },
+      {
+        "selector": "#ec-syl",
+        "dataAttributes": {
+          "data-var-text": "syllabus"
+        },
+        "sourceFile": "compositions/endcard.html",
+        "bbox": {
+          "x": 187.39,
+          "y": 1033,
+          "width": 705.22,
+          "height": 45
+        },
+        "time": 59.689,
+        "rect": {
+          "left": 187.39,
+          "top": 1033,
+          "right": 892.61,
+          "bottom": 1078,
+          "width": 705.22,
+          "height": 45
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "O Level 5070 · IGCSE 0620 Chemistry",
+        "message": "<div> \"O Level 5070 · IGCSE 0620 Chemistry\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 59.689,
+        "lastSeen": 59.689,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          59.689
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 10.533,
+        "selector": "#qeq",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 120,
+          "top": 427.19,
+          "right": 971.3,
+          "bottom": 489.19,
+          "width": 851.3,
+          "height": 62
+        },
+        "containerSelector": "#qeq",
+        "text": "CaO + 2NHCl → CaCl + 2NH + HO",
+        "fixHint": "Text is 851px x 62px inside 840px x 99px and overflows by up to 11px; widen the container to at least ~851px or shrink font-size from 52px to ~51px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 120,
+          "top": 408.19,
+          "right": 960,
+          "bottom": 507.19,
+          "width": 840,
+          "height": 99
+        },
+        "overflow": {
+          "right": 11.3
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 427.19,
+          "width": 851.3,
+          "height": 62
+        },
+        "firstSeen": 10.533,
+        "lastSeen": 10.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.533
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 43.075,
+        "selector": "#cube-lab > span:nth-of-type(1) > sup:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 423.2,
+          "top": 1384.61,
+          "right": 445.95,
+          "bottom": 1431.61,
+          "width": 22.75,
+          "height": 47
+        },
+        "containerSelector": "#cube-eq",
+        "text": "3",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 423.2,
+          "y": 1384.61,
+          "width": 22.75,
+          "height": 47
+        },
+        "firstSeen": 43.075,
+        "lastSeen": 43.075,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.075
+        ]
+      }
+    ],
+    "duration": 63.2,
+    "samples": [
+      3.511,
+      10.533,
+      17.556,
+      24.578,
+      31.6,
+      38.622,
+      45.644,
+      52.667,
+      59.689
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 16,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.511,
+      17.556,
+      31.6,
+      45.644,
+      59.689
+    ],
+    "checked": 31,
+    "passed": 31
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 506
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "67cadaa0-6403-40a7-853f-f7e949677a7a",
+    "revision": null,
+    "report": "E:\\claude  data center\\catalyze-hq\\video\\episodes\\ep01-24-or-24000\\.hyperframes\\artifacts\\checks\\67cadaa0-6403-40a7-853f-f7e949677a7a.json",
+    "attribution": "inputs-changed"
+  },
+  "_meta": {
+    "version": "0.10.20",
+    "latestVersion": "0.10.24",
+    "updateAvailable": true,
+    "checkedAt": "2026-12-08T18:48:09.158Z"
+  }
+}
