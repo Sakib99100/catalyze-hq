@@ -31,11 +31,11 @@ This is the one end card every reel uses. It is a frame-by-frame copy of the end
 | 0.92 | Chime | audio |
 | 1.64 | "Understand Deeper." white, Inter 700 62 px, top 807 | fade 0.3 s |
 | 1.91 | "Connect Faster." gold, Inter 700 62 px, top 887 | fade 0.3 s |
-| 2.31 | Divider 320 × 4 px, gold at 72 %, y 998 | scaleX 0 → 1, 0.5 s |
-| 2.64 | "O Level 5070 · IGCSE 0620 Chemistry" white, Inter 500 37 px | fade 0.3 s |
-| 2.91 | "Dhanmondi, Dhaka" #C8DEF4, Inter 400 38 px | fade 0.3 s |
-| 3.29 | Gold pill 760 × 100 at y 1172, "WhatsApp 01826446075" navy Inter 700 46.5 px | scale 0 → 1, 0.45 s, `back.out(1.7)`, no fade |
-| 3.84 | DM line #C8DEF4, Inter 400 34.6 px, top 1292 | fade 0.3 s |
+| 2.31 | Divider 320 × 3 px, #A59B75, y 998.5 | scaleX 0 → 1, 0.5 s |
+| 2.64 | "O Level 5070  ·  IGCSE 0620 Chemistry" white, Inter 500 38.2 px (two spaces each side of the dot, `white-space: pre`) | fade 0.3 s |
+| 2.91 | "Dhanmondi, Dhaka" #C6DAF2, Inter 400 38 px | fade 0.3 s |
+| 3.29 | Gold pill #E2B35A 760 × 100 at y 1172, "WhatsApp 01826446075" navy Inter 700 46.5 px | scale 0 → 1, 0.45 s, `back.out(1.7)`, no fade |
+| 3.84 | DM line #C6DAF2, Inter 400 34.6 px, top 1292 | fade 0.3 s |
 | 6.51 | End of video | |
 
 Differences from reel_01: no presenter photo or gold glow at the bottom right. They belong to the presenter, so a faceless reel leaves them out; a reel with a presenter keeps its presenter layer above the card, as reel_01 does.

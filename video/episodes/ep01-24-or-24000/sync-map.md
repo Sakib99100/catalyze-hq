@@ -1,8 +1,8 @@
-# Ep. 1 sync map, draft v2 (voice_clean_v2.wav, 62.6 s; video 63.2 s)
+# Ep. 1 sync map, draft v3 (voice_clean_v2.wav, 62.16 s of voice; video 62.47 s)
 
-Voice edit (Sakib's recording only, nothing generated): `work/voice_raw.wav` → "divided" cut (raw 45.10–45.88 s) → pauses tightened to 0.12 s between phrases, 0.22 s at section changes, 0.30 s around "Bhul!" (`work/tighten_v2.py`) → same clean-up chain as v1 → tempo ×1.06 (the maximum allowed, pitch unchanged) → −16 LUFS. The final mix (`work/mix_v2.py`) is −14.0 LUFS, peak −1.6 dB.
+Voice: unchanged from v2 (Sakib's recording only; `work/tighten_v2.py`, tempo ×1.06, see v2 notes in git history). Mix: `work/mix_v3.py` → `assets/mix_v3.m4a`. Measured on `out/ep01_draft_v3.mp4`: −14.0 LUFS integrated, true peak −1.1 dBTP, 62.47 s, no black frames.
 
-Word times are from faster-whisper `small` on the v2 voice (`work/clean_words_v2.json`). They were cross-checked against v1's hand-checked times mapped through the edit (`work/map_v1_v2.py`); the two agree within 0.1 s except "two" (L5), where Whisper's time is used. Beat time is when the element **lands** (the end of a slam or pop, or the moment a count stops).
+Word times: faster-whisper `small` on the v2 voice (`work/clean_words_v2.json`), cross-checked against v1's hand-checked times. **Beat time = the moment the element is readable on screen** (end of a pop, peak of a back.out, end of a slam). Text pops (`POP`) start 0.08 s before the word and finish 0.04 s after it.
 
 ## Lines
 | # | Start | End | What Sakib says |
@@ -18,36 +18,46 @@ Word times are from faster-whisper `small` on the v2 voice (`work/clean_words_v2
 | L9 | 51.10 | 54.05 | "Answer in centimetre cubed? Multiply by twenty-four thousand." |
 | L10 | 54.57 | 62.16 | "Always check the unit first. Want more traps like this? Catalyze Academy … WhatsApp us or DM BATCH." |
 
-## Beats
-| Line | Start | End | Key word | Key word time | Beat | Beat time | Difference |
-|---|---|---|---|---|---|---|---|
-| L1 | 0.00 | 2.68 | "twenty-four" | 0.00 | "24" in red | 0.00 | 0.00 |
-| L1 | | | "lost" | 1.80 | "or 24 000?" slams + thump | 1.80 | 0.00 |
-| L2 | 3.00 | 6.21 | "flagged" | 4.52 | Examiner card pops + pop | 4.52 | 0.00 |
-| L3 | 6.73 | 12.75 | (line start) | 6.73 | Question card (whoosh 6.50) | 6.55 | −0.18 (lands as he starts) |
-| L3 | | | "centimetre cubed" | 12.06 | Gold circle on cm³ | 12.06 | 0.00 |
-| L4 | 13.03 | 20.70 | "zero point zero two" | 18.68 → "two" 19.98 | "= 0.0200 mol" counts, lands | 18.68 → 19.98 | 0.00 |
-| L5 | 21.12 | 27.71 | "two" | 24.06 | CaO splits into 2 NH₃ | 24.06 | 0.00 |
-| L5 | | | "zero point zero four" | 25.24 → "four" 26.36 | "n(NH₃) = 0.0400 mol" counts, lands | 25.24 → 26.36 | 0.00 |
-| L6 | 27.89 | 38.61 | "trap" | 28.12 | "THE TRAP" | 28.12 | 0.00 |
-| L6 | | | "zero point nine six" | 33.46 | "= 0.96" writes on | 33.46 | 0.00 |
-| L6 | | | "Bhul" | 35.24 | Red ✗ + "Bhul!" slam, thump, 3 px shake | 35.24 | 0.00 |
-| L6 | | | "decimetre cubed" | 37.18 | Red tag "← dm³!" | 37.18 | 0.00 |
-| L7 | 39.02 | 47.43 | (line start) | 39.02 | Strike-through + 1 dm³ cube | 39.00 | −0.02 |
-| L7 | | | "twenty-four thousand" | 42.10 | Cube splits (ticks as it re-forms) + "V = 0.0400 × 24 000" | 42.10 | 0.00 |
-| L7 | | | "centimetre cubed" | 42.96 | "= 1000 cm³" | 42.96 | 0.00 |
-| L7 | | | "nine hundred and sixty" | 44.72 | "= 960 cm³" gold box + ding (✓ 44.87) | 44.72 | 0.00 |
-| L8 | 47.61 | 50.97 | "decimetre cubed" | 48.38 | Pill 1 "dm³ →" slides in | 48.38 | 0.00 |
-| L8 | | | "twenty-four" | 50.08 | "× 24" lands + ding | 50.08 | 0.00 |
-| L9 | 51.10 | 54.05 | "centimetre cubed" | 51.58 | Pill 2 "cm³ →" slides in | 51.58 | 0.00 |
-| L9 | | | "twenty-four thousand" | 52.98 | "× 24 000" lands + ding | 52.98 | 0.00 |
-| L10 | 54.57 | 62.16 | "unit" | 55.60 | "UNIT FIRST" banner + molecules pulse | 55.62 | +0.02 |
-| L10 | | | "Want more traps" | 56.54 | End card: whoosh 56.52, navy wipe 56.69 | 56.69 | +0.15 |
-| L10 | | | (logo) | | Logo pops 57.40, chime 57.61 | | |
-| L10 | | | "WhatsApp" | 60.00 | WhatsApp button pops | 59.98 | −0.02 |
-| L10 | | | "BATCH" | 61.54 | DM "BATCH" line shown (from 60.53) | 60.53 | (already on screen) |
+## Beats (line | key word time | beat time | difference)
+| Line | Key word | Key word time | Beat | Beat time | Difference |
+|---|---|---|---|---|---|
+| L1 | "twenty-four" | 0.00 | "24" in red | 0.00 | 0.00 |
+| L1 | "lost" | 1.80 | "or 24 000?" slams + thump | 1.80 | 0.00 |
+| L2 | "flagged" | 4.52 | Examiner card pops + pop | 4.52 | 0.00 |
+| L3 | (line start) | 6.73 | Question card fades in, already in place (whoosh 6.45) | 6.78 | +0.05 |
+| L3 | "centimetre cubed" | 12.06 | Gold circle on cm³ | 12.06 → 12.51 | 0.00 (starts on the word) |
+| L4 | "moles of calcium oxide" | 14.12 | "n(CaO) =" | 14.16 | +0.04 |
+| L4 | "1.12" | 15.42 | "1.12" | 15.46 | +0.04 |
+| L4 | "divided" | 16.24 | "÷" | 16.28 | +0.04 |
+| L4 | "56" | 17.38 | "56" | 17.42 | +0.04 |
+| L4 | "zero point zero two" | 18.68 | "= 0.0200 mol" pops in complete (no count-up) | 18.72 | +0.04 |
+| L5 | "ratio" | 21.44 | "CaO : NH₃ =" | 21.48 | +0.04 |
+| L5 | "one" | 21.86 | "1" | 21.90 | +0.04 |
+| L5 | "two" | 24.06 | CaO splits straight into 2 NH₃ (23.94 → 24.32), ": 2" pops | 24.10 | +0.04 |
+| L5 | "zero point zero four" | 25.24 | "n(NH₃) = 0.0400 mol" pops in complete | 25.28 | +0.04 |
+| L6 | "trap" | 28.12 | "THE TRAP" badge | 28.12 | 0.00 |
+| L6 | "zero point zero four" | 30.24 | "V = 0.0400" | 30.28 | +0.04 |
+| L6 | "times" | 32.10 | "×" | 32.14 | +0.04 |
+| L6 | "twenty-four" | 32.44 | "24" | 32.48 | +0.04 |
+| L6 | "zero point nine six" | 33.46 | "= 0.96" | 33.50 | +0.04 |
+| L6 | "Bhul" | 35.24 | Red ✗ + "Bhul!" slam, thump, 3 px shake | 35.24 | 0.00 |
+| L6 | "decimetre cubed" | 37.18 | Red tag "← dm³!" | 37.22 | +0.04 |
+| L7 | (line start) | 39.02 | Strike-through + 1 dm³ cube | 39.05 | +0.03 |
+| L7 | "twenty-four thousand" | 42.10 | Cube splits + "V = 0.0400 × 24 000" (ticks as it re-forms from 42.48) | 42.14 | +0.04 |
+| L7 | "centimetre cubed" | 42.96 | "1 dm³" slides left, "= 1000 cm³" fades in | 43.00 | +0.04 |
+| L7 | "nine hundred and sixty" | 44.72 | "= 960 cm³" gold box + ding (✓ 44.87) | 44.72 | 0.00 |
+| L8 | "decimetre cubed" | 48.38 | 960 box shrinks up while pill 1 "dm³ →" slides in | 48.42 | +0.04 |
+| L8 | "twenty-four" | 50.08 | "× 24" lands + ding | 50.08 | 0.00 |
+| L9 | "centimetre cubed" | 51.58 | Pill 2 "cm³ →" slides in | 51.62 | +0.04 |
+| L9 | "twenty-four thousand" | 52.98 | "× 24 000" lands + ding | 52.98 | 0.00 |
+| L10 | "unit" | 55.60 | "UNIT FIRST" banner + molecules pulse | 55.62 | +0.02 |
+| L10 | "Want more traps" | 56.54 | End card: navy wipe starts (whoosh 57.45) | 57.62 | **+1.08 ⚠** |
+| L10 | (logo) | | Logo pops 58.33, chime 58.54 | | |
+| L10 | "WhatsApp" | 60.00 | WhatsApp button pops | 60.91 | **+0.91 ⚠** |
+| L10 | "BATCH" | 61.54 | DM "BATCH" line fades in | 61.46 | −0.08 |
+| | (last word ends) | 62.16 | Video ends | 62.47 | 0.30 s silence |
 
-All word beats are within 0.1 s. The end-card timing is fixed by the reel_01 component, so it is set to land the WhatsApp button on "WhatsApp". The whoosh starts on "Want".
+⚠ Over 0.15 s: the end-card wipe and the WhatsApp button. Cause: v3 rule 5 ("UNIT FIRST" on screen ≥ 2 s before the wipe → wipe ≥ 57.62) plus rule 9 (only 0.3 s after the last word → end 62.47) leave the end card 4.84 s instead of 6.51 s, so the reel_01 timings can't land the button on "WhatsApp". Options for Sakib: (a) accept; (b) shorten "UNIT FIRST" hold to ~1.1 s so the wipe starts on "Want" and the button lands on "WhatsApp"; (c) keep 1.5 s+ of silence at the end so the card can finish.
 
 "divided" check: L6 reads "zero point zero four times twenty-four". "divided by 56" in L4 is kept on purpose.
 Unclear: near 59.6 s, Whisper hears "Done only" before "WhatsApp". It isn't shown on screen. If it's a slip, re-record only the last line (L10).

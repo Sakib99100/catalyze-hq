@@ -1,10 +1,10 @@
 ﻿<!doctype html>
 <!--
-  Mark Trap Ep. 1 "24 or 24 000?" — draft v2 (faceless). Built 2026-12-09.
-  Audio: assets/mix_v2.m4a = voice v2 (work/voice_clean_v2.wav: pauses tightened, tempo ×1.06) + local SFX (work/mix_v2.py).
-  Cue times = sync-map.md (v2). No caption band: the on-screen text is part of the animation (reel.md v2.7).
-  Layout: content area y 200–1500, x 80–1000 (920 wide); right ~150 px kept clear below y 1100.
-  End card = video/template/endcard (copied from reel_01); navy wipe starts 56.69 s.
+  Mark Trap Ep. 1 "24 or 24 000?" — draft v3 (faceless). Built 2026-12-09 from Sakib's v2 review.
+  Audio: assets/mix_v3.m4a = voice v2 (work/voice_clean_v2.wav) + local SFX (work/mix_v3.py), ends 0.3 s after the last word.
+  Cue times = sync-map.md. No caption band (reel.md v2.7). Numbers never count: every value pops in already correct.
+  Explain scenes: panel + illustration centred as a group in y 250–1500.
+  End card = video/template/endcard (reel_01); navy wipe at 57.62 s (UNIT FIRST holds 2.0 s first).
 -->
 <html lang="en" data-resolution="portrait">
   <head>
@@ -29,25 +29,27 @@
       #stage { position:absolute; inset:0; z-index:5; }
       .scene { position:absolute; inset:0; }
       .cx { position:absolute; left:80px; width:920px; }          /* the 920 px content column */
+      .mid { position:absolute; left:0; right:0; text-align:center; }
+      .layer { position:absolute; left:0; top:0; width:1080px; height:1920px; }
 
       /* atoms (flat, Cognito-style) */
       .at { position:absolute; border-radius:50%; display:block;
             box-shadow: inset -9px -11px 0 rgba(0,0,0,.13), inset 7px 7px 0 rgba(255,255,255,.35); }
       .at.ca { background:var(--ca); } .at.o { background:var(--o); } .at.n { background:var(--n); }
       .at.h { background:#fff; border:3px solid var(--hline); box-shadow: inset -6px -7px 0 rgba(0,0,0,.07); }
-      .mol { position:absolute; }
+      .mol { position:absolute; left:0; top:0; transform-origin:0 0; }
       .nh3 { width:180px; height:165px; }
       .nh3 .h1 { left:4px; top:8px; width:52px; height:52px; }
       .nh3 .h2 { left:124px; top:8px; width:52px; height:52px; }
       .nh3 .h3 { left:64px; top:112px; width:52px; height:52px; }
       .nh3 .nn { left:46px; top:38px; width:88px; height:88px; }
-      .nh3 .lab { position:absolute; left:-20px; right:-20px; top:172px; text-align:center; font-size:44px; font-weight:700; }
       .cao { width:220px; height:150px; }
       .cao .c1 { left:0; top:6px; width:130px; height:130px; }
       .cao .o1 { left:116px; top:36px; width:92px; height:92px; }
-      .cao .lab { position:absolute; left:-20px; right:-20px; top:150px; text-align:center; font-size:44px; font-weight:700; }
+      .wrap { position:absolute; }                                  /* GSAP animates wrappers; the scale lives on .mol inside */
+      .lab { font-size:60px; font-weight:700; line-height:1; }
 
-      /* 1–2 HOOK: "24" + "or 24 000?" centred around y 650, flask teaser behind, examiner card at y ~1050 */
+      /* 1–2 HOOK */
       #h-flask { position:absolute; left:190px; top:330px; width:700px; height:1080px; opacity:0; }
       #h24 { top:380px; text-align:center; font-size:400px; font-weight:800; color:var(--red); line-height:1; letter-spacing:-8px; }
       #hor { top:770px; text-align:center; font-size:140px; font-weight:800; line-height:1; letter-spacing:-2px; }
@@ -55,58 +57,63 @@
       #hcard { padding:26px 40px; background:#fff; border-radius:22px; box-shadow:0 10px 30px rgba(0,33,65,.15);
                border-left:12px solid var(--navy); font-size:46px; font-weight:700; white-space:nowrap; }
 
-      /* 3 SETUP: question card (920 wide, top of the area), flask 2× below */
-      #qcard { top:200px; padding:30px 40px 34px; background:#fff; border-radius:28px; box-shadow:0 14px 40px rgba(0,33,65,.14); }
-      #qlabel { font-size:30px; font-weight:600; color:#5F6B7A; margin-bottom:14px; }
-      .qt { font-size:42px; font-weight:600; line-height:1.3; }
-      #qeq { margin:18px 0; padding:16px 0; text-align:center; font-size:48px; font-weight:800; white-space:nowrap;
+      /* 3 SETUP: question card (fixed position), flask ~1.5× v2 below */
+      #qcard { top:200px; padding:30px 40px 32px; background:#fff; border-radius:28px; box-shadow:0 14px 40px rgba(0,33,65,.14); }
+      #qlabel { font-size:32px; font-weight:600; color:#5F6B7A; margin-bottom:12px; }
+      .qt { font-size:46px; font-weight:600; line-height:1.28; }
+      #qeq { margin:16px 0; padding:14px 0; text-align:center; font-size:48px; font-weight:800; white-space:nowrap;
              border-top:2px solid #E7E1D4; border-bottom:2px solid #E7E1D4; }
-      #qcm { position:relative; display:inline-block; font-weight:800; margin:0 26px 0 34px; padding:0 4px; }
+      #qcm { position:relative; display:inline-block; font-weight:800; margin:0 26px 0 22px; padding:0 4px; }
       #qcm svg { position:absolute; left:-20px; top:-14px; width:calc(100% + 40px); height:calc(100% + 26px); overflow:visible; }
-      #flask { position:absolute; left:280px; top:760px; width:520px; height:728px; }
+      #flask { position:absolute; left:220px; top:760px; width:640px; height:740px; }
+      #flask > svg { position:absolute; left:0; top:0; width:640px; height:740px; }
       .bub { position:absolute; border-radius:50%; border:4px solid #B8C2CE; background:rgba(255,255,255,.6); }
-      .fl-mol { position:absolute; left:170px; top:40px; transform-origin:50% 50%; }
+      .fl-mol { position:absolute; left:250px; top:40px; width:140px; height:128px; }
 
-      /* WORKING: calculation card at the top of the area; illustrations centred below (y 720–1480) */
-      #panel { top:200px; height:470px; background:#fff; border-radius:28px; box-shadow:0 14px 40px rgba(0,33,65,.13); }
+      /* WORKING: panel (calculation card) + illustration, centred as a group in y 250–1500 */
+      #panel { top:0; height:120px; background:#fff; border-radius:28px; box-shadow:0 14px 40px rgba(0,33,65,.13); z-index:4; overflow:hidden; }
       .wl { position:absolute; left:40px; right:24px; font-size:52px; font-weight:700; white-space:nowrap; line-height:1.2; }
       #wl1 { top:28px; } #wl2a { top:118px; font-size:40px; color:#5B6676; } #wl2 { top:186px; }
       #wl3 { top:276px; color:var(--red); } #wl4 { top:372px; }
-      .wo { display:inline-block; clip-path:inset(0 100% 0 0); }
-      #strike { position:absolute; left:30px; top:316px; width:560px; height:7px; background:var(--red); transform-origin:0 50%; border-radius:4px; }
+      .tk { display:inline-block; }
+      #strike { position:absolute; left:30px; top:318px; width:520px; height:7px; background:var(--red); transform-origin:0 50%; border-radius:4px; }
       #tag { display:inline-block; margin-left:14px; padding:12px 16px 4px; border-radius:12px; background:var(--red); color:#fff; font-size:40px; }
-      .illus { position:absolute; left:80px; width:920px; top:720px; height:760px; }
-      .mid { position:absolute; left:0; right:0; text-align:center; }
-      #i1-cao { left:350px; top:120px; }
-      #i1-mr { top:470px; font-size:56px; font-weight:700; }
-      #i2-cao { left:350px; top:90px; }
-      #i2-a { left:120px; top:90px; } #i2-b { left:620px; top:90px; }
-      #i2-ratio { top:420px; font-size:150px; font-weight:800; line-height:1; }
-      #i3-trap { top:30px; }
-      #i3-trap span { display:inline-block; padding:12px 40px; border-radius:18px; background:var(--red); color:#fff; font-size:60px; font-weight:800; letter-spacing:5px; }
-      #i3-x { position:absolute; left:310px; top:170px; width:300px; height:300px; }
-      #i3-bhul { top:500px; font-size:200px; font-weight:800; color:var(--red); line-height:1; }
-      #cubebox { position:absolute; left:160px; top:0; width:600px; height:660px; }
+      #caog, #nh3g, #trapg, #cubeg { z-index:2; }
+      #cao { left:298px; top:705px; width:484px; height:330px; }
+      #cao-lab { top:1050px; }
+      #mr { top:1150px; font-size:60px; font-weight:700; line-height:1; }
+      #na { left:140px; top:740px; width:360px; height:330px; }
+      #nb { left:580px; top:740px; width:360px; height:330px; }
+      #na-lab, #nb-lab { position:absolute; top:1082px; width:240px; text-align:center; }
+      #na-lab { left:200px; } #nb-lab { left:640px; }
+      #ratio { top:1180px; font-size:150px; font-weight:800; line-height:1; }
+      #trap-b { top:741px; }
+      #trap-b span { display:inline-block; padding:12px 44px; border-radius:18px; background:var(--red); color:#fff; font-size:64px; font-weight:800; letter-spacing:5px; line-height:1.2; }
+      #xmark { position:absolute; left:370px; top:875px; width:340px; height:340px; }
+      #bhul { top:1235px; font-size:210px; font-weight:800; color:var(--red); line-height:1; }
+      #cubebox { position:absolute; left:240px; top:752px; width:600px; height:660px; }
       #cubebox svg { position:absolute; left:0; top:0; width:600px; height:660px; overflow:visible; }
-      #cube-lab { top:672px; font-size:68px; font-weight:800; line-height:1; white-space:nowrap; }
-      #cube-lab .eq { display:inline-block; }
-      #box960-w { top:995px; display:flex; justify-content:center; }
+      #cube-eq { top:1418px; font-size:68px; font-weight:800; line-height:1; white-space:nowrap; z-index:3;
+                            text-shadow:0 0 10px #F6F1E7, 0 0 18px #F6F1E7, 0 0 26px #F6F1E7; }
+      #cube-eq span { display:inline-block; }
+
+      #box960-w { top:1020px; display:flex; justify-content:center; z-index:6; }
       #box960 { position:relative; padding:28px 70px; border:12px solid var(--gold); border-radius:32px; background:#fff;
                 font-size:124px; font-weight:800; line-height:1.05; white-space:nowrap; }
       #tick { position:absolute; left:-44px; top:-50px; width:104px; height:104px; border-radius:50%; background:var(--gold);
               color:var(--navy); font-size:66px; font-weight:800; line-height:104px; text-align:center; }
 
-      /* TAKEAWAY: two pills centred and stacked, UNIT FIRST banner, one neat row of molecules */
+      /* TAKEAWAY: small 960 box at the top, two pills, UNIT FIRST banner, one row of molecules */
       .pill-w { position:absolute; left:80px; width:920px; display:flex; justify-content:center; }
-      #pw1 { top:370px; } #pw2 { top:590px; }
+      #pw1 { top:470px; } #pw2 { top:670px; }
       .pill { height:160px; padding:0 64px; border-radius:999px; background:#fff; box-shadow:0 12px 30px rgba(0,33,65,.16);
               display:flex; align-items:center; font-size:72px; font-weight:800; white-space:nowrap; }
       .pill .x { display:inline-block; }
-      #banner-w { top:830px; display:flex; justify-content:center; }
+      #banner-w { top:900px; display:flex; justify-content:center; }
       #banner { padding:22px 80px; background:var(--gold); border-radius:26px; font-size:112px; font-weight:800;
                 letter-spacing:4px; color:var(--navy); line-height:1.1; white-space:nowrap; }
-      #row { position:absolute; left:80px; width:850px; top:1150px; height:200px; }
-      #row .mol { top:10px; }
+      #row { position:absolute; left:80px; width:850px; top:1160px; height:200px; }
+      #row .wrap { top:10px; }
       #r1 { left:10px; } #r2 { left:225px; } #r3 { left:470px; } #r4 { left:660px; }
 
       #endcard { position:absolute; inset:0; z-index:20; }
@@ -117,23 +124,23 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="63.2" data-width="1080" data-height="1920">
-      <div id="bg" class="clip" data-start="0" data-duration="63.2" data-track-index="0">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="62.46" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="62.46" data-track-index="0">
         <div class="glow" id="glow1"></div><div class="glow" id="glow2"></div>
       </div>
 
-      <div id="stage" class="clip" data-start="0" data-duration="57.5" data-track-index="1">
+      <div id="stage" class="clip" data-start="0" data-duration="58.4" data-track-index="1">
 
-        <!-- 1–2 HOOK (0–6.55) -->
-        <div id="s-hook" class="scene clip" data-start="0" data-duration="6.55" data-track-index="2">
+        <!-- 1–2 HOOK (0–6.7) -->
+        <div id="s-hook" class="scene clip" data-start="0" data-duration="6.7" data-track-index="2">
           <svg id="h-flask" viewBox="0 0 300 360"><path d="M120 20 H180 V120 L270 330 H30 L120 120 Z" fill="none" stroke="#002141" stroke-width="10" stroke-linejoin="round"/></svg>
           <div id="h24" class="cx num">24</div>
           <div id="hor" class="cx num">or 24&#8239;000?</div>
           <div id="hcard-w" class="cx"><div id="hcard">Examiner Report · June 2024</div></div>
         </div>
 
-        <!-- 3 SETUP (6.55–12.95) -->
-        <div id="s-setup" class="scene clip" data-start="6.55" data-duration="6.4" data-track-index="2">
+        <!-- 3 SETUP (6.5–13.15) -->
+        <div id="s-setup" class="scene clip" data-start="6.5" data-duration="6.65" data-track-index="2">
           <div id="qcard" class="cx">
             <div id="qlabel">Based on 0620/42 · May/June 2024</div>
             <div class="qt">1.12 g of calcium oxide reacts with excess ammonium chloride.</div>
@@ -141,100 +148,102 @@
             <div class="qt">Calculate the volume of ammonia, in<span id="qcm"><span>cm<sup>3</sup></span><svg viewBox="0 0 100 60" preserveAspectRatio="none"><ellipse id="qring" cx="50" cy="30" rx="48" ry="27" fill="none" stroke="#E3B55B" stroke-width="6" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="100 110" stroke-dashoffset="105"/></svg></span>, at r.t.p.</div>
           </div>
           <div id="flask">
-            <svg viewBox="0 0 300 420" width="520" height="728" style="position:absolute;left:0;top:0">
-              <path d="M118 60 H182 V170 L280 400 H20 L118 170 Z" fill="rgba(255,255,255,.75)" stroke="#002141" stroke-width="7" stroke-linejoin="round"/>
+            <svg viewBox="12 50 276 356" preserveAspectRatio="none">
+              <path d="M118 60 H182 V170 L280 400 H20 L118 170 Z" fill="rgba(255,255,255,.75)" stroke="#002141" stroke-width="6" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:12px"/>
               <path d="M58 392 Q150 330 242 392 Z" fill="#FFFFFF" stroke="#B8C2CE" stroke-width="3"/>
-              <text x="150" y="384" text-anchor="middle" font-size="30" font-weight="700" fill="#5B6676" font-family="Segoe UI">CaO</text>
+              <text x="150" y="384" text-anchor="middle" font-size="26" font-weight="700" fill="#5B6676" font-family="Segoe UI">CaO</text>
             </svg>
-            <i class="bub" id="b1" style="left:190px;top:560px;width:34px;height:34px"></i>
-            <i class="bub" id="b2" style="left:270px;top:575px;width:26px;height:26px"></i>
-            <i class="bub" id="b3" style="left:230px;top:535px;width:30px;height:30px"></i>
-            <i class="bub" id="b4" style="left:310px;top:550px;width:22px;height:22px"></i>
-            <i class="bub" id="b5" style="left:150px;top:585px;width:20px;height:20px"></i>
-            <div class="mol nh3 fl-mol" id="f1" style="transform:scale(.6)"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div>
-            <div class="mol nh3 fl-mol" id="f2" style="transform:scale(.5)"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div>
-            <div class="mol nh3 fl-mol" id="f3" style="transform:scale(.5)"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div>
+            <i class="bub" id="b1" style="left:250px;top:560px;width:40px;height:40px"></i>
+            <i class="bub" id="b2" style="left:350px;top:585px;width:30px;height:30px"></i>
+            <i class="bub" id="b3" style="left:300px;top:530px;width:34px;height:34px"></i>
+            <i class="bub" id="b4" style="left:410px;top:560px;width:26px;height:26px"></i>
+            <i class="bub" id="b5" style="left:200px;top:595px;width:24px;height:24px"></i>
+            <div class="wrap fl-mol" id="f1"><div class="mol nh3" style="transform:scale(.78)"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div></div>
+            <div class="wrap fl-mol" id="f2"><div class="mol nh3" style="transform:scale(.65)"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div></div>
+            <div class="wrap fl-mol" id="f3"><div class="mol nh3" style="transform:scale(.65)"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div></div>
           </div>
         </div>
 
-        <!-- 4–7 WORKING (12.95–47.5) -->
-        <div id="s-work" class="scene clip" data-start="12.95" data-duration="34.55" data-track-index="2">
+        <!-- 4–7 WORKING (12.8–48.6) -->
+        <div id="s-work" class="scene clip" data-start="12.8" data-duration="35.8" data-track-index="2">
           <div id="panel" class="cx">
-            <div class="wl" id="wl1"><span class="wo" id="wl1a">n(CaO) = 1.12 ÷ 56</span><span class="wo" id="wl1b">&nbsp;= <span id="c1" class="num">0.0000</span> mol</span></div>
-            <div class="wl" id="wl2a"><span class="wo" id="wl2aw">CaO : NH<sub>3</sub> = 1 : 2</span></div>
-            <div class="wl" id="wl2"><span class="wo" id="wl2w">n(NH<sub>3</sub>) = <span id="c2" class="num">0.0200</span> mol</span></div>
-            <div class="wl" id="wl3"><span class="wo" id="wl3a">V = 0.0400 × 24</span><span class="wo" id="wl3b">&nbsp;= <b style="font-size:72px">0.96</b></span><span class="wo" id="wl3c"><span id="tag"><span>← dm<sup>3</sup>!</span></span></span></div>
+            <div class="wl" id="wl1"><span class="tk" id="t1a">n(CaO) =&nbsp;</span><span class="tk num" id="t1b">1.12</span><span class="tk" id="t1c">&nbsp;÷&nbsp;</span><span class="tk num" id="t1d">56</span><span class="tk num" id="t1e">&nbsp;= 0.0200 mol</span></div>
+            <div class="wl" id="wl2a"><span class="tk" id="t2a">CaO : NH<sub>3</sub> =&nbsp;</span><span class="tk" id="t2b">1</span><span class="tk" id="t2c">&nbsp;: 2</span></div>
+            <div class="wl" id="wl2"><span class="tk num" id="t3">n(NH<sub>3</sub>) = 0.0400 mol</span></div>
+            <div class="wl" id="wl3"><span class="tk num" id="t4a">V = 0.0400</span><span class="tk" id="t4c">&nbsp;×&nbsp;</span><span class="tk num" id="t4d">24</span><span class="tk num" id="t4e">&nbsp;= <b style="font-size:72px">0.96</b></span><span class="tk" id="t4f"><span id="tag"><span>← dm<sup>3</sup>!</span></span></span></div>
             <div id="strike"></div>
-            <div class="wl" id="wl4"><span class="wo" id="wl4w">V = 0.0400 × 24&#8239;000</span></div>
+            <div class="wl" id="wl4"><span class="tk num" id="t5">V = 0.0400 × 24&#8239;000</span></div>
           </div>
 
-          <div class="illus" id="i1">
-            <div class="mol cao" id="i1-cao"><i class="at ca c1"></i><i class="at o o1"></i><div class="lab">CaO</div></div>
-            <div id="i1-mr" class="mid">M<sub>r</sub>(CaO) = 40 + 16 = 56</div>
+          <div id="caog" class="layer">
+            <div class="wrap" id="cao"><div class="mol cao" style="transform:scale(2.2)"><i class="at ca c1"></i><i class="at o o1"></i></div></div>
+            <div id="cao-lab" class="mid lab">CaO</div>
+            <div id="mr" class="mid">M<sub>r</sub>(CaO) = 40 + 16 = 56</div>
           </div>
-          <div class="illus" id="i2">
-            <div class="mol cao" id="i2-cao"><i class="at ca c1"></i><i class="at o o1"></i><div class="lab">CaO</div></div>
-            <div class="mol nh3" id="i2-a"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i><div class="lab">NH<sub>3</sub></div></div>
-            <div class="mol nh3" id="i2-b"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i><div class="lab">NH<sub>3</sub></div></div>
-            <div id="i2-ratio" class="mid">1 : 2</div>
+          <div id="nh3g" class="layer">
+            <div class="wrap" id="na"><div class="mol nh3" style="transform:scale(2)"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div></div>
+            <div class="wrap" id="nb"><div class="mol nh3" style="transform:scale(2)"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div></div>
+            <div id="na-lab" class="lab">NH<sub>3</sub></div>
+            <div id="nb-lab" class="lab">NH<sub>3</sub></div>
+            <div id="ratio" class="mid">1 : 2</div>
           </div>
-          <div class="illus" id="i3">
-            <div id="i3-trap" class="mid"><span>THE TRAP</span></div>
-            <svg id="i3-x" viewBox="0 0 100 100"><path d="M16 16 L84 84 M84 16 L16 84" stroke="#D64545" stroke-width="15" stroke-linecap="round"/></svg>
-            <div id="i3-bhul" class="mid">Bhul!</div>
+          <div id="trapg" class="layer">
+            <div id="trap-b" class="mid"><span>THE TRAP</span></div>
+            <svg id="xmark" viewBox="0 0 100 100"><path d="M16 16 L84 84 M84 16 L16 84" stroke="#D64545" stroke-width="15" stroke-linecap="round"/></svg>
+            <div id="bhul" class="mid">Bhul!</div>
           </div>
-          <div class="illus" id="i4">
+          <div id="cubeg" class="layer">
             <div id="cubebox">
               <svg id="bigcube" viewBox="-300 -330 600 660"></svg>
               <svg id="pieces" viewBox="-300 -330 600 660"></svg>
             </div>
-            <div id="cube-lab" class="mid"><span>1 dm<sup>3</sup></span><span class="eq" id="cube-eq">&nbsp;= 1000 cm<sup>3</sup></span></div>
+            <div id="cube-eq" class="mid"><span id="e1">1 dm<sup>3</sup></span><span id="e2">&nbsp;= 1000 cm<sup>3</sup></span></div>
           </div>
-          <div id="box960-w" class="cx"><div id="box960" class="num"><span>= 960 cm<sup>3</sup></span><div id="tick">✓</div></div></div>
         </div>
 
-        <!-- 8–9 TAKEAWAY (47.5–57.5) -->
-        <div id="s-take" class="scene clip" data-start="47.5" data-duration="10" data-track-index="2">
+        <!-- 960 box: lands in the working scene, then shrinks to the top as pill 1 comes in -->
+        <div id="box960-w" class="cx"><div id="box960" class="num"><span>= 960 cm<sup>3</sup></span><div id="tick">✓</div></div></div>
+
+        <!-- 8–9 TAKEAWAY (48.2–58.4) -->
+        <div id="s-take" class="scene clip" data-start="48.2" data-duration="10.2" data-track-index="2">
           <div class="pill-w" id="pw1"><div class="pill" id="pill1"><span>dm<sup>3</sup>&nbsp;→&nbsp;</span><span class="x" id="p1x">× 24</span></div></div>
           <div class="pill-w" id="pw2"><div class="pill" id="pill2"><span>cm<sup>3</sup>&nbsp;→&nbsp;</span><span class="x" id="p2x">× 24&#8239;000</span></div></div>
           <div id="banner-w" class="cx"><div id="banner">UNIT FIRST</div></div>
           <div id="row">
-            <div class="mol nh3 tk" id="r1"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div>
-            <div class="mol cao tk" id="r2"><i class="at ca c1"></i><i class="at o o1"></i></div>
-            <div class="mol nh3 tk" id="r3"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div>
-            <div class="mol cao tk" id="r4"><i class="at ca c1"></i><i class="at o o1"></i></div>
+            <div class="wrap tkm" id="r1" style="width:180px;height:165px"><div class="mol nh3"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div></div>
+            <div class="wrap tkm" id="r2" style="width:220px;height:150px"><div class="mol cao"><i class="at ca c1"></i><i class="at o o1"></i></div></div>
+            <div class="wrap tkm" id="r3" style="width:180px;height:165px"><div class="mol nh3"><i class="at h h1"></i><i class="at h h2"></i><i class="at h h3"></i><i class="at n nn"></i></div></div>
+            <div class="wrap tkm" id="r4" style="width:220px;height:150px"><div class="mol cao"><i class="at ca c1"></i><i class="at o o1"></i></div></div>
           </div>
         </div>
       </div>
 
-      <!-- 10 END CARD (video/template/endcard; wipe starts 56.69) -->
+      <!-- 10 END CARD (video/template/endcard; wipe at 57.62, video ends 0.3 s after the last word) -->
       <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
-        data-start="56.69" data-duration="6.51" data-track-index="3" data-width="1080" data-height="1920"></div>
+        data-start="57.62" data-duration="4.84" data-track-index="3" data-width="1080" data-height="1920"></div>
 
-      <div id="logo" class="clip" data-start="0" data-duration="57.5" data-track-index="5"><img id="logo-img" src="assets/catalyze-logo-horizontal.svg" alt="Catalyze Academy" /></div>
-      <div id="progress" class="clip" data-start="0" data-duration="63.2" data-track-index="6"><div id="progress-bar"></div></div>
-      <audio id="mix" class="clip" src="assets/mix_v2.m4a" data-start="0" data-duration="63.2" data-track-index="7" data-volume="1"></audio>
+      <div id="logo" class="clip" data-start="0" data-duration="58.4" data-track-index="5"><img id="logo-img" src="assets/catalyze-logo-horizontal.svg" alt="Catalyze Academy" /></div>
+      <div id="progress" class="clip" data-start="0" data-duration="62.46" data-track-index="6"><div id="progress-bar"></div></div>
+      <audio id="mix" class="clip" src="assets/mix_v3.m4a" data-start="0" data-duration="62.46" data-track-index="7" data-volume="1"></audio>
     </div>
 
     <script>
       // Static markup built before the timeline: the 1 dm³ cube and its 271 visible 1 cm³ pieces (isometric).
-      const U = 32, C = 0.8660254, S = 0.5, NS = "http://www.w3.org/2000/svg";
+      const U = 32, C = 0.8660254, S = 0.5;
       const P = (i, j, k, u) => [((i - j) * u * C), ((i + j) * u * S - k * u)];
       const face = (pts, u, fill, sw) => `<polygon points="${pts.map(([a, b, c]) => P(a, b, c, u).map(v => v.toFixed(2)).join(",")).join(" ")}" fill="${fill}" stroke="#002141" stroke-width="${sw}" stroke-linejoin="round"/>`;
       const cubeSVG = (u, sw) =>
         face([[0,0,1],[1,0,1],[1,1,1],[0,1,1]], u, "#EEF2F7", sw) +
         face([[1,0,0],[1,1,0],[1,1,1],[1,0,1]], u, "#C7D3E1", sw) +
         face([[0,1,0],[1,1,0],[1,1,1],[0,1,1]], u, "#DCE4EE", sw);
-      // big cube: centred so that the block's centre (5,5,5) sits at the svg origin
-      document.getElementById("bigcube").innerHTML =
-        `<g transform="translate(${-P(5,5,5,U)[0]},${-P(5,5,5,U)[1]})">${cubeSVG(U * 10, 6)}</g>`;
+      const [ox, oy] = P(5, 5, 5, U);
+      document.getElementById("bigcube").innerHTML = `<g transform="translate(${-ox},${-oy})">${cubeSVG(U * 10, 6)}</g>`;
       const list = [];
       for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) for (let k = 0; k < 10; k++)
         if (i === 9 || j === 9 || k === 9) list.push([i, j, k]);
       list.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
       const unit = cubeSVG(U, 1.6);
-      const [ox, oy] = P(5, 5, 5, U);
-      document.getElementById("pieces").innerHTML = list.map(([i, j, k], n) => {
+      document.getElementById("pieces").innerHTML = list.map(([i, j, k]) => {
         const [x, y] = P(i, j, k, U);
         return `<g transform="translate(${(x - ox).toFixed(2)},${(y - oy).toFixed(2)})"><g class="pc" data-i="${i}" data-j="${j}" data-k="${k}">${unit}</g></g>`;
       }).join("");
@@ -243,109 +252,121 @@
       const tl = gsap.timeline({ paused: true });
       const IN = (sel, t, from, d, ease) => tl.fromTo(sel, from, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: d || 0.35, ease: ease || "power2.out" }, t);
       const OUT = (sel, t, d) => tl.to(sel, { opacity: 0, duration: d || 0.2, ease: "power1.in" }, t);
-      const WRITE = (sel, t, d) => tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d || 0.8, ease: "power1.inOut" }, t);
-      const COUNT = (sel, t, d, a, b) => { const o = { v: a }; const el = document.querySelector(sel);
-        tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = o.v.toFixed(4); } }, t); };
+      // POP: a finished token (word or number) pops in so that it is fully in 0.04 s after the spoken word starts.
+      const POP = (sel, w) => tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, w - 0.08);
+      const PANEL = (t, y, h) => { if (y !== null) tl.to("#panel", { y, duration: 0.4, ease: "power2.inOut" }, t);
+                                    if (h !== null) tl.to("#panel", { height: h, duration: 0.25, ease: "power2.out" }, t); };
 
-      tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 63.2, ease: "none" }, 0);
+      tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 62.46, ease: "none" }, 0);
       tl.fromTo("#glow1", { x: 0 }, { x: 40, duration: 8, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
 
-      // 1. HOOK: "24" red on "twenty-four" (0.00); "or 24 000?" slams on "lost" (1.80, thump + shake)
+      // 1. HOOK: "24" red on "twenty-four" (0.00); "or 24 000?" lands on "lost" (1.80, thump + shake); card on "flagged" (4.52)
       tl.fromTo("#h-flask", { opacity: 0 }, { opacity: 0.1, duration: 1.2 }, 0);
       IN("#h24", 0.0, { opacity: 0, scale: 0.4 }, 0.35, "back.out(2.2)");
       tl.fromTo("#hor", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.16, ease: "expo.in" }, 1.64);
       tl.fromTo("#s-hook", { y: 0 }, { y: 6, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 1.80);
-      // 2. examiner card pops on "flagged" (4.52)
-      IN("#hcard", 4.52, { opacity: 0, scale: 0.4 }, 0.32, "back.out(2.5)");
-      OUT(["#h24", "#hor", "#hcard", "#h-flask"], 6.35, 0.2);
+      IN("#hcard", 4.40, { opacity: 0, scale: 0.4 }, 0.16, "back.out(2)");
+      OUT(["#h24", "#hor", "#hcard", "#h-flask"], 6.45, 0.22);
 
-      // 3. SETUP: card in (6.55, whoosh); flask on "calcium oxide" (8.74), fizz + NH3 rising to the card; gold ring on "centimetre cubed" (12.06)
-      IN("#qcard", 6.55, { opacity: 0, x: 900 }, 0.45, "power3.out");
-      IN("#flask", 8.60, { opacity: 0, y: 80 }, 0.45);
-      [["#b1", 9.4], ["#b2", 9.7], ["#b3", 10.0], ["#b4", 10.3], ["#b5", 10.6]].forEach(([b, t]) =>
-        tl.fromTo(b, { y: 0, opacity: 0 }, { y: -260, opacity: 1, duration: 1.0, ease: "sine.out", repeat: 2, immediateRender: false }, t));
-      [["#f1", 10.0, -90], ["#f2", 10.7, 80], ["#f3", 11.4, 10]].forEach(([m, t, dx]) =>
-        { tl.fromTo(m, { y: 0, x: 0, opacity: 0 }, { y: -70, x: dx * 0.4, opacity: 1, duration: 0.5, ease: "sine.out" }, t);
-          tl.to(m, { y: -150, x: dx, opacity: 0, duration: 0.8, ease: "sine.in" }, t + 0.5); });
+      // 3. SETUP: card fades in in its final place (crossfade with the hook, 6.50); flask on "calcium oxide" (8.74);
+      //    fizz + NH3 rising toward the card; gold ring on "centimetre cubed" (12.06)
+      tl.fromTo("#qcard", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power1.out" }, 6.50);
+      tl.fromTo("#flask", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 8.60);
+      [["#b1", 9.3], ["#b2", 9.6], ["#b3", 9.9], ["#b4", 10.2], ["#b5", 10.5]].forEach(([b, t]) =>
+        tl.fromTo(b, { y: 0, opacity: 0 }, { y: -330, opacity: 1, duration: 1.0, ease: "sine.out", repeat: 2, immediateRender: false }, t));
+      [["#f1", 9.9, -110], ["#f2", 10.6, 100], ["#f3", 11.3, 10]].forEach(([m, t, dx]) =>
+        { tl.fromTo(m, { y: 40, x: 0, opacity: 0 }, { y: -30, x: dx * 0.4, opacity: 1, duration: 0.5, ease: "sine.out" }, t);
+          tl.to(m, { y: -90, x: dx, opacity: 0, duration: 0.6, ease: "sine.in" }, t + 0.5); });
       tl.to("#qring", { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power2.out" }, 12.06);
-      OUT(["#qcard", "#flask"], 12.75, 0.2);
 
-      // 4. EXPLAIN 1: CaO on "moles of calcium oxide" (14.12); n(CaO) = 1.12 ÷ 56 writes on (15.3–17.6); Mr on "56" (17.38);
-      //    0.0200 counts from "zero point zero two" (18.68) and lands on "two" (19.98)
-      IN("#panel", 12.95, { opacity: 0, y: 40 }, 0.4);
-      tl.fromTo("#i1-cao", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.6, duration: 0.4, ease: "back.out(1.8)" }, 14.12);
-      WRITE("#wl1a", 15.35, 2.2);
-      IN("#i1-mr", 17.38, { opacity: 0, y: 20 }, 0.35);
-      WRITE("#wl1b", 18.60, 0.3);
-      COUNT("#c1", 18.68, 1.3, 0, 0.02);
-      OUT(["#i1-cao", "#i1-mr"], 21.0, 0.2);
+      // 3 → 4 crossfade (0.25 s): question out, big CaO in
+      OUT(["#qcard", "#flask"], 12.82, 0.25);
+      tl.fromTo("#cao", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)" }, 12.85);
+      tl.fromTo("#cao-lab", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 12.90);
 
-      // 5. EXPLAIN 2: ratio line on "ratio" (21.44); CaO on "one calcium oxide" (21.86); splits into TWO NH3 on "two" (24.06);
-      //    n(NH3) = 0.0400 counts from "zero point zero four" (25.24), lands on "four" (26.36)
-      WRITE("#wl2aw", 21.44, 0.9);
-      tl.fromTo("#i2-cao", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.5, duration: 0.4, ease: "back.out(1.8)" }, 21.86);
-      tl.to("#i2-cao", { scale: 0.3, opacity: 0, duration: 0.2, ease: "power2.in" }, 23.92);
-      tl.fromTo("#i2-a", { opacity: 0, x: 230, scale: 0.3 }, { opacity: 1, x: 0, scale: 1.35, duration: 0.45, ease: "back.out(1.6)" }, 24.06);
-      tl.fromTo("#i2-b", { opacity: 0, x: -270, scale: 0.3 }, { opacity: 1, x: 0, scale: 1.35, duration: 0.45, ease: "back.out(1.6)" }, 24.06);
-      IN("#i2-ratio", 24.35, { opacity: 0, scale: 0.6 }, 0.35, "back.out(2)");
-      WRITE("#wl2w", 25.10, 0.4);
-      COUNT("#c2", 25.24, 1.12, 0.02, 0.04);
-      OUT(["#i2-a", "#i2-b", "#i2-ratio"], 27.75, 0.2);
+      // 4. EXPLAIN 1 (panel y 525): tokens pop on "moles of calcium oxide" 14.12, "1.12" 15.42, "divided" 16.24, "56" 17.38,
+      //    "= 0.0200 mol" on "zero point zero two" 18.68; Mr on "56"
+      tl.fromTo("#panel", { opacity: 0, y: 525, height: 120 }, { opacity: 1, y: 525, height: 120, duration: 0.15 }, 14.0);
+      POP("#t1a", 14.12); POP("#t1b", 15.42); POP("#t1c", 16.24); POP("#t1d", 17.38); POP("#t1e", 18.68);
+      tl.fromTo("#mr", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 17.30);
 
-      // 6. TRAP: "THE TRAP" on "trap" (28.12); 0.0400 × 24 writes on (30.24–32.9); = 0.96 on "zero point nine six" (33.46);
-      //    ✗ + Bhul! on "Bhul" (35.24; thump, 3 px shake); "← dm³!" on "decimetre cubed" (37.18)
-      IN("#i3-trap", 28.12, { opacity: 0, scale: 0.6 }, 0.3, "back.out(2)");
-      WRITE("#wl3a", 30.24, 2.7);
-      WRITE("#wl3b", 33.46, 0.5);
-      tl.fromTo("#i3-x", { opacity: 0, scale: 2.6, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.18, ease: "expo.in" }, 35.06);
-      tl.fromTo("#i3-bhul", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.in" }, 35.08);
+      // 5. EXPLAIN 2 (panel y 410): ratio line on "ratio" 21.44, "1" on "one" 21.86, ": 2" on "two" 24.06;
+      //    the same CaO splits straight into TWO NH3 on "two"; "n(NH3) = 0.0400 mol" on "zero point zero four" 25.24
+      OUT("#mr", 21.20, 0.2);
+      PANEL(21.30, 410, 190);
+      tl.to("#caog", { y: 35, duration: 0.4, ease: "power2.inOut" }, 21.30);
+      POP("#t2a", 21.44); POP("#t2b", 21.86); POP("#t2c", 24.06);
+      tl.to("#cao", { scale: 0.4, opacity: 0, duration: 0.14, ease: "power2.in" }, 23.94);
+      tl.to("#cao-lab", { opacity: 0, duration: 0.12 }, 23.94);
+      tl.fromTo("#na", { opacity: 0, x: 220, scale: 0.4 }, { opacity: 1, x: 0, scale: 1, duration: 0.32, ease: "back.out(1.5)" }, 24.00);
+      tl.fromTo("#nb", { opacity: 0, x: -220, scale: 0.4 }, { opacity: 1, x: 0, scale: 1, duration: 0.32, ease: "back.out(1.5)" }, 24.00);
+      tl.fromTo(["#na-lab", "#nb-lab"], { opacity: 0 }, { opacity: 1, duration: 0.2 }, 24.25);
+      tl.fromTo("#ratio", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 24.35);
+      PANEL(25.10, null, 270);
+      POP("#t3", 25.24);
+
+      // 6. TRAP (panel y 309): "THE TRAP" on "trap" 28.12; "V = 0.0400" on "zero point zero four" 30.24, "×" 32.10, "24" 32.44,
+      //    "= 0.96" on "zero point nine six" 33.46; ✗ + Bhul! land on "Bhul" 35.24 (thump, 3 px shake); "← dm³!" on "decimetre cubed" 37.18
+      OUT(["#na", "#nb", "#na-lab", "#nb-lab", "#ratio"], 27.55, 0.2);
+      PANEL(27.60, 309, null);
+      tl.fromTo("#trap-b", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 28.02);
+      PANEL(30.08, null, 372);
+      POP("#t4a", 30.24); POP("#t4c", 32.10); POP("#t4d", 32.44); POP("#t4e", 33.46);
+      tl.fromTo("#xmark", { opacity: 0, scale: 2.6, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.18, ease: "expo.in" }, 35.06);
+      tl.fromTo("#bhul", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.in" }, 35.06);
       tl.fromTo("#stage", { x: 0 }, { x: 3, duration: 0.04, yoyo: true, repeat: 7, ease: "none", immediateRender: false }, 35.24);
       tl.set("#stage", { x: 0 }, 35.6);
-      WRITE("#wl3c", 37.18, 0.35);
-      OUT(["#i3-trap", "#i3-x", "#i3-bhul"], 38.75, 0.2);
+      POP("#t4f", 37.18);
 
-      // 7. FIX: dim + strike (38.95); 1 dm³ cube (39.0); splits on "twenty-four thousand" (42.10) and re-forms as 10×10×10;
-      //    "= 1000 cm³" on "centimetre cubed" (42.96); V = 0.0400 × 24 000 writes on (42.10);
-      //    panel moves to the centre and "= 960 cm³" gold box lands on "nine hundred and sixty" (44.72)
+      // 7. FIX (panel y 252): dim + strike 38.95; 1 dm³ cube 39.05; splits on "twenty-four thousand" 42.10 and re-forms 10×10×10;
+      //    "V = 0.0400 × 24 000" 42.10; "= 1000 cm³" on "centimetre cubed" 42.96;
+      //    then panel to y 510 and "= 960 cm³" lands on "nine hundred and sixty" 44.72
+      OUT(["#trap-b", "#xmark", "#bhul"], 38.60, 0.2);
+      PANEL(38.75, 252, null);
       tl.to(["#wl1", "#wl2a", "#wl2"], { opacity: 0.35, duration: 0.3 }, 38.95);
-      tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 39.0);
+      tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 39.0);
       tl.fromTo("#bigcube", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 39.05);
-      tl.fromTo("#cube-lab", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 39.3);
-      tl.set("#cube-eq", { opacity: 0 }, 0);
+      // label: "1 dm³" centred first; on "centimetre cubed" it slides left as "= 1000 cm³" appears (no crossfade, no ghost text)
+      const W2 = document.getElementById("e2").getBoundingClientRect().width;
+      tl.set("#e2", { opacity: 0 }, 0);
+      tl.fromTo("#cube-eq", { opacity: 0, y: 20, x: W2 / 2 }, { opacity: 1, y: 0, x: W2 / 2, duration: 0.3 }, 39.30);
       tl.set("#pieces", { opacity: 0 }, 0);
       tl.set("#pieces", { opacity: 1 }, 42.10);
       tl.set("#bigcube", { opacity: 0 }, 42.12);
       document.querySelectorAll("#pieces .pc").forEach((g, n) => {
         const i = +g.dataset.i, j = +g.dataset.j, k = +g.dataset.k;
         const [x, y] = P(i - 4.5, j - 4.5, k - 4.5, U);
-        const jit = ((n * 37) % 11) / 11;                    // deterministic spread
-        const f = 0.35 + jit * 0.45;
+        const f = 0.25 + (((n * 37) % 11) / 11) * 0.3;     // deterministic spread, keeps pieces inside the frame
         tl.to(g, { x: x * f, y: y * f, duration: 0.34, ease: "power2.out" }, 42.10);
         tl.to(g, { x: 0, y: 0, duration: 0.5, ease: "power3.inOut" }, 42.48 + (n / list.length) * 0.35);
       });
-      WRITE("#wl4w", 42.10, 0.9);
-      tl.fromTo("#cube-eq", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, 42.96);
-      OUT(["#cubebox", "#cube-lab"], 44.30, 0.2);
-      tl.to("#panel", { y: 275, duration: 0.45, ease: "power2.inOut" }, 44.25);
-      tl.fromTo("#box960", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 44.72);
+      PANEL(42.00, null, 460);
+      POP("#t5", 42.10);
+      tl.to("#cube-eq", { x: 0, duration: 0.15, ease: "power2.out" }, 42.80);
+      tl.to("#e2", { opacity: 1, duration: 0.12 }, 42.88);
+      OUT(["#cubebox", "#cube-eq"], 44.25, 0.2);
+      PANEL(44.25, 510, null);
+      tl.fromTo("#box960", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 44.62);
       tl.fromTo("#tick", { opacity: 0, scale: 0, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)" }, 44.87);
-      OUT(["#panel", "#box960"], 47.25, 0.2);
 
-      // 8–9. TAKEAWAY: molecule row (47.5); pill 1 on "decimetre cubed" (48.38), "× 24" lands on "twenty-four" (50.08);
-      //      pill 2 on "centimetre cubed" (51.58), "× 24 000" lands on "twenty-four thousand" (52.98); UNIT FIRST on "unit" (55.60)
+      // 8–9. TAKEAWAY: panel out and the 960 box shrinks to the top as pill 1 comes in on "decimetre cubed" (48.38);
+      //      "× 24" on "twenty-four" 50.08; pill 2 on "centimetre cubed" 51.58; "× 24 000" on "twenty-four thousand" 52.98;
+      //      UNIT FIRST on "unit" 55.60 (held 2.0 s before the end card)
+      OUT("#panel", 48.15, 0.25);
+      tl.to("#box960", { scale: 0.6, y: -720, transformOrigin: "50% 0%", duration: 0.45, ease: "power2.inOut" }, 48.20);
+      tl.fromTo("#pill1", { opacity: 0, x: -500 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.4)" }, 48.30);
       ["#r1", "#r2", "#r3", "#r4"].forEach((m, k) => {
-        tl.fromTo(m, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35 }, 47.5 + k * 0.1);
-        tl.fromTo(m, { y: 0 }, { y: -12, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 48.0 + k * 0.15);
+        tl.fromTo(m, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35 }, 48.6 + k * 0.1);
+        tl.fromTo(m, { y: 0 }, { y: -12, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 49.1 + k * 0.15);
       });
-      tl.fromTo("#pill1", { opacity: 0, x: -500 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.4)" }, 48.38);
       tl.fromTo("#p1x", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.16, ease: "expo.in" }, 49.92);
-      tl.fromTo("#pill2", { opacity: 0, x: -500 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.4)" }, 51.58);
+      tl.fromTo("#pill2", { opacity: 0, x: -500 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.4)" }, 51.50);
       tl.fromTo("#p2x", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.16, ease: "expo.in" }, 52.82);
       tl.fromTo("#banner", { opacity: 0, scale: 1.8, rotation: -4 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.2, ease: "expo.in" }, 55.42);
-      tl.fromTo(".tk .at", { scale: 1 }, { scale: 1.15, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 55.60);
+      tl.fromTo(".tkm .at", { scale: 1 }, { scale: 1.15, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 55.60);
 
-      // 10. END CARD: component video/template/endcard (wipe 56.69 → covered 57.41; button on "WhatsApp" 59.98). Corner logo hidden.
-      tl.to("#logo-img", { opacity: 0, duration: 0.2 }, 57.0);
+      // 10. END CARD: component video/template/endcard (wipe 57.62 → covered 58.34). Corner logo hidden.
+      tl.to("#logo-img", { opacity: 0, duration: 0.2 }, 57.95);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
