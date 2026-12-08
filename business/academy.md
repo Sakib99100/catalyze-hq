@@ -27,7 +27,15 @@ Single source of truth for anything said about the academy. If it isn't written 
 2. TODO (Sakib): next steps (form, assessment test, trial class, payment, seat confirmation)
 - TODO (Sakib): enrolment deadline for the June session
 
+## Instructor (public, from Sakib 2026-12-08)
+- **H. M. Sakib**, Chemistry Instructor (BUET MSc)
+
 ## What makes us different
 - Motto: "Understand Deeper. Connect Faster."
-- TODO (Sakib): 3–5 real differences (teaching method, teacher background, past-paper focus, feedback to parents, etc.)
-- TODO (Sakib): teacher name(s) and qualifications to show publicly
+- Simulation-based concepts (from Sakib 2026-12-08)
+- Solved past papers (from Sakib 2026-12-08)
+- Mock exams with answer analysis (from Sakib 2026-12-08)
+- TODO (Sakib): anything else (feedback to parents, batch size, etc.)
+
+## Coming soon
+- The **Mark Trap** series (announced in the intro post, 2026-12-08)
