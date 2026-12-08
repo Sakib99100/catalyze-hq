@@ -24,7 +24,8 @@ Fill a template from `social/templates/` with the post's text, render it to PNG,
 ## Rules
 - **Prepare, never send.** Never upload, post or share images anywhere.
 - Colours: navy `#002141`, gold `#E3B55B`, cream `#F6F1E7` (plus white). No other colours.
-- Logo bottom-left on every image (the template handles it; if `video/brand/logo/logo.png` is missing, the text wordmark shows — say so).
+- Logo bottom-left on every image. The templates pick it automatically: `catalyze-logo-horizontal.svg` on cream, `catalyze-logo-horizontal-dark.svg` on navy (see `video/brand/README.md`). If the renderer says "used text wordmark", the logo files are missing — say so.
+- Never recolour, stretch, crop or redraw the logo; use the files in `video/brand/logo/` as they are.
 - Text must fit with margin: no cut-off words, no text over the logo, title ≤ 8 words where possible.
 - Every number, price or date on an image must match `business/` exactly; spelling checked letter by letter.
 - No stock photos of fake students; no invented results on images.

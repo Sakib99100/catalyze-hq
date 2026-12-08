@@ -31,7 +31,7 @@ YouTube lessons + reels build **trust** → past-paper **book sales** (income no
 | Instagram | @catalyzeacademy |
 | YouTube | @CatalyzeAcademy |
 
-Brand assets live in `video/brand/` (`logo/`, `fonts/`, `music/`, `sfx/`).
+Brand assets live in `video/brand/` (`logo/`, `social-kit/`, `fonts/`, `music/`, `sfx/`); see `video/brand/README.md` for which logo goes where. Short rule: plain logo file on cream/light, `-dark` logo file on navy.
 
 ## Departments
 

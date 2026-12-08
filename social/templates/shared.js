@@ -13,10 +13,12 @@
   }
   const logo = document.querySelector(".logo");
   if (logo) {
-    if (d.__logo) {
+    const isNavy = document.querySelector(".canvas").classList.contains("theme-navy");
+    const src = isNavy ? d.__logo_dark : d.__logo_light;
+    if (src) {
       logo.innerHTML = "";
       const img = document.createElement("img");
-      img.src = d.__logo;
+      img.src = src;
       img.alt = "Catalyze Academy";
       logo.appendChild(img);
     }

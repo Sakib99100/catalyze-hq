@@ -64,12 +64,12 @@ The full trap and the fix are in our new Short. Past-paper books: WhatsApp 01826
 
 ## Alt text
 
-Cream poster with a navy pill reading "Mark Trap · Ep. 1", a large navy headline "24 or 24 000?", a gold line, and a navy band with gold text "One tiny slip. Every mark gone." Below: "Spot the trap before the examiner does." Footer: Catalyze Academy wordmark and motto bottom-left, @catalyzeacademy bottom-right.
+Cream poster with a navy pill reading "Mark Trap · Ep. 1", a large navy headline "24 or 24 000?", a gold line, and a navy band with gold text "One tiny slip. Every mark gone." Below: "Spot the trap before the examiner does." Footer: Catalyze Academy logo (flask inside a C) bottom-left, @catalyzeacademy bottom-right.
 
 ## Checklist
 
 - [x] Colours: navy #002141, gold #E3B55B, cream #F6F1E7 only
-- [x] Logo position bottom-left (text wordmark — no logo file yet in `video/brand/logo/`)
+- [x] Logo bottom-left (official `catalyze-logo-horizontal.svg`)
 - [x] No cut-off text (renderer overflow check passed; image viewed)
 - [x] Spelling checked: image and all four captions
 - [x] Facts: no prices, dates, results or reviews stated; no claims about what's inside the books; book details point to WhatsApp because `business/books.md` is still TODO
