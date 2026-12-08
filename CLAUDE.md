@@ -10,6 +10,8 @@ Workspace for all five departments of Catalyze Academy: HQ, Video, Social, Sales
 - **Customer and lead data stays local.** Names, phones and addresses live only in `sales/orders.csv` and `academy/leads.csv`, which are git-ignored. Never copy them into other files, commits, prompts to outside services, or reports (use counts or initials in reports).
 - Every piece of content points to one goal: **trust**, **books** or **admissions** (see Business model).
 - For reels, follow `video/formulas/reel.md`.
+- **After every final render** of a video (the delivery render Sakib will post, not drafts or tests), copy the finished video and its caption into `READY-TO-POST/` with the date in the file name:
+  `.\tools\ready-to-post.ps1 -Video <final.mp4> -Caption <captions.md> -Name <slug>` → `READY-TO-POST\YYYY-MM-DD_<slug>.mp4` + `YYYY-MM-DD_<slug>_caption.md`. Never overwrite (the script adds `_v2`). If the video has no caption file yet, write one first. Copying there is not posting: Sakib still reviews and posts.
 - Each department folder has its own `CLAUDE.md` with its local rules; read it before working there.
 
 ## Business model
@@ -43,6 +45,7 @@ Brand assets live in `video/brand/` (`logo/`, `social-kit/`, `fonts/`, `music/`,
 | `sales/` | Books | `orders.csv` (private), `dm-templates/`, `promos/` |
 | `academy/` | Admissions | `offer.md`, `leads.csv` (private), `campaigns/` |
 | `business/` | Shared facts | `academy.md`, `books.md`, `audience.md`, `proof/` |
+| `READY-TO-POST/` | Finished videos + captions waiting for Sakib to post | `YYYY-MM-DD_<slug>.mp4`, `YYYY-MM-DD_<slug>_caption.md` |
 
 `business/` is the single source of truth for fees, prices, schedules and proof. Never state a fact in content that isn't there.
 
