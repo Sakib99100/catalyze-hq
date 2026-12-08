@@ -91,7 +91,7 @@ video/
   reference/style/   style frames, screenshots
   reference/build/   old build code from reel_01
   brand/             logo/ fonts/ music/ sfx/
-  template/          reusable HyperFrames templates
+  template/          reusable HyperFrames templates (concept-reel/ = reel_01 rebuilt; start concept reels here)
   episodes/          one folder per reel/episode
   test/              scratch tests (not in git)
 .claude/agents/      sub-agents

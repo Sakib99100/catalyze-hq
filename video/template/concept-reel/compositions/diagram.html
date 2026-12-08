@@ -1,0 +1,133 @@
+<template>
+  <!--
+    Topic-specific scene (example: isotopes of carbon). Local clock: 0 = 6.1 s in the reel.
+      0.0–1.3  particles fly in and form the nucleus      ("This is a carbon atom…")
+      1.4–3.4  orbits draw in, electrons appear
+      4.9      label Carbon-12 / 6 p · 6 n · 6 e
+      5.7      atom slides left, copy appears right          ("Now watch…")
+      6.9/7.9  +1 neutron, +1 neutron; counter 6n → 7n → 8n; "+2 neutrons"
+    For a new topic, keep the layout (one object → two side by side, one visible change) and redraw the object.
+  -->
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; }
+    #dg-stage { position: absolute; inset: 0; }
+    .atom { position: absolute; left: 0; top: 0; width: 600px; height: 600px; }
+    .ring { position: absolute; border: 2.5px dashed rgba(226,179,90,0.75); border-radius: 50%; }
+    .orbit { position: absolute; left: 0; top: 0; width: 600px; height: 600px; }
+    .e { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #e2b35a;
+         box-shadow: 0 0 0 3px rgba(226,179,90,0.18); }
+    .p { position: absolute; width: 50px; height: 50px; border-radius: 50%;
+         box-shadow: inset -6px -8px 0 rgba(0,0,0,0.10), inset 5px 6px 0 rgba(255,255,255,0.22); }
+    .pr { background: #e86a60; }
+    .nu { background: #6f8eb1; }
+    .label { position: absolute; width: 480px; text-align: center; }
+    .label-name { font-size: 46px; font-weight: 700; color: #002141; }
+    .label-sub { position: relative; height: 40px; margin-top: 6px; }
+    .label-sub span { position: absolute; left: 0; right: 0; font-size: 30px; font-weight: 500; letter-spacing: 0.08em; color: #6e7684; }
+    #dg-change { position: absolute; left: 560px; top: 430px; width: 480px; text-align: center; font-size: 40px; font-weight: 700; color: #e2b35a; }
+  </style>
+  <div id="root" data-composition-id="diagram" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id":"left_label","type":"string","label":"Left label","default":"Carbon-12"},{"id":"left_sub","type":"string","label":"Left numbers","default":"6 p · 6 n · 6 e"},{"id":"right_label","type":"string","label":"Right label","default":"Carbon-14"},{"id":"right_sub_a","type":"string","label":"Right numbers (start)","default":"6 p · 6 n · 6 e"},{"id":"right_sub_b","type":"string","label":"Right numbers (step 1)","default":"6 p · 7 n · 6 e"},{"id":"right_sub_c","type":"string","label":"Right numbers (end)","default":"6 p · 8 n · 6 e"},{"id":"change_label","type":"string","label":"Change label (gold)","default":"+2 neutrons"}]'>
+    <div id="dg-stage" class="clip" data-start="0" data-duration="18.6" data-track-index="0" data-layout-allow-overflow>
+      <div class="atom" id="atom-a"></div>
+      <div class="atom" id="atom-b"></div>
+
+      <div class="label" id="lab-a">
+        <div class="label-name" data-var-text="left_label">Carbon-12</div>
+        <div class="label-sub"><span data-var-text="left_sub">6 p · 6 n · 6 e</span></div>
+      </div>
+      <div class="label" id="lab-b">
+        <div class="label-name" data-var-text="right_label">Carbon-14</div>
+        <div class="label-sub">
+          <span id="sub-b0" data-var-text="right_sub_a">6 p · 6 n · 6 e</span>
+          <span id="sub-b1" data-var-text="right_sub_b">6 p · 7 n · 6 e</span>
+          <span id="sub-b2" data-var-text="right_sub_c">6 p · 8 n · 6 e</span>
+        </div>
+      </div>
+      <div id="dg-change" data-var-text="change_label">+2 neutrons</div>
+    </div>
+  </div>
+  <script>
+    // ---- build two identical atoms (deterministic positions) ----
+    const C = 300;                                   // atom box centre
+    const NUC = [[0,0,"pr"],[-30,-18,"nu"],[30,-16,"pr"],[-10,32,"nu"],[26,26,"pr"],[-38,14,"pr"],
+                 [8,-38,"nu"],[38,6,"nu"],[-20,-40,"pr"],[-40,-12,"nu"],[16,40,"pr"],[2,10,"nu"]];
+    const EXTRA = [[44,-30,"nu"],[-6,-6,"nu"]];      // the two added neutrons (atom B only)
+    // fly-in start offsets (fixed, looks scattered)
+    const FROM = [[-420,-520],[380,-460],[-500,120],[460,260],[-260,560],[300,-620],[-560,-200],[520,-80],
+                  [120,620],[-380,420],[600,520],[-120,-640],[0,0],[0,0]];
+    const RINGS = [[150, 2, 0], [250, 4, 45]];      // radius, electrons, start angle
+
+    function buildAtom(id, withExtra) {
+      const a = document.getElementById(id);
+      RINGS.forEach(([r, n, start], ri) => {
+        const ring = document.createElement("div");
+        ring.className = "ring r" + ri;
+        Object.assign(ring.style, { left: (C - r) + "px", top: (C - r) + "px", width: 2 * r + "px", height: 2 * r + "px" });
+        a.appendChild(ring);
+        const orbit = document.createElement("div");
+        orbit.className = "orbit o" + ri;
+        for (let k = 0; k < n; k++) {
+          const ang = (start + (360 / n) * k) * Math.PI / 180;
+          const e = document.createElement("div");
+          e.className = "e";
+          Object.assign(e.style, { left: (C + r * Math.cos(ang) - 13) + "px", top: (C + r * Math.sin(ang) - 13) + "px" });
+          orbit.appendChild(e);
+        }
+        a.appendChild(orbit);
+      });
+      const list = withExtra ? NUC.concat(EXTRA) : NUC;
+      list.forEach(([x, y, kind], i) => {
+        const p = document.createElement("div");
+        p.className = "p " + kind + (i >= NUC.length ? " extra extra" + (i - NUC.length) : "");
+        Object.assign(p.style, { left: (C + x - 25) + "px", top: (C + y - 25) + "px", zIndex: 100 - Math.round(y) });
+        a.appendChild(p);
+      });
+    }
+    buildAtom("atom-a", false);
+    buildAtom("atom-b", true);
+
+    // place atom boxes by their centre
+    const place = (sel, cx, cy) => gsap.set(sel, { x: cx - C, y: cy - C });
+    place("#atom-a", 540, 800);
+    place("#atom-b", 800, 780);
+    gsap.set("#lab-a", { x: 300, y: 1100 });
+    gsap.set("#lab-b", { x: 560, y: 1030 });
+
+    const tl = gsap.timeline({ paused: true });
+    const aP = "#atom-a .p";
+
+    // 1. particles fly in to form the nucleus
+    document.querySelectorAll(aP).forEach((p, i) => {
+      tl.fromTo(p, { x: FROM[i][0], y: FROM[i][1], opacity: 0, scale: 0.6 },
+                   { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.85, ease: "power3.out" }, 0.05 + i * 0.04);
+    });
+    // 2. orbits and electrons
+    tl.fromTo("#atom-a .ring", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power2.out", stagger: 0.35 }, 1.4);
+    tl.fromTo("#atom-a .e", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.12 }, 1.9);
+    tl.fromTo("#atom-a .o0, #atom-b .o0", { rotation: 0 }, { rotation: 360 * 3, duration: 18.6, ease: "none" }, 0);
+    tl.fromTo("#atom-a .o1, #atom-b .o1", { rotation: 0 }, { rotation: -360 * 2, duration: 18.6, ease: "none" }, 0);
+    // 3. label for the normal case
+    tl.fromTo("#lab-a", { opacity: 0, y: 1130 }, { opacity: 1, y: 1100, duration: 0.4, ease: "power2.out" }, 4.9);
+    // 4. split: A slides left and shrinks, B appears on the right
+    tl.fromTo("#atom-a", { x: 540 - C, y: 800 - C, scale: 1 }, { x: 280 - C, y: 780 - C, scale: 0.74, duration: 0.7, ease: "power3.inOut" }, 5.7);
+    tl.fromTo("#lab-a", { x: 300, y: 1100 }, { x: 40, y: 1030, duration: 0.7, ease: "power3.inOut", immediateRender: false }, 5.7);
+    tl.fromTo("#atom-b", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 0.74, duration: 0.6, ease: "back.out(1.4)" }, 6.0);
+    tl.fromTo("#atom-b .extra", { opacity: 0, scale: 0 }, { opacity: 0, scale: 0, duration: 0.01 }, 0);
+    tl.fromTo("#lab-b", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 6.2);
+    tl.fromTo("#sub-b1, #sub-b2", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    // 5. add two neutrons one by one; counter ticks
+    tl.fromTo("#atom-b .extra0", { opacity: 0, scale: 0, x: 220, y: -260 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 6.9);
+    tl.fromTo("#sub-b0", { opacity: 1 }, { opacity: 0, duration: 0.15 }, 7.2);
+    tl.fromTo("#sub-b1", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 7.2);
+    tl.fromTo("#atom-b .extra1", { opacity: 0, scale: 0, x: 260, y: -200 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 7.8);
+    tl.fromTo("#sub-b1", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 8.1);
+    tl.fromTo("#sub-b2", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 8.1);
+    tl.fromTo("#dg-change", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 6.9);
+    tl.fromTo("#dg-change", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power1.in", immediateRender: false }, 10.6);
+    // 6. fade everything out before the end card
+    tl.fromTo("#dg-stage > *", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in", immediateRender: false }, 18.25);
+
+    window.__timelines["diagram"] = tl;
+  </script>
+</template>

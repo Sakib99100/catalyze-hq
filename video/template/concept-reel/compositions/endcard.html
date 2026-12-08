@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; }
+    #ec-bg { position: absolute; inset: 0; background: #002141; }
+    #ec-content { position: absolute; left: 0; right: 0; top: 200px; text-align: center; }
+    #ec-logo { display: block; width: 560px; height: 586px; margin: 0 auto; }
+    #ec-m1 { margin-top: 4px; font-size: 54px; font-weight: 700; color: #ffffff; }
+    #ec-m2 { margin-top: 6px; font-size: 54px; font-weight: 700; color: #e2b35a; }
+    #ec-div { width: 420px; height: 2px; margin: 34px auto 30px; background: rgba(226,179,90,0.45); }
+    #ec-syl { font-size: 32px; font-weight: 600; color: #f6f0e7; }
+    #ec-place { margin-top: 10px; font-size: 30px; font-weight: 500; color: rgba(246,240,231,0.85); }
+    #ec-btn { display: inline-block; margin-top: 40px; padding: 26px 70px; border-radius: 999px; background: #e2b35a;
+              font-size: 44px; font-weight: 800; color: #002141; }
+    #ec-dm { margin-top: 22px; font-size: 28px; font-weight: 500; color: rgba(246,240,231,0.85); }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id":"motto1","type":"string","label":"Motto line 1","default":"Understand Deeper."},{"id":"motto2","type":"string","label":"Motto line 2 (gold)","default":"Connect Faster."},{"id":"syllabus","type":"string","label":"Syllabus line","default":"O Level 5070  ·  IGCSE 0620 Chemistry"},{"id":"place","type":"string","label":"Place","default":"Dhanmondi, Dhaka"},{"id":"button","type":"string","label":"Button","default":"WhatsApp 01826446075"},{"id":"dm","type":"string","label":"Small CTA","default":"DM “BATCH” for batch times &amp; fees"}]'>
+    <div id="ec-bg" class="clip" data-start="0" data-duration="5.6" data-track-index="0"></div>
+    <div id="ec-content" class="clip" data-start="0" data-duration="5.6" data-track-index="1">
+      <img id="ec-logo" src="assets/catalyze-logo-dark.svg" alt="Catalyze Academy" />
+      <div id="ec-m1" data-var-text="motto1">Understand Deeper.</div>
+      <div id="ec-m2" data-var-text="motto2">Connect Faster.</div>
+      <div id="ec-div"></div>
+      <div id="ec-syl" data-var-text="syllabus">O Level 5070  ·  IGCSE 0620 Chemistry</div>
+      <div id="ec-place" data-var-text="place">Dhanmondi, Dhaka</div>
+      <div id="ec-btn" data-var-text="button">WhatsApp 01826446075</div>
+      <div id="ec-dm" data-var-text="dm">DM “BATCH” for batch times &amp; fees</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ec-bg", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 0);
+    tl.fromTo("#ec-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.7)" }, 0.25);
+    tl.fromTo("#ec-m1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.9);
+    tl.fromTo("#ec-m2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.4);
+    tl.fromTo("#ec-div", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.8);
+    tl.fromTo("#ec-syl", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 1.9);
+    tl.fromTo("#ec-place", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 2.2);
+    tl.fromTo("#ec-btn", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 2.4);
+    tl.fromTo("#ec-dm", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 2.9);
+    tl.fromTo("#ec-btn", { scale: 1 }, { scale: 1.04, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 3.3);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

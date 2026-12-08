@@ -1,0 +1,128 @@
+<!doctype html>
+<!--
+  Catalyze Academy concept-reel template (rebuilt from video/reference/reel_01.mp4, "Isotopes").
+  Per reel: change the copy in each scene host's data-variable-values below, replace assets/voice.m4a
+  and assets/presenter.png, swap compositions/diagram.html for the topic, and retime if the voice differs.
+  Formula: video/formulas/concept-reel.md
+-->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #f6f0e7;
+        --navy: #002141;
+        --gold: #e2b35a;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); }
+      #root { width: 100%; height: 100%; font-family: "Inter", sans-serif; }
+
+      /* Background: cream with soft gold glows */
+      #bg { position: absolute; inset: 0; z-index: 1; background: var(--cream); }
+      #bg-glow-tl { position: absolute; left: -220px; top: 160px; width: 760px; height: 760px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(226,179,90,0.22) 0%, rgba(226,179,90,0) 65%); }
+
+      /* Scenes sit above the background; presenter, logo and progress bar above the scenes */
+      #hook, #title, #diagram, #rule, #pills, #endcard { z-index: 5; }
+      #rule { z-index: 6; }
+      #pills { z-index: 7; }
+      #endcard { z-index: 8; }
+
+      #logo { position: absolute; left: 40px; top: 1700px; width: 400px; height: 213px; z-index: 9; }
+      #logo-img { width: 100%; height: 100%; display: block; }
+
+      #presenter { position: absolute; inset: 0; z-index: 10; }
+      #presenter-rig { position: absolute; right: 0; bottom: 0; width: 689px; height: 872px; transform-origin: 100% 100%; }
+      #presenter-glow { position: absolute; left: -260px; top: 80px; width: 1200px; height: 1200px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(226,179,90,0.42) 0%, rgba(226,179,90,0.14) 38%, rgba(226,179,90,0) 66%); }
+      #presenter-img { position: absolute; left: 0; top: 0; width: 689px; height: 872px; display: block; }
+
+      #progress { position: absolute; left: 0; top: 0; width: 1080px; height: 8px; z-index: 11; }
+      #progress-bar { width: 100%; height: 100%; background: var(--gold); transform-origin: 0 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.3" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="30.3" data-track-index="0">
+        <div id="bg-glow-tl"></div>
+      </div>
+
+      <!-- 1. Hook: paradox in two lines + question (0–4 s) -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"
+        data-variable-values='{"line1":"Same element.","line2":"Different mass?!","question":"How is that even possible?"}'></div>
+
+      <!-- 2. Title: one big word (4–6.1 s) -->
+      <div id="title" data-composition-id="title" data-composition-src="compositions/title.html"
+        data-start="4" data-duration="2.1" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"
+        data-variable-values='{"word":"ISOTOPES"}'></div>
+
+      <!-- 3–4. Diagram: normal case, then change one thing (6.1–24.7 s). Topic-specific: swap this file per reel. -->
+      <div id="diagram" data-composition-id="diagram" data-composition-src="compositions/diagram.html"
+        data-start="6.1" data-duration="18.6" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"
+        data-variable-values='{"left_label":"Carbon-12","left_sub":"6 p · 6 n · 6 e","right_label":"Carbon-14","right_sub_a":"6 p · 6 n · 6 e","right_sub_b":"6 p · 7 n · 6 e","right_sub_c":"6 p · 8 n · 6 e","change_label":"+2 neutrons"}'></div>
+
+      <!-- 5. The rule: two chips (18.3–24.7 s) -->
+      <div id="rule" data-composition-id="rule" data-composition-src="compositions/rule.html"
+        data-start="18.3" data-duration="6.4" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920"
+        data-variable-values='{"chip1":"Same protons → same element","chip2":"More neutrons → more mass"}'></div>
+
+      <!-- Caption pills: one summary per beat (4–24.7 s) -->
+      <div id="pills" data-composition-id="pills" data-composition-src="compositions/pills.html"
+        data-start="4" data-duration="20.7" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920"
+        data-variable-values='{"pill1":"Isotopes — same element, different mass.","pill2":"A carbon atom: 6 protons, 6 neutrons, 6 electrons.","pill3":"Now add two extra neutrons…","pill4":"…that&#39;s carbon-14. Still carbon!","pill5":"Same protons → same element.","pill6":"More neutrons → more mass. That&#39;s an isotope."}'></div>
+
+      <!-- 7. End card (24.7–30.3 s) -->
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
+        data-start="24.7" data-duration="5.6" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"
+        data-variable-values='{"motto1":"Understand Deeper.","motto2":"Connect Faster.","syllabus":"O Level 5070  ·  IGCSE 0620 Chemistry","place":"Dhanmondi, Dhaka","button":"WhatsApp 01826446075","dm":"DM “BATCH” for batch times &amp; fees"}'></div>
+
+      <!-- Persistent layers -->
+      <div id="logo" class="clip" data-start="0" data-duration="24.7" data-track-index="4">
+        <img id="logo-img" src="assets/catalyze-logo-horizontal.svg" alt="Catalyze Academy" />
+      </div>
+
+      <div id="presenter" class="clip" data-start="0" data-duration="30.3" data-track-index="5" data-layout-allow-overflow>
+        <div id="presenter-rig">
+          <div id="presenter-glow"></div>
+          <img id="presenter-img" src="assets/presenter.png" alt="Presenter" />
+        </div>
+      </div>
+
+      <div id="progress" class="clip" data-start="0" data-duration="30.3" data-track-index="6">
+        <div id="progress-bar"></div>
+      </div>
+
+      <audio id="voice" class="clip" src="assets/voice.m4a" data-start="0" data-duration="30.3"
+        data-track-index="7" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Progress bar fills over the whole reel
+      tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 30.3, ease: "none" }, 0);
+
+      // Presenter: large in the hook, shrinks to the corner as the title lands, gentle float throughout
+      tl.fromTo("#presenter-rig", { scale: 0.9 }, { scale: 0.6, duration: 0.6, ease: "power3.inOut" }, 3.9);
+      tl.fromTo("#presenter-img", { y: 0 }, { y: -8, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 19 }, 0);
+      tl.fromTo("#presenter-glow", { opacity: 0.85 }, { opacity: 1, duration: 2.5, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
+
+      // Logo fades out just before the end card
+      tl.fromTo("#logo-img", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in" }, 24.35);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

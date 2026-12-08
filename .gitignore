@@ -17,3 +17,4 @@ social/test/
 # Node / Playwright
 node_modules/
 social/templates/.render-*.html
+.hyperframes/

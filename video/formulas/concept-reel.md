@@ -38,3 +38,6 @@ Pillar 2 (`social/pillars.md`), goal: trust → admissions (the end card sells t
 ## Files per reel
 `video/episodes/concept-NN-<slug>/`: `script.md` (beats + voice + pill text), the HyperFrames project, `voice.m4a` (Sakib's recording), `final.mp4`, `captions.md`.
 After the final render: `tools/ready-to-post.ps1` → `READY-TO-POST/`.
+
+## Build it from the template
+Start every concept reel by copying `video/template/concept-reel/` (HyperFrames project that rebuilds reel_01). All copy is in the scene hosts' `data-variable-values` in its `index.html`; only the diagram scene is redrawn per topic. Steps: `video/template/concept-reel/README.md`.

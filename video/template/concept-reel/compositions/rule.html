@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; }
+    #rule-chips { position: absolute; left: 70px; top: 1250px; width: 700px; }
+    .chip { display: inline-flex; align-items: center; gap: 18px; padding: 16px 30px 16px 22px; margin-bottom: 22px;
+            background: #ffffff; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,33,65,0.10);
+            font-size: 30px; font-weight: 600; color: #002141; white-space: nowrap; }
+    .chip-dot { width: 26px; height: 26px; border-radius: 50%; flex: none; }
+    #chip1 .chip-dot { background: #e86a60; }
+    #chip2 .chip-dot { background: #6f8eb1; }
+    .chip-row { display: block; }
+  </style>
+  <div id="root" data-composition-id="rule" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id":"chip1","type":"string","label":"Rule 1 (coral dot)","default":"Same protons → same element","maxLength":34},{"id":"chip2","type":"string","label":"Rule 2 (blue dot)","default":"More neutrons → more mass","maxLength":34}]'>
+    <div id="rule-chips" class="clip" data-start="0" data-duration="6.4" data-track-index="0">
+      <div class="chip-row"><div class="chip" id="chip1"><span class="chip-dot"></span><span data-var-text="chip1">Same protons → same element</span></div></div>
+      <div class="chip-row"><div class="chip" id="chip2"><span class="chip-dot"></span><span data-var-text="chip2">More neutrons → more mass</span></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#chip1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.fromTo("#chip2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 2.7);
+    tl.fromTo("#chip1, #chip2", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in", immediateRender: false }, 6.05);
+    window.__timelines["rule"] = tl;
+  </script>
+</template>

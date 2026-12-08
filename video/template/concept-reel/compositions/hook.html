@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; }
+    #hook-text { position: absolute; left: 60px; right: 60px; top: 200px; text-align: center; }
+    #hook-line1, #hook-line2 { font-size: 86px; font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; }
+    #hook-line1 { color: #002141; }
+    #hook-line2 { color: #d95b4f; }
+    #hook-question { margin-top: 26px; font-size: 40px; font-weight: 500; color: #6e7684; }
+    #hook-atoms { position: absolute; left: 0; top: 640px; width: 1080px; height: 420px; opacity: 0.28; }
+    .hk-atom { position: absolute; width: 360px; height: 360px; }
+    .hk-ring { position: absolute; border: 2px dashed rgba(226,179,90,0.9); border-radius: 50%; }
+    .hk-e { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #e2b35a; }
+    .hk-p { position: absolute; width: 34px; height: 34px; border-radius: 50%; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id":"line1","type":"string","label":"Hook line 1 (navy)","default":"Same element."},{"id":"line2","type":"string","label":"Hook line 2 (coral)","default":"Different mass?!"},{"id":"question","type":"string","label":"Question","default":"How is that even possible?"}]'>
+    <div id="hook-atoms" class="clip" data-start="0" data-duration="4" data-track-index="0" data-layout-ignore>
+      <div class="hk-atom" id="hk-atom-a" style="left: 100px; top: 30px"></div>
+      <div class="hk-atom" id="hk-atom-b" style="left: 620px; top: 30px"></div>
+    </div>
+    <div id="hook-text" class="clip" data-start="0" data-duration="4" data-track-index="1">
+      <div id="hook-line1" data-var-text="line1">Same element.</div>
+      <div id="hook-line2" data-var-text="line2">Different mass?!</div>
+      <div id="hook-question" data-var-text="question">How is that even possible?</div>
+    </div>
+  </div>
+  <script>
+    // Faint background atoms (decorative, deterministic layout)
+    const NUC = [[0,0],[-22,-14],[22,-12],[-8,24],[18,20],[-28,12],[6,-28],[28,4],[-14,-30],[-30,-6],[12,30],[2,8]];
+    function drawAtom(id) {
+      const a = document.getElementById(id);
+      [[180,"r1"],[120,"r2"]].forEach(([r]) => {
+        const ring = document.createElement("div");
+        ring.className = "hk-ring";
+        Object.assign(ring.style, { left: (180 - r) + "px", top: (180 - r) + "px", width: 2 * r + "px", height: 2 * r + "px" });
+        a.appendChild(ring);
+      });
+      [[0,-180],[180,0],[0,180],[-180,0],[85,-85],[-85,85]].forEach(([x, y]) => {
+        const e = document.createElement("div");
+        e.className = "hk-e";
+        Object.assign(e.style, { left: (171 + x) + "px", top: (171 + y) + "px" });
+        a.appendChild(e);
+      });
+      NUC.forEach(([x, y], i) => {
+        const p = document.createElement("div");
+        p.className = "hk-p";
+        p.style.background = i % 2 ? "#6f8eb1" : "#e86a60";
+        Object.assign(p.style, { left: (163 + x) + "px", top: (163 + y) + "px" });
+        a.appendChild(p);
+      });
+    }
+    drawAtom("hk-atom-a");
+    drawAtom("hk-atom-b");
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-line1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+    tl.fromTo("#hook-line2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 1.0);
+    tl.fromTo("#hook-question", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.0);
+    tl.fromTo(".hk-atom", { rotation: 0 }, { rotation: 40, duration: 4, ease: "none" }, 0);
+    tl.fromTo("#hook-line1, #hook-line2, #hook-question, .hk-atom", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in" }, 3.62);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
