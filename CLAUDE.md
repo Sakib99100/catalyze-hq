@@ -52,6 +52,35 @@ Brand assets live in `video/brand/` (`logo/`, `social-kit/`, `fonts/`, `music/`,
 
 Subagents: `.claude/agents/` (manager, social-manager, designer, sales-copy, order-tracker, admissions-marketer). Slash commands: `.claude/skills/`.
 
+## Command cheat sheet
+
+**Start here:** `/hq <anything, English or Bangla>`. The manager picks the department and command, runs them in order, and ends with what was made, where, and what Sakib must do. Nothing is ever posted, sent or paid.
+
+| Dept | Command | What it does | Owner | Output |
+|---|---|---|---|---|
+| All | `/hq <request>` | One entry point: routes, runs the chain, reports | manager → others | depends on the request |
+| HQ | `/standup` | Today's items, what's ready to approve/post, orders and follow-ups due, blockers | manager | `hq/standups/<date>.md` |
+| HQ | `/week-plan` | Next week day by day across all departments | manager | `hq/week-plans/<monday>.md` |
+| HQ | `/weekly-report` | Planned vs done, the week's real numbers, a new KPI row | manager | `hq/reports/<monday>.md`, `hq/kpi.csv` |
+| Video | concept reel (via `/hq`) | Reel built from the reel_01 template | main session | `video/episodes/concept-NN-<slug>/` |
+| Video | `.\tools\voice-polish.ps1 -In <v> -Out <new>` | Removes hum and hiss, makes the voice clearer, -14 LUFS | main session | new `.mp4` (original kept) |
+| Video | `.\tools\ready-to-post.ps1 -Video -Caption -Name` | Copies a final render + caption with the date | main session | `READY-TO-POST/` |
+| Video | `/hyperframes`, `/hyperframes-cli`, `/media-use`, `/hyperframes-registry` | HyperFrames: compose, check/snapshot/render, media, ready-made blocks | main session | project folder |
+| Video | `/reverse-any-video`, `/style-sampling`, `/figma`, `/slideshow`, `/remotion-to-hyperframes` | Other HyperFrames tools (rebuild a video, styles, Figma, decks, imports) | main session | project folder |
+| Social | `/post-pack` | Brand image + captions/hashtags for FB, IG, TikTok, YT Community + times | designer, social-manager | `social/posts/<date>-<slug>/` |
+| Social | `/carousel` | 3–10 slide carousel + captions | social-manager, designer | `social/posts/<date>-<slug>/` |
+| Social | `/comment-drafts` | Reply drafts for comments Sakib pastes | social-manager | in the reply |
+| Social | `/read-analytics` | Summary of an analytics export: what worked | social-manager | `social/analytics/` |
+| Books | `/book-promo` | Promo reel script, post, story, WhatsApp catalog text for one book | sales-copy, designer | `sales/promos/<date>-<book>/` |
+| Books | `/dm-drafts` | WhatsApp/Messenger reply drafts for book customers | sales-copy | in the reply |
+| Books | `/order-update` | Add/update orders from what Sakib says; flags unpaid/undelivered | order-tracker | `sales/orders.csv` (private) |
+| Books | `/sales-report` | Week/month book sales against target | order-tracker, manager | `sales/reports/` |
+| Academy | `/lead-update` | Add/update admission enquiries, set next follow-up | admissions-marketer | `academy/leads.csv` (private) |
+| Academy | `/followups` | Today's follow-up list with a suggested message each | admissions-marketer | `academy/followups/<date>.md` |
+| Academy | `/parent-post` | Facebook-first post for parents (image + caption) | admissions-marketer, designer | `social/posts/<date>-parent-<slug>/` |
+| Academy | `/campaign` | Week-by-week admission campaign for a batch (default June) | admissions-marketer | `academy/campaigns/<batch>.md` |
+| Social | `node social/templates/render.mjs <template> <data.json> <out.png>` | Render one post template to PNG | designer | PNG |
+
 ## Toolchain
 
 Set up and tested on 2026-12-08. Machine: Windows 11, Intel i5-8250U (4C/8T), 16 GB RAM, NVIDIA GeForce 940MX 4 GB (too old for current CUDA builds, so all AI tools run on the CPU).
