@@ -6,7 +6,7 @@
 - **Image:** `image.png` (1080×1350)
 - **Status:** DRAFT — test run of `/post-pack`, for Sakib to review. Not posted.
 
-> TODO (Sakib): name the topic in one line (e.g. unit conversion, standard form, reading a table header) so captions can say exactly where the trap is. The captions below avoid naming it so they stay true either way.
+> Topic confirmed by Sakib (2026-12-08): **gas volume units**: 1 mol of gas at r.t.p. = 24 dm³ = 24 000 cm³. These draft captions don't name it yet; the final post-pack (Thu 10 Dec) will.
 
 ---
 
