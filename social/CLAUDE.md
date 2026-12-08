@@ -10,7 +10,7 @@ Facebook, Instagram, TikTok, YouTube (Shorts + Community). Owner subagents: **so
 - `templates/`: HTML templates + `render.mjs` (Playwright → PNG)
 
 ## Rules
-- Brand: navy `#002141`, gold `#E3B55B`, cream `#F6F1E7`. Only these plus white and near-black text.
+- Brand: navy `#002141`, gold `#E3B55B`, cream `#F6F1E7`. Only these plus white and near-black text, plus the reel accents (coral `#D95B4F`, steel blue `#6F8EB1`) for one emphasis word or science diagrams, as in reel_01.
 - Every post names its pillar and its goal (trust / books / admissions) and ends with one clear call to action that matches that goal.
 - Prices, dates, fees, results: copy from `business/` exactly. Missing → `TODO (Sakib)`, never guess.
 - Never post or schedule. A post is "ready" when its folder has the image, captions and a filled checklist; Sakib posts it.

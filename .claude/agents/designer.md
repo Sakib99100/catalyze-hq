@@ -23,7 +23,7 @@ Fill a template from `social/templates/` with the post's text, render it to PNG,
 
 ## Rules
 - **Prepare, never send.** Never upload, post or share images anywhere.
-- Colours: navy `#002141`, gold `#E3B55B`, cream `#F6F1E7` (plus white). No other colours.
+- Colours: navy `#002141`, gold `#E3B55B`, cream `#F6F1E7` (plus white). The only extras are the reel accents from reel_01: coral `#D95B4F` for one emphasis word, and coral/steel blue `#6F8EB1` in science diagrams. No other colours.
 - Logo bottom-left on every image. The templates pick it automatically: `catalyze-logo-horizontal.svg` on cream, `catalyze-logo-horizontal-dark.svg` on navy (see `video/brand/README.md`). If the renderer says "used text wordmark", the logo files are missing — say so.
 - Never recolour, stretch, crop or redraw the logo; use the files in `video/brand/logo/` as they are.
 - Text must fit with margin: no cut-off words, no text over the logo, title ≤ 8 words where possible.

@@ -9,7 +9,7 @@ Workspace for all five departments of Catalyze Academy: HQ, Video, Social, Sales
 - **Real only.** Use only real results, real feedback and real student names (with permission). Never invent testimonials, reviews, results or numbers. If a fact is missing, write `TODO (Sakib)` instead of guessing.
 - **Customer and lead data stays local.** Names, phones and addresses live only in `sales/orders.csv` and `academy/leads.csv`, which are git-ignored. Never copy them into other files, commits, prompts to outside services, or reports (use counts or initials in reports).
 - Every piece of content points to one goal: **trust**, **books** or **admissions** (see Business model).
-- For reels, follow `video/formulas/reel.md`.
+- For reels, follow `video/formulas/reel.md`. **Concept reels** follow `video/formulas/concept-reel.md`, built from Sakib's template reel `video/reference/reel_01.mp4` (breakdown: `video/reference/style/reel_01/`).
 - **After every final render** of a video (the delivery render Sakib will post, not drafts or tests), copy the finished video and its caption into `READY-TO-POST/` with the date in the file name:
   `.\tools\ready-to-post.ps1 -Video <final.mp4> -Caption <captions.md> -Name <slug>` → `READY-TO-POST\YYYY-MM-DD_<slug>.mp4` + `YYYY-MM-DD_<slug>_caption.md`. Never overwrite (the script adds `_v2`). If the video has no caption file yet, write one first. Copying there is not posting: Sakib still reviews and posts.
 - Each department folder has its own `CLAUDE.md` with its local rules; read it before working there.
@@ -25,6 +25,7 @@ YouTube lessons + reels build **trust** → past-paper **book sales** (income no
 | Navy | `#002141` (backgrounds, titles on light) |
 | Gold | `#E3B55B` (headlines on navy, accents) |
 | Cream | `#F6F1E7` (light backgrounds) |
+| Accents (from reel_01; reels and science diagrams only) | coral `#D95B4F` (the one emphasis word in a hook; protons `#E86A60`), steel blue `#6F8EB1` (neutrons, "what changes") |
 | Motto | "Understand Deeper. Connect Faster." |
 | WhatsApp | 01826446075 |
 | Address | Dhanmondi, Dhaka |
@@ -75,7 +76,8 @@ Reinstall Python packages: `.venv\Scripts\python.exe -m pip install -r requireme
 
 - Use the venv's Python directly (`.venv\Scripts\python.exe`); `Activate.ps1` may be blocked by the execution policy.
 - **Why rembg, not Robust Video Matting:** RVM needs PyTorch on a CUDA GPU. The 940MX has 4 GB VRAM and is no longer supported by current PyTorch CUDA builds, so rembg on the CPU is the reliable choice. Expect it to be slow on long clips (cut out only the frames you need).
-- faster-whisper `small` on the CPU: about 13 s to load, then roughly real-time or faster.
+- faster-whisper `small` on the CPU: about 13 s to load, then roughly real-time or faster. Real test: reel_01's 30 s voice transcribed in 12 s (English, word timings), a few words wrong, so hand-check scripts.
+- rembg real test on reel_01 (60 frames, 1080×1920): clean person cutout at 1.25 s per frame. Presenters in concept reels are still photos, so one cutout per reel is enough.
 - HyperFrames renders HTML + GSAP to MP4 in a headless browser. A 3 s 1080x1920 clip renders in about 50 s (mostly browser start-up). Brand test: `video/test/engine-test/`.
 - `video/reference/build/` was empty at setup, so HyperFrames was chosen as the animation engine.
 - Playwright is installed in this workspace (`package.json`, `node_modules/`); its Chromium lives in `%LOCALAPPDATA%\ms-playwright`. Templates: `social/templates/` (`post.html` 1080×1350, `story.html` 1080×1920, `carousel.html` 1080×1350). Fonts are Windows system fonts (Segoe UI, Nirmala UI for Bangla) until brand font files are added to `video/brand/fonts/`.

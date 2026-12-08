@@ -5,7 +5,7 @@ Every post belongs to one pillar and serves one goal. Frequencies are a starting
 | # | Pillar | What it is | Format | How often | Goal | CTA |
 |---|---|---|---|---|---|---|
 | 1 | **Mark Trap** | One common exam mistake, the trap and the fix | Reel / Short (30–60 s) + single post | 2 per week | Trust → books | "Practise this in our past-paper book" |
-| 2 | **Concept in 60 seconds** | One idea explained simply | Reel / Short + carousel | 2 per week | Trust | "Follow for more" / full lesson on YouTube |
+| 2 | **Concept in 60 seconds** | One idea explained simply, made exactly like reel_01 (Isotopes): `video/formulas/concept-reel.md` | Reel / Short (~30 s) + carousel | 2 per week | Trust → admissions | End card: WhatsApp 01826446075 / "DM BATCH for batch times & fees" |
 | 3 | **Past-paper walkthroughs** | A real past-paper question solved step by step | YouTube lesson (long) + 1 clip | 1 per week | Trust → books | "All the years in one book" |
 | 4 | **Study tips and exam countdown** | Planning, revision, exam-day tips; countdown to exam dates | Carousel / story | 1 per week (2 in exam season) | Trust | Save / share |
 | 5 | **Academy life and real results** | Real classes, real (permitted) results and feedback | Photo / short video / post | 1 per week, only when real material exists | Admissions | "June batch enrolling — WhatsApp us" |

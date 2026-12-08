@@ -3,7 +3,8 @@
 Single source of truth for anything said about the academy. If it isn't written here, don't say it in content.
 
 ## Levels offered
-- TODO (Sakib): curriculum (e.g. Cambridge / Edexcel / national), levels (e.g. O Level, IGCSE, A Level) and subjects
+- **O Level 5070 Chemistry** and **IGCSE 0620 Chemistry** (as shown on the reel_01 end card, 2026-12-08)
+- TODO (Sakib): confirm, and add any other subjects or levels
 
 ## Fees
 - TODO (Sakib): monthly / course fee per level
@@ -22,7 +23,7 @@ Single source of truth for anything said about the academy. If it isn't written 
 - TODO (Sakib): full street address, landmark, Google Maps link
 
 ## How to enrol
-1. Message on WhatsApp 01826446075
+1. Message on WhatsApp 01826446075 (reel CTA: DM "BATCH" for batch times & fees)
 2. TODO (Sakib): next steps (form, assessment test, trial class, payment, seat confirmation)
 - TODO (Sakib): enrolment deadline for the June session
 
