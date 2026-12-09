@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Mark Trap Ep. 2 cover (Reels / Shorts / TikTok), 1080x1920.
+     Everything important sits in y 300–1620, so the Instagram grid crop (middle 4:5 = y 285–1635) keeps it.
+     Render: node social/templates/render.mjs social/posts/2026-12-13-mark-trap-ep02/cover-source.html social/posts/2026-12-13-mark-trap-ep02/cover-data.json social/posts/2026-12-13-mark-trap-ep02/cover.png -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="size" content="1080x1920" />
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#F6F1E7; }
+  body { position:relative; font-family:"Segoe UI", Arial, sans-serif; color:#002141; }
+  sub { font-size:0.6em; vertical-align:-0.22em; line-height:0; }
+  .glow { position:absolute; border-radius:50%; }
+  #g1 { left:-260px; top:260px; width:820px; height:820px; background:radial-gradient(circle, rgba(227,181,91,.22) 0%, rgba(227,181,91,0) 65%); }
+  #g2 { right:-300px; top:1100px; width:900px; height:900px; background:radial-gradient(circle, rgba(227,181,91,.20) 0%, rgba(227,181,91,0) 65%); }
+  .c { position:absolute; left:0; width:1080px; text-align:center; }
+  #pill-w { top:330px; }
+  #pill { display:inline-block; padding:18px 44px; border-radius:999px; background:#002141; color:#E3B55B;
+          font-size:46px; font-weight:800; letter-spacing:6px; }
+  #mol { position:absolute; left:390px; top:460px; width:300px; height:120px; }
+  #big { top:620px; font-size:196px; font-weight:800; line-height:1; letter-spacing:-5px; white-space:nowrap; }
+  #big .g { color:#D64545; }
+  #div { position:absolute; left:390px; top:910px; width:300px; height:8px; border-radius:4px; background:#E3B55B; }
+  #q { top:955px; font-size:54px; font-weight:800; line-height:1.15; white-space:nowrap; }
+  #chips { top:1080px; display:flex; justify-content:center; gap:28px; }
+  .chip { padding:16px 36px; border-radius:22px; background:#fff; box-shadow:0 10px 26px rgba(0,33,65,.14);
+          font-size:58px; font-weight:800; white-space:nowrap; }
+  #vs { align-self:center; font-size:52px; font-weight:700; color:#6F8EB1; }
+  #logo { position:absolute; left:360px; top:1400px; width:360px; }
+</style>
+</head>
+<body>
+  <div class="glow" id="g1"></div><div class="glow" id="g2"></div>
+  <div id="pill-w" class="c"><span id="pill">MARK TRAP · EP. 2</span></div>
+  <svg id="mol" viewBox="0 0 300 120"><circle cx="72" cy="60" r="46" fill="#E8735A"/><circle cx="228" cy="60" r="46" fill="#E8735A"/><circle cx="150" cy="60" r="56" fill="#4A4A4A"/></svg>
+  <div id="big" class="c">M<sub>r</sub> = 44 <span class="g">g?</span></div>
+  <div id="div"></div>
+  <div id="q" class="c">Same number. Different meaning.</div>
+  <div id="chips" class="c"><span class="chip">M<sub>r</sub> = 44</span><span id="vs">vs</span><span class="chip">M = 44 g/mol</span></div>
+  <img id="logo" alt="Catalyze Academy" />
+  <script>
+    /*__DATA__*/
+    document.getElementById("logo").src = (window.__DATA && window.__DATA.__logo_light) || "";
+  </script>
+</body>
+</html>
