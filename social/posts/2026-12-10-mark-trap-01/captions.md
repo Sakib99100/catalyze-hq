@@ -3,6 +3,7 @@
 - **Pillar:** 1 Mark Trap (exam mistakes)
 - **Goal:** trust → books
 - **Video:** `video/episodes/ep01-24-or-24000/out/ep01_final.mp4` (62 s, 1080×1920), copied to `READY-TO-POST/2026-12-10_2030_mark-trap-01/`
+- **Cover:** `cover.png` (1080×1920; source `cover-source.html`): IG + FB Reel cover. YouTube Short / TikTok: pick the frame at 0:02.
 - **Post:** Thu 10 Dec 2026, FB + IG Reels 8:30 pm, YouTube Short 7:30 pm, TikTok 9:00 pm (Sakib's schedule)
 - **Status:** FINAL captions for Sakib to review. Not posted.
 
