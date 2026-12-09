@@ -1,6 +1,11 @@
 # Thu 10 Dec, 8:30 pm (YT Short 7:30 pm, TikTok 9:00 pm): Mark Trap Ep. 1 "24 or 24 000?"
-**BLOCKED: voice not recorded.**
-- Script: `video/episodes/mark-trap-01/script.md` (tick the facts, then record)
-- Here now: `cover-draft.png` and `caption-draft.md` (drafts from the test post-pack; final captions name the topic, made after the render)
-- Sakib: record `video/episodes/mark-trap-01/voice.m4a` **by Wed 9, 2:00 pm**; review the draft **by Thu 10, 4:00 pm**
-- Claude then adds here: `reel.mp4` (final render) + `caption.md`
+**READY for Sakib's check (final render 2026-12-09). Not posted.**
+
+- `2026-12-10_mark-trap-01.mp4`: final video, 62.5 s, 1080×1920, 30 fps, −14.0 LUFS, true peak −1.7 dBTP
+- `2026-12-10_mark-trap-01_caption.md`: final captions (FB, IG, YouTube Short title + description, TikTok)
+- `cover-draft.png`, `caption-draft.md`: older drafts from the test post-pack (superseded by the files above)
+
+Sakib must, before posting:
+1. Confirm "Examiner Report · June 2024" (0:04) and "Based on 0620/42 · May/June 2024" (question card) are real. If not, tell Claude: they become "Exam-style question" and the video is re-rendered.
+2. Tick the chemistry checklist in the caption file.
+3. Post / schedule yourself: YT Short 7:30 pm, FB + IG 8:30 pm, TikTok 9:00 pm.
