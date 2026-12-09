@@ -1,6 +1,8 @@
-# Ep. 1 sync map, draft v3 (voice_clean_v2.wav, 62.16 s of voice; video 62.47 s)
+# Ep. 1 sync map, draft v4 (voice_clean_v2.wav, 62.16 s of voice; video 62.47 s)
 
-Voice: unchanged from v2 (Sakib's recording only; `work/tighten_v2.py`, tempo ×1.06, see v2 notes in git history). Mix: `work/mix_v3.py` → `assets/mix_v3.m4a`. Measured on `out/ep01_draft_v3.mp4`: −14.0 LUFS integrated, true peak −1.1 dBTP, 62.47 s, no black frames.
+v4 = v3 with a shorter "UNIT FIRST" hold (Sakib, 2026-12-09): it lands 55.62 and holds 1.09 s; the navy wipe starts 56.71 so the WhatsApp button lands on "WhatsApp". The corner logo fades at the wipe start, as in reel_01.
+
+Voice: unchanged from v2 (Sakib's recording only; `work/tighten_v2.py`, tempo ×1.06, see v2 notes in git history). Mix: `work/mix_v4.py` → `assets/mix_v4.m4a`. Measured on `out/ep01_draft_v4.mp4`: −14.0 LUFS integrated, true peak −1.7 dBTP, 62.47 s, no black frames.
 
 Word times: faster-whisper `small` on the v2 voice (`work/clean_words_v2.json`), cross-checked against v1's hand-checked times. **Beat time = the moment the element is readable on screen** (end of a pop, peak of a back.out, end of a slam). Text pops (`POP`) start 0.08 s before the word and finish 0.04 s after it.
 
@@ -51,13 +53,13 @@ Word times: faster-whisper `small` on the v2 voice (`work/clean_words_v2.json`),
 | L9 | "centimetre cubed" | 51.58 | Pill 2 "cm³ →" slides in | 51.62 | +0.04 |
 | L9 | "twenty-four thousand" | 52.98 | "× 24 000" lands + ding | 52.98 | 0.00 |
 | L10 | "unit" | 55.60 | "UNIT FIRST" banner + molecules pulse | 55.62 | +0.02 |
-| L10 | "Want more traps" | 56.54 | End card: navy wipe starts (whoosh 57.45) | 57.62 | **+1.08 ⚠** |
-| L10 | (logo) | | Logo pops 58.33, chime 58.54 | | |
-| L10 | "WhatsApp" | 60.00 | WhatsApp button pops | 60.91 | **+0.91 ⚠** |
-| L10 | "BATCH" | 61.54 | DM "BATCH" line fades in | 61.46 | −0.08 |
+| L10 | "Want more traps" | 56.54 | End card: whoosh 56.54, navy wipe starts | 56.71 | +0.17 (whoosh on the word; the wipe follows the reel_01 −0.17 s cue) |
+| L10 | (logo) | | Logo pops 57.42, chime 57.63 | | |
+| L10 | "WhatsApp" | 60.00 | WhatsApp button pops | 60.00 | 0.00 |
+| L10 | "BATCH" | 61.54 | DM "BATCH" line shown (from 60.55) | 60.55 | (already on screen) |
 | | (last word ends) | 62.16 | Video ends | 62.47 | 0.30 s silence |
 
-⚠ Over 0.15 s: the end-card wipe and the WhatsApp button. Cause: v3 rule 5 ("UNIT FIRST" on screen ≥ 2 s before the wipe → wipe ≥ 57.62) plus rule 9 (only 0.3 s after the last word → end 62.47) leave the end card 4.84 s instead of 6.51 s, so the reel_01 timings can't land the button on "WhatsApp". Options for Sakib: (a) accept; (b) shorten "UNIT FIRST" hold to ~1.1 s so the wipe starts on "Want" and the button lands on "WhatsApp"; (c) keep 1.5 s+ of silence at the end so the card can finish.
+Over 0.15 s: only the wipe, by 0.17 s. The whoosh lands on "Want"; the wipe starts 0.17 s later because the end-card component pairs them that way (reel_01). End card is 5.76 s (reel_01: 6.51 s); the DM line is on screen 1.92 s (HyperFrames wants 2.0 s for a closing line).
 
 "divided" check: L6 reads "zero point zero four times twenty-four". "divided by 56" in L4 is kept on purpose.
 Unclear: near 59.6 s, Whisper hears "Done only" before "WhatsApp". It isn't shown on screen. If it's a slip, re-record only the last line (L10).

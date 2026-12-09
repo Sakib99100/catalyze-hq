@@ -1,10 +1,10 @@
 ﻿<!doctype html>
 <!--
   Mark Trap Ep. 1 "24 or 24 000?" — draft v3 (faceless). Built 2026-12-09 from Sakib's v2 review.
-  Audio: assets/mix_v3.m4a = voice v2 (work/voice_clean_v2.wav) + local SFX (work/mix_v3.py), ends 0.3 s after the last word.
+  Audio: assets/mix_v4.m4a = voice v2 (work/voice_clean_v2.wav) + local SFX (work/mix_v4.py), ends 0.3 s after the last word.
   Cue times = sync-map.md. No caption band (reel.md v2.7). Numbers never count: every value pops in already correct.
   Explain scenes: panel + illustration centred as a group in y 250–1500.
-  End card = video/template/endcard (reel_01); navy wipe at 57.62 s (UNIT FIRST holds 2.0 s first).
+  End card = video/template/endcard (reel_01); navy wipe at 56.71 s (UNIT FIRST holds 1.09 s; WhatsApp button lands on "WhatsApp" 60.00).
 -->
 <html lang="en" data-resolution="portrait">
   <head>
@@ -218,13 +218,13 @@
         </div>
       </div>
 
-      <!-- 10 END CARD (video/template/endcard; wipe at 57.62, video ends 0.3 s after the last word) -->
+      <!-- 10 END CARD (video/template/endcard; wipe at 56.71, video ends 0.3 s after the last word) -->
       <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
-        data-start="57.62" data-duration="4.84" data-track-index="3" data-width="1080" data-height="1920"></div>
+        data-start="56.71" data-duration="5.75" data-track-index="3" data-width="1080" data-height="1920"></div>
 
-      <div id="logo" class="clip" data-start="0" data-duration="58.4" data-track-index="5"><img id="logo-img" src="assets/catalyze-logo-horizontal.svg" alt="Catalyze Academy" /></div>
+      <div id="logo" class="clip" data-start="0" data-duration="57.5" data-track-index="5"><img id="logo-img" src="assets/catalyze-logo-horizontal.svg" alt="Catalyze Academy" /></div>
       <div id="progress" class="clip" data-start="0" data-duration="62.46" data-track-index="6"><div id="progress-bar"></div></div>
-      <audio id="mix" class="clip" src="assets/mix_v3.m4a" data-start="0" data-duration="62.46" data-track-index="7" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/mix_v4.m4a" data-start="0" data-duration="62.46" data-track-index="7" data-volume="1"></audio>
     </div>
 
     <script>
@@ -365,8 +365,8 @@
       tl.fromTo("#banner", { opacity: 0, scale: 1.8, rotation: -4 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.2, ease: "expo.in" }, 55.42);
       tl.fromTo(".tkm .at", { scale: 1 }, { scale: 1.15, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 55.60);
 
-      // 10. END CARD: component video/template/endcard (wipe 57.62 → covered 58.34). Corner logo hidden.
-      tl.to("#logo-img", { opacity: 0, duration: 0.2 }, 57.95);
+      // 10. END CARD: component video/template/endcard (wipe 56.71 → covered 57.43). Corner logo hidden.
+      tl.to("#logo-img", { opacity: 0, duration: 0.12 }, 56.71);   // gone before the wipe reaches it (as reel_01)
 
       window.__timelines["main"] = tl;
       tl.seek(0);
