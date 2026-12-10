@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9 Metals · Interactive notes · Catalyze Academy</title>
+<link rel="icon" href="../../_shared/brand/catalyze-icon.svg">
+<link rel="stylesheet" href="../../_shared/notes.css">
+<style>
+/* Chapter 9 only */
+.al-svg,.bf-svg,.rs-svg{width:100%;height:auto;display:block;max-width:600px;margin:0 auto}.dg{border-collapse:collapse;margin:0 auto}.dg td,.dg th{border:1px solid var(--line);padding:9px 7px;text-align:center;font-size:14px}.dg th{background:#002141;color:#fff}.dg td.x{background:#f3efe6;color:#8a93a0}.dg td.y{background:#fff4dc;font-weight:700}.dg button{all:unset;cursor:pointer;display:block}
+</style>
+</head>
+<body data-page="5070-ch09-notes">
+<!-- NEW (Phase 4): Chapter 9 interactive notes, built on the Chapter 3 model. Content follows the 5070 syllabus 2026-2028, 9.1-9.6 (pp. 22-24). -->
+<header class="nt-top">
+  <img class="logo" src="../../_shared/brand/catalyze-logo-horizontal-dark.svg" alt="Catalyze Academy">
+  <div class="t"><small>O Level Chemistry 5070</small>Chapter 9 · Metals</div>
+  <span class="pct nt-pct"></span>
+  <button class="nt-menu" type="button">Contents</button>
+  <div class="nt-prog"></div>
+</header>
+
+<div class="nt-wrap">
+<nav class="nt-toc" aria-label="Contents">
+  <h4>Contents</h4>
+  <ol id="nt-toc-list"></ol>
+  <div class="meter"><i class="nt-meter-i"></i></div>
+  <div class="mtxt nt-meter-t"></div>
+  <button class="reset" type="button">Reset progress</button>
+</nav>
+
+<main>
+<div class="nt-print-head"><img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy"><span>O Level Chemistry 5070 · Chapter 9 Metals · Notes</span></div>
+
+<div class="nt-hero">
+  <div class="k">Cambridge O Level Chemistry 5070 · Chapter 9</div>
+  <h1>Metals</h1>
+  <p>Why we use the metals we use, why alloys are stronger, why iron rusts and how we get metals out of rocks. One idea links it all: <b style="color:var(--gold)">the reactivity series</b>.</p>
+  <div class="chips"><span>9.1 Properties</span><span>9.2 Uses</span><span>9.3 Alloys</span><span>9.4 Reactivity</span><span>9.5 Corrosion</span><span>9.6 Extraction</span><span>15-question quiz</span></div>
+  <div class="nt-credit">Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</div>
+</div>
+<!-- ======================= 9.1 / 9.2 ======================= -->
+<section id="s91" data-toc="9.1–9.2 Properties and uses">
+  <h2><span class="no">9.1</span>Properties and uses of metals</h2>
+  <span class="nt-syl">Syllabus 9.1.1–9.1.2, 9.2.1 · pp. 22–23</span>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Property</th><th>Metals</th><th>Non-metals</th></tr>
+    <tr><td>thermal conductivity</td><td>good</td><td>poor</td></tr>
+    <tr><td>electrical conductivity</td><td>good</td><td>poor (except graphite)</td></tr>
+    <tr><td>malleable and ductile</td><td>yes</td><td>no: brittle when solid</td></tr>
+    <tr><td>melting and boiling points</td><td>usually high</td><td>usually low</td></tr>
+  </table></div>
+  <p>Metals react with <b>dilute acids</b> (salt + hydrogen), with <b>cold water or steam</b> (hydroxide or oxide + hydrogen) and with <b>oxygen</b> (metal oxide). Details are in 9.4.</p>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Use</th><th>Metal</th><th>Because of its…</th></tr>
+    <tr><td>aircraft</td><td>aluminium</td><td>low density</td></tr>
+    <tr><td>overhead electrical cables</td><td>aluminium</td><td>low density and good electrical conductivity</td></tr>
+    <tr><td>food containers</td><td>aluminium</td><td>resistance to corrosion</td></tr>
+    <tr><td>electrical wiring</td><td>copper</td><td>good electrical conductivity and ductility</td></tr>
+  </table></div>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · uses</div>
+    <ul>
+      <li>Aluminium: "aircraft, because it has a <b>low density</b>". "Lightweight" is ignored.</li>
+      <li>Cables: "overhead cables, because of low density / good <b>electrical</b> conductivity". "Used as wires" on its own is not sufficient.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 22, Q6(d)(ii), p. 24</span></div>
+</section>
+
+<!-- ======================= 9.3 ======================= -->
+<section id="s93" data-toc="9.3 Alloys">
+  <h2><span class="no">9.3</span>Alloys and their properties</h2>
+  <span class="nt-syl">Syllabus 9.3.1–9.3.4 · p. 23</span>
+  <p>An <b>alloy</b> is a mixture of a metal with other elements. <b>Brass</b> is copper and zinc. <b>Stainless steel</b> is iron with other elements such as chromium, nickel and carbon; it is used for cutlery because of its <b>hardness</b> and <b>resistance to rusting</b>.</p>
+  <div class="nt-int" id="alInt">
+    <div class="h">Try it · push the layers</div>
+    <div class="nt-row"><button class="nt-btn sel" type="button" id="alPure">Pure metal</button><button class="nt-btn" type="button" id="alAlloy">Alloy</button><button class="nt-btn pri" type="button" id="alPush">Apply a force →</button></div>
+    <svg class="al-svg nt-keep" id="alSvg" viewBox="0 0 600 230" role="img" aria-label="Layers of atoms in a pure metal and an alloy"></svg>
+    <div class="nt-out" id="alOut"></div>
+  </div>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · alloys</div>
+    <ul>
+      <li>M1: "the alloy has <b>particles (atoms or ions) of different sizes</b>". Calling brass a compound is rejected.</li>
+      <li>M2: "the <b>layers</b> cannot slide over each other (as easily)". "Atoms cannot slide" is <b>not sufficient</b>: say layers.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 22, Q6(c)(ii), p. 23</span></div>
+</section>
+
+<!-- ======================= 9.4 ======================= -->
+<section id="s94" data-toc="9.4 Reactivity series">
+  <h2><span class="no">9.4</span>Reactivity series</h2>
+  <span class="nt-syl">Syllabus 9.4.1–9.4.5 · p. 23</span>
+  <div class="nt-eq" style="font-size:16px">K &gt; Na &gt; Ca &gt; Mg &gt; Al &gt; <i>C</i> &gt; Zn &gt; Fe &gt; <i>H</i> &gt; Cu &gt; Ag &gt; Au</div>
+  <p>A more reactive metal has a greater tendency to form <b>positive ions</b>. It will <b>displace</b> a less reactive metal from a solution of its ions.</p>
+  <div class="nt-int" id="dpInt">
+    <div class="h">Try it · metal displacement</div>
+    <p>Metal (row) added to a solution containing the aqueous ions (column). Tap a cell. ✓ = reaction.</p>
+    <div class="nt-scroll"><table class="dg" id="dpTab"></table></div>
+    <div class="nt-out" id="dpOut">Tap a cell.</div>
+    <p class="nt-print-only">A metal displaces any metal below it in the reactivity series from a solution of its ions, e.g. Zn + Cu²⁺ → Zn²⁺ + Cu.</p>
+  </div>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Metal</th><th>Reaction</th></tr>
+    <tr><td>potassium, sodium</td><td>react vigorously with <b>cold water</b>: hydroxide + hydrogen</td></tr>
+    <tr><td>calcium</td><td>reacts steadily with cold water: Ca + 2H₂O → Ca(OH)₂ + H₂</td></tr>
+    <tr><td>magnesium</td><td>very slow with cold water; reacts with <b>steam</b>: Mg + H₂O → MgO + H₂</td></tr>
+    <tr><td>magnesium, zinc, iron</td><td>react with dilute hydrochloric acid: salt + hydrogen (fastest Mg, slowest Fe)</td></tr>
+    <tr><td>copper, silver, gold</td><td><b>no reaction</b> with dilute hydrochloric acid: below hydrogen in the series</td></tr>
+  </table></div>
+  <div class="nt-box nt-tip"><div class="h">Aluminium looks unreactive</div><p>Aluminium is high in the series but seems unreactive because it has a thin <b>oxide layer</b> on its surface that does not let water or oxygen through.</p></div>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · aluminium</div>
+    <ul><li>"Has an <b>oxide layer</b>" (M1) and "the layer is <b>impermeable / does not let water through</b>" (M2). "The layer protects it from air or water" is not sufficient; "a physical barrier" alone is not sufficient. Talking about aluminium rusting limits you to 1 mark.</li></ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 22, Q6(d)(i), p. 23</span></div>
+</section>
+
+<!-- ======================= 9.5 ======================= -->
+<section id="s95" data-toc="9.5 Corrosion">
+  <h2><span class="no">9.5</span>Corrosion of metals</h2>
+  <span class="nt-syl">Syllabus 9.5.1–9.5.5 · p. 23</span>
+  <p>Iron and steel rust when <b>both water and oxygen</b> are present. Rust is <b>hydrated iron(III) oxide</b>.</p>
+  <div class="nt-int" id="ruInt">
+    <div class="h">Try it · which nail rusts?</div>
+    <div class="nt-row" id="ruBtns"></div>
+    <div class="nt-out" id="ruOut">Pick a tube.</div>
+    <p class="nt-print-only">Tube with air and water: rusts. Boiled water with oil layer (no oxygen): no rust. Dry air with calcium chloride (no water): no rust. Salt water and air: rusts faster.</p>
+  </div>
+  <div class="nt-grid2">
+    <div class="nt-card"><h4>Barrier methods</h4><p>Paint, grease, plastic coating: they <b>exclude oxygen and water</b>. If the barrier is scratched, the iron rusts.</p></div>
+    <div class="nt-card"><h4>Sacrificial protection</h4><p>Attach a <b>more reactive</b> metal (such as zinc or magnesium). It loses electrons more easily than iron, so it corrodes instead of the iron.</p></div>
+  </div>
+  <p><b>Galvanising</b> coats iron with zinc. It is a <b>barrier</b> method and also <b>sacrificial</b> protection: if scratched, the zinc still corrodes in preference to the iron.</p>
+</section>
+
+<!-- ======================= 9.6 ======================= -->
+<section id="s96" data-toc="9.6 Extraction">
+  <h2><span class="no">9.6</span>Extraction of metals</h2>
+  <span class="nt-syl">Syllabus 9.6.1–9.6.3 · p. 24</span>
+  <p>The more reactive the metal, the harder it is to extract. Metals <b>below carbon</b> (zinc, iron) can be extracted by heating the oxide with carbon. Metals <b>above carbon</b> (aluminium and above) need <b>electrolysis</b>.</p>
+  <h3 id="s96a" data-toc="The blast furnace">Iron: the blast furnace</h3>
+  <div class="nt-int" id="bfInt">
+    <div class="h">Try it · step through the blast furnace</div>
+    <div class="nt-row" id="bfBtns"></div>
+    <svg class="bf-svg nt-keep" id="bfSvg" viewBox="0 0 600 330" role="img" aria-label="Blast furnace"></svg>
+    <div class="nt-out" id="bfOut"></div>
+  </div>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Step</th><th>Equation</th></tr>
+    <tr><td>coke burns, giving heat and CO₂</td><td>C + O₂ → CO₂</td></tr>
+    <tr><td>CO₂ reduced to carbon monoxide</td><td>C + CO₂ → 2CO</td></tr>
+    <tr><td>iron(III) oxide reduced by CO</td><td>Fe₂O₃ + 3CO → 2Fe + 3CO₂</td></tr>
+    <tr><td>limestone decomposes</td><td>CaCO₃ → CaO + CO₂</td></tr>
+    <tr><td>slag forms</td><td>CaO + SiO₂ → CaSiO₃</td></tr>
+  </table></div>
+  <h3 id="s96b" data-toc="Aluminium">Aluminium: electrolysis</h3>
+  <ul>
+    <li>Purified bauxite (aluminium oxide) is dissolved in molten <b>cryolite</b>.</li>
+    <li>Cathode: <b>Al³⁺ + 3e⁻ → Al</b>. Anode: <b>2O²⁻ → O₂ + 4e⁻</b>.</li>
+    <li>The carbon anodes react with the oxygen made, forming carbon dioxide, so they burn away and must be <b>replaced regularly</b>.</li>
+  </ul>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · extraction</div>
+    <ul>
+      <li>Cryolite: "<b>lowers the operating temperature</b>" or "increases the electrical conductivity of the electrolyte". "Lowers the melting point" unqualified is ignored; "lowers the melting point of aluminium" and "it is a catalyst" are <b>rejected</b>.</li>
+      <li>Anodes: "carbon reacts with the oxygen formed to produce carbon dioxide". "Electrode dissolves" is rejected.</li>
+      <li>Blast furnace: slag may be called calcium silicate.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 22, Q6(e)(i)–(ii), pp. 24–25; Paper 21, Q6(c)(iii), p. 25</span></div>
+  <div class="nt-box nt-mistake"><div class="h">Common mistakes</div>
+    <ul>
+      <li><span class="x">✗</span> "Rust is iron oxide." <span class="y">✓</span> Hydrated iron(III) oxide.</li>
+      <li><span class="x">✗</span> "Zinc protects iron because it is less reactive." <span class="y">✓</span> Zinc is <b>more</b> reactive; it loses electrons instead of iron.</li>
+      <li><span class="x">✗</span> "Coke reduces the iron ore directly." <span class="y">✓</span> At O Level: carbon monoxide reduces iron(III) oxide.</li>
+      <li><span class="x">✗</span> "An alloy is a compound." <span class="y">✓</span> It is a mixture.</li>
+      <li><span class="x">✗</span> "Copper reacts slowly with dilute HCl." <span class="y">✓</span> No reaction: copper is below hydrogen.</li>
+    </ul></div>
+</section>
+
+<!-- ======================= Summary ======================= -->
+<section id="sum" data-toc="Summary">
+  <h2><span class="no">★</span>Summary</h2>
+  <ul>
+    <li>Metals: good conductors, malleable, ductile, usually high melting points.</li>
+    <li>Al: aircraft (low density), cables (low density + conductivity), food containers (corrosion resistance). Cu: wiring.</li>
+    <li>Alloys: different-sized atoms stop the layers sliding → harder and stronger.</li>
+    <li>K Na Ca Mg Al (C) Zn Fe (H) Cu Ag Au. More reactive metals displace less reactive ones.</li>
+    <li>Rusting needs water and oxygen. Barrier methods; sacrificial protection; galvanising does both.</li>
+    <li>Blast furnace: C → CO₂ → CO; CO reduces Fe₂O₃; CaCO₃ → CaO; CaO + SiO₂ → slag.</li>
+    <li>Aluminium: electrolysis of Al₂O₃ in cryolite; carbon anodes burn away.</li>
+  </ul>
+</section>
+
+<!-- ======================= Quiz ======================= -->
+<section id="quiz" data-toc="Quiz: 15 questions">
+  <h2><span class="no">?</span>Check yourself: 15 questions</h2>
+  <p class="lead">Tap an answer, or type a number and press Check. You get feedback straight away.</p>
+  <div class="nt-quiz" data-quiz="quizData"></div>
+</section>
+</main>
+</div>
+
+<footer class="nt-foot">
+  <img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy">
+  <span>Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</span>
+  <span>O Level Chemistry 5070 · Understand Deeper. Connect Faster.</span>
+</footer>
+
+<script type="application/json" id="quizData">[
+{
+"q": "Why is aluminium used to make aircraft?",
+"o": [
+"it is shiny",
+"it has a low density",
+"it is a good conductor",
+"it is cheap"
+],
+"a": 1,
+"x": "Syllabus 9.2.1(a). \"Lightweight\" is ignored in mark schemes."
+},
+{
+"q": "Why is copper used for electrical wiring?",
+"o": [
+"low density",
+"good electrical conductivity and ductility",
+"resistance to corrosion",
+"high melting point"
+],
+"a": 1,
+"x": "Syllabus 9.2.1(d)."
+},
+{
+"q": "Brass is a mixture of…",
+"o": [
+"copper and tin",
+"copper and zinc",
+"iron and carbon",
+"iron and chromium"
+],
+"a": 1,
+"x": "Syllabus 9.3.1(a)."
+},
+{
+"q": "Why is an alloy harder than the pure metal?",
+"o": [
+"it is a compound",
+"different sized atoms stop the layers sliding",
+"it has more electrons",
+"it has stronger covalent bonds"
+],
+"a": 1,
+"x": "Say \"layers\", not just \"atoms\"."
+},
+{
+"q": "Which metal will NOT displace copper from copper(II) sulfate solution?",
+"o": [
+"zinc",
+"iron",
+"magnesium",
+"silver"
+],
+"a": 3,
+"x": "Silver is below copper."
+},
+{
+"q": "Which metal reacts with steam but only very slowly with cold water?",
+"o": [
+"sodium",
+"magnesium",
+"copper",
+"gold"
+],
+"a": 1,
+"x": "Mg + H₂O → MgO + H₂."
+},
+{
+"q": "Which metal does not react with dilute hydrochloric acid?",
+"o": [
+"zinc",
+"iron",
+"magnesium",
+"copper"
+],
+"a": 3,
+"x": "Copper is below hydrogen."
+},
+{
+"q": "Why does aluminium appear unreactive?",
+"o": [
+"it is below carbon",
+"it has an oxide layer",
+"it is an alloy",
+"it is a transition metal"
+],
+"a": 1,
+"x": "Syllabus 9.4.4."
+},
+{
+"q": "What two things are needed for iron to rust?",
+"o": [
+"oxygen and water",
+"oxygen and salt",
+"water and carbon dioxide",
+"heat and water"
+],
+"a": 0,
+"x": "Rust is hydrated iron(III) oxide."
+},
+{
+"q": "Why does zinc protect iron in galvanising, even when scratched?",
+"o": [
+"zinc is less reactive",
+"zinc loses electrons more readily than iron",
+"zinc is harder",
+"zinc conducts heat"
+],
+"a": 1,
+"x": "Sacrificial protection."
+},
+{
+"q": "Which substance reduces iron(III) oxide in the blast furnace?",
+"o": [
+"carbon dioxide",
+"carbon monoxide",
+"limestone",
+"slag"
+],
+"a": 1,
+"x": "Fe₂O₃ + 3CO → 2Fe + 3CO₂."
+},
+{
+"q": "What is the purpose of limestone in the blast furnace?",
+"o": [
+"fuel",
+"to reduce the ore",
+"to remove sand as slag",
+"to make CO"
+],
+"a": 2,
+"x": "CaCO₃ → CaO; CaO + SiO₂ → CaSiO₃."
+},
+{
+"q": "Why are the carbon anodes replaced regularly in aluminium extraction?",
+"o": [
+"they dissolve",
+"they react with oxygen to form carbon dioxide",
+"they melt",
+"they become coated in aluminium"
+],
+"a": 1,
+"x": "\"Electrode dissolves\" is rejected (MS s26 22 Q6(e)(ii))."
+},
+{
+"q": "What is the role of cryolite?",
+"o": [
+"a catalyst",
+"lowers the melting point of aluminium",
+"lowers the operating temperature",
+"reduces the ore"
+],
+"a": 2,
+"x": "\"Catalyst\" and \"melting point of aluminium\" are rejected."
+},
+{
+"q": "Why must aluminium be extracted by electrolysis, not by heating with carbon?",
+"o": [
+"it is above carbon in the reactivity series",
+"it is below carbon",
+"its oxide is soluble",
+"carbon is too expensive"
+],
+"a": 0,
+"x": "Carbon cannot reduce oxides of metals above it."
+}
+]</script>
+<script src="../../_shared/notes.js"></script>
+<script>
+(function(){
+const {$,$$}=NT;
+/* alloy layers */
+let alloy=false,pushed=false;
+function al(){let s='';const R=22;for(let r=0;r<4;r++)for(let c=0;c<10;c++){let x=70+c*46+(r<2&&pushed?(alloy?10:92):0),y=40+r*44;
+ const big=alloy&&((r*10+c)%7===3);s+=`<circle cx="${x}" cy="${y}" r="${big?30:R}" fill="${big?'#E3B55B':'#c9ced6'}" stroke="#4a4f57" stroke-width="1.5"/>`}
+ s+=`<defs><marker id="alA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#D95B4F"/></marker></defs><path d="M4 62 H38" stroke="#D95B4F" stroke-width="4" marker-end="url(#alA)"/><text x="4" y="100" font-size="15" font-weight="800" fill="#D95B4F">force</text>`+(pushed?`<text x="300" y="222" text-anchor="middle" font-size="16" font-weight="700" fill="${alloy?'#1f8a5b':'#D95B4F'}">${alloy?'layers blocked: hardly move':'top layers slide over the bottom layers'}</text>`:'');
+ $('#alSvg').innerHTML=s;$('#alOut').innerHTML=alloy?'<b>Alloy</b>: atoms of a different size (gold) disrupt the regular layers, so the layers <b>cannot slide</b> over each other easily. The alloy is <b>harder and stronger</b>.':'<b>Pure metal</b>: all atoms are the same size in regular layers, so the layers <b>slide</b> over each other easily. The metal is malleable but soft.'}
+$('#alPure').onclick=()=>{alloy=false;pushed=false;$('#alPure').classList.add('sel');$('#alAlloy').classList.remove('sel');al()};
+$('#alAlloy').onclick=()=>{alloy=true;pushed=false;$('#alAlloy').classList.add('sel');$('#alPure').classList.remove('sel');al()};
+$('#alPush').onclick=()=>{pushed=!pushed;al()};al();
+/* displacement */
+const M=['Mg','Zn','Fe','Cu','Ag'],I=['Mg²⁺','Zn²⁺','Fe²⁺','Cu²⁺','Ag⁺'],N=['magnesium','zinc','iron','copper','silver'];
+const OBS={1:'grey solid forms; solution stays colourless',2:'dark grey solid forms; pale green colour fades',3:'pink-brown solid forms; blue colour fades',4:'silvery-grey crystals form on the metal'};
+const EQ=(i,j)=>{const q=[2,2,2,2,1];if(q[i]===q[j])return`${M[i]} + ${I[j]} → ${I[i]} + ${M[j]}`;if(q[j]===1)return`${M[i]} + 2${I[j]} → ${I[i]} + 2${M[j]}`;return''};
+let t='<tr><th></th>'+I.map(x=>`<th>${x}</th>`).join('')+'</tr>';
+M.forEach((m,i)=>{t+=`<tr><th>${m}</th>`+I.map((x,j)=>i===j?'<td class="x">—</td>':`<td class="${i<j?'y':''}"><button type="button" data-i="${i}" data-j="${j}">${i<j?'✓':'✗'}</button></td>`).join('')+'</tr>'});
+$('#dpTab').innerHTML=t;
+$$('#dpTab button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j;
+ $('#dpOut').innerHTML=i<j?`<b>${N[i]} + ${N[j]} ions: reaction.</b> ${N[i]} is more reactive, so it forms ions more readily and displaces ${N[j]}. ${EQ(i,j)}. Observation: ${OBS[j]}.`:`<b>No reaction.</b> ${N[i]} is less reactive than ${N[j]}.`});
+/* rusting */
+const RU=[['A: air + tap water','rusts','both oxygen and water are present'],['B: boiled water + oil layer','no rust','boiling removes dissolved air; oil stops oxygen getting back in'],['C: dry air + calcium chloride','no rust','calcium chloride absorbs water vapour, so there is no water'],['D: air + salt water','rusts fastest','oxygen and water are present; salt speeds up rusting'],['E: zinc-coated nail in air + water','no rust','zinc is more reactive and corrodes instead (sacrificial protection)']];
+$('#ruBtns').innerHTML=RU.map((r,i)=>`<button class="nt-btn" type="button" data-i="${i}">${r[0]}</button>`).join('');
+$$('#ruBtns button').forEach(b=>b.onclick=()=>{$$('#ruBtns button').forEach(x=>x.classList.toggle('sel',x===b));const r=RU[+b.dataset.i];$('#ruOut').innerHTML=`<b>${r[0]} → ${r[1]}</b>: ${r[2]}.`});
+/* blast furnace */
+const BF=[['Coke burns','C + O₂ → CO₂','Hot air is blown in at the bottom. Coke burns, giving out heat (exothermic).',232],['CO forms','C + CO₂ → 2CO','Higher up, carbon dioxide is reduced by more coke to carbon monoxide.',185],['Iron forms','Fe₂O₃ + 3CO → 2Fe + 3CO₂','Carbon monoxide reduces iron(III) oxide. Molten iron runs to the bottom.',95],['Limestone','CaCO₃ → CaO + CO₂','Limestone decomposes in the heat to calcium oxide.',140],['Slag','CaO + SiO₂ → CaSiO₃','Calcium oxide (basic) reacts with sand (acidic impurity) to form slag, which floats on the iron.',232]];
+$('#bfBtns').innerHTML=BF.map((s,i)=>`<button class="nt-btn" type="button" data-i="${i}">${i+1}. ${s[0]}</button>`).join('');
+function bf(i){$$('#bfBtns button').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));const st=BF[i];
+ let s=`<path d="M240 30 L360 30 L400 280 L200 280 Z" fill="#f6ede0" stroke="#002141" stroke-width="3"/><rect x="200" y="280" width="200" height="34" fill="#4a4f57"/><rect x="205" y="296" width="190" height="16" fill="#d9483b"/><rect x="205" y="284" width="190" height="11" fill="#b8a27a"/>
+ <text x="300" y="22" text-anchor="middle" font-size="19" font-weight="700" fill="#002141">coke, iron ore, limestone ↓</text>
+ <text x="190" y="262" text-anchor="end" font-size="19" font-weight="700" fill="#1f6fb8">hot air →</text><text x="410" y="262" font-size="19" font-weight="700" fill="#1f6fb8">← hot air</text>
+ <text x="410" y="292" font-size="17" font-weight="700" fill="#8a6d3b">slag</text><text x="410" y="313" font-size="17" font-weight="700" fill="#d9483b">molten iron</text>`;
+ s+=`<rect x="150" y="${st[3]-26}" width="300" height="38" rx="8" fill="#E3B55B" opacity=".9"/><text x="300" y="${st[3]-2}" text-anchor="middle" font-size="20" font-weight="800" fill="#002141">${st[1]}</text>`;
+ $('#bfSvg').innerHTML=s;$('#bfOut').innerHTML=`<b>Step ${i+1}: ${st[0]}</b> · ${st[2]}`}
+$$('#bfBtns button').forEach(b=>b.onclick=()=>bf(+b.dataset.i));bf(0);
+})();
+</script>
+</body>
+</html>

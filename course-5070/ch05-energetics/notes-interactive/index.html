@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5 Chemical energetics · Interactive notes · Catalyze Academy</title>
+<link rel="icon" href="../../_shared/brand/catalyze-icon.svg">
+<link rel="stylesheet" href="../../_shared/notes.css">
+<style>
+/* Chapter 5 only */
+.en-svg{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}.be-t{font-variant-numeric:tabular-nums}.be-t td:last-child{text-align:right}.be-t td[colspan="3"]{text-align:left;background:#f3efe6}
+</style>
+</head>
+<body data-page="5070-ch05-notes">
+<!-- NEW (Phase 4): Chapter 5 interactive notes, built on the Chapter 3 model. Content follows the 5070 syllabus 2026-2028, 5.1 (p. 17). -->
+<header class="nt-top">
+  <img class="logo" src="../../_shared/brand/catalyze-logo-horizontal-dark.svg" alt="Catalyze Academy">
+  <div class="t"><small>O Level Chemistry 5070</small>Chapter 5 · Chemical energetics</div>
+  <span class="pct nt-pct"></span>
+  <button class="nt-menu" type="button">Contents</button>
+  <div class="nt-prog"></div>
+</header>
+
+<div class="nt-wrap">
+<nav class="nt-toc" aria-label="Contents">
+  <h4>Contents</h4>
+  <ol id="nt-toc-list"></ol>
+  <div class="meter"><i class="nt-meter-i"></i></div>
+  <div class="mtxt nt-meter-t"></div>
+  <button class="reset" type="button">Reset progress</button>
+</nav>
+
+<main>
+<div class="nt-print-head"><img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy"><span>O Level Chemistry 5070 · Chapter 5 Chemical energetics · Notes</span></div>
+
+<div class="nt-hero">
+  <div class="k">Cambridge O Level Chemistry 5070 · Chapter 5</div>
+  <h1>Chemical energetics</h1>
+  <p>Every reaction moves thermal energy in or out. Learn to read the reaction pathway diagram and to work out ΔH from bond energies: <b style="color:var(--gold)">break bonds in, make bonds out</b>.</p>
+  <div class="chips"><span>5.1 Exo and endo</span><span>ΔH and Eₐ</span><span>Pathway diagrams</span><span>Bond energies</span><span>Exam wording</span><span>13-question quiz</span></div>
+  <div class="nt-credit">Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</div>
+</div>
+<!-- ======================= 5.1 ======================= -->
+<section id="s51" data-toc="5.1 Exothermic and endothermic">
+  <h2><span class="no">5.1</span>Exothermic and endothermic reactions</h2>
+  <p class="lead">The direction of the thermal energy transfer decides the sign of ΔH.</p>
+  <span class="nt-syl">Syllabus 5.1.1–5.1.3 · p. 17</span>
+  <div class="nt-grid2">
+    <div class="nt-card"><h4>Exothermic</h4><p>Transfers thermal energy <b>to the surroundings</b>, so the temperature of the surroundings <b>increases</b>.</p><p><b>ΔH is negative.</b></p><p>Examples: combustion, neutralisation, metals with acids, respiration.</p></div>
+    <div class="nt-card"><h4>Endothermic</h4><p>Takes in thermal energy <b>from the surroundings</b>, so the temperature of the surroundings <b>decreases</b>.</p><p><b>ΔH is positive.</b></p><p>Examples: thermal decomposition, photosynthesis, dissolving ammonium nitrate, citric acid with sodium hydrogencarbonate.</p></div>
+  </div>
+  <div class="nt-box nt-key"><div class="h">Key definitions</div>
+    <p>The transfer of thermal energy during a reaction is called the <b>enthalpy change, ΔH</b>, of the reaction.</p>
+    <p><b>Activation energy, Eₐ:</b> the minimum energy that colliding particles must have to react.</p>
+    <span class="nt-src">Syllabus wording, 5.1.3–5.1.4, p. 17</span></div>
+  <div class="nt-int" id="thInt">
+    <div class="h">Try it · what does the thermometer do?</div>
+    <p>Pick a reaction. Does the thermometer in the mixture go up or down?</p>
+    <div class="nt-row" id="thBtns"></div>
+    <div class="nt-out" id="thOut">Pick a reaction.</div>
+    <p class="nt-print-only">Online: pick a reaction to see whether the temperature of the surroundings rises (exothermic) or falls (endothermic).</p>
+  </div>
+</section>
+
+<!-- ======================= diagrams ======================= -->
+<section id="s52" data-toc="Reaction pathway diagrams">
+  <h2><span class="no">5.1</span>Reaction pathway diagrams</h2>
+  <p class="lead">Energy on the y-axis, reaction pathway on the x-axis. Reactants on the left, products on the right.</p>
+  <span class="nt-syl">Syllabus 5.1.5 · p. 17</span>
+  <div class="nt-int" id="enInt">
+    <div class="h">Try it · build a reaction pathway diagram</div>
+    <div class="nt-row"><button class="nt-btn sel" type="button" id="enExo">Exothermic</button><button class="nt-btn" type="button" id="enEndo">Endothermic</button><button class="nt-btn" type="button" id="enCat">Add a catalyst</button></div>
+    <div class="nt-row"><label>Size of ΔH <input type="range" id="enDH" min="20" max="120" value="70"></label><label>Size of Eₐ <input type="range" id="enEa" min="40" max="150" value="100"></label></div>
+    <svg class="en-svg nt-keep" id="enSvg" viewBox="0 0 620 340" role="img" aria-label="Reaction pathway diagram"></svg>
+    <div class="nt-out" id="enOut"></div>
+  </div>
+  <ul>
+    <li><b>Exothermic:</b> products are <b>below</b> reactants; the ΔH arrow points <b>down</b>.</li>
+    <li><b>Endothermic:</b> products are <b>above</b> reactants; the ΔH arrow points <b>up</b>.</li>
+    <li><b>Eₐ</b> is measured from the reactants up to the top of the hump.</li>
+    <li>A <b>catalyst</b> gives a lower hump (lower Eₐ) but does <b>not</b> change ΔH.</li>
+  </ul>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · pathway diagrams</div>
+    <ul>
+      <li>y-axis: label it "<b>energy</b>" (or enthalpy). "Energy change", "enthalpy change" and "KE" are <b>rejected</b>.</li>
+      <li>x-axis: "<b>reaction pathway</b>" (or reaction coordinate). "Time" and "rate of reaction" are <b>rejected</b>.</li>
+      <li>Mark points: labels on axes; reactants above products with reactants on the left; a downward arrow labelled ΔH (for exothermic).</li>
+      <li>Activation energy: "minimum energy that colliding particles must have in order to react". Just writing "activation energy" is not sufficient.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 22, Q3(a), p. 13; Paper 21, Q3(b), p. 14</span></div>
+</section>
+
+<!-- ======================= bonds ======================= -->
+<section id="s53" data-toc="Bond energies">
+  <h2><span class="no">5.1</span>Bond breaking and bond making</h2>
+  <p class="lead">Bond breaking is endothermic; bond making is exothermic. ΔH is the difference.</p>
+  <span class="nt-syl">Syllabus 5.1.6–5.1.7 · p. 17</span>
+  <div class="nt-eq">ΔH = energy in (bonds broken) − energy out (bonds made)</div>
+  <div class="nt-grid2">
+    <div class="nt-card"><h4>Exothermic overall</h4><p>More energy is <b>released</b> making the bonds in the products than is <b>absorbed</b> breaking the bonds in the reactants. ΔH is negative.</p></div>
+    <div class="nt-card"><h4>Endothermic overall</h4><p>More energy is <b>absorbed</b> breaking bonds than is <b>released</b> making bonds. ΔH is positive.</p></div>
+  </div>
+  <div class="nt-int" id="beInt">
+    <div class="h">Try it · bond energy calculator</div>
+    <div class="nt-row" id="beBtns"></div>
+    <div class="nt-scroll"><table class="nt-table be-t" id="beTab"></table></div>
+    <div class="nt-out" id="beOut"></div>
+    <p class="nt-print-only">Online: pick a reaction to see every bond broken and made, and the ΔH calculation.</p>
+  </div>
+  <p style="font-size:14px;color:var(--mute)">Bond energies used on this page (kJ/mol): H–H 436, Cl–Cl 242, H–Cl 431, C–H 413, O=O 498, C=O 805, O–H 464, N≡N 945, N–H 391. In the exam, always use the values given in the question.</p>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>Calculate ΔH for H₂ + Cl₂ → 2HCl. Bond energies in kJ/mol: H–H 436, Cl–Cl 242, H–Cl 431.</div><div class="steps">
+    <div class="nt-step">Bonds broken: 1 × H–H + 1 × Cl–Cl = 436 + 242 = 678 kJ (energy in).</div>
+    <div class="nt-step">Bonds made: 2 × H–Cl = 2 × 431 = 862 kJ (energy out).</div>
+    <div class="nt-step">ΔH = 678 − 862 = −184.</div>
+    <div class="nt-step ans">ΔH = <b>−184 kJ/mol</b>: exothermic, because more energy is released making bonds than is absorbed breaking them.</div></div></div>
+  <div class="nt-check"><span class="lbl">Quick check</span>Using the values above, calculate ΔH for 2H₂ + O₂ → 2H₂O.
+    <div class="nt-ans">Broken: 2(436) + 498 = 1370. Made: 4(464) = 1856. ΔH = 1370 − 1856 = <b>−486 kJ/mol</b>.</div></div>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · bonds</div>
+    <ul>
+      <li>Score both marks with: "bond breaking is endothermic and bond making is exothermic; <b>more energy is released</b> making bonds than is absorbed breaking bonds".</li>
+      <li>"More bonds made than broken" is <b>ignored</b>. "Energy used for bond making" is <b>rejected</b>.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 21, Q3(a)(ii), p. 13</span></div>
+  <div class="nt-box nt-mistake"><div class="h">Common mistakes</div>
+    <ul>
+      <li><span class="x">✗</span> "Making bonds needs energy." <span class="y">✓</span> Making bonds <b>releases</b> energy.</li>
+      <li><span class="x">✗</span> Doing made − broken. <span class="y">✓</span> ΔH = broken − made.</li>
+      <li><span class="x">✗</span> Forgetting to multiply: CH₄ has <b>four</b> C–H bonds; 2O₂ means <b>two</b> O=O bonds.</li>
+      <li><span class="x">✗</span> Drawing Eₐ from the products. <span class="y">✓</span> Eₐ goes from the reactants to the top of the curve.</li>
+      <li><span class="x">✗</span> Dropping the sign. <span class="y">✓</span> Always write + or − in front of ΔH.</li>
+    </ul></div>
+</section>
+
+<!-- ======================= Summary ======================= -->
+<section id="sum" data-toc="Summary">
+  <h2><span class="no">★</span>Summary</h2>
+  <ul>
+    <li>Exothermic: energy to the surroundings, temperature rises, ΔH negative.</li>
+    <li>Endothermic: energy from the surroundings, temperature falls, ΔH positive.</li>
+    <li>Eₐ: the minimum energy that colliding particles must have to react.</li>
+    <li>Diagram: y = energy, x = reaction pathway; ΔH arrow reactants → products; Eₐ reactants → peak.</li>
+    <li>A catalyst lowers Eₐ but not ΔH.</li>
+    <li>Breaking bonds: endothermic. Making bonds: exothermic. ΔH = broken − made.</li>
+  </ul>
+</section>
+
+<!-- ======================= Quiz ======================= -->
+<section id="quiz" data-toc="Quiz: 13 questions">
+  <h2><span class="no">?</span>Check yourself: 13 questions</h2>
+  <p class="lead">Tap an answer, or type a number and press Check. You get feedback straight away.</p>
+  <div class="nt-quiz" data-quiz="quizData"></div>
+</section>
+</main>
+</div>
+
+<footer class="nt-foot">
+  <img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy">
+  <span>Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</span>
+  <span>O Level Chemistry 5070 · Understand Deeper. Connect Faster.</span>
+</footer>
+
+<script type="application/json" id="quizData">[
+{
+"q": "In an exothermic reaction, what happens to the temperature of the surroundings?",
+"o": [
+"it increases",
+"it decreases",
+"it stays the same",
+"it falls then rises"
+],
+"a": 0,
+"x": "Thermal energy is transferred to the surroundings."
+},
+{
+"q": "What is the sign of ΔH for an endothermic reaction?",
+"o": [
+"negative",
+"positive",
+"zero",
+"it depends on Eₐ"
+],
+"a": 1,
+"x": "Syllabus 5.1.3: positive for endothermic."
+},
+{
+"q": "Which process is endothermic?",
+"o": [
+"burning methane",
+"neutralising an acid",
+"thermal decomposition of calcium carbonate",
+"rusting"
+],
+"a": 2,
+"x": "Decomposition by heating takes in energy."
+},
+{
+"q": "Which is the best definition of activation energy?",
+"o": [
+"the energy given out by a reaction",
+"the minimum energy that colliding particles must have to react",
+"the energy needed to break all the bonds",
+"the energy of the products"
+],
+"a": 1,
+"x": "Syllabus 5.1.4."
+},
+{
+"q": "What should the x-axis of a reaction pathway diagram be labelled?",
+"o": [
+"time",
+"rate of reaction",
+"reaction pathway",
+"energy change"
+],
+"a": 2,
+"x": "\"Time\" is rejected (MS s26 22 Q3(a))."
+},
+{
+"q": "What should the y-axis be labelled?",
+"o": [
+"energy",
+"energy change",
+"temperature",
+"kinetic energy"
+],
+"a": 0,
+"x": "\"Energy change\" and \"KE\" are rejected."
+},
+{
+"q": "On the pathway diagram for an exothermic reaction, where are the products?",
+"o": [
+"above the reactants",
+"below the reactants",
+"at the same level",
+"at the top of the hump"
+],
+"a": 1,
+"x": "Energy has been released, so the products are lower."
+},
+{
+"q": "What does a catalyst change on a pathway diagram?",
+"o": [
+"ΔH only",
+"Eₐ only",
+"both ΔH and Eₐ",
+"neither"
+],
+"a": 1,
+"x": "It lowers Eₐ; ΔH is unchanged."
+},
+{
+"q": "Bond making is…",
+"o": [
+"endothermic",
+"exothermic",
+"neither",
+"endothermic for single bonds only"
+],
+"a": 1,
+"x": "Energy is released when bonds form."
+},
+{
+"q": "Bonds broken = 2648 kJ, bonds made = 3466 kJ. ΔH in kJ/mol?",
+"ans": -818,
+"unit": "kJ/mol",
+"x": "2648 − 3466 = −818."
+},
+{
+"q": "Calculate ΔH (kJ/mol) for H₂ + Cl₂ → 2HCl. H–H 436, Cl–Cl 242, H–Cl 431.",
+"ans": -184,
+"unit": "kJ/mol",
+"x": "(436 + 242) − 2(431) = 678 − 862 = −184."
+},
+{
+"q": "Calculate ΔH (kJ/mol) for N₂ + 3H₂ → 2NH₃. N≡N 945, H–H 436, N–H 391.",
+"ans": -93,
+"unit": "kJ/mol",
+"x": "(945 + 1308) − 6(391) = 2253 − 2346 = −93."
+},
+{
+"q": "Why is a reaction exothermic overall?",
+"o": [
+"more bonds are made than broken",
+"more energy is released making bonds than is absorbed breaking bonds",
+"energy is used to make bonds",
+"the products have more energy"
+],
+"a": 1,
+"x": "\"More bonds made than broken\" is ignored by examiners."
+}
+]</script>
+<script src="../../_shared/notes.js"></script>
+<script>
+(function(){
+const {$,$$}=NT;
+/* thermometer */
+const T=[['Magnesium + hydrochloric acid',1],['Sodium hydroxide + hydrochloric acid',1],['Ammonium nitrate dissolving in water',0],['Citric acid + sodium hydrogencarbonate',0],['Burning ethanol',1],['Heating calcium carbonate',0]];
+$('#thBtns').innerHTML=T.map((t,i)=>`<button class="nt-btn" type="button" data-i="${i}">${t[0]}</button>`).join('');
+$$('#thBtns button').forEach(b=>b.onclick=()=>{$$('#thBtns button').forEach(x=>x.classList.toggle('sel',x===b));const t=T[+b.dataset.i];
+ $('#thOut').innerHTML=t[1]?`<b>Temperature rises ↑</b> · exothermic, ΔH negative. Thermal energy is transferred to the surroundings.`:`<b>Temperature falls ↓</b> · endothermic, ΔH positive. Thermal energy is taken in from the surroundings.`+(t[0].startsWith('Heating')?' (Here the energy comes from the Bunsen burner.)':'')});
+/* pathway diagram */
+let exo=true,cat=false;
+function draw(){const dH=+$('#enDH').value,Ea=+$('#enEa').value;const x0=70,x1=600,yb=300;
+ const R=exo?110:210,P=exo?R+dH:R-dH;const top=R-Ea;const topc=R-Ea*0.55;
+ const yR=R,yP=P;let s=`<defs><marker id="ah5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#002141"/></marker><marker id="ah5g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#9a7128"/></marker></defs>`;
+ s+=`<path d="M${x0} 315 V20" stroke="#002141" stroke-width="2.5" marker-end="url(#ah5)"/><path d="M${x0} 315 H${x1}" stroke="#002141" stroke-width="2.5" marker-end="url(#ah5)"/>`;
+ s+=`<text x="30" y="170" transform="rotate(-90 30 170)" text-anchor="middle" font-size="19" font-weight="700" fill="#002141">energy</text><text x="335" y="335" text-anchor="middle" font-size="19" font-weight="700" fill="#002141">reaction pathway</text>`;
+ const curve=(tp,col,w,dash)=>`<path d="M100 ${yR} H180 C250 ${yR} 270 ${tp} 330 ${tp} C390 ${tp} 410 ${yP} 480 ${yP} H560" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="7 5"':''}/>`;
+ s+=curve(top,'#002141',3.5);if(cat)s+=curve(topc,'#1f8a5b',3,true);
+ s+=`<text x="92" y="${yR+26}" font-size="18" font-weight="700" fill="#002141">reactants</text><text x="420" y="${yP+(exo?26:-12)}" font-size="18" font-weight="700" fill="#002141">products</text>`;
+ s+=`<path d="M160 ${top} H330" stroke="#9a7128" stroke-dasharray="4 4"/><path d="M160 ${yR} V${top+4}" stroke="#9a7128" stroke-width="2.5" marker-end="url(#ah5g)"/><text x="152" y="${(yR+top)/2+6}" text-anchor="end" font-size="19" font-weight="800" fill="#9a7128">Eₐ</text>`;
+ s+=`<path d="M${yR===yP?0:0+530} ${yR} V${yP+(exo?-4:4)}" stroke="${exo?'#D95B4F':'#1f6fb8'}" stroke-width="2.5" marker-end="url(#ah5)"/><path d="M480 ${yR} H560" stroke="#8a93a0" stroke-dasharray="4 4"/>`;
+ s+=`<text x="538" y="${(yR+yP)/2+6}" font-size="18" font-weight="800" fill="${exo?'#D95B4F':'#1f6fb8'}">ΔH ${exo?'−':'+'}</text>`;
+ if(cat)s+=`<text x="330" y="${topc-10}" text-anchor="middle" font-size="16" font-weight="700" fill="#1f8a5b">with catalyst: lower Eₐ</text>`;
+ $('#enSvg').innerHTML=s;
+ $('#enOut').innerHTML=(exo?'<b>Exothermic</b>: products are below the reactants, ΔH arrow points down, ΔH is negative.':'<b>Endothermic</b>: products are above the reactants, ΔH arrow points up, ΔH is positive.')+(cat?' The catalyst lowers Eₐ; ΔH stays the same.':'');}
+$('#enExo').onclick=()=>{exo=true;$('#enExo').classList.add('sel');$('#enEndo').classList.remove('sel');draw()};
+$('#enEndo').onclick=()=>{exo=false;$('#enEndo').classList.add('sel');$('#enExo').classList.remove('sel');draw()};
+$('#enCat').onclick=()=>{cat=!cat;$('#enCat').classList.toggle('sel',cat);draw()};
+$('#enDH').oninput=draw;$('#enEa').oninput=draw;draw();
+/* bond energy calculator */
+const BE={'H–H':436,'Cl–Cl':242,'H–Cl':431,'C–H':413,'O=O':498,'C=O':805,'O–H':464,'N≡N':945,'N–H':391};
+const RX=[['H₂ + Cl₂ → 2HCl',[['H–H',1],['Cl–Cl',1]],[['H–Cl',2]]],['CH₄ + 2O₂ → CO₂ + 2H₂O',[['C–H',4],['O=O',2]],[['C=O',2],['O–H',4]]],['N₂ + 3H₂ → 2NH₃',[['N≡N',1],['H–H',3]],[['N–H',6]]],['2H₂ + O₂ → 2H₂O',[['H–H',2],['O=O',1]],[['O–H',4]]],['2HCl → H₂ + Cl₂',[['H–Cl',2]],[['H–H',1],['Cl–Cl',1]]]];
+$('#beBtns').innerHTML=RX.map((r,i)=>`<button class="nt-btn" type="button" data-i="${i}">${r[0]}</button>`).join('');
+function be(i){$$('#beBtns button').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));const r=RX[i];let br=0,mk=0,h='<tr><th>Bond</th><th>Number</th><th>Energy (kJ)</th></tr><tr><td colspan="3"><b>Broken (energy in)</b></td></tr>';
+ r[1].forEach(([b,n])=>{br+=n*BE[b];h+=`<tr><td>${b}</td><td>${n} × ${BE[b]}</td><td>${n*BE[b]}</td></tr>`});h+=`<tr><td colspan="2"><b>Total in</b></td><td><b>${br}</b></td></tr><tr><td colspan="3"><b>Made (energy out)</b></td></tr>`;
+ r[2].forEach(([b,n])=>{mk+=n*BE[b];h+=`<tr><td>${b}</td><td>${n} × ${BE[b]}</td><td>${n*BE[b]}</td></tr>`});h+=`<tr><td colspan="2"><b>Total out</b></td><td><b>${mk}</b></td></tr>`;
+ $('#beTab').innerHTML=h;const d=br-mk;$('#beOut').innerHTML=`ΔH = ${br} − ${mk} = <b>${d>0?'+':'−'}${Math.abs(d)} kJ/mol</b> · ${d<0?'exothermic: more energy released making bonds than absorbed breaking them.':'endothermic: more energy absorbed breaking bonds than released making them.'}`}
+$$('#beBtns button').forEach(b=>b.onclick=()=>be(+b.dataset.i));be(1);
+})();
+</script>
+</body>
+</html>

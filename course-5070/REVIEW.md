@@ -45,3 +45,9 @@ Confirmed as stated:
 - **"Small space between particles".** 5070/22 M/J 2026: rejected for M1 (solid structure).
 - **"More chance of collision".** 5070/21 and 5070/22 M/J 2026: ignored or not sufficient; "more collisions per second / greater collision frequency" is credited.
 - **"Heat to dryness".** 5070/21 M/J 2026, Q5: rejected for M1 and M2.
+
+---
+
+## Phase 4 status (2026-12-10)
+
+Premium notes (interactive page, A4 notes PDF, practice paper and separate answers PDF) now exist for **all 12 chapters**. Ch3 was approved and committed (f933b78); Ch1, Ch2 and Ch4–Ch12 are built and checked, and are waiting for Sakib's review. Details: `CHANGELOG.md` → "Phase 4 (continued)". Open questions: `TO-VERIFY.md` rows 16–28.

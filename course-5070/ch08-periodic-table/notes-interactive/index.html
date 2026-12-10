@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8 The Periodic Table · Interactive notes · Catalyze Academy</title>
+<link rel="icon" href="../../_shared/brand/catalyze-icon.svg">
+<link rel="stylesheet" href="../../_shared/notes.css">
+<style>
+/* Chapter 8 only */
+.pt{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:560px;margin:8px auto}.pt button{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;font-weight:800;font-size:15px;cursor:pointer;padding:0;color:#002141}.pt button small{display:block;font-size:10px;font-weight:600;color:#5d6779}.pt .m{background:#eaf2fb}.pt .n{background:#fdf1dc}.pt .g{background:#efe8f7}.pt .sel{outline:3px solid var(--gold)}.pt .e{visibility:hidden}.pt .h{grid-column:span 8;display:grid;grid-template-columns:repeat(8,1fr);font-size:12px;font-weight:800;color:#5d6779;text-align:center}.dg{border-collapse:collapse;margin:0 auto}.dg td,.dg th{border:1px solid var(--line);padding:10px 16px;text-align:center;font-size:14px}.dg th{background:#002141;color:#fff}.dg td.x{background:#f3efe6;color:#8a93a0}.dg td.y{background:#fff4dc;font-weight:700}.dg button{all:unset;cursor:pointer;display:block}
+</style>
+</head>
+<body data-page="5070-ch08-notes">
+<!-- NEW (Phase 4): Chapter 8 interactive notes, built on the Chapter 3 model. Content follows the 5070 syllabus 2026-2028, 8.1-8.5 (pp. 21-22). -->
+<header class="nt-top">
+  <img class="logo" src="../../_shared/brand/catalyze-logo-horizontal-dark.svg" alt="Catalyze Academy">
+  <div class="t"><small>O Level Chemistry 5070</small>Chapter 8 · The Periodic Table</div>
+  <span class="pct nt-pct"></span>
+  <button class="nt-menu" type="button">Contents</button>
+  <div class="nt-prog"></div>
+</header>
+
+<div class="nt-wrap">
+<nav class="nt-toc" aria-label="Contents">
+  <h4>Contents</h4>
+  <ol id="nt-toc-list"></ol>
+  <div class="meter"><i class="nt-meter-i"></i></div>
+  <div class="mtxt nt-meter-t"></div>
+  <button class="reset" type="button">Reset progress</button>
+</nav>
+
+<main>
+<div class="nt-print-head"><img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy"><span>O Level Chemistry 5070 · Chapter 8 The Periodic Table · Notes</span></div>
+
+<div class="nt-hero">
+  <div class="k">Cambridge O Level Chemistry 5070 · Chapter 8</div>
+  <h1>The Periodic Table</h1>
+  <p>The Periodic Table is a map: an element's position tells you its outer electrons, its ion charge and how it will behave. <b style="color:var(--gold)">Same group, same outer shell, similar chemistry</b>.</p>
+  <div class="chips"><span>8.1 Arrangement</span><span>8.2 Group I</span><span>8.3 Group VII</span><span>8.4 Transition elements</span><span>8.5 Noble gases</span><span>14-question quiz</span></div>
+  <div class="nt-credit">Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</div>
+</div>
+<!-- ======================= 8.1 ======================= -->
+<section id="s81" data-toc="8.1 Arrangement of elements">
+  <h2><span class="no">8.1</span>Arrangement of elements</h2>
+  <span class="nt-syl">Syllabus 8.1.1–8.1.6 · p. 21</span>
+  <ul>
+    <li>Elements are arranged in order of increasing <b>proton number</b> (atomic number).</li>
+    <li>Rows are <b>periods</b>: the period number = the number of occupied electron shells.</li>
+    <li>Columns are <b>groups</b>: the group number = the number of outer-shell electrons (Groups I–VII).</li>
+    <li>Across a period, elements change from <b>metallic to non-metallic</b>.</li>
+    <li>Elements in the same group have the <b>same number of outer electrons</b>, so they have similar chemical properties.</li>
+  </ul>
+  <div class="nt-int" id="ptInt">
+    <div class="h">Try it · the first 20 elements</div>
+    <p>Tap an element.</p>
+    <div class="pt" id="ptGrid"></div>
+    <div class="nt-out" id="ptOut">Tap an element to see its group, period, electronic configuration and ion.</div>
+    <p class="nt-print-only">Online: a clickable table of elements 1–20 showing group, period, configuration and ion charge.</p>
+  </div>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Group</th><th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th><th>VI</th><th>VII</th><th>VIII</th></tr>
+    <tr><td>Outer electrons</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8 (He: 2)</td></tr>
+    <tr><td>Usual ion</td><td>+1</td><td>+2</td><td>+3</td><td>—</td><td>−3</td><td>−2</td><td>−1</td><td>none</td></tr>
+  </table></div>
+</section>
+
+<!-- ======================= 8.2 ======================= -->
+<section id="s82" data-toc="8.2 Group I">
+  <h2><span class="no">8.2</span>Group I: the alkali metals</h2>
+  <span class="nt-syl">Syllabus 8.2.1–8.2.2 · p. 21</span>
+  <p>Lithium, sodium and potassium are <b>relatively soft metals</b> (they can be cut with a knife). Down the group:</p>
+  <div class="nt-grid3">
+    <div class="nt-card"><h4>Melting point</h4><p><b>decreases</b></p></div>
+    <div class="nt-card"><h4>Density</h4><p><b>increases</b> (general trend)</p></div>
+    <div class="nt-card"><h4>Reactivity</h4><p><b>increases</b></p></div>
+  </div>
+  <div class="nt-int" id="g1Int">
+    <div class="h">Try it · drop it in water</div>
+    <div class="nt-row" id="g1Btns"></div>
+    <div class="nt-out" id="g1Out">Pick a metal.</div>
+    <p class="nt-print-only">Lithium: floats, fizzes steadily. Sodium: melts into a ball, moves around, fizzes rapidly. Potassium: as sodium but faster; hydrogen burns with a lilac flame. Rubidium (predicted): even more vigorous.</p>
+  </div>
+  <div class="nt-eq">2Na + 2H₂O → 2NaOH + H₂</div>
+  <p>All Group I metals react with cold water to form an <b>alkaline hydroxide</b> solution and <b>hydrogen</b>. They react more vigorously down the group because the outer electron is lost more easily.</p>
+</section>
+
+<!-- ======================= 8.3 ======================= -->
+<section id="s83" data-toc="8.3 Group VII">
+  <h2><span class="no">8.3</span>Group VII: the halogens</h2>
+  <span class="nt-syl">Syllabus 8.3.1–8.3.4 · p. 22</span>
+  <p>The halogens are <b>diatomic non-metals</b> (Cl₂, Br₂, I₂). Down the group, density <b>increases</b> and reactivity <b>decreases</b>.</p>
+  <div class="nt-grid3">
+    <div class="nt-card"><h4>Chlorine</h4><p>pale yellow-green <b>gas</b></p></div>
+    <div class="nt-card"><h4>Bromine</h4><p>red-brown <b>liquid</b></p></div>
+    <div class="nt-card"><h4>Iodine</h4><p>grey-black <b>solid</b></p></div>
+  </div>
+  <h3 id="s83b" data-toc="Displacement reactions">Displacement reactions</h3>
+  <p>A <b>more reactive</b> halogen displaces a less reactive halogen from a solution of its halide ions.</p>
+  <div class="nt-int" id="dpInt">
+    <div class="h">Try it · halogen displacement</div>
+    <p>Tap a cell to mix the halogen (row) with the potassium halide solution (column). ✓ = reaction, ✗ = no reaction.</p>
+    <div class="nt-scroll"><table class="dg" id="dpTab"></table></div>
+    <div class="nt-out" id="dpOut">Tap a cell.</div>
+    <p class="nt-print-only">Chlorine displaces bromide and iodide; bromine displaces iodide only; iodine displaces neither.</p>
+  </div>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>Chlorine water is added to aqueous potassium bromide. Describe what you see and write the ionic equation.</div><div class="steps">
+    <div class="nt-step">Chlorine is more reactive than bromine, so it displaces bromine.</div>
+    <div class="nt-step">The solution turns from colourless to <b>orange</b> (bromine forms).</div>
+    <div class="nt-step">Chlorine gains electrons (reduced); bromide ions lose electrons (oxidised).</div>
+    <div class="nt-step ans"><b>Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂</b></div></div></div>
+  <div class="nt-check"><span class="lbl">Quick check</span>Astatine is below iodine in Group VII. Predict its state at r.t.p. and whether it would displace iodine from potassium iodide.
+    <div class="nt-ans">A (black) <b>solid</b>; it would <b>not</b> displace iodine because it is less reactive.</div></div>
+</section>
+
+<!-- ======================= 8.4 / 8.5 ======================= -->
+<section id="s84" data-toc="8.4 Transition elements">
+  <h2><span class="no">8.4</span>Transition elements</h2>
+  <span class="nt-syl">Syllabus 8.4.1 · p. 22</span>
+  <p>Transition elements (such as iron, copper, nickel, chromium) are metals that:</p>
+  <div class="nt-grid3">
+    <div class="nt-card"><h4>Physical</h4><p>have <b>high densities</b> and <b>high melting points</b></p></div>
+    <div class="nt-card"><h4>Oxidation numbers</h4><p>have <b>variable oxidation numbers</b>, e.g. iron(II) and iron(III)</p></div>
+    <div class="nt-card"><h4>Compounds and catalysts</h4><p>form <b>coloured compounds</b> and often act as <b>catalysts</b> (iron in the Haber process, V₂O₅ in the Contact process)</p></div>
+  </div>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · transition metals</div>
+    <ul>
+      <li>Comparing copper with aluminium: say "aluminium has a <b>lower density</b>" or "copper has a high density". "Aluminium is lighter" is ignored; "density" or "colour" on its own is not sufficient.</li>
+      <li>A chemical difference: "copper has <b>coloured compounds</b>" or "copper has <b>more than one oxidation state</b>" (or catalytic properties).</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 22, Q6(b)(i)–(ii), p. 22</span></div>
+</section>
+
+<section id="s85" data-toc="8.5 Noble gases">
+  <h2><span class="no">8.5</span>Noble gases</h2>
+  <span class="nt-syl">Syllabus 8.5.1 · p. 22</span>
+  <p>The Group VIII noble gases (helium, neon, argon…) are <b>unreactive, monatomic gases</b>. They have a <b>full outer shell</b> of electrons (a stable electronic configuration), so they do not need to lose, gain or share electrons.</p>
+  <div class="nt-box nt-mistake"><div class="h">Common mistakes</div>
+    <ul>
+      <li><span class="x">✗</span> "Halogens get more reactive down the group." <span class="y">✓</span> Group VII reactivity <b>decreases</b> down; Group I reactivity <b>increases</b> down.</li>
+      <li><span class="x">✗</span> "Chlorine displaces chloride." <span class="y">✓</span> A halogen cannot displace itself.</li>
+      <li><span class="x">✗</span> Writing Br instead of Br₂. <span class="y">✓</span> Halogens are diatomic.</li>
+      <li><span class="x">✗</span> "Noble gases have 8 electrons." <span class="y">✓</span> They have a <b>full outer shell</b> (helium has 2).</li>
+      <li><span class="x">✗</span> "Bromine is brown gas." <span class="y">✓</span> Bromine is a red-brown <b>liquid</b> at r.t.p.</li>
+    </ul></div>
+</section>
+
+<!-- ======================= Summary ======================= -->
+<section id="sum" data-toc="Summary">
+  <h2><span class="no">★</span>Summary</h2>
+  <ul>
+    <li>Order: increasing proton number. Group = outer electrons; period = shells.</li>
+    <li>Metallic → non-metallic across a period. Same group → similar chemistry.</li>
+    <li>Group I (down): melting point ↓, density ↑, reactivity ↑. React with water → hydroxide + hydrogen.</li>
+    <li>Group VII (down): density ↑, reactivity ↓. Cl₂ pale yellow-green gas, Br₂ red-brown liquid, I₂ grey-black solid.</li>
+    <li>More reactive halogen displaces less reactive halide: Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂.</li>
+    <li>Transition metals: high density and melting point, variable oxidation numbers, coloured compounds, catalysts.</li>
+    <li>Noble gases: unreactive, monatomic, full outer shell.</li>
+  </ul>
+</section>
+
+<!-- ======================= Quiz ======================= -->
+<section id="quiz" data-toc="Quiz: 14 questions">
+  <h2><span class="no">?</span>Check yourself: 14 questions</h2>
+  <p class="lead">Tap an answer, or type a number and press Check. You get feedback straight away.</p>
+  <div class="nt-quiz" data-quiz="quizData"></div>
+</section>
+</main>
+</div>
+
+<footer class="nt-foot">
+  <img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy">
+  <span>Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</span>
+  <span>O Level Chemistry 5070 · Understand Deeper. Connect Faster.</span>
+</footer>
+
+<script type="application/json" id="quizData">[
+{
+"q": "The Periodic Table is arranged in order of increasing…",
+"o": [
+"mass number",
+"proton number",
+"density",
+"reactivity"
+],
+"a": 1,
+"x": "Syllabus 8.1.1."
+},
+{
+"q": "An element has the configuration 2,8,6. Which group and period is it in?",
+"o": [
+"Group VI, Period 3",
+"Group III, Period 6",
+"Group VI, Period 2",
+"Group II, Period 3"
+],
+"a": 0,
+"x": "6 outer electrons, 3 shells. It is sulfur."
+},
+{
+"q": "What charge is the ion formed by an element in Group II?",
+"o": [
+"+1",
+"+2",
+"−2",
+"−6"
+],
+"a": 1,
+"x": "It loses 2 electrons."
+},
+{
+"q": "Across Period 3 from sodium to chlorine, the elements change from…",
+"o": [
+"non-metal to metal",
+"metal to non-metal",
+"gas to solid",
+"reactive to unreactive"
+],
+"a": 1,
+"x": "Syllabus 8.1.2."
+},
+{
+"q": "Down Group I, melting point…",
+"o": [
+"increases",
+"decreases",
+"stays the same",
+"increases then decreases"
+],
+"a": 1,
+"x": "Syllabus 8.2.1(a)."
+},
+{
+"q": "Which is made when potassium reacts with water?",
+"o": [
+"potassium oxide + hydrogen",
+"potassium hydroxide + hydrogen",
+"potassium hydroxide + oxygen",
+"potassium hydride"
+],
+"a": 1,
+"x": "2K + 2H₂O → 2KOH + H₂."
+},
+{
+"q": "Rubidium is below potassium in Group I. Compared with potassium, rubidium is…",
+"o": [
+"less reactive",
+"more reactive",
+"harder",
+"higher melting"
+],
+"a": 1,
+"x": "Reactivity increases down Group I."
+},
+{
+"q": "What is bromine like at r.t.p.?",
+"o": [
+"pale yellow-green gas",
+"red-brown liquid",
+"grey-black solid",
+"colourless gas"
+],
+"a": 1,
+"x": "Syllabus 8.3.2."
+},
+{
+"q": "Down Group VII, reactivity…",
+"o": [
+"increases",
+"decreases",
+"stays the same",
+"is zero"
+],
+"a": 1,
+"x": "Syllabus 8.3.1(b)."
+},
+{
+"q": "Which mixture reacts?",
+"o": [
+"iodine + potassium bromide",
+"bromine + potassium chloride",
+"chlorine + potassium iodide",
+"iodine + potassium chloride"
+],
+"a": 2,
+"x": "Chlorine is more reactive than iodine."
+},
+{
+"q": "Bromine water is added to potassium iodide solution. The solution turns…",
+"o": [
+"colourless",
+"orange",
+"brown",
+"green"
+],
+"a": 2,
+"x": "Iodine is displaced: brown solution."
+},
+{
+"q": "Which is a property of transition elements?",
+"o": [
+"low density",
+"form white compounds only",
+"variable oxidation numbers",
+"low melting points"
+],
+"a": 2,
+"x": "Syllabus 8.4.1(c)."
+},
+{
+"q": "Why are noble gases unreactive?",
+"o": [
+"they are gases",
+"they have a full outer shell",
+"they are monatomic",
+"they have no protons"
+],
+"a": 1,
+"x": "A full outer shell is stable."
+},
+{
+"q": "Which answer scores for a physical difference between aluminium and copper?",
+"o": [
+"aluminium is lighter",
+"aluminium has a lower density",
+"density",
+"aluminium is stronger"
+],
+"a": 1,
+"x": "\"Lighter\" is ignored; unqualified \"density\" is not sufficient (MS s26 22 Q6(b)(i))."
+}
+]</script>
+<script src="../../_shared/notes.js"></script>
+<script>
+(function(){
+const {$,$$}=NT;
+const EL=[,'H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca'];
+const NAME=[,'hydrogen','helium','lithium','beryllium','boron','carbon','nitrogen','oxygen','fluorine','neon','sodium','magnesium','aluminium','silicon','phosphorus','sulfur','chlorine','argon','potassium','calcium'];
+const conf=z=>{const c=[];let r=z;for(const m of [2,8,8,2]){if(r<=0)break;c.push(Math.min(m,r));r-=m}return c};
+const pos=z=>{if(z===1)return[1,1];if(z===2)return[1,8];const c=conf(z);const per=c.length;const out=c[per-1];return[per,out===8?8:out]};
+const kind=z=>[2,10,18].includes(z)?'g':[1,5,6,7,8,9,14,15,16,17].includes(z)?'n':'m';
+let g='<div class="h">'+['I','II','III','IV','V','VI','VII','VIII'].map(x=>`<span>${x}</span>`).join('')+'</div>';
+for(let per=1;per<=4;per++)for(let col=1;col<=8;col++){const z=EL.findIndex((s,i)=>i&&pos(i)[0]===per&&pos(i)[1]===col);g+=z>0?`<button type="button" class="${kind(z)}" data-z="${z}">${EL[z]}<small>${z}</small></button>`:`<button type="button" class="e" tabindex="-1" aria-hidden="true"></button>`}
+$('#ptGrid').innerHTML=g;
+$$('#ptGrid button[data-z]').forEach(b=>b.onclick=()=>{$$('#ptGrid button').forEach(x=>x.classList.toggle('sel',x===b));const z=+b.dataset.z,c=conf(z),[per,col]=pos(z),k=kind(z);
+ const grp=['','I','II','III','IV','V','VI','VII','VIII'][col];let ion='';if(k==='g')ion='no ion: full outer shell';else if(z===1)ion='H⁺';else if(col<=3)ion=`${EL[z]}${['','⁺','²⁺','³⁺'][col]} (loses ${col})`;else if(col===4)ion='usually forms covalent bonds';else ion=`${EL[z]}${['','⁻','²⁻','³⁻'][8-col]} (gains ${8-col})`;
+ $('#ptOut').innerHTML=`<b>${NAME[z]} (${EL[z]})</b>, proton number ${z} · configuration <b>${c.join(',')}</b> · Group ${z===1?'—':grp}, Period ${per} · ${k==='m'?'metal':k==='g'?'noble gas':'non-metal'} · ion: ${ion}`});
+const G1=[['lithium','floats; fizzes steadily; slowly gets smaller; no melting'],['sodium','floats; melts into a silvery ball; moves around on the surface; fizzes rapidly; disappears'],['potassium','floats; melts; moves rapidly; fizzes violently; the hydrogen burns with a lilac flame'],['rubidium (predict)','prediction: even more vigorous than potassium, may explode: reactivity increases down the group']];
+$('#g1Btns').innerHTML=G1.map((m,i)=>`<button class="nt-btn" type="button" data-i="${i}">${m[0]}</button>`).join('');
+$$('#g1Btns button').forEach(b=>b.onclick=()=>{$$('#g1Btns button').forEach(x=>x.classList.toggle('sel',x===b));const m=G1[+b.dataset.i];$('#g1Out').innerHTML=`<b>${m[0]}</b>: ${m[1]}. The solution left is alkaline (turns universal indicator purple).`});
+const H=['chlorine','bromine','iodine'],X=['chloride','bromide','iodide'],C=['pale green / colourless','orange','brown'],S=['Cl','Br','I'];
+let t='<tr><th></th>'+S.map(x=>`<th>K${x}(aq)</th>`).join('')+'</tr>';
+H.forEach((h,i)=>{t+=`<tr><th>${S[i]}₂</th>`+X.map((x,j)=>i===j?'<td class="x">—</td>':`<td class="${i<j?'y':''}"><button type="button" data-i="${i}" data-j="${j}">${i<j?'✓':'✗'}</button></td>`).join('')+'</tr>'});
+$('#dpTab').innerHTML=t;
+$$('#dpTab button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j;
+ $('#dpOut').innerHTML=i<j?`<b>${H[i]} + ${X[j]}: reaction.</b> ${H[i]} is more reactive, so it displaces ${H[j]}. The solution turns <b>${C[j]}</b>. Ionic equation: <b>${S[i]}₂ + 2${S[j]}⁻ → 2${S[i]}⁻ + ${S[j]}₂</b>`:`<b>${H[i]} + ${X[j]}: no reaction.</b> ${H[i]} is less reactive than ${H[j]}, so it cannot displace it.`});
+})();
+</script>
+</body>
+</html>

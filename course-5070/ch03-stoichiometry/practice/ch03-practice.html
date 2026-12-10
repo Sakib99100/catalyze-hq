@@ -29,9 +29,9 @@ h2{color:var(--navy);font-size:19px;border-bottom:1.5px solid var(--line);paddin
 .parts{margin:6px 0 0 44px}
 .parts>div{margin:5px 0}
 .parts>div::after{content:"";display:block;clear:both}
-.lines{margin:6px 0 0 44px;border-bottom:1px dotted #b9b2a3;height:26px}
-.lines.x2{height:52px;background:repeating-linear-gradient(transparent 0 25px,#b9b2a3 25px 26px)}
-.lines.x3{height:78px;background:repeating-linear-gradient(transparent 0 25px,#b9b2a3 25px 26px);border:0}
+.lines{margin:0 0 0 44px;border-bottom:1.5px solid #8a826f;height:30px}
+.lines.x2{height:52px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,#8a826f 24px,#8a826f 26px)}
+.lines.x3{height:78px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,#8a826f 24px,#8a826f 26px);border:0}
 .lines.x2{border:0}
 .ans{display:none;margin:8px 0 0 44px;background:var(--okb);border-left:4px solid var(--ok);border-radius:6px;padding:8px 12px;font-size:14.5px}
 .ans b{color:var(--ok)}
@@ -40,6 +40,7 @@ h2{color:var(--navy);font-size:19px;border-bottom:1.5px solid var(--line);paddin
 footer{margin-top:24px;border-top:1px solid var(--line);padding-top:8px;color:var(--mute);font-size:12.5px}
 .only-ans{display:none}
 body.answers .ans,body.answers .only-ans{display:block}
+body.answers span.only-ans{display:inline}
 body.answers .lines,body.answers .only-q{display:none}
 @media print{body{background:#fff}.page{max-width:none;padding:0}footer{display:none}h2{break-after:avoid}}
 </style>
@@ -65,7 +66,7 @@ body.answers .lines,body.answers .only-q{display:none}
 
 <div class="q"><div class="qh"><span class="n">1</span><div class="t">Write the formula of each compound.<span class="mk">[4]</span></div></div>
   <div class="parts"><div>(a) magnesium nitrate</div><div>(b) ammonium sulfate</div><div>(c) iron(III) oxide</div><div>(d) potassium carbonate</div></div>
-  <div class="lines x2"></div>
+  <div class="lines"></div><div class="lines"></div>
   <div class="ans">(a) Mg(NO₃)₂ <span class="m">[1]</span> (b) (NH₄)₂SO₄ <span class="m">[1]</span> (c) Fe₂O₃ <span class="m">[1]</span> (d) K₂CO₃ <span class="m">[1]</span><br>Brackets are needed in (a) and (b); Mg(NO3)2 written without subscripts is fine; MgNO₃₂ is not.</div>
 </div>
 
@@ -75,25 +76,25 @@ body.answers .lines,body.answers .only-q{display:none}
 </div>
 
 <div class="q"><div class="qh"><span class="n">3</span><div class="t">When aqueous barium chloride is added to aqueous sodium sulfate, a white precipitate of barium sulfate forms. Write the ionic equation for this reaction. Include state symbols.<span class="mk">[2]</span></div></div>
-  <div class="lines x2"></div>
+  <div class="lines"></div><div class="lines"></div>
   <div class="ans">Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)<br>correct ions and product <span class="m">[1]</span>; correct state symbols <span class="m">[1]</span>. Na⁺ and Cl⁻ are spectator ions and must not appear.</div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">4</span><div class="t">A piece of zinc is placed in aqueous copper(II) sulfate. Zinc sulfate solution and copper are formed.</div></div>
   <div class="parts"><div>(a) Write the word equation.<span class="mk">[1]</span></div><div>(b) Write the balanced symbol equation with state symbols.<span class="mk">[2]</span></div></div>
-  <div class="lines x2"></div>
+  <div class="lines"></div><div class="lines"></div>
   <div class="ans">(a) zinc + copper(II) sulfate → zinc sulfate + copper <span class="m">[1]</span><br>(b) Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s): formulae <span class="m">[1]</span>; state symbols <span class="m">[1]</span></div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">5</span><div class="t">Aluminium sulfate has the formula Al₂(SO₄)₃.</div></div>
   <div class="parts"><div>(a) How many oxygen atoms are shown in this formula?<span class="mk">[1]</span></div><div>(b) How many atoms are shown in total?<span class="mk">[1]</span></div></div>
-  <div class="lines x2"></div>
+  <div class="lines"></div><div class="lines"></div>
   <div class="ans">(a) 3 × 4 = 12 <span class="m">[1]</span>&nbsp;&nbsp;(b) 2 + 3 + 12 = 17 <span class="m">[1]</span></div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">6</span><div class="t">A model of one molecule of a compound shows 2 carbon atoms, 4 hydrogen atoms and 2 oxygen atoms.</div></div>
   <div class="parts"><div>(a) Write its molecular formula.<span class="mk">[1]</span></div><div>(b) Write its empirical formula.<span class="mk">[1]</span></div></div>
-  <div class="lines x2"></div>
+  <div class="lines"></div><div class="lines"></div>
   <div class="ans">(a) C₂H₄O₂ <span class="m">[1]</span>&nbsp;&nbsp;(b) CH₂O <span class="m">[1]</span> (divide every number by 2)</div>
 </div>
 
@@ -101,22 +102,22 @@ body.answers .lines,body.answers .only-q{display:none}
 
 <div class="q"><div class="qh"><span class="n">7</span><div class="t">Calculate the relative formula mass, M<sub>r</sub>, of each substance.<span class="mk">[3]</span></div></div>
   <div class="parts"><div>(a) CaCO₃</div><div>(b) (NH₄)₂SO₄</div><div>(c) CuSO₄·5H₂O</div></div>
-  <div class="lines x2"></div>
+  <div class="lines"></div><div class="lines"></div>
   <div class="ans">(a) 40 + 12 + 3(16) = 100 <span class="m">[1]</span><br>(b) 2(14 + 4) + 32 + 4(16) = 132 <span class="m">[1]</span><br>(c) 64 + 32 + 64 + 5(18) = 250 <span class="m">[1]</span>. M<sub>r</sub> has no unit; "100 g" does not score.</div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">8</span><div class="t">Define <i>relative atomic mass</i>.<span class="mk">[2]</span></div></div>
-  <div class="lines x2"></div>
+  <div class="lines"></div><div class="lines"></div>
   <div class="ans">average mass of the isotopes of an element <span class="m">[1]</span>; compared to 1/12th of the mass of an atom of carbon-12 <span class="m">[1]</span><br>(Syllabus wording, 3.2.1, p. 15.)</div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">9</span><div class="t">Calculate the percentage by mass of nitrogen in ammonium nitrate, NH₄NO₃.<span class="mk">[2]</span></div></div>
-  <div class="lines x2"></div>
+  <div class="lines"></div><div class="lines"></div>
   <div class="ans">M<sub>r</sub> = 14 + 4 + 14 + 48 = 80 <span class="m">[1]</span><br>% N = (2 × 14) ÷ 80 × 100 = <b>35.0%</b> <span class="m">[1]</span>. Using only one N (17.5%) scores the first mark only.</div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">10</span><div class="t">Calcium carbonate decomposes when heated: CaCO₃ → CaO + CO₂. Use relative formula masses to find the mass of calcium oxide made from 25.0 g of calcium carbonate.<span class="mk">[2]</span></div></div>
-  <div class="lines x2"></div>
+  <div class="lines"></div><div class="lines"></div>
   <div class="ans">100 g CaCO₃ gives 56 g CaO <span class="m">[1]</span><br>25.0 g gives 56 × 25.0 ÷ 100 = <b>14.0 g</b> <span class="m">[1]</span></div>
 </div>
 
@@ -124,55 +125,55 @@ body.answers .lines,body.answers .only-q{display:none}
 
 <div class="q"><div class="qh"><span class="n">11</span><div class="t">A sample contains 11.0 g of carbon dioxide, CO₂.</div></div>
   <div class="parts"><div>(a) Calculate the number of moles of CO₂.<span class="mk">[1]</span></div><div>(b) Calculate the number of CO₂ molecules.<span class="mk">[1]</span></div><div>(c) Calculate the volume of the gas at r.t.p. in dm³.<span class="mk">[1]</span></div><div>(d) Calculate the number of oxygen atoms in the sample.<span class="mk">[1]</span></div></div>
-  <div class="lines x3"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
   <div class="ans">(a) 11.0 ÷ 44 = <b>0.250 mol</b> <span class="m">[1]</span><br>(b) 0.250 × 6.02 × 10²³ = <b>1.51 × 10²³</b> <span class="m">[1]</span><br>(c) 0.250 × 24 = <b>6.00 dm³</b> <span class="m">[1]</span><br>(d) 2 × 1.51 × 10²³ = <b>3.01 × 10²³</b> <span class="m">[1]</span> (allow ECF from (b))</div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">12</span><div class="t">5.85 g of sodium chloride, NaCl, is dissolved in water and made up to 500 cm³ of solution.</div></div>
   <div class="parts"><div>(a) Calculate the concentration in mol/dm³.<span class="mk">[3]</span></div><div>(b) Give the concentration in g/dm³.<span class="mk">[1]</span></div></div>
-  <div class="lines x3"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
   <div class="ans">(a) M<sub>r</sub> NaCl = 58.5, so moles = 5.85 ÷ 58.5 = 0.100 mol <span class="m">[1]</span>; volume = 500 ÷ 1000 = 0.500 dm³ <span class="m">[1]</span>; concentration = 0.100 ÷ 0.500 = <b>0.200 mol/dm³</b> <span class="m">[1]</span><br>(b) 5.85 ÷ 0.500 = <b>11.7 g/dm³</b> <span class="m">[1]</span></div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">13</span><div class="t">Magnesium reacts with excess hydrochloric acid: Mg + 2HCl → MgCl₂ + H₂. Calculate the volume of hydrogen, in cm³ at r.t.p., made from 0.480 g of magnesium.<span class="mk">[3]</span></div></div>
-  <div class="lines x3"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
   <div class="ans">moles Mg = 0.480 ÷ 24 = 0.0200 mol <span class="m">[1]</span><br>ratio 1 : 1, so 0.0200 mol H₂ <span class="m">[1]</span><br>volume = 0.0200 × 24 000 = <b>480 cm³</b> <span class="m">[1]</span></div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">14</span><div class="t">2.70 g of aluminium is heated with 7.10 g of chlorine: 2Al + 3Cl₂ → 2AlCl₃.</div></div>
   <div class="parts"><div>(a) Show which reactant is limiting.<span class="mk">[2]</span></div><div>(b) Calculate the mass of aluminium chloride formed.<span class="mk">[2]</span></div></div>
-  <div class="lines x3"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
   <div class="ans">(a) Al: 2.70 ÷ 27 = 0.100 mol; Cl₂: 7.10 ÷ 71 = 0.100 mol <span class="m">[1]</span><br>0.100 mol Al needs 0.150 mol Cl₂, so <b>chlorine is limiting</b> <span class="m">[1]</span><br>(b) AlCl₃ = 0.100 × 2/3 = 0.0667 mol <span class="m">[1]</span>; mass = 0.0667 × 133.5 = <b>8.90 g</b> <span class="m">[1]</span><br>Using aluminium (13.4 g) is a common error: it scores no marks in (b).</div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">15</span><div class="t">25.0 cm³ of aqueous potassium hydroxide is neutralised by 12.5 cm³ of 0.200 mol/dm³ sulfuric acid: 2KOH + H₂SO₄ → K₂SO₄ + 2H₂O. Calculate the concentration of the potassium hydroxide.<span class="mk">[3]</span></div></div>
-  <div class="lines x3"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
   <div class="ans">moles H₂SO₄ = 0.200 × 12.5 ÷ 1000 = 0.00250 mol <span class="m">[1]</span><br>moles KOH = 2 × 0.00250 = 0.00500 mol <span class="m">[1]</span><br>concentration = 0.00500 ÷ 0.0250 = <b>0.200 mol/dm³</b> <span class="m">[1]</span></div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">16</span><div class="t">A hydrocarbon contains 2.4 g of carbon and 0.6 g of hydrogen. Its relative molecular mass is 30.</div></div>
   <div class="parts"><div>(a) Find its empirical formula.<span class="mk">[3]</span></div><div>(b) Find its molecular formula.<span class="mk">[1]</span></div></div>
-  <div class="lines x3"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
   <div class="ans">(a) C: 2.4 ÷ 12 = 0.2; H: 0.6 ÷ 1 = 0.6 <span class="m">[1]</span>; ratio 0.2 : 0.6 = 1 : 3 <span class="m">[1]</span>; <b>CH₃</b> <span class="m">[1]</span><br>(b) M<sub>r</sub> of CH₃ = 15; 30 ÷ 15 = 2, so <b>C₂H₆</b> <span class="m">[1]</span></div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">17</span><div class="t">2.87 g of hydrated zinc sulfate, ZnSO₄·xH₂O, is heated until all the water is lost. 1.61 g of anhydrous zinc sulfate remains. Find the value of x.<span class="mk">[3]</span></div></div>
-  <div class="lines x3"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
   <div class="ans">moles ZnSO₄ = 1.61 ÷ 161 = 0.0100 mol <span class="m">[1]</span><br>mass of water = 2.87 − 1.61 = 1.26 g, so moles = 1.26 ÷ 18 = 0.0700 mol <span class="m">[1]</span><br>x = 0.0700 ÷ 0.0100 = <b>7</b> <span class="m">[1]</span></div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">18</span><div class="t">50.0 g of calcium carbonate is heated. 22.4 g of calcium oxide is collected: CaCO₃ → CaO + CO₂. Calculate the percentage yield.<span class="mk">[3]</span></div></div>
-  <div class="lines x3"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
   <div class="ans">moles CaCO₃ = 50.0 ÷ 100 = 0.500 mol <span class="m">[1]</span><br>theoretical CaO = 0.500 × 56 = 28.0 g <span class="m">[1]</span><br>% yield = 22.4 ÷ 28.0 × 100 = <b>80.0%</b> <span class="m">[1]</span></div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">19</span><div class="t">A 10.0 g sample of impure calcium carbonate reacts with excess hydrochloric acid. 1.92 dm³ of carbon dioxide is collected at r.t.p. The impurities do not react. CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂. Calculate the percentage purity of the calcium carbonate.<span class="mk">[4]</span></div></div>
-  <div class="lines x3"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
   <div class="ans">moles CO₂ = 1.92 ÷ 24 = 0.0800 mol <span class="m">[1]</span><br>moles CaCO₃ = 0.0800 mol (1 : 1) <span class="m">[1]</span><br>mass CaCO₃ = 0.0800 × 100 = 8.00 g <span class="m">[1]</span><br>% purity = 8.00 ÷ 10.0 × 100 = <b>80.0%</b> <span class="m">[1]</span></div>
 </div>
 
 <div class="q"><div class="qh"><span class="n">20</span><div class="t">40 cm³ of carbon monoxide is mixed with 30 cm³ of oxygen and reacted completely: 2CO + O₂ → 2CO₂. All volumes are measured at the same temperature and pressure. Calculate the total volume of gas left at the end, and name the gases.<span class="mk">[3]</span></div></div>
-  <div class="lines x3"></div>
+  <div class="lines"></div><div class="lines"></div><div class="lines"></div>
   <div class="ans">40 cm³ CO reacts with 20 cm³ O₂, so 10 cm³ O₂ is left over <span class="m">[1]</span><br>40 cm³ CO₂ is made <span class="m">[1]</span><br>total = <b>50 cm³</b> (carbon dioxide and oxygen) <span class="m">[1]</span></div>
 </div>
 

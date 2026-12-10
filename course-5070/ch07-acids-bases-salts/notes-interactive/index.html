@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7 Acids, bases and salts · Interactive notes · Catalyze Academy</title>
+<link rel="icon" href="../../_shared/brand/catalyze-icon.svg">
+<link rel="stylesheet" href="../../_shared/notes.css">
+<style>
+/* Chapter 7 only */
+.ph-bar{display:flex;border-radius:8px;overflow:hidden;margin:8px 0}.ph-bar span{flex:1;text-align:center;font-weight:800;font-size:13px;padding:8px 0;color:#002141}.ph-svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+</style>
+</head>
+<body data-page="5070-ch07-notes">
+<!-- NEW (Phase 4): Chapter 7 interactive notes, built on the Chapter 3 model. Content follows the 5070 syllabus 2026-2028, 7.1-7.3 (pp. 20-21). -->
+<header class="nt-top">
+  <img class="logo" src="../../_shared/brand/catalyze-logo-horizontal-dark.svg" alt="Catalyze Academy">
+  <div class="t"><small>O Level Chemistry 5070</small>Chapter 7 · Acids, bases and salts</div>
+  <span class="pct nt-pct"></span>
+  <button class="nt-menu" type="button">Contents</button>
+  <div class="nt-prog"></div>
+</header>
+
+<div class="nt-wrap">
+<nav class="nt-toc" aria-label="Contents">
+  <h4>Contents</h4>
+  <ol id="nt-toc-list"></ol>
+  <div class="meter"><i class="nt-meter-i"></i></div>
+  <div class="mtxt nt-meter-t"></div>
+  <button class="reset" type="button">Reset progress</button>
+</nav>
+
+<main>
+<div class="nt-print-head"><img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy"><span>O Level Chemistry 5070 · Chapter 7 Acids, bases and salts · Notes</span></div>
+
+<div class="nt-hero">
+  <div class="k">Cambridge O Level Chemistry 5070 · Chapter 7</div>
+  <h1>Acids, bases and salts</h1>
+  <p>Acids give away protons, bases take them, and the two together make a salt and water. Learn the reactions, the indicators and how to choose the right method for making a salt: <b style="color:var(--gold)">soluble or insoluble decides the route</b>.</p>
+  <div class="chips"><span>7.1 Acids and bases</span><span>pH and indicators</span><span>7.2 Oxides</span><span>7.3 Making salts</span><span>Solubility rules</span><span>15-question quiz</span></div>
+  <div class="nt-credit">Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</div>
+</div>
+<!-- ======================= 7.1 ======================= -->
+<section id="s71" data-toc="7.1 Acids and bases">
+  <h2><span class="no">7.1</span>The characteristic properties of acids and bases</h2>
+  <span class="nt-syl">Syllabus 7.1.1–7.1.7 · p. 20</span>
+  <div class="nt-box nt-key"><div class="h">Definitions</div>
+    <p>Aqueous solutions of acids contain <b>H⁺ ions</b>; aqueous solutions of alkalis contain <b>OH⁻ ions</b>.</p>
+    <p>Acids are <b>proton donors</b>; bases are <b>proton acceptors</b>.</p>
+    <p>Bases are oxides or hydroxides of metals; <b>alkalis are soluble bases</b>.</p>
+    <span class="nt-src">Syllabus wording, 7.1.1–7.1.3, p. 20</span></div>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Reaction</th><th>Products</th><th>Example</th></tr>
+    <tr><td>acid + metal</td><td>salt + hydrogen</td><td>Mg + 2HCl → MgCl₂ + H₂</td></tr>
+    <tr><td>acid + base</td><td>salt + water</td><td>CuO + H₂SO₄ → CuSO₄ + H₂O</td></tr>
+    <tr><td>acid + carbonate</td><td>salt + water + carbon dioxide</td><td>CaCO₃ + 2HNO₃ → Ca(NO₃)₂ + H₂O + CO₂</td></tr>
+    <tr><td>base + ammonium salt (warm)</td><td>salt + water + ammonia</td><td>NaOH + NH₄Cl → NaCl + H₂O + NH₃</td></tr>
+  </table></div>
+  <p><b>Neutralisation</b> is the reaction between an acid and a base. Between an acid and an alkali the ionic equation is always:</p>
+  <div class="nt-eq">H⁺(aq) + OH⁻(aq) → H₂O(l)</div>
+  <h3 id="s71b" data-toc="Strong and weak acids">Strong and weak acids</h3>
+  <div class="nt-grid2">
+    <div class="nt-card"><h4>Strong acid</h4><p><b>Completely dissociated</b> in aqueous solution.</p><p>HCl(aq) → H⁺(aq) + Cl⁻(aq)</p><p>Examples: hydrochloric, nitric, sulfuric acid.</p></div>
+    <div class="nt-card"><h4>Weak acid</h4><p><b>Partially dissociated</b> in aqueous solution.</p><p>CH₃COOH(aq) ⇌ H⁺(aq) + CH₃COO⁻(aq)</p><p>Examples: carboxylic acids such as ethanoic acid.</p></div>
+  </div>
+  <div class="nt-box nt-tip"><div class="h">Strong is not the same as concentrated</div><p>"Strong" is about how much of the acid <b>dissociates</b>. "Concentrated" is about how much acid is dissolved in a given volume. You can have a dilute strong acid or a concentrated weak acid.</p></div>
+</section>
+
+<section id="s71c" data-toc="pH and indicators">
+  <h2><span class="no">7.1</span>pH and indicators</h2>
+  <span class="nt-syl">Syllabus 7.1.8, 7.1.12 · p. 20</span>
+  <div class="nt-int" id="phInt">
+    <div class="h">Try it · the pH scale</div>
+    <div class="nt-row"><label>pH <input type="range" id="phR" min="0" max="14" value="7"></label><b id="phV">7</b></div>
+    <svg class="ph-svg nt-keep" id="phSvg" viewBox="0 0 600 175" role="img" aria-label="Universal indicator colour and indicator colours"></svg>
+    <div class="nt-out" id="phOut"></div>
+  </div>
+  <div class="ph-bar" aria-hidden="true">
+    <span style="background:#e0302a">0</span><span style="background:#e8492b">1</span><span style="background:#f06a2b">2</span><span style="background:#f5922c">3</span><span style="background:#f9b52f">4</span><span style="background:#f5d533">5</span><span style="background:#d9df3a">6</span><span style="background:#7cc243">7</span><span style="background:#3fae5a">8</span><span style="background:#2b9a8c">9</span><span style="background:#2f7fc0">10</span><span style="background:#3561b0;color:#fff">11</span><span style="background:#3d47a0;color:#fff">12</span><span style="background:#4b3a8f;color:#fff">13</span><span style="background:#5a2e80;color:#fff">14</span>
+  </div>
+  <ul>
+    <li>pH below 7: acidic. The lower the pH, the higher the H⁺ concentration and the more acidic.</li>
+    <li>pH 7: neutral (green). pH above 7: alkaline; the higher the pH, the more alkaline.</li>
+  </ul>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Indicator</th><th>In acid</th><th>In alkali</th></tr>
+    <tr><td>litmus</td><td>red</td><td>blue</td></tr>
+    <tr><td>methyl orange</td><td>red</td><td>yellow</td></tr>
+    <tr><td>thymolphthalein</td><td>colourless</td><td>blue</td></tr>
+  </table></div>
+</section>
+
+<!-- ======================= 7.2 ======================= -->
+<section id="s72" data-toc="7.2 Oxides">
+  <h2><span class="no">7.2</span>Oxides</h2>
+  <span class="nt-syl">Syllabus 7.2.1–7.2.2 · p. 20</span>
+  <div class="nt-grid3">
+    <div class="nt-card"><h4>Acidic oxides</h4><p>Oxides of <b>non-metals</b>, e.g. SO₂, CO₂. React with bases.</p></div>
+    <div class="nt-card"><h4>Basic oxides</h4><p>Oxides of <b>metals</b>, e.g. CuO, CaO. React with acids.</p></div>
+    <div class="nt-card"><h4>Amphoteric oxides</h4><p>React with <b>acids and bases</b> to produce a salt and water. Limited to Al₂O₃ and ZnO.</p></div>
+  </div>
+  <div class="nt-int" id="oxInt">
+    <div class="h">Try it · classify the oxide</div>
+    <div class="nt-row" id="oxBtns"></div>
+    <div class="nt-out" id="oxOut">Pick an oxide.</div>
+    <p class="nt-print-only">SO₂, CO₂: acidic. CaO, CuO, MgO: basic. Al₂O₃, ZnO: amphoteric.</p>
+  </div>
+</section>
+
+<!-- ======================= 7.3 ======================= -->
+<section id="s73" data-toc="7.3 Preparation of salts">
+  <h2><span class="no">7.3</span>Preparation of salts</h2>
+  <span class="nt-syl">Syllabus 7.3.1–7.3.5 · p. 21</span>
+  <h3 id="s73a" data-toc="Solubility rules">Solubility rules</h3>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Salts</th><th>Rule</th></tr>
+    <tr><td>sodium, potassium, ammonium</td><td>all soluble</td></tr>
+    <tr><td>nitrates</td><td>all soluble</td></tr>
+    <tr><td>chlorides</td><td>soluble, except lead and silver</td></tr>
+    <tr><td>sulfates</td><td>soluble, except barium, calcium and lead</td></tr>
+    <tr><td>carbonates</td><td>insoluble, except sodium, potassium and ammonium</td></tr>
+    <tr><td>hydroxides</td><td>insoluble, except sodium, potassium, ammonium and calcium (partially)</td></tr>
+  </table></div>
+  <div class="nt-int" id="slInt">
+    <div class="h">Try it · choose the method</div>
+    <p>Pick a salt to make. The page decides whether it is soluble and which method to use.</p>
+    <div class="nt-row" id="slBtns"></div>
+    <div class="nt-out" id="slOut">Pick a salt.</div>
+    <p class="nt-print-only">Method chooser: insoluble salt → precipitation. Soluble salt of Na, K or NH₄ → titration. Other soluble salt → excess metal, insoluble base or insoluble carbonate, then filter and crystallise.</p>
+  </div>
+  <div class="nt-grid3">
+    <div class="nt-card"><h4>Excess solid method</h4><ol style="padding-left:18px;margin:0"><li>Warm the acid; add the metal, insoluble base or carbonate <b>in excess</b> (so all the acid is used up).</li><li><b>Filter</b> off the excess solid.</li><li>Crystallise the filtrate (below).</li></ol></div>
+    <div class="nt-card"><h4>Titration</h4><ol style="padding-left:18px;margin:0"><li>Titrate the alkali with acid using an indicator; note the volume.</li><li>Repeat with the same volumes and <b>no indicator</b>.</li><li>Crystallise the solution.</li></ol><p>Used for sodium, potassium and ammonium salts.</p></div>
+    <div class="nt-card"><h4>Precipitation</h4><ol style="padding-left:18px;margin:0"><li>Mix two solutions that contain the ions of the insoluble salt.</li><li><b>Filter</b>; the salt is the residue.</li><li>Wash with distilled water and dry.</li></ol><p>e.g. BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl</p></div>
+  </div>
+  <div class="nt-box nt-key"><div class="h">Crystallisation</div>
+    <ol style="padding-left:18px;margin:0"><li>Heat the solution to evaporate some water until it is <b>saturated</b> (crystals start to form on a cold glass rod).</li><li>Leave the solution to <b>cool</b>; crystals form.</li><li><b>Filter</b> off the crystals, <b>wash</b> with a little cold water and <b>dry between filter papers</b>.</li></ol></div>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · salts</div>
+    <ul>
+      <li>Why use excess solid? "<b>to use up all the acid</b>". "To get pure salt" is ignored.</li>
+      <li>Removing excess solid: "<b>filtration</b>". Distillation or evaporation is rejected.</li>
+      <li>Crystals: heat to get a saturated solution; leave to cool; filter, wash and dry with filter paper. "Heat to dryness" is <b>rejected</b>, and so is "heat in an oven". You must state the method of drying.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 21, Q5(b) p. 19, Q5(d) p. 20, Q5(e) p. 21</span></div>
+  <h3 id="s73b" data-toc="Water of crystallisation">Hydrated and anhydrous</h3>
+  <ul>
+    <li><b>Hydrated substance:</b> a substance that is chemically combined with water.</li>
+    <li><b>Anhydrous substance:</b> a substance containing no water.</li>
+    <li><b>Water of crystallisation:</b> the water molecules present in hydrated crystals, e.g. CuSO₄·5H₂O and CoCl₂·6H₂O.</li>
+  </ul>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>Calculate the percentage by mass of water in CuSO₄·5H₂O. (A<sub>r</sub>: Cu 64, S 32, O 16, H 1)</div><div class="steps">
+    <div class="nt-step">M<sub>r</sub> of CuSO₄ = 64 + 32 + 4(16) = 160.</div>
+    <div class="nt-step">M<sub>r</sub> of 5H₂O = 5 × 18 = 90. M<sub>r</sub> of CuSO₄·5H₂O = 250.</div>
+    <div class="nt-step">% water = 90 ÷ 250 × 100.</div>
+    <div class="nt-step ans">= <b>36.0%</b></div></div></div>
+  <div class="nt-box nt-mistake"><div class="h">Common mistakes</div>
+    <ul>
+      <li><span class="x">✗</span> "Heat the solution to dryness." <span class="y">✓</span> Heat to saturation, then leave to cool.</li>
+      <li><span class="x">✗</span> Making silver chloride with silver and hydrochloric acid. <span class="y">✓</span> Silver chloride is insoluble: use precipitation.</li>
+      <li><span class="x">✗</span> Making sodium chloride with sodium metal. <span class="y">✓</span> Far too reactive: use titration.</li>
+      <li><span class="x">✗</span> Calling all bases alkalis. <span class="y">✓</span> Only soluble bases are alkalis (CuO is a base, not an alkali).</li>
+      <li><span class="x">✗</span> "A weak acid is a dilute acid." <span class="y">✓</span> Weak means partially dissociated.</li>
+    </ul></div>
+</section>
+
+<!-- ======================= Summary ======================= -->
+<section id="sum" data-toc="Summary">
+  <h2><span class="no">★</span>Summary</h2>
+  <ul>
+    <li>Acids: proton donors, contain H⁺(aq). Bases: proton acceptors; alkalis are soluble bases with OH⁻(aq).</li>
+    <li>Acid + metal → salt + H₂; + base → salt + H₂O; + carbonate → salt + H₂O + CO₂.</li>
+    <li>H⁺ + OH⁻ → H₂O. Strong acids fully dissociate; weak acids partially (⇌).</li>
+    <li>Litmus red/blue; methyl orange red/yellow; thymolphthalein colourless/blue.</li>
+    <li>Oxides: non-metal acidic, metal basic, Al₂O₃ and ZnO amphoteric.</li>
+    <li>Insoluble salt → precipitation. Na/K/NH₄ salt → titration. Others → excess solid, filter, crystallise.</li>
+  </ul>
+</section>
+
+<!-- ======================= Quiz ======================= -->
+<section id="quiz" data-toc="Quiz: 15 questions">
+  <h2><span class="no">?</span>Check yourself: 15 questions</h2>
+  <p class="lead">Tap an answer, or type a number and press Check. You get feedback straight away.</p>
+  <div class="nt-quiz" data-quiz="quizData"></div>
+</section>
+</main>
+</div>
+
+<footer class="nt-foot">
+  <img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy">
+  <span>Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</span>
+  <span>O Level Chemistry 5070 · Understand Deeper. Connect Faster.</span>
+</footer>
+
+<script type="application/json" id="quizData">[
+{
+"q": "Which ion is present in all aqueous acids?",
+"o": [
+"OH⁻",
+"H⁺",
+"Cl⁻",
+"Na⁺"
+],
+"a": 1,
+"x": "Syllabus 7.1.1."
+},
+{
+"q": "A base is defined as a…",
+"o": [
+"proton donor",
+"proton acceptor",
+"electron donor",
+"source of H⁺"
+],
+"a": 1,
+"x": "Syllabus 7.1.2."
+},
+{
+"q": "Which is an alkali?",
+"o": [
+"copper(II) oxide",
+"iron(III) hydroxide",
+"sodium hydroxide",
+"magnesium carbonate"
+],
+"a": 2,
+"x": "Alkalis are soluble bases."
+},
+{
+"q": "Acid + carbonate gives…",
+"o": [
+"salt + hydrogen",
+"salt + water",
+"salt + water + carbon dioxide",
+"salt + oxygen"
+],
+"a": 2,
+"x": "The CO₂ makes it fizz."
+},
+{
+"q": "Which gas is given off when sodium hydroxide is warmed with ammonium chloride?",
+"o": [
+"hydrogen",
+"chlorine",
+"ammonia",
+"carbon dioxide"
+],
+"a": 2,
+"x": "Bases react with ammonium salts to release ammonia."
+},
+{
+"q": "What colour is thymolphthalein in alkali?",
+"o": [
+"colourless",
+"pink",
+"blue",
+"yellow"
+],
+"a": 2,
+"x": "Colourless in acid, blue in alkali."
+},
+{
+"q": "What colour is methyl orange in acid?",
+"o": [
+"red",
+"yellow",
+"orange",
+"blue"
+],
+"a": 0,
+"x": "Red in acid, yellow in alkali."
+},
+{
+"q": "A weak acid is one that is…",
+"o": [
+"dilute",
+"partially dissociated in aqueous solution",
+"completely dissociated",
+"not corrosive"
+],
+"a": 1,
+"x": "Syllabus 7.1.9."
+},
+{
+"q": "Which oxide is amphoteric?",
+"o": [
+"CaO",
+"SO₂",
+"ZnO",
+"CO₂"
+],
+"a": 2,
+"x": "Limited to Al₂O₃ and ZnO."
+},
+{
+"q": "Which salt is insoluble?",
+"o": [
+"silver nitrate",
+"lead(II) chloride",
+"potassium sulfate",
+"ammonium carbonate"
+],
+"a": 1,
+"x": "Chlorides are soluble except lead and silver."
+},
+{
+"q": "Which method is used to make barium sulfate?",
+"o": [
+"titration",
+"excess base",
+"precipitation",
+"excess metal"
+],
+"a": 2,
+"x": "Barium sulfate is insoluble."
+},
+{
+"q": "Why is excess copper(II) oxide added to sulfuric acid when making copper(II) sulfate?",
+"o": [
+"to make it pure",
+"to use up all the acid",
+"to speed up crystallisation",
+"to neutralise the salt"
+],
+"a": 1,
+"x": "\"To use up all the acid\" (MS s26 21 Q5(b))."
+},
+{
+"q": "Calculate the percentage by mass of water in CuSO₄·5H₂O (relative formula mass 250).",
+"ans": 36,
+"unit": "%",
+"x": "90 ÷ 250 × 100 = 36.0%."
+},
+{
+"q": "Which step is wrong when crystallising a salt?",
+"o": [
+"heat to a saturated solution",
+"leave to cool",
+"heat to dryness",
+"dry between filter papers"
+],
+"a": 2,
+"x": "Heating to dryness is rejected."
+},
+{
+"q": "Universal indicator turns purple. The solution is…",
+"o": [
+"strongly acidic",
+"neutral",
+"weakly alkaline",
+"strongly alkaline"
+],
+"a": 3,
+"x": "Purple is about pH 13–14."
+}
+]</script>
+<script src="../../_shared/notes.js"></script>
+<script>
+(function(){
+const {$,$$}=NT;
+const UI=['#e0302a','#e8492b','#f06a2b','#f5922c','#f9b52f','#f5d533','#d9df3a','#7cc243','#3fae5a','#2b9a8c','#2f7fc0','#3561b0','#3d47a0','#4b3a8f','#5a2e80'];
+function ph(){const p=+$('#phR').value;$('#phV').textContent=p;
+ const lit=p<7?['#d9483b','red']:p>7?['#3a64c8','blue']:['#9b6fb0','purple'];const mo=p<=3?['#d9483b','red']:p<=4?['#f08a2b','orange']:['#f2c41c','yellow'];const th=p>=10?['#2f6fd0','blue']:['#ffffff','colourless'];
+ const tube=(x,c,n,l)=>`<rect x="${x}" y="20" width="60" height="100" rx="26" fill="${c[0]}" stroke="#002141" stroke-width="2"/><text x="${x+30}" y="142" text-anchor="middle" font-size="19" font-weight="700" fill="#002191">${n}</text><text x="${x+30}" y="166" text-anchor="middle" font-size="17" fill="#5d6779">${c[1]}</text>`;
+ $('#phSvg').innerHTML=tube(40,[UI[p],'pH '+p],'universal')+tube(185,lit,'litmus')+tube(330,mo,'methyl orange')+tube(480,th,'thymolphthalein');
+ $('#phOut').innerHTML=p<7?`<b>Acidic</b>${p<=2?' (strongly)':p>=5?' (weakly)':''}. Lower pH = higher H⁺ concentration.`:p===7?'<b>Neutral</b>: green with universal indicator.':`<b>Alkaline</b>${p>=12?' (strongly)':p<=9?' (weakly)':''}. Higher pH = more OH⁻.`;}
+$('#phR').oninput=ph;ph();
+const OX=[['SO₂','acidic','sulfur is a non-metal; reacts with alkalis (e.g. SO₂ + 2NaOH → Na₂SO₃ + H₂O)'],['CO₂','acidic','carbon is a non-metal; turns limewater milky as it reacts with calcium hydroxide'],['CaO','basic','calcium is a metal; reacts with acids: CaO + 2HCl → CaCl₂ + H₂O'],['CuO','basic','copper is a metal; reacts with acids: CuO + H₂SO₄ → CuSO₄ + H₂O'],['Al₂O₃','amphoteric','reacts with acids and with bases to give a salt and water'],['ZnO','amphoteric','reacts with acids and with bases to give a salt and water'],['MgO','basic','magnesium is a metal']];
+$('#oxBtns').innerHTML=OX.map((o,i)=>`<button class="nt-btn" type="button" data-i="${i}">${o[0]}</button>`).join('');
+$$('#oxBtns button').forEach(b=>b.onclick=()=>{$$('#oxBtns button').forEach(x=>x.classList.toggle('sel',x===b));const o=OX[+b.dataset.i];$('#oxOut').innerHTML=`<b>${o[0]}: ${o[1]}</b> · ${o[2]}.`});
+const SL=[['copper(II) sulfate','sol','excess insoluble base: add excess copper(II) oxide (or carbonate) to warm dilute sulfuric acid; filter; crystallise the filtrate.'],['zinc chloride','sol','excess metal: add excess zinc to dilute hydrochloric acid until fizzing stops; filter; crystallise.'],['magnesium sulfate','sol','excess metal, oxide or carbonate of magnesium with dilute sulfuric acid; filter; crystallise.'],['sodium chloride','tit','titration: sodium hydroxide with hydrochloric acid using an indicator; repeat without indicator; crystallise.'],['ammonium sulfate','tit','titration: aqueous ammonia with dilute sulfuric acid; repeat without indicator; crystallise.'],['barium sulfate','ppt','precipitation: mix aqueous barium chloride (or nitrate) with aqueous sodium sulfate (or dilute sulfuric acid); filter; wash; dry.'],['silver chloride','ppt','precipitation: mix aqueous silver nitrate with aqueous sodium chloride; filter; wash; dry.'],['lead(II) iodide','ppt','precipitation: mix aqueous lead(II) nitrate with aqueous potassium iodide; filter; wash; dry.'],['calcium carbonate','ppt','precipitation: mix aqueous calcium chloride with aqueous sodium carbonate; filter; wash; dry.']];
+$('#slBtns').innerHTML=SL.map((s,i)=>`<button class="nt-btn" type="button" data-i="${i}">${s[0]}</button>`).join('');
+$$('#slBtns button').forEach(b=>b.onclick=()=>{$$('#slBtns button').forEach(x=>x.classList.toggle('sel',x===b));const s=SL[+b.dataset.i];const t={sol:'Soluble, not a Na/K/NH₄ salt',tit:'Soluble salt of Na, K or NH₄',ppt:'Insoluble'}[s[1]];$('#slOut').innerHTML=`<b>${s[0]}</b> · ${t} → ${s[2]}`});
+})();
+</script>
+</body>
+</html>

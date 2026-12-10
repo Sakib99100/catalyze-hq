@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 Electrochemistry · Interactive notes · Catalyze Academy</title>
+<link rel="icon" href="../../_shared/brand/catalyze-icon.svg">
+<link rel="stylesheet" href="../../_shared/notes.css">
+<style>
+/* Chapter 4 only */
+.el-svg{width:100%;height:auto;display:block;max-width:680px;margin:0 auto}.el-btns{display:flex;flex-wrap:wrap;gap:6px}.el-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.el-grid>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}@media screen and (max-width:640px){.el-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="5070-ch04-notes">
+<!-- NEW (Phase 4): Chapter 4 interactive notes, built on the Chapter 3 model. Content follows the 5070 syllabus 2026-2028, 4.1-4.2 (p. 16). -->
+<header class="nt-top">
+  <img class="logo" src="../../_shared/brand/catalyze-logo-horizontal-dark.svg" alt="Catalyze Academy">
+  <div class="t"><small>O Level Chemistry 5070</small>Chapter 4 · Electrochemistry</div>
+  <span class="pct nt-pct"></span>
+  <button class="nt-menu" type="button">Contents</button>
+  <div class="nt-prog"></div>
+</header>
+
+<div class="nt-wrap">
+<nav class="nt-toc" aria-label="Contents">
+  <h4>Contents</h4>
+  <ol id="nt-toc-list"></ol>
+  <div class="meter"><i class="nt-meter-i"></i></div>
+  <div class="mtxt nt-meter-t"></div>
+  <button class="reset" type="button">Reset progress</button>
+</nav>
+
+<main>
+<div class="nt-print-head"><img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy"><span>O Level Chemistry 5070 · Chapter 4 Electrochemistry · Notes</span></div>
+
+<div class="nt-hero">
+  <div class="k">Cambridge O Level Chemistry 5070 · Chapter 4</div>
+  <h1>Electrochemistry</h1>
+  <p>Electrolysis splits ionic compounds using electricity, and a fuel cell runs the other way, making electricity from hydrogen and oxygen. The key idea: <b style="color:var(--gold)">ions move, electrons transfer</b>.</p>
+  <div class="chips"><span>4.1 Electrolysis</span><span>Half-equations</span><span>Electroplating</span><span>4.2 Fuel cells</span><span>Exam wording</span><span>12-question quiz</span></div>
+  <div class="nt-credit">Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</div>
+</div>
+<!-- ======================= 4.1 ======================= -->
+<section id="s41" data-toc="4.1 Electrolysis">
+  <h2><span class="no">4.1</span>Electrolysis</h2>
+  <p class="lead">Pass a current through a molten or dissolved ionic compound and it splits up at the electrodes.</p>
+  <span class="nt-syl">Syllabus 4.1.1–4.1.9 · p. 16</span>
+  <div class="nt-box nt-key"><div class="h">Definitions</div>
+    <p><b>Electrolysis:</b> the decomposition of an ionic compound, when molten or in aqueous solution, by the passage of an electric current.</p>
+    <p><b>Anode:</b> the positive electrode. <b>Cathode:</b> the negative electrode. <b>Electrolyte:</b> the molten or aqueous substance that undergoes electrolysis.</p>
+    <span class="nt-src">Syllabus wording, 4.1.1–4.1.2, p. 16</span></div>
+  <p>The ions must be free to move, so the compound must be <b>molten</b> or <b>dissolved</b>. A solid ionic compound cannot be electrolysed.</p>
+
+  <h3 id="s41a" data-toc="How charge moves">How charge moves</h3>
+  <div class="nt-grid3">
+    <div class="nt-card"><h4>External circuit</h4><p><b>Electrons</b> flow through the wires, from the anode to the cathode, pushed by the power supply.</p></div>
+    <div class="nt-card"><h4>Electrolyte</h4><p><b>Ions</b> move. Positive ions (cations) go to the cathode; negative ions (anions) go to the anode.</p></div>
+    <div class="nt-card"><h4>Electrodes</h4><p>Cations <b>gain</b> electrons at the cathode (reduction). Anions <b>lose</b> electrons at the anode (oxidation).</p></div>
+  </div>
+  <div class="nt-box nt-tip"><div class="h">Remember</div><p>Metals or hydrogen form at the <b>cathode</b>. Non-metals (other than hydrogen) form at the <b>anode</b>. Oxidation is loss of electrons, at the anode; reduction is gain of electrons, at the cathode.</p></div>
+
+  <h3 id="s41b" data-toc="Predicting the products">Predicting the products</h3>
+  <div class="nt-int" id="elInt">
+    <div class="h">Try it · electrolysis cell</div>
+    <div class="el-btns" id="elBtns"></div>
+    <svg class="el-svg nt-keep" id="elSvg" viewBox="0 0 680 330" role="img" aria-label="Electrolysis cell"></svg>
+    <div class="el-grid"><div id="elC"></div><div id="elA"></div></div>
+    <div class="nt-out" id="elOut"></div>
+    <p class="nt-print-only">Online, pick an electrolyte to see which ions move where, the product at each electrode, the half-equations and what you would observe.</p>
+  </div>
+  <div class="nt-grid2">
+    <div class="nt-card"><h4>Molten binary compound</h4><p>Only two ions are present. The <b>metal</b> forms at the cathode and the <b>non-metal</b> at the anode. Molten lead(II) bromide → lead + bromine.</p></div>
+    <div class="nt-card"><h4>Aqueous solution</h4><p>Water adds H⁺ and OH⁻ ions. At the cathode, <b>hydrogen</b> forms unless the metal is unreactive (such as copper). At the anode, a <b>concentrated</b> halide gives the halogen; a <b>dilute</b> solution gives <b>oxygen</b>.</p></div>
+  </div>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Electrolyte (inert electrodes)</th><th>Cathode (−)</th><th>Anode (+)</th></tr>
+    <tr><td>molten lead(II) bromide</td><td>lead (grey liquid metal)</td><td>bromine (red-brown vapour)</td></tr>
+    <tr><td>concentrated aqueous sodium chloride</td><td>hydrogen (bubbles)</td><td>chlorine (bubbles of pale yellow-green gas)</td></tr>
+    <tr><td>dilute sulfuric acid</td><td>hydrogen (bubbles)</td><td>oxygen (bubbles); half the volume of hydrogen</td></tr>
+    <tr><td>aqueous copper(II) sulfate, carbon electrodes</td><td>copper (pink-brown coating)</td><td>oxygen (bubbles); blue colour fades</td></tr>
+    <tr><td>aqueous copper(II) sulfate, copper electrodes</td><td>copper deposited: cathode gets bigger</td><td>copper anode dissolves: gets smaller; blue colour stays</td></tr>
+  </table></div>
+
+  <h3 id="s41c" data-toc="Ionic half-equations">Ionic half-equations</h3>
+  <p>A half-equation shows what happens at one electrode. Electrons appear on the <b>left</b> at the cathode (gained) and on the <b>right</b> at the anode (lost). The charges must balance.</p>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Cathode (reduction)</th><th>Anode (oxidation)</th></tr>
+    <tr><td>Pb²⁺ + 2e⁻ → Pb</td><td>2Br⁻ → Br₂ + 2e⁻</td></tr>
+    <tr><td>2H⁺ + 2e⁻ → H₂</td><td>2Cl⁻ → Cl₂ + 2e⁻</td></tr>
+    <tr><td>Cu²⁺ + 2e⁻ → Cu</td><td>4OH⁻ → O₂ + 2H₂O + 4e⁻</td></tr>
+    <tr><td>Na⁺ + e⁻ → Na</td><td>Cu → Cu²⁺ + 2e⁻ (copper anode)</td></tr>
+  </table></div>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>Molten aluminium oxide is electrolysed. Write the half-equations at each electrode.</div><div class="steps">
+    <div class="nt-step">Ions present: Al³⁺ and O²⁻.</div>
+    <div class="nt-step">Cathode: each Al³⁺ gains 3 electrons: Al³⁺ + 3e⁻ → Al.</div>
+    <div class="nt-step">Anode: oxide ions lose electrons and pair up as O₂: 2O²⁻ → O₂ + 4e⁻.</div>
+    <div class="nt-step ans">Cathode: <b>Al³⁺ + 3e⁻ → Al</b> (reduction). Anode: <b>2O²⁻ → O₂ + 4e⁻</b> (oxidation).</div></div></div>
+  <div class="nt-check"><span class="lbl">Quick check</span>Molten potassium iodide is electrolysed. Name the product at each electrode and write the anode half-equation.
+    <div class="nt-ans">Cathode: <b>potassium</b>. Anode: <b>iodine</b>, 2I⁻ → I₂ + 2e⁻.</div></div>
+
+  <h3 id="s41d" data-toc="Electroplating">Electroplating</h3>
+  <p>Metal objects are electroplated to <b>improve their appearance</b> and their <b>resistance to corrosion</b>.</p>
+  <figure>
+    <svg viewBox="0 0 560 250" role="img" aria-label="Electroplating a spoon with silver" style="max-width:560px" id="epFig"></svg>
+    <figcaption>Silver plating: silver anode, the spoon as cathode, silver nitrate solution as electrolyte.</figcaption>
+  </figure>
+  <ul>
+    <li>The object to be plated is the <b>cathode</b>.</li>
+    <li>The plating metal is the <b>anode</b>; it dissolves: Ag → Ag⁺ + e⁻.</li>
+    <li>The electrolyte contains <b>ions of the plating metal</b>; they are deposited on the object: Ag⁺ + e⁻ → Ag.</li>
+  </ul>
+
+  <div class="nt-box nt-exam"><div class="h">Exam wording · electrolysis</div>
+    <ul>
+      <li>Copper(II) sulfate with <b>copper</b> electrodes: anode "gets smaller / dissolves / mass decreases"; cathode "gets bigger / coated with pink (or brown) solid". "Anode melts away" is ignored.</li>
+      <li>With <b>graphite</b> electrodes: anode "bubbles / fizzes"; cathode "coated with pink solid".</li>
+      <li>An inert electrode "<b>does not react with the electrolyte or the products</b>". "Less reactive" is ignored.</li>
+      <li>State symbols in half-equations are ignored unless asked for.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 22, Q4(a)–(c), p. 17</span></div>
+  <div class="nt-box nt-mistake"><div class="h">Common mistakes</div>
+    <ul>
+      <li><span class="x">✗</span> "Electrons move through the electrolyte." <span class="y">✓</span> Ions move in the electrolyte; electrons move in the wires.</li>
+      <li><span class="x">✗</span> Writing Cl instead of Cl₂ at the anode. <span class="y">✓</span> Halogens and oxygen form diatomic molecules.</li>
+      <li><span class="x">✗</span> Putting electrons on the wrong side. <span class="y">✓</span> Cathode: e⁻ on the left. Anode: e⁻ on the right.</li>
+      <li><span class="x">✗</span> Saying sodium forms at the cathode in aqueous NaCl. <span class="y">✓</span> Hydrogen forms; sodium only forms from molten NaCl.</li>
+    </ul></div>
+</section>
+
+<!-- ======================= 4.2 ======================= -->
+<section id="s42" data-toc="4.2 Hydrogen–oxygen fuel cells">
+  <h2><span class="no">4.2</span>Hydrogen–oxygen fuel cells</h2>
+  <p class="lead">Hydrogen and oxygen react to make electricity, with water as the only chemical product.</p>
+  <span class="nt-syl">Syllabus 4.2.1–4.2.2 · p. 16</span>
+  <div class="nt-eq">2H₂ + O₂ → 2H₂O</div>
+  <figure>
+    <svg viewBox="0 0 560 230" role="img" aria-label="Hydrogen–oxygen fuel cell" style="max-width:560px" id="fcFig"></svg>
+    <figcaption>Hydrogen goes in one side, oxygen (from air) the other; water comes out and electrons flow round the external circuit.</figcaption>
+  </figure>
+  <div class="nt-grid2">
+    <div class="nt-card"><h4>Advantages over a petrol engine</h4><ul><li>Water is the only product: <b>no carbon dioxide</b> (or carbon monoxide) is made.</li><li><b>Higher efficiency.</b></li><li>Quieter.</li><li>Hydrogen can be made from a <b>renewable</b> source; saves fossil fuels.</li></ul></div>
+    <div class="nt-card"><h4>Disadvantages</h4><ul><li><b>Hydrogen is difficult to store</b> (it must be kept under pressure).</li><li><b>Limited availability</b> of hydrogen: few filling stations.</li><li>Fuel cells do not last as long as petrol engines.</li></ul></div>
+  </div>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · fuel cells</div>
+    <ul>
+      <li>Write "water is the only product" or "no carbon dioxide made". Vague answers such as "environmentally friendly", "green", "non-polluting" or "no harmful gases" are <b>ignored</b>.</li>
+      <li>Disadvantage: write "<b>hydrogen</b> is difficult to store". "Difficult to store" without saying hydrogen is ignored. "Flammable", "explosive" and "expensive" are ignored.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 21, Q3(c), p. 15</span></div>
+</section>
+
+<!-- ======================= Summary ======================= -->
+<section id="sum" data-toc="Summary">
+  <h2><span class="no">★</span>Summary</h2>
+  <ul>
+    <li>Electrolysis: decomposition of a molten or aqueous ionic compound by an electric current.</li>
+    <li>Cations → cathode (−), gain electrons, reduction. Anions → anode (+), lose electrons, oxidation.</li>
+    <li>Metals or hydrogen at the cathode; non-metals at the anode.</li>
+    <li>Aqueous: hydrogen at the cathode unless the metal is unreactive (Cu); concentrated halide → halogen at the anode, dilute → oxygen.</li>
+    <li>Copper anode dissolves; inert electrodes do not react with the electrolyte or the products.</li>
+    <li>Electroplate: object = cathode, plating metal = anode, electrolyte = solution of the plating metal's ions.</li>
+    <li>Fuel cell: 2H₂ + O₂ → 2H₂O; no CO₂; hydrogen is hard to store and not widely available.</li>
+  </ul>
+</section>
+
+<!-- ======================= Quiz ======================= -->
+<section id="quiz" data-toc="Quiz: 12 questions">
+  <h2><span class="no">?</span>Check yourself: 12 questions</h2>
+  <p class="lead">Tap an answer, or type a number and press Check. You get feedback straight away.</p>
+  <div class="nt-quiz" data-quiz="quizData"></div>
+</section>
+</main>
+</div>
+
+<footer class="nt-foot">
+  <img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy">
+  <span>Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</span>
+  <span>O Level Chemistry 5070 · Understand Deeper. Connect Faster.</span>
+</footer>
+
+<script type="application/json" id="quizData">[
+{
+"q": "Which is the cathode in electrolysis?",
+"o": [
+"the positive electrode",
+"the negative electrode",
+"the electrolyte",
+"the power supply"
+],
+"a": 1,
+"x": "Cathode = negative electrode (syllabus 4.1.2)."
+},
+{
+"q": "Why can solid sodium chloride not be electrolysed?",
+"o": [
+"it has no ions",
+"its ions cannot move",
+"it is covalent",
+"it has no electrons"
+],
+"a": 1,
+"x": "The ions are fixed in the lattice; they must be molten or dissolved."
+},
+{
+"q": "What forms at the anode when molten lead(II) bromide is electrolysed?",
+"o": [
+"lead",
+"bromine",
+"hydrogen",
+"oxygen"
+],
+"a": 1,
+"x": "Non-metals form at the anode: red-brown bromine vapour."
+},
+{
+"q": "What forms at the cathode when concentrated aqueous sodium chloride is electrolysed?",
+"o": [
+"sodium",
+"chlorine",
+"hydrogen",
+"oxygen"
+],
+"a": 2,
+"x": "Sodium is too reactive; hydrogen forms instead."
+},
+{
+"q": "What forms at the anode when dilute sulfuric acid is electrolysed?",
+"o": [
+"hydrogen",
+"sulfur",
+"oxygen",
+"sulfur dioxide"
+],
+"a": 2,
+"x": "Hydroxide ions are discharged: oxygen forms."
+},
+{
+"q": "Which half-equation happens at the cathode during the electrolysis of copper(II) sulfate solution?",
+"o": [
+"Cu → Cu²⁺ + 2e⁻",
+"Cu²⁺ + 2e⁻ → Cu",
+"4OH⁻ → O₂ + 2H₂O + 4e⁻",
+"2H⁺ → H₂ + 2e⁻"
+],
+"a": 1,
+"x": "Copper ions gain electrons (reduction)."
+},
+{
+"q": "Copper(II) sulfate solution is electrolysed with copper electrodes. What happens to the anode?",
+"o": [
+"it gets bigger",
+"it gets smaller",
+"it is coated with pink solid",
+"bubbles form on it"
+],
+"a": 1,
+"x": "Cu → Cu²⁺ + 2e⁻: the anode dissolves."
+},
+{
+"q": "How many electrons are in the half-equation 4OH⁻ → O₂ + 2H₂O + …e⁻?",
+"ans": 4,
+"unit": "",
+"x": "Left: charge 4−. Right must also be 4−: 4e⁻."
+},
+{
+"q": "In electroplating a key with nickel, what is the cathode?",
+"o": [
+"a nickel bar",
+"the key",
+"a carbon rod",
+"the nickel sulfate solution"
+],
+"a": 1,
+"x": "The object to be plated is the cathode."
+},
+{
+"q": "Which is a reason for electroplating?",
+"o": [
+"to make the object heavier",
+"to improve appearance and resistance to corrosion",
+"to make the object conduct",
+"to lower its melting point"
+],
+"a": 1,
+"x": "Syllabus 4.1.10."
+},
+{
+"q": "What is the only chemical product of a hydrogen–oxygen fuel cell?",
+"o": [
+"carbon dioxide",
+"water",
+"hydrogen peroxide",
+"oxygen"
+],
+"a": 1,
+"x": "2H₂ + O₂ → 2H₂O."
+},
+{
+"q": "Which is a disadvantage of hydrogen fuel cells compared with petrol engines that scores in the exam?",
+"o": [
+"they are environmentally friendly",
+"hydrogen is difficult to store",
+"they are flammable",
+"they make carbon dioxide"
+],
+"a": 1,
+"x": "\"Hydrogen is difficult to store\" (MS s26 21 Q3(c))."
+}
+]</script>
+<script src="../../_shared/notes.js"></script>
+<script>
+(function(){
+const {$,$$}=NT;
+const E={
+ 'molten PbBr₂':{cat:['Pb²⁺'],an:['Br⁻'],mol:true,C:['lead','Pb²⁺ + 2e⁻ → Pb','grey liquid metal collects under the cathode'],A:['bromine','2Br⁻ → Br₂ + 2e⁻','red-brown vapour'],note:'A molten binary compound: metal at the cathode, non-metal at the anode.',liq:'#d9c39a'},
+ 'molten NaCl':{cat:['Na⁺'],an:['Cl⁻'],mol:true,C:['sodium','Na⁺ + e⁻ → Na','silvery liquid metal'],A:['chlorine','2Cl⁻ → Cl₂ + 2e⁻','bubbles of pale yellow-green gas'],note:'Molten, so no water: sodium does form at the cathode.',liq:'#e8e2d4'},
+ 'conc. NaCl(aq)':{cat:['Na⁺','H⁺'],an:['Cl⁻','OH⁻'],C:['hydrogen','2H⁺ + 2e⁻ → H₂','bubbles of colourless gas'],A:['chlorine','2Cl⁻ → Cl₂ + 2e⁻','bubbles of pale yellow-green gas'],note:'Sodium is too reactive to form, so hydrogen forms. The solution is concentrated, so chlorine forms. Sodium hydroxide is left in solution.',liq:'#e6f0f8'},
+ 'dilute NaCl(aq)':{cat:['Na⁺','H⁺'],an:['Cl⁻','OH⁻'],C:['hydrogen','2H⁺ + 2e⁻ → H₂','bubbles of colourless gas'],A:['oxygen','4OH⁻ → O₂ + 2H₂O + 4e⁻','bubbles of colourless gas'],note:'A dilute halide solution gives oxygen at the anode.',liq:'#eef5fb'},
+ 'dilute H₂SO₄':{cat:['H⁺'],an:['SO₄²⁻','OH⁻'],C:['hydrogen','2H⁺ + 2e⁻ → H₂','bubbles of colourless gas'],A:['oxygen','4OH⁻ → O₂ + 2H₂O + 4e⁻','bubbles of colourless gas'],note:'Hydrogen and oxygen form in the volume ratio 2 : 1. In effect, water is electrolysed.',liq:'#eef5fb'},
+ 'CuSO₄(aq), carbon':{cat:['Cu²⁺','H⁺'],an:['SO₄²⁻','OH⁻'],C:['copper','Cu²⁺ + 2e⁻ → Cu','cathode coated with pink-brown solid'],A:['oxygen','4OH⁻ → O₂ + 2H₂O + 4e⁻','bubbles (fizzing)'],note:'Copper is unreactive, so copper forms rather than hydrogen. The blue colour fades as Cu²⁺ ions are removed.',liq:'#9cc8ee'},
+ 'CuSO₄(aq), copper':{cat:['Cu²⁺','H⁺'],an:['SO₄²⁻','OH⁻'],cu:true,C:['copper','Cu²⁺ + 2e⁻ → Cu','cathode gets bigger (pink solid)'],A:['copper dissolves','Cu → Cu²⁺ + 2e⁻','anode gets smaller'],note:'The copper anode dissolves at the same rate as copper is deposited, so the blue colour stays the same. This is how copper is purified.',liq:'#9cc8ee'}};
+let cur=null,tm=null,ph=0;
+function draw(){
+  const e=E[cur];let s='';const elC=e.cu?'#c8743a':'#4a4f57';
+  s+=`<rect x="140" y="120" width="400" height="190" rx="10" fill="${e.liq}" stroke="#002141" stroke-width="3"/>`;
+  s+=`<rect x="205" y="80" width="26" height="200" fill="${elC}"/><rect x="449" y="80" width="26" height="200" fill="${elC}"/>`;
+  s+=`<path d="M218 80 V30 H300 M380 30 H462 V80" fill="none" stroke="#002141" stroke-width="3"/><rect x="300" y="14" width="80" height="32" rx="6" fill="#fff" stroke="#002141" stroke-width="2.5"/><text x="318" y="36" font-size="18" font-weight="800" fill="#D95B4F">−</text><text x="350" y="36" font-size="18" font-weight="800" fill="#1f6fb8">+</text>`;
+  s+=`<text x="150" y="100" font-size="15" font-weight="800" fill="#D95B4F" text-anchor="end">cathode (−)</text><text x="530" y="100" font-size="15" font-weight="800" fill="#1f6fb8" text-anchor="start">anode (+)</text>`;
+  // electrons in wire: from anode to cathode
+  for(let i=0;i<4;i++){const t=((ph*0.012)+i/4)%1;let x,y;const L=[[462,80],[462,30],[380,30],[300,30],[218,30],[218,80]];const seg=[50,82,80,82,50],tot=344;let d=t*tot,k=0;while(k<seg.length-1&&d>seg[k]){d-=seg[k];k++}const a=L[k],b=L[k+1],f=d/seg[k];x=a[0]+(b[0]-a[0])*f;y=a[1]+(b[1]-a[1])*f;s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="800" fill="#E3B55B" stroke="#002141" stroke-width=".6">e⁻</text>`}
+  // ions
+  const ions=[];e.cat.forEach((n,j)=>{for(let i=0;i<3;i++)ions.push([n,1,j,i])});e.an.forEach((n,j)=>{for(let i=0;i<3;i++)ions.push([n,-1,j,i])});
+  const slots=[];for(let r=0;r<3;r++)for(let c=0;c<4;c++)slots.push([270+c*50,152+r*52]);
+  const order=[0,7,2,9,4,11,6,1,8,3,10,5];
+  ions.forEach(([n,q],k)=>{const sl=slots[order[k%12]],w=0.5+0.5*Math.sin(ph*0.08+k*1.3);const x=sl[0]+(q>0?-1:1)*8*w,y=sl[1]+(k%2?6:-6);
+    s+=`<g><circle cx="${x.toFixed(1)}" cy="${y}" r="15" fill="${q>0?'#fcefed':'#eaf2fb'}" stroke="${q>0?'#D95B4F':'#1f6fb8'}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${y+4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#002141">${n}</text></g>`});
+  s+=`<text x="340" y="327" text-anchor="middle" font-size="12.5" fill="#5d6779">red: positive ions drift to the cathode · blue: negative ions drift to the anode</text>`;
+  if(e.mol)s+=`<text x="340" y="302" text-anchor="middle" font-size="13" fill="#5d6779">molten: heat needed</text>`;
+  $('#elSvg').innerHTML=s}
+function pick(k){cur=k;$$('#elBtns button').forEach(b=>b.classList.toggle('sel',b.textContent===k));const e=E[k];
+  $('#elC').innerHTML=`<b style="color:#D95B4F">Cathode (−): ${e.C[0]}</b><br>${e.C[1]}<br><i>${e.C[2]}</i>`;
+  $('#elA').innerHTML=`<b style="color:#1f6fb8">Anode (+): ${e.A[0]}</b><br>${e.A[1]}<br><i>${e.A[2]}</i>`;
+  $('#elOut').innerHTML=`Ions present: <b>${e.cat.join(', ')}</b> (to the cathode) and <b>${e.an.join(', ')}</b> (to the anode). ${e.note}`;draw()}
+$('#elBtns').innerHTML=Object.keys(E).map(k=>`<button class="nt-btn" type="button">${k}</button>`).join('');$$('#elBtns button').forEach(b=>b.onclick=()=>pick(b.textContent));pick('conc. NaCl(aq)');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{ph++;if(document.visibilityState==='visible')draw()},60);
+/* electroplating figure */
+$('#epFig').innerHTML=`<rect x="90" y="90" width="380" height="140" rx="10" fill="#eef1f6" stroke="#002141" stroke-width="3"/><text x="280" y="215" text-anchor="middle" font-size="14" fill="#5d6779">silver nitrate solution (contains Ag⁺ ions)</text>
+ <rect x="150" y="50" width="24" height="140" fill="#c9ced6" stroke="#8a93a0"/><text x="162" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#D95B4F">spoon = cathode (−)</text>
+ <path d="M400 50 v140" stroke="#b8bcc4" stroke-width="24"/><text x="400" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#1f6fb8">silver = anode (+)</text>
+ <g font-size="12" font-weight="800">${[0,1,2].map(i=>`<circle cx="${330-i*45}" cy="${130+i*22}" r="13" fill="#fcefed" stroke="#D95B4F"/><text x="${330-i*45}" y="${134+i*22}" text-anchor="middle" fill="#002141">Ag⁺</text>`).join('')}</g>
+ <path d="M300 112 L200 112" stroke="#9a7128" stroke-width="2.5" marker-end="url(#ahe)"/><defs><marker id="ahe" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9a7128"/></marker></defs>`;
+/* fuel cell figure */
+$('#fcFig').innerHTML=`<rect x="150" y="40" width="260" height="150" rx="12" fill="#fbf8f1" stroke="#002141" stroke-width="3"/><rect x="265" y="40" width="30" height="150" fill="#e4dccb"/><text x="280" y="210" text-anchor="middle" font-size="13" fill="#5d6779">electrolyte</text>
+ <rect x="200" y="40" width="14" height="150" fill="#4a4f57"/><rect x="346" y="40" width="14" height="150" fill="#4a4f57"/>
+ <text x="140" y="95" text-anchor="end" font-size="15" font-weight="800" fill="#1f6fb8">H₂ in →</text><text x="430" y="95" font-size="15" font-weight="800" fill="#D95B4F">← O₂ in</text><text x="430" y="165" font-size="15" font-weight="800" fill="#002141">H₂O out →</text>
+ <path d="M207 40 V12 H353 V40" fill="none" stroke="#002141" stroke-width="3"/><circle cx="280" cy="12" r="10" fill="#E3B55B" stroke="#002141" stroke-width="2"/><text x="280" y="17" text-anchor="middle" font-size="11" font-weight="800">V</text>
+ <text x="240" y="8" font-size="12" font-weight="800" fill="#9a7128">e⁻ →</text>`;
+})();
+</script>
+</body>
+</html>

@@ -202,3 +202,99 @@ Correction: the Phase 1 row "Significant figures, units, working" cited "Calcula
 ### Phase 4 check
 
 Notes page opened in headless Chromium at 1440×900 and 390×844: 0 console errors, 0 page errors, no page wider than the screen (wide diagrams scroll sideways inside their box on phones). Every tool and diagram was screenshotted. All three PDFs were rendered to images and checked. Fixed during the check: mobile overflow from a 4-column grid and a no-wrap equation, overlapping mole-map labels, limiting-reactant labels cut off, formula-builder drawing too small on phones and missing in print, practice paper missing answer space in Q1, 5, 6, 7.
+
+## Phase 4 (continued): premium notes for Ch1, Ch2 and Ch4–Ch12
+
+All files are new and follow the approved Ch3 pattern. Each chapter folder gets the same three things:
+- `notes-interactive/index.html`: offline, works on phones, sidebar contents with ticks, SVG diagrams, "Try it" tools, exam-wording boxes, common-mistakes boxes, quiz with instant feedback, print styles;
+- `notes-pdf/<folder>-notes.pdf`: A4, printed from the same page;
+- `practice/chNN-practice.html` with `chNN-practice.pdf` and `chNN-practice-answers.pdf` (the HTML opened with `#answers`).
+
+Every practice question is original: no past-paper text is used.
+
+| Ch | Interactive tools | Contents / quiz / worked examples | Notes PDF | Practice |
+|---|---|---|---|---|
+| 1 States of matter | particle viewer; heating and cooling curves of water; gas in a syringe; NH₃ + HCl diffusion tube | 10 / 12 / 2 | 11 pp | 16 q, 46 marks (4 pp) |
+| 2 Atoms, elements and compounds | atom and ion builder; A<sub>r</sub> from isotopes; dot-and-cross diagrams; "which structure?" | 9 / 15 / 2 | 14 pp | 18 q, 54 marks (4 pp) |
+| 4 Electrochemistry | electrolysis cell with 7 electrolytes and moving ions; electroplating and fuel-cell figures | 8 / 12 / 1 | 9 pp | 13 q, 48 marks (3 pp) |
+| 5 Energetics | thermometer exo/endo; reaction pathway builder (ΔH, E<sub>a</sub>, catalyst); bond energy calculator | 5 / 13 / 1 | 8 pp | 15 q, 40 marks (3 pp) |
+| 6 Chemical reactions | collision simulator; rate graphs; equilibrium shifter (Haber); oxidation-number finder | 9 / 15 / 1 | 11 pp | 17 q, 53 marks (4 pp) |
+| 7 Acids, bases and salts | pH scale with 4 indicators; oxide classifier; salt-method chooser | 9 / 15 / 1 | 10 pp | 17 q, 49 marks (3 pp) |
+| 8 Periodic table | clickable table, Z 1–20; Group I + water; halogen displacement grid | 8 / 14 / 1 | 9 pp | 15 q, 42 marks (3 pp) |
+| 9 Metals | alloy layers (pure vs alloy); metal displacement grid; rusting tubes; blast furnace steps | 9 / 15 / 0 | 11 pp | 15 q, 41 marks (3 pp) |
+| 10 Environment | water treatment stages; % N in fertilisers; pollutant files; greenhouse effect slider; air pie chart | 8 / 15 / 1 | 10 pp | 16 q, 43 marks (3 pp) |
+| 11 Organic | displayed-formula builder (4 series, 1–4 C); fractionating column; ester namer; addition polymers | 10 / 15 / 0 | 15 pp | 18 q, 51 marks (4 pp) |
+| 12 Experimental techniques | apparatus chooser; titration end-point; chromatogram with R<sub>f</sub>; separation chooser; cation test lab | 9 / 15 / 1 | 11 pp | 16 q, 50 marks (4 pp) |
+
+### Sources for the exam-wording boxes (all checked against the page in `00-sources/mark-schemes/`)
+
+| Ch | Source |
+|---|---|
+| 1 | MS s26 22 Q2(d), p. 10 (solid); MS s26 21 Q2(c), p. 11 (gas) |
+| 2 | MS s26 21 Q2(b)(i), p. 9; Q2(d), p. 11; Q2(e), p. 12; Q6(b), p. 23; MS s26 22 Q6(a), p. 22 ("mobile electrons") |
+| 4 | MS s26 22 Q4(a)–(c), p. 17 (Cu vs graphite electrodes); MS s26 21 Q3(c), p. 15 (fuel cell) |
+| 5 | MS s26 22 Q3(a), p. 13 (diagram axes); MS s26 21 Q3(b), p. 14 (E<sub>a</sub>); Q3(a)(ii), p. 13 (bonds) |
+| 6 | MS s26 22 Q3(d), p. 15 and Q3(e), p. 16 (collisions); Q4(d)(ii), p. 18; MS s26 21 Q4(d)(ii), p. 19 ("copper(II) ions gain electrons") |
+| 7 | MS s26 21 Q5(b), p. 19; Q5(d), p. 20; Q5(e), p. 21 (salt preparation) |
+| 8 | MS s26 22 Q6(b)(i)–(ii), p. 22 (Al vs transition metals) |
+| 9 | MS s26 22 Q6(c)(ii), p. 23 (alloys); Q6(d)(i), p. 23 (oxide layer); Q6(d)(ii), p. 24 (uses); Q6(e)(i)–(ii), pp. 24–25 (cryolite, anodes); MS s26 21 Q6(c)(iii), p. 25 (blast furnace) |
+| 10 | MS s26 21 Q7(c)(ii), p. 27 ("pollution" not sufficient); Q3(c), p. 15 ("green / non-polluting" ignored) |
+| 11 | MS s26 22 Q8(b)–(c), p. 27 (O–H bond, isomers); Q8(a), p. 27 (vinegar); Q8(d)(i)–(iii), pp. 27–28 (ester name, conditions); Q7(b)–(c), p. 26 (plastics); MS s26 21 Q8(a), p. 28 (ethanol from ethene); Q8(c)(iii), p. 29; Q7(a), p. 26 (condensation) |
+| 12 | MS s26 21 Q5(g), p. 22 (Al³⁺ + NaOH); Q5(d)–(e), pp. 20–21 (crystallisation); test results from SYL pp. 41–42 |
+
+Definitions and lists elsewhere use syllabus wording (SYL pp. 9–32, cited on each section).
+
+Page check: a script found where each cited question sits in the mark-scheme text and compared it with the page in the box. All 37 citations match. Two pages were corrected during this check: Ch9 (uses p. 24; cryolite/anodes pp. 24–25) and Ch11 (Paper 22 Q7–Q8 and Paper 21 Q7–Q8 were one page too early). Page breaks were confirmed by rendering MS 22 p. 24.
+
+### Hand checks (calculations in notes and practice)
+
+- Ch4: 4OH⁻ → O₂ + 2H₂O + 4e⁻; 40 cm³ H₂ ↔ 20 cm³ O₂.
+- Ch5:
+  - H₂ + Cl₂ −184 kJ/mol;
+  - CH₄ combustion −818 (2648 − 3466);
+  - NH₃ −93 (2253 − 2346);
+  - 2H₂ + O₂ −486;
+  - HBr −103 (629 − 732);
+  - C₂H₄ combustion −1318 (3758 − 5076);
+  - 2NH₃ decomposition +93; H–F bond 566; 2HCl decomposition +184;
+  - pathway diagram E<sub>a</sub> 180, ΔH +70.
+- Ch6: oxidation numbers Cr₂O₃ +3, SO₂ +4, PO₄³⁻ +5, KMnO₄ +7; rate 56/60 = 0.933 cm³/s.
+- Ch7: CuSO₄·5H₂O 36.0% water; MgSO₄·7H₂O 51.2%; 2.50 g CuSO₄·5H₂O → 1.60 g anhydrous.
+- Ch9: Zn + Cu²⁺ → Zn²⁺ + Cu; Mg + H₂O → MgO + H₂; blast furnace equations balanced.
+- Ch10:
+  - % N: NH₄NO₃ 28/80 = 35.0%; (NH₄)₂SO₄ 28/132 = 21.2%; KNO₃ 14/101 = 13.9%; (NH₄)₃PO₄ 42/149 = 28.2%;
+  - 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂; 2CO + 2NO → 2CO₂ + N₂.
+- Ch11:
+  - C₁₀H₂₂ → C₈H₁₈ + C₂H₄; C₁₂H₂₆ → C₈H₁₈ + 2C₂H₄;
+  - C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O; C₃H₇OH + 4½O₂ → 3CO₂ + 4H₂O;
+  - C₇H₁₆; C₄H₉COOH = C₅H₁₀O₂;
+  - every formula from the builder (CₙH₂ₙ₊₂, CₙH₂ₙ, CₙH₂ₙ₊₁OH, acids) checked for 1–4 C.
+- Ch12:
+  - 0.100 × 20.00/1000 = 0.00200 mol → NaOH 0.0800 mol/dm³;
+  - quiz 0.200 × 15.00/1000 ÷ 0.0250 = 0.120 mol/dm³;
+  - Na₂CO₃: 0.00450 mol HCl → 0.00225 mol → 0.0900 mol/dm³ × 106 = 9.54 g/dm³;
+  - R<sub>f</sub> 2.0/8.0 = 0.25, 4.0/8.0 = 0.50, 6.0/8.0 = 0.75, 4.2/7.0 = 0.60.
+
+### Fixes to Ch3 and the practice-paper template (changed after commit f933b78)
+
+- **Answer lines were invisible in every printed practice paper.** The striped background did not print, so `.lines` is now a real 1.5px line (`#8a826f`) and `x2`/`x3` blocks are built from 2 or 3 single lines. Fixed in `ch03-practice.html` (the template) and in Ch1, Ch2 and Ch4. `ch03-practice.pdf` and `ch03-practice-answers.pdf` were reprinted.
+- **Ch3 answers heading** split across two lines; fixed with `body.answers span.only-ans{display:inline}`.
+- The practice builder (scratch tool, not in the repo) now expands `<div class="lines x2/x3">` into separate lines before writing, so every later paper has visible lines.
+
+### Print fallbacks
+
+Every "Try it" box must show something on paper: either a fixed copy of its diagram or a short printed summary. Ch6 (oxidation numbers), Ch7 (oxides) and Ch8 (Group I + water) were missing one; the summaries were added and the PDFs reprinted. A scan of all 12 pages in the browser now finds **no** "Try it" box without a print fallback. In Ch11 the molecule builder prints smaller, with a key of the two-carbon members.
+
+### Phase 4 (continued) check
+
+Every notes page opened in headless Chromium at 1440×900 and 390×844: **0 console errors, 0 page errors** for all 11 new chapters, and no page wider than the screen. On phones, the wide figures in Ch1–Ch3 scroll sideways inside their own box, as designed. Every interactive was screenshotted on a phone; at least one notes page and one practice or answers page per chapter were rendered to images and checked.
+
+Fixed during the check:
+- Ch4: ions overlapping (moved to a grid).
+- Ch5: bond-table section rows aligned right; diagram labels tiny on phones.
+- Ch6: misleading catalyst option on the CaCO₃ rate graph (replaced with "higher temperature").
+- Ch7: pH tube labels overlapped; HTML tags in quiz text.
+- Ch8: displacement grid overflowed on phones; ion charges ("Al3⁺" → "Al³⁺").
+- Ch9: furnace labels hidden behind the equation box; layer "force" arrow unclear.
+- Ch11: "C₁H₄O" → "CH₄O".
+- Ch12: burette scale overlapped the flask; baseline label hit spot "X"; a double full stop.

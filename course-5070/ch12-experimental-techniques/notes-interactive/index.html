@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12 Experimental techniques and chemical analysis · Interactive notes · Catalyze Academy</title>
+<link rel="icon" href="../../_shared/brand/catalyze-icon.svg">
+<link rel="stylesheet" href="../../_shared/notes.css">
+<style>
+/* Chapter 12 only */
+.ex-svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}.tube-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+</style>
+</head>
+<body data-page="5070-ch12-notes">
+<!-- NEW (Phase 4): Chapter 12 interactive notes, built on the Chapter 3 model. Content follows the 5070 syllabus 2026-2028, 12.1-12.5 (pp. 31-32) and qualitative analysis notes (pp. 41-42). -->
+<header class="nt-top">
+  <img class="logo" src="../../_shared/brand/catalyze-logo-horizontal-dark.svg" alt="Catalyze Academy">
+  <div class="t"><small>O Level Chemistry 5070</small>Chapter 12 · Experimental techniques and chemical analysis</div>
+  <span class="pct nt-pct"></span>
+  <button class="nt-menu" type="button">Contents</button>
+  <div class="nt-prog"></div>
+</header>
+
+<div class="nt-wrap">
+<nav class="nt-toc" aria-label="Contents">
+  <h4>Contents</h4>
+  <ol id="nt-toc-list"></ol>
+  <div class="meter"><i class="nt-meter-i"></i></div>
+  <div class="mtxt nt-meter-t"></div>
+  <button class="reset" type="button">Reset progress</button>
+</nav>
+
+<main>
+<div class="nt-print-head"><img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy"><span>O Level Chemistry 5070 · Chapter 12 Experimental techniques and chemical analysis · Notes</span></div>
+
+<div class="nt-hero">
+  <div class="k">Cambridge O Level Chemistry 5070 · Chapter 12</div>
+  <h1>Experimental techniques and chemical analysis</h1>
+  <p>The practical side of chemistry: choosing apparatus, doing a titration, running a chromatogram, separating mixtures and identifying ions and gases. Learn the <b style="color:var(--gold)">exact test results</b>: they are worth easy marks.</p>
+  <div class="chips"><span>12.1 Design</span><span>12.2 Titrations</span><span>12.3 Chromatography</span><span>12.4 Separation</span><span>12.5 Tests</span><span>15-question quiz</span></div>
+  <div class="nt-credit">Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</div>
+</div>
+<!-- ======================= 12.1 ======================= -->
+<section id="s121" data-toc="12.1 Experimental design">
+  <h2><span class="no">12.1</span>Experimental design</h2>
+  <span class="nt-syl">Syllabus 12.1.1–12.1.3 · p. 31</span>
+  <div class="nt-int" id="apInt">
+    <div class="h">Try it · which apparatus?</div>
+    <div class="nt-row" id="apBtns"></div>
+    <div class="nt-out" id="apOut">Pick something to measure.</div>
+    <p class="nt-print-only">Time: stop-watch. Temperature: thermometer. Mass: balance. Exact volume of liquid delivered: burette (variable) or volumetric pipette (fixed, e.g. 25.0 cm³). Approximate volume: measuring cylinder. Volume of gas: gas syringe.</p>
+  </div>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>solvent</td><td>a substance that dissolves a solute</td></tr>
+    <tr><td>solute</td><td>a substance that is dissolved in a solvent</td></tr>
+    <tr><td>solution</td><td>a mixture of one or more solutes dissolved in a solvent</td></tr>
+    <tr><td>saturated solution</td><td>contains the maximum concentration of a solute dissolved in the solvent at a specified temperature</td></tr>
+    <tr><td>residue</td><td>a substance that remains after evaporation, distillation, filtration or any similar process</td></tr>
+    <tr><td>filtrate</td><td>a liquid or solution that has passed through a filter</td></tr>
+  </table></div>
+</section>
+
+<!-- ======================= 12.2 ======================= -->
+<section id="s122" data-toc="12.2 Titrations">
+  <h2><span class="no">12.2</span>Acid–base titrations</h2>
+  <span class="nt-syl">Syllabus 12.2.1–12.2.2 · p. 31</span>
+  <ol>
+    <li>Use a <b>volumetric pipette</b> to put an exact volume (e.g. 25.0 cm³) of alkali into a conical flask.</li>
+    <li>Add a few drops of a suitable <b>indicator</b>.</li>
+    <li>Fill a <b>burette</b> with acid; read the starting volume.</li>
+    <li>Add acid while swirling, dropwise near the end, until the indicator <b>just changes colour</b> permanently: this is the <b>end-point</b>.</li>
+    <li>Read the burette. Repeat until two titres agree closely (concordant results).</li>
+  </ol>
+  <div class="nt-int" id="tiInt">
+    <div class="h">Try it · find the end-point</div>
+    <p>Flask: 25.0 cm³ of aqueous sodium hydroxide + phenolphthalein. Burette: 0.100 mol/dm³ hydrochloric acid.</p>
+    <div class="nt-row"><label>Acid added <input type="range" id="tiR" min="0" max="250" value="0"></label> <b id="tiV">0.00 cm³</b></div>
+    <svg class="ex-svg nt-keep" id="tiSvg" viewBox="0 0 560 340" role="img" aria-label="Titration"></svg>
+    <div class="nt-out" id="tiOut"></div>
+  </div>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>25.0 cm³ of aqueous sodium hydroxide needs 20.00 cm³ of 0.100 mol/dm³ hydrochloric acid for neutralisation. Find the concentration of the sodium hydroxide. NaOH + HCl → NaCl + H₂O</div><div class="steps">
+    <div class="nt-step">moles HCl = 0.100 × 20.00 ÷ 1000 = 0.00200 mol</div>
+    <div class="nt-step">ratio 1 : 1, so moles NaOH = 0.00200 mol</div>
+    <div class="nt-step ans">concentration = 0.00200 ÷ (25.0 ÷ 1000) = <b>0.0800 mol/dm³</b></div></div></div>
+</section>
+
+<!-- ======================= 12.3 ======================= -->
+<section id="s123" data-toc="12.3 Chromatography">
+  <h2><span class="no">12.3</span>Chromatography</h2>
+  <span class="nt-syl">Syllabus 12.3.1–12.3.4 · p. 31</span>
+  <ul>
+    <li>Draw a baseline in <b>pencil</b> (ink would also separate). Put spots of the samples on it.</li>
+    <li>Stand the paper in a suitable <b>solvent</b>, with the baseline <b>above</b> the solvent level so the spots do not dissolve into it.</li>
+    <li>The solvent moves up the paper and carries the soluble substances different distances.</li>
+    <li><b>Colourless</b> substances are made visible by spraying with a <b>locating agent</b>.</li>
+  </ul>
+  <div class="nt-eq">R<sub>f</sub> = distance travelled by substance ÷ distance travelled by solvent</div>
+  <div class="nt-int" id="crInt">
+    <div class="h">Try it · read a chromatogram</div>
+    <p>Tap a spot to measure it. The solvent front is 8.0 cm above the baseline.</p>
+    <svg class="ex-svg nt-keep" id="crSvg" viewBox="0 0 560 390" role="img" aria-label="Chromatogram"></svg>
+    <div class="nt-out" id="crOut">X gives two spots, so X is a <b>mixture</b>. Its spots match A and C.</div>
+  </div>
+  <p>A <b>pure</b> substance gives <b>one spot</b>. An unknown is identified by matching its spot (same R<sub>f</sub>, same height) to a known substance run on the same paper.</p>
+</section>
+
+<!-- ======================= 12.4 ======================= -->
+<section id="s124" data-toc="12.4 Separation">
+  <h2><span class="no">12.4</span>Separation and purification</h2>
+  <span class="nt-syl">Syllabus 12.4.1–12.4.3 · p. 32</span>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Method</th><th>Use it to separate</th></tr>
+    <tr><td>suitable solvent</td><td>a soluble substance from an insoluble one (dissolve, then filter)</td></tr>
+    <tr><td>filtration</td><td>an insoluble solid (residue) from a liquid (filtrate)</td></tr>
+    <tr><td>crystallisation</td><td>a soluble solid from its solution</td></tr>
+    <tr><td>simple distillation</td><td>a solvent (liquid) from a solution, e.g. water from salt water</td></tr>
+    <tr><td>fractional distillation</td><td>miscible liquids with different boiling points, e.g. ethanol and water</td></tr>
+    <tr><td>chromatography</td><td>soluble substances in a mixture, e.g. dyes</td></tr>
+  </table></div>
+  <div class="nt-int" id="spInt">
+    <div class="h">Try it · choose the method</div>
+    <div class="nt-row" id="spBtns"></div>
+    <div class="nt-out" id="spOut">Pick a mixture.</div>
+    <p class="nt-print-only">Sand + salt: dissolve in water, filter, then crystallise. Water from sea water: simple distillation. Ethanol + water: fractional distillation. Dyes in ink: chromatography. Copper(II) sulfate crystals from solution: crystallisation.</p>
+  </div>
+  <p><b>Purity</b>: a pure substance has a <b>sharp</b> melting point and boiling point that match the data book values. Impurities lower and widen the melting point and raise the boiling point.</p>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · crystallisation</div>
+    <ul>
+      <li>Remove excess solid by <b>filtration</b> (distillation is rejected).</li>
+      <li>Heat the filtrate to the <b>point of crystallisation / saturation</b>, leave to <b>cool</b>, then filter, wash and <b>dry with filter paper</b>. "Heat to dryness" and drying in an oven are rejected.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 21, Q5(d)–(e), pp. 20–21</span></div>
+</section>
+
+<!-- ======================= 12.5 ======================= -->
+<section id="s125" data-toc="12.5 Tests for ions and gases">
+  <h2><span class="no">12.5</span>Identification of ions and gases</h2>
+  <span class="nt-syl">Syllabus 12.5.1–12.5.3 · p. 32 · results from the qualitative analysis notes, pp. 41–42</span>
+  <div class="nt-int" id="ctInt">
+    <div class="h">Try it · cation test lab</div>
+    <div class="nt-row" id="ctIon"></div>
+    <div class="nt-row" id="ctReag"></div>
+    <div class="tube-row"><svg class="nt-keep" id="ctSvg" viewBox="0 0 300 230" style="width:260px;height:auto" role="img" aria-label="Test tubes"></svg></div>
+    <div class="nt-out" id="ctOut"></div>
+    <p class="nt-print-only">See the full cation table below.</p>
+  </div>
+  <h3 id="s125a" data-toc="Cation table">Aqueous cations</h3>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Cation</th><th>Aqueous sodium hydroxide</th><th>Aqueous ammonia</th></tr>
+    <tr><td>Al³⁺</td><td>white ppt., soluble in excess, giving a colourless solution</td><td>white ppt., insoluble in excess</td></tr>
+    <tr><td>NH₄⁺</td><td>ammonia produced on warming</td><td>—</td></tr>
+    <tr><td>Ca²⁺</td><td>white ppt., insoluble in excess</td><td>no ppt. or very slight white ppt.</td></tr>
+    <tr><td>Cr³⁺</td><td>green ppt., soluble in excess</td><td>green ppt., insoluble in excess</td></tr>
+    <tr><td>Cu²⁺</td><td>light blue ppt., insoluble in excess</td><td>light blue ppt., soluble in excess, giving a dark blue solution</td></tr>
+    <tr><td>Fe²⁺</td><td>green ppt., insoluble in excess, ppt. turns brown near surface on standing</td><td>same as with NaOH</td></tr>
+    <tr><td>Fe³⁺</td><td>red-brown ppt., insoluble in excess</td><td>red-brown ppt., insoluble in excess</td></tr>
+    <tr><td>Zn²⁺</td><td>white ppt., soluble in excess, giving a colourless solution</td><td>white ppt., soluble in excess, giving a colourless solution</td></tr>
+  </table></div>
+  <div class="nt-box nt-tip"><div class="h">Telling the white precipitates apart</div><p>Al³⁺, Ca²⁺ and Zn²⁺ all give a white ppt. with NaOH. Add excess NaOH: Ca²⁺ stays. Then use ammonia: Zn²⁺ dissolves in excess, Al³⁺ does not.</p></div>
+  <h3 id="s125b" data-toc="Anions and gases">Anions and gases</h3>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Anion</th><th>Test</th><th>Result</th></tr>
+    <tr><td>carbonate CO₃²⁻</td><td>add dilute acid, then test for carbon dioxide</td><td>effervescence, carbon dioxide produced</td></tr>
+    <tr><td>chloride Cl⁻</td><td rowspan="3">acidify with dilute nitric acid, then add aqueous silver nitrate</td><td>white ppt.</td></tr>
+    <tr><td>bromide Br⁻</td><td>cream ppt.</td></tr>
+    <tr><td>iodide I⁻</td><td>yellow ppt.</td></tr>
+    <tr><td>nitrate NO₃⁻</td><td>add aqueous sodium hydroxide, then aluminium foil; warm carefully</td><td>ammonia produced</td></tr>
+    <tr><td>sulfate SO₄²⁻</td><td>acidify with dilute nitric acid, then add aqueous barium nitrate</td><td>white ppt.</td></tr>
+    <tr><td>sulfite SO₃²⁻</td><td>add a small volume of acidified aqueous potassium manganate(VII)</td><td>purple to colourless</td></tr>
+  </table></div>
+  <div class="nt-grid2">
+    <div class="nt-card"><h4>Gases</h4><ul>
+      <li>NH₃: turns damp red litmus paper blue</li><li>CO₂: turns limewater milky</li><li>Cl₂: bleaches damp litmus paper</li><li>H₂: "pops" with a lighted splint</li><li>O₂: relights a glowing splint</li><li>SO₂: turns acidified aqueous potassium manganate(VII) from purple to colourless</li></ul></div>
+    <div class="nt-card"><h4>Flame tests</h4><ul>
+      <li>Li⁺: red</li><li>Na⁺: yellow</li><li>K⁺: lilac</li><li>Ca²⁺: orange-red</li><li>Ba²⁺: light green</li><li>Cu²⁺: blue-green</li></ul></div>
+  </div>
+  <div class="nt-box nt-exam"><div class="h">Exam wording · cation test</div>
+    <ul>
+      <li>For Al³⁺ with aqueous sodium hydroxide: "<b>white precipitate</b>" (1) and "<b>soluble in excess</b>, giving a <b>colourless solution</b>" (1). The dissolving must be linked to <b>excess</b> sodium hydroxide.</li>
+      <li>"Goes milky" or "cloudy" is ignored: say <b>precipitate</b>. Mentioning fizzing limits you to 1 mark.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 21, Q5(g), p. 22</span></div>
+  <div class="nt-box nt-mistake"><div class="h">Common mistakes</div>
+    <ul>
+      <li><span class="x">✗</span> Baseline drawn in ink. <span class="y">✓</span> Pencil: it does not dissolve or separate.</li>
+      <li><span class="x">✗</span> "Use hydrochloric acid to acidify before silver nitrate." <span class="y">✓</span> Dilute <b>nitric</b> acid; HCl adds chloride ions.</li>
+      <li><span class="x">✗</span> "Ammonia turns blue litmus red." <span class="y">✓</span> Damp <b>red</b> litmus turns <b>blue</b>.</li>
+      <li><span class="x">✗</span> "Measure 25.0 cm³ with a measuring cylinder for a titration." <span class="y">✓</span> Volumetric pipette.</li>
+      <li><span class="x">✗</span> "Iron(II) gives a red-brown ppt." <span class="y">✓</span> Iron(II) green; iron(III) red-brown.</li>
+    </ul></div>
+</section>
+
+<!-- ======================= Summary ======================= -->
+<section id="sum" data-toc="Summary">
+  <h2><span class="no">★</span>Summary</h2>
+  <ul>
+    <li>Apparatus: stop-watch, thermometer, balance, burette, volumetric pipette, measuring cylinder, gas syringe.</li>
+    <li>Titration: pipette alkali, add indicator, add acid from burette until the colour just changes; repeat for concordant titres.</li>
+    <li>Chromatography: pencil baseline above solvent; R<sub>f</sub> = substance distance ÷ solvent distance; pure = one spot.</li>
+    <li>Separation: filtration, crystallisation, simple and fractional distillation, solvent, chromatography.</li>
+    <li>Pure substances have sharp melting and boiling points.</li>
+    <li>Learn the cation (NaOH, NH₃), anion, gas and flame test results exactly.</li>
+  </ul>
+</section>
+
+<!-- ======================= Quiz ======================= -->
+<section id="quiz" data-toc="Quiz: 15 questions">
+  <h2><span class="no">?</span>Check yourself: 15 questions</h2>
+  <p class="lead">Tap an answer, or type a number and press Check. You get feedback straight away.</p>
+  <div class="nt-quiz" data-quiz="quizData"></div>
+</section>
+</main>
+</div>
+
+<footer class="nt-foot">
+  <img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy">
+  <span>Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</span>
+  <span>O Level Chemistry 5070 · Understand Deeper. Connect Faster.</span>
+</footer>
+
+<script type="application/json" id="quizData">[
+{
+"q": "Which apparatus measures exactly 25.0 cm³ of solution into a flask for a titration?",
+"o": [
+"measuring cylinder",
+"beaker",
+"volumetric pipette",
+"gas syringe"
+],
+"a": 2,
+"x": "Syllabus 12.2.1(b)."
+},
+{
+"q": "What is a filtrate?",
+"o": [
+"the solid left on the filter paper",
+"the liquid that has passed through a filter",
+"a saturated solution",
+"the solvent front"
+],
+"a": 1,
+"x": "Syllabus 12.1.3(f)."
+},
+{
+"q": "A saturated solution contains…",
+"o": [
+"no solute",
+"the maximum concentration of solute at a specified temperature",
+"only water",
+"two solvents"
+],
+"a": 1,
+"x": "Syllabus 12.1.3(d)."
+},
+{
+"q": "25.0 cm³ of NaOH(aq) needs 15.00 cm³ of 0.200 mol/dm³ HCl. What is the concentration of the NaOH, in mol/dm³?",
+"ans": 0.12,
+"unit": "mol/dm³",
+"x": "0.200 × 15.00/1000 = 0.00300 mol; ÷ 0.0250 = 0.120 mol/dm³."
+},
+{
+"q": "Why is the baseline drawn in pencil?",
+"o": [
+"it is darker",
+"pencil does not dissolve in the solvent",
+"it is cheaper",
+"ink is too thin"
+],
+"a": 1,
+"x": "Ink would dissolve and separate."
+},
+{
+"q": "A spot moves 3.0 cm; the solvent front moves 6.0 cm. What is the R<sub>f</sub>?",
+"o": [
+"2.0",
+"0.50",
+"3.0",
+"0.20"
+],
+"a": 1,
+"x": "3.0 ÷ 6.0 = 0.50."
+},
+{
+"q": "What is a locating agent used for?",
+"o": [
+"to speed up the solvent",
+"to make colourless spots visible",
+"to dissolve the sample",
+"to dry the paper"
+],
+"a": 1,
+"x": "Syllabus 12.3.2."
+},
+{
+"q": "Which method separates ethanol from water?",
+"o": [
+"filtration",
+"crystallisation",
+"fractional distillation",
+"chromatography"
+],
+"a": 2,
+"x": "Miscible liquids with different boiling points."
+},
+{
+"q": "How can you tell that a solid is pure?",
+"o": [
+"it is white",
+"it has a sharp melting point",
+"it dissolves in water",
+"it conducts electricity"
+],
+"a": 1,
+"x": "Syllabus 12.4.3."
+},
+{
+"q": "Which cation gives a light blue ppt. with NaOH(aq), insoluble in excess?",
+"o": [
+"Fe²⁺",
+"Cu²⁺",
+"Cr³⁺",
+"Zn²⁺"
+],
+"a": 1,
+"x": "Qualitative analysis notes, p. 41."
+},
+{
+"q": "Which cation gives a white ppt. with aqueous ammonia that dissolves in excess?",
+"o": [
+"Al³⁺",
+"Ca²⁺",
+"Zn²⁺",
+"Fe³⁺"
+],
+"a": 2,
+"x": "Al³⁺ ppt. is insoluble in excess ammonia."
+},
+{
+"q": "A solution is acidified with dilute nitric acid and aqueous silver nitrate is added. A cream ppt. forms. Which ion is present?",
+"o": [
+"chloride",
+"bromide",
+"iodide",
+"sulfate"
+],
+"a": 1,
+"x": "White Cl⁻, cream Br⁻, yellow I⁻."
+},
+{
+"q": "How do you test for nitrate ions?",
+"o": [
+"add barium nitrate",
+"add NaOH(aq) and aluminium foil, warm, test for ammonia",
+"add limewater",
+"flame test"
+],
+"a": 1,
+"x": "Qualitative analysis notes, p. 41."
+},
+{
+"q": "Which gas bleaches damp litmus paper?",
+"o": [
+"ammonia",
+"chlorine",
+"hydrogen",
+"oxygen"
+],
+"a": 1,
+"x": "Qualitative analysis notes, p. 42."
+},
+{
+"q": "What is the flame colour of potassium ions?",
+"o": [
+"yellow",
+"red",
+"lilac",
+"blue-green"
+],
+"a": 2,
+"x": "Qualitative analysis notes, p. 42."
+}
+]</script>
+<script src="../../_shared/notes.js"></script>
+<script>
+(function(){
+const {$,$$}=NT;
+/* apparatus */
+const AP=[['time','stop-watch','Start when the reaction starts; read to the nearest second.'],['temperature','thermometer','Stir, then read at eye level.'],['mass','balance','Use a top-pan balance; record e.g. to 0.01 g.'],['volume of acid added in a titration','burette','Delivers a variable volume accurately; read the bottom of the meniscus to 0.05 cm³.'],['exactly 25.0 cm³ of alkali','volumetric pipette','Delivers one fixed volume very accurately.'],['about 50 cm³ of water','measuring cylinder','Quick, but less accurate than a burette or pipette.'],['volume of gas made','gas syringe','Collects and measures the gas volume directly (cm³).']];
+$('#apBtns').innerHTML=AP.map((a,i)=>`<button class="nt-btn" type="button" data-i="${i}">${a[0]}</button>`).join('');
+$$('#apBtns button').forEach(b=>b.onclick=()=>{$$('#apBtns button').forEach(x=>x.classList.toggle('sel',x===b));const a=AP[+b.dataset.i];$('#apOut').innerHTML=`<b>${a[0]}</b> → <b>${a[1]}</b>. ${a[2]}`});
+/* titration */
+function ti(){const v=+$('#tiR').value/10,end=v>=20;$('#tiV').textContent=v.toFixed(2)+' cm³';
+ const lvl=40+v*6;let s=`<rect x="120" y="20" width="26" height="200" rx="4" fill="#fff" stroke="#4a4f57" stroke-width="2"/><rect x="122" y="${lvl}" width="22" height="${Math.max(0,218-lvl)}" fill="#cfe3f6"/>`;
+ for(let k=0;k<=30;k+=5){const y=40+k*6;s+=`<line x1="146" y1="${y}" x2="156" y2="${y}" stroke="#4a4f57" stroke-width="2"/><text x="160" y="${y+6}" font-size="17" fill="#4a4f57">${k}</text>`}
+ s+=`<path d="M128 220 V240 L133 252 L138 240 V220" fill="#cfe3f6" stroke="#4a4f57" stroke-width="2"/>`;
+ s+=`<path d="M100 270 L120 205 V185 H146 V205 L166 270 Z" fill="${end?'#f4f1ea':'#f2a7cf'}" stroke="#4a4f57" stroke-width="3" transform="translate(0,62)"/>`;
+ s+=`<text x="260" y="80" font-size="23" font-weight="700" fill="#002141">Acid added: ${v.toFixed(2)} cm³</text><text x="260" y="122" font-size="23" font-weight="700" fill="${end?'#1f8a5b':'#c2408a'}">${end?'Colourless: end-point':'Pink: still alkaline'}</text><text x="260" y="160" font-size="20" fill="#4a4f57">moles HCl = ${(0.1*v/1000).toFixed(5)}</text>`;
+ $('#tiSvg').innerHTML=s;
+ $('#tiOut').innerHTML=end?(v<=20.05?'<b>End-point reached at 20.00 cm³.</b> The indicator has just turned from pink to colourless. Moles HCl = 0.00200 = moles NaOH, so [NaOH] = 0.0800 mol/dm³.':'<b>Overshot!</b> The end-point was at 20.00 cm³. Add acid dropwise near the end-point and repeat.'):'Add acid while swirling. Near the end-point, add it drop by drop.'}
+$('#tiR').oninput=ti;ti();
+/* chromatogram */
+const CR=[['A',[2.0],'#D95B4F'],['B',[4.0],'#1f6fb8'],['C',[6.0],'#7cc243'],['X',[2.0,6.0],'#4a4f57']];
+(function(){const base=310,px=30;let s=`<rect x="60" y="20" width="440" height="320" fill="#fffdf8" stroke="#c9c2b0" stroke-width="2"/><line x1="60" y1="${base}" x2="500" y2="${base}" stroke="#4a4f57" stroke-width="2" stroke-dasharray="6 5"/><line x1="60" y1="${base-8*px}" x2="500" y2="${base-8*px}" stroke="#1f6fb8" stroke-width="2"/>
+ <text x="495" y="${base-8*px-8}" text-anchor="end" font-size="19" font-weight="700" fill="#1f6fb8">solvent front</text><text x="280" y="378" text-anchor="middle" font-size="18" font-weight="700" fill="#4a4f57">dashed line = pencil baseline</text>`;
+ CR.forEach((c,i)=>{const x=130+i*95;s+=`<circle cx="${x}" cy="${base}" r="5" fill="#4a4f57"/><text x="${x}" y="${base+25}" text-anchor="middle" font-size="21" font-weight="800" fill="#002141">${c[0]}</text>`;
+  c[1].forEach(d=>{const col=c[0]==='X'?(d===2?'#D95B4F':'#7cc243'):c[2];s+=`<ellipse data-d="${d}" data-n="${c[0]}" cx="${x}" cy="${base-d*px}" rx="15" ry="11" fill="${col}" opacity=".85" style="cursor:pointer"/>`})});
+ $('#crSvg').innerHTML=s;
+ $$('#crSvg ellipse').forEach(e=>e.onclick=()=>{const d=+e.dataset.d;$('#crOut').innerHTML=`Spot from <b>${e.dataset.n}</b>: moved ${d.toFixed(1)} cm. R<sub>f</sub> = ${d.toFixed(1)} ÷ 8.0 = <b>${(d/8).toFixed(2)}</b>. ${e.dataset.n==='X'?'This matches '+(d===2?'A':'C')+'.':''}`})})();
+/* separation */
+const SP=[['sand + salt','Add water to dissolve the salt, <b>filter</b> to remove the sand (residue), then <b>crystallise</b> the salt from the filtrate.'],['pure water from sea water','<b>Simple distillation</b>: water boils off, is condensed and collected.'],['ethanol + water','<b>Fractional distillation</b>: the liquids are miscible and have different boiling points.'],['dyes in black ink','<b>Chromatography</b>: the dyes are soluble and travel different distances.'],['copper(II) sulfate crystals from its solution','<b>Crystallisation</b>: heat to the point of crystallisation, cool, filter, dry with filter paper.']];
+$('#spBtns').innerHTML=SP.map((p,i)=>`<button class="nt-btn" type="button" data-i="${i}">${p[0]}</button>`).join('');
+$$('#spBtns button').forEach(b=>b.onclick=()=>{$$('#spBtns button').forEach(x=>x.classList.toggle('sel',x===b));const p=SP[+b.dataset.i];$('#spOut').innerHTML=`<b>${p[0]}</b>: ${p[1]}`});
+/* cation lab */
+const W='#f4f4f0',CT={'Al³⁺':[['white ppt.',W],['ppt. dissolves: colourless solution',null],['white ppt.',W],['white ppt. stays (insoluble)',W]],
+'Ca²⁺':[['white ppt.',W],['white ppt. stays (insoluble)',W],['no ppt. or very slight white ppt.',null],['no change',null]],
+'Cr³⁺':[['green ppt.','#5f8f4e'],['ppt. dissolves (soluble in excess)',null,'#7fae6a'],['green ppt.','#5f8f4e'],['green ppt. stays (insoluble)','#5f8f4e']],
+'Cu²⁺':[['light blue ppt.','#7fb6e6'],['light blue ppt. stays (insoluble)','#7fb6e6'],['light blue ppt.','#7fb6e6'],['ppt. dissolves: dark blue solution',null,'#1d4fa8']],
+'Fe²⁺':[['green ppt.','#4f6b3a'],['green ppt. stays; turns brown near surface on standing','#4f6b3a'],['green ppt.','#4f6b3a'],['green ppt. stays; turns brown near surface on standing','#4f6b3a']],
+'Fe³⁺':[['red-brown ppt.','#a0522d'],['red-brown ppt. stays (insoluble)','#a0522d'],['red-brown ppt.','#a0522d'],['red-brown ppt. stays (insoluble)','#a0522d']],
+'Zn²⁺':[['white ppt.',W],['ppt. dissolves: colourless solution',null],['white ppt.',W],['ppt. dissolves: colourless solution',null]],
+'NH₄⁺':[['no ppt.; ammonia given off on warming',null],['ammonia turns damp red litmus blue',null],['not used',null],['not used',null]]};
+const RG=['NaOH(aq): a few drops','NaOH(aq): in excess','NH₃(aq): a few drops','NH₃(aq): in excess'];
+let ion='Al³⁺',rg=0;
+$('#ctIon').innerHTML=Object.keys(CT).map(k=>`<button class="nt-btn" type="button" data-k="${k}">${k}</button>`).join('');
+$('#ctReag').innerHTML=RG.map((r,i)=>`<button class="nt-btn" type="button" data-r="${i}">${r}</button>`).join('');
+function ct(){$$('#ctIon button').forEach(b=>b.classList.toggle('sel',b.dataset.k===ion));$$('#ctReag button').forEach(b=>b.classList.toggle('sel',+b.dataset.r===rg));
+ const r=CT[ion][rg],sol=r[2]||(ion==='Cu²⁺'?'#cfe3f6':ion==='Cr³⁺'?'#cfe3c4':ion==='Fe²⁺'?'#e3efd5':ion==='Fe³⁺'?'#f3dcbc':'#f6f8fb');
+ let s=`<path d="M120 20 V170 a30 30 0 0 0 60 0 V20" fill="none" stroke="#4a4f57" stroke-width="3"/><path d="M123 70 V170 a27 27 0 0 0 54 0 V70 Z" fill="${sol}" stroke="#c9c2b0"/>`;
+ if(r[1])s+=`<ellipse cx="150" cy="178" rx="22" ry="14" fill="${r[1]}" stroke="#8a826f"/><circle cx="140" cy="150" r="5" fill="${r[1]}" stroke="#8a826f"/><circle cx="160" cy="135" r="4" fill="${r[1]}" stroke="#8a826f"/>`;
+ s+=`<text x="150" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="#002141">${ion}(aq)</text>`;
+ $('#ctSvg').innerHTML=s;$('#ctOut').innerHTML=`<b>${ion} + ${RG[rg]}</b>: ${r[0].replace(/\.$/,'')}.`}
+$$('#ctIon button').forEach(b=>b.onclick=()=>{ion=b.dataset.k;ct()});$$('#ctReag button').forEach(b=>b.onclick=()=>{rg=+b.dataset.r;ct()});ct();
+})();
+</script>
+</body>
+</html>
