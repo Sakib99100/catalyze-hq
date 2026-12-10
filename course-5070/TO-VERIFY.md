@@ -17,3 +17,13 @@ Confirmed from the M/J 2026 mark schemes and used in Phase 1: "mobile electrons"
 |---|---|---|---|
 | 7 | Marks shown on the 10 worked examples ([1], [2] …) | They are my guide, not Cambridge marks: the questions are original | Labelled "marks shown are a guide" on the cover slide. |
 | 8 | Worked example 3: propene + steam gives propan-1-ol **or** propan-2-ol | Chemistry fact; no 5070 mark scheme in `00-sources/` asks for both products | Kept; a past mark scheme question on but-1-ene + steam is already in the deck's question bank. |
+
+## Phase 3 (Ch12)
+
+| # | Claim | Why not confirmed | Status |
+|---|---|---|---|
+| 9 | Titration practice: burette readings to the nearest 0.05 cm³; titres "concordant" within 0.10 cm³ | Standard practical convention; not found in the 5070 syllabus or the 2026 mark schemes in `00-sources/` | Kept as lab practice. Check against a Paper 3/4 practical mark scheme if you have one. |
+| 10 | Methyl orange used as the example indicator (yellow → orange at the end-point) | The syllabus says only "a suitable indicator" (p. 31) | Chemistry fact; kept as an example. |
+| 11 | Exam-wording slide says "goes milky" is ignored for a **white precipitate** (ion test), while limewater still "turns milky" for CO₂ | The IGNORE note is from one 2026 question (s26 21 Q5(g), a white precipitate with NaOH) | Kept, worded for ion-test precipitates only. |
+| 12 | Tips beyond the syllabus table: why nitric acid (not HCl/H₂SO₄) is used; test for NH₄⁺ before the nitrate test; don't heat a hydrated salt to dryness | Chemistry facts, not exam wording | Kept as teaching tips. |
+| 13 | Cr³⁺ precipitate "dissolves" in excess NaOH is drawn as a green solution | Syllabus gives no colour for the solution (p. 41) | Drawn green (chemistry fact); text keeps the syllabus words only. |

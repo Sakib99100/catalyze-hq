@@ -139,3 +139,43 @@ Answers checked by hand: 2C₃H₇OH + 9O₂ → 6CO₂ + 8H₂O (C 6 = 6, H 16 
 ### Phase 2 check (browser)
 
 The Ch11 deck opened in headless Chromium at 1600×900 and 390×844: **0 console errors, 0 page errors**. All 18 new slides were shown with every step revealed and screenshotted; nothing runs into the footer.
+
+## Phase 3: Ch12 Experimental techniques (`ch12-experimental-techniques/slides/index.html`)
+
+A new deck. It uses the same white-deck engine as Ch10 (fixed 1600×900 stage, pen bar, footer, question bank) and the same logos. Every slide is marked `data-new="phase3" data-notes="NEW (Phase 3)"` and there is an HTML comment at the top. 26 slides. Question-bank slides are headed "Practice", not "Past paper practice", because all the questions are original.
+
+| # | Slide | Source |
+|---|---|---|
+| 1 | Title | — |
+| 2 | Cover 12.1 | — |
+| 3 | Pick the right apparatus (stop-watch, thermometer, balance, burette, volumetric pipette, measuring cylinder, gas syringe) + advantages/disadvantages | SYL p. 31, 12.1.1–2 |
+| 4 | Six definitions: solvent, solute, solution, saturated solution, residue, filtrate | SYL p. 31, 12.1.3 (syllabus wording) |
+| 5 | Titration stepper (5 steps, labelled burette, pipette, filler, flask, tile; mean of concordant titres = 24.15 cm³) | SYL p. 31, 12.2 |
+| 6 | Practice: apparatus and titration (2 MCQ + 1 structured) | original |
+| 7 | Cover 12.3 | — |
+| 8 | Run a chromatogram: pencil baseline, solvent below it, lid, solvent front; locating agent reveals a colourless spot; measure R<sub>f</sub>; "mistake" button shows solvent above the baseline | SYL p. 31, 12.3.1–4 |
+| 9 | Four rules and the R<sub>f</sub> equation (example 3.6 ÷ 8.0 = 0.45) | SYL p. 31, 12.3.4 |
+| 10 | Practice: chromatography | original |
+| 11 | Cover 12.4 | — |
+| 12 | Four separation methods with labelled apparatus: filtration, crystallisation, simple distillation, fractional distillation | SYL p. 32, 12.4.1 |
+| 13 | Choosing a method (6 mixtures) | SYL p. 32, 12.4.2 |
+| 14 | Purity from melting and boiling points (aspirin example) | SYL p. 32, 12.4.3 |
+| 15 | Practice: separation and purity | original |
+| 16 | Cover 12.5 | — |
+| 17 | Cation tests: pick ion + NaOH or NH₃, add a few drops, then excess | SYL p. 41 (qualitative analysis notes) |
+| 18 | Full cation table (both reagents) | SYL p. 41 (syllabus wording) |
+| 19 | Anion tests: 7 anions, animated test, result and ionic equation | SYL p. 41 |
+| 20 | Flame tests (Li⁺, Na⁺, K⁺, Ca²⁺, Ba²⁺, Cu²⁺) | SYL p. 42 |
+| 21 | All six gas tests on one slide | SYL p. 42 |
+| 22 | Exam wording: "white precipitate", "soluble in excess", reagent + result, table colour words | MS s26 21 Q5(g), p. 22 ("IGNORE goes milky/cloudy precipitate"; "soluble white precipitate = 1 mark unless the solubility is linked to excess sodium hydroxide"); SYL p. 41–42 |
+| 23–24 | Practice: tests for ions and gases (2 pages) | original |
+| 25 | Chapter summary | — |
+| 26 | Blank notes board | — |
+
+Gas-test wording also matches older mark schemes ("relights" w21 21; "pops with a lighted splint" w25 22; "limewater goes milky" w25 21; "bleached" s16 22, s18 21; "damp red litmus turns blue" w16 22, w18 22).
+
+Hand checks: R<sub>f</sub> values 3.6/8.0 = 0.45, 6.4/8.0 = 0.80, 1.6/8.0 = 0.20; practice 4.2/7.0 = 0.6; mean titre (24.20 + 24.10)/2 = 24.15 cm³; ionic equations balanced (Ag⁺ + X⁻ → AgX; Ba²⁺ + SO₄²⁻ → BaSO₄; CO₃²⁻ + 2H⁺ → CO₂ + H₂O).
+
+### Phase 3 check (browser)
+
+The Ch12 deck opened in headless Chromium at 1600×900 and 390×844: **0 console errors, 0 page errors**, 26 slides, all content above the footer. Every interactive part was clicked through (titration steps, chromatogram run + locating agent + R<sub>f</sub> + mistake, all four separation diagrams, Cu²⁺/NH₃ excess, NH₄⁺ warming, Fe²⁺, four anion tests, flame test) and screenshotted. Fixed during the check: a flask-liquid drawing bug, a negative burner height, and overlapping labels on the titration and anion slides.

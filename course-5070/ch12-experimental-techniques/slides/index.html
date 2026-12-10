@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimental Techniques and Chemical Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Roboto+Slab:wght@600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching, premium and calm: a recorded O Level 5070 lecture board
+   IDEA a clean white lab notebook page carrying the Catalyze Academy mark
+   PICTURE working models: atom builder, electron transfer, dot-and-cross, rotating lattices, electron sea
+   COLOUR white ground, brand navy ink, brand gold accent, blue and coral only inside diagrams
+   TYPE Plus Jakarta Sans, 800 titles, 400/500 text
+   LAYOUT fixed 16:9 stage scaled to the window, logo mark in every footer, pen bar bottom centre (H hides) */
+:root{color-scheme:light;--bg:#fbfaf7;--soft:#f3f2ed;--line:#e3e7ef;--ink:#002141;--text:#1c2434;--mute:#5d6779;--gold:#c1954b;--goldt:#946c2c;--hot:#e4572e;--cold:#1f7fd0;--ok:#16935a;--bad:#d6342c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#dfe3ea;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.pen{cursor:crosshair}
+.slide{position:absolute;inset:0;padding:54px 80px 100px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.slide.active{opacity:1;visibility:visible}
+.slide.blank{background-image:linear-gradient(#0021410d 1px,transparent 1px),linear-gradient(90deg,#0021410d 1px,transparent 1px);background-size:50px 50px}
+.tag{color:var(--goldt);font-size:21px;font-weight:600;margin:0 0 6px}
+h2{font-size:50px;line-height:1.06;letter-spacing:-.02em;margin:0 0 28px;font-weight:800;color:var(--ink)}
+h3{font-size:30px;margin:0 0 10px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+p,li{font-size:26px;line-height:1.45;margin:0 0 14px}
+ul{margin:0;padding-left:28px}
+b,strong{color:var(--ink);font-weight:800}
+.mute{color:var(--mute)}.gold{color:var(--goldt)}.hot{color:var(--hot)}.cold{color:var(--cold)}.okc{color:var(--ok)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.f.on{opacity:1;transform:none}
+g.f{transform:none}
+.f path.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.f.on path.draw{stroke-dashoffset:0}
+.grid{display:grid;gap:32px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.tip{background:#fdf6e3;border:1px solid #f0dfb0;border-radius:16px;padding:16px 22px;font-size:22px;line-height:1.45}
+.tip b{color:var(--goldt)}
+.foot{position:absolute;left:80px;right:80px;bottom:30px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:17px;border-top:1px solid var(--line);padding-top:14px}
+.foot img{height:38px;width:auto;flex:none}
+.foot .wm{font-family:'Roboto Slab',serif;font-weight:600;color:var(--ink);letter-spacing:.06em;font-size:18px}
+.foot .wm i{font-family:Montserrat,sans-serif;font-weight:500;font-style:normal;color:var(--gold);letter-spacing:.28em;font-size:14px;margin-left:6px}
+.foot .num{margin-left:auto;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:800;background:var(--soft)}
+td:first-child{color:var(--mute);font-weight:600}
+button.ctrl{font:inherit;font-size:21px;font-weight:600;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:10px 20px;cursor:pointer;min-height:46px}
+button.ctrl:hover{background:var(--soft)}
+button.ctrl.pri{background:var(--ink);color:#fff}
+button.ctrl.sel{background:var(--ink);color:#fff}
+button.ctrl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range].ctrl{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;background:var(--line);cursor:pointer}
+input[type=range].ctrl::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 2px var(--goldt)}
+input[type=range].ctrl::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #fff}
+canvas.c3{display:block;border-radius:20px;background:var(--soft);cursor:grab}
+svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* covers */
+.cover{background:linear-gradient(120deg,var(--bg) 55%,#f5eedd)}
+.cover .big{font-size:230px;font-weight:800;line-height:.9;color:var(--gold);letter-spacing:-.04em;margin:70px 0 10px}
+.cover h2{font-size:68px;margin-bottom:34px}
+.cover .wmk{position:absolute;right:20px;top:120px;width:470px;opacity:.08}
+.cover .wmk img{width:100%}
+.cover li{font-size:27px}
+/* title */
+.title{display:grid;grid-template-columns:600px 1fr;gap:70px;align-items:center;padding-top:80px}
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center}
+.lock svg{width:330px;height:330px}
+.lock .w1{font-size:92px;font-weight:800;color:var(--ink);letter-spacing:.08em;line-height:1;margin-top:10px}
+.lock .w2{font-size:46px;font-weight:600;color:var(--gold);letter-spacing:.42em;margin:8px 0 0 .42em}
+.lock .tl{font-size:24px;color:var(--mute);margin-top:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:26px}
+.chips button{text-align:left;font-size:20px;border-color:var(--line);font-weight:500}
+.chips button b{color:var(--goldt);margin-right:8px}
+.bub{animation:bub 3.4s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+/* questions */
+.qk{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:4px 12px;margin-bottom:12px}
+.mk{color:var(--mute);font-weight:600;white-space:nowrap}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opts button{text-align:left;border-color:var(--line);font-weight:500;display:flex;gap:14px;align-items:center}
+.opts button b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);flex:none}
+.opts button.right,.mcq:has(.ans.on) .opts button[data-ok]{border-color:var(--ok);background:#e9f7ef}
+.opts button.wrong{border-color:var(--bad);background:#fdecea}
+.ans{background:#e9f7ef;border-radius:14px;padding:14px 20px;font-size:22px;margin-top:12px;line-height:1.45}
+.ans b{color:var(--ok)}
+/* atom builder */
+.pt{display:grid;grid-template-columns:repeat(8,62px);grid-template-rows:repeat(4,54px);gap:6px}
+.pt button{font:inherit;font-weight:800;font-size:20px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.pt button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.step{display:grid;grid-template-columns:150px 46px 64px 46px;align-items:center;gap:8px;font-size:22px}
+.step button{width:46px;padding:0}
+.step .v{text-align:center;font-weight:800;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nota{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:800}
+.nota .ms{display:flex;flex-direction:column;align-items:flex-end;font-size:30px;line-height:1.05}
+.nota .sym{font-size:84px;line-height:1}
+.nota .chg{font-size:34px;align-self:flex-start;color:var(--hot)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:23px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){font-weight:800;color:var(--ink)}
+.spin{transform-origin:0 0;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* classify */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles button{font:inherit;min-height:112px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:24px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tiles button span{font-size:18px;font-weight:600;color:var(--mute)}
+.tiles button.el{background:#eaf2fc;border-color:var(--cold)}
+.tiles button.co{background:#fdf3df;border-color:var(--gold)}
+.tiles button.mi{background:#fdeee9;border-color:var(--hot)}
+.tiles button.el span{color:var(--cold)}.tiles button.co span{color:var(--goldt)}.tiles button.mi span{color:var(--hot)}
+/* question bank */
+.qbg.tight .opts button{font-size:16px;min-height:30px;padding:3px 10px}
+.qbg.tight .opts{gap:4px}
+.qbg.tight .qi{padding:12px 16px;margin-bottom:12px}
+.qbg.tight .q{font-size:19px}
+.qbg{column-count:2;column-gap:22px}
+.qi{break-inside:avoid;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 16px}
+.qi .q{font-size:20px;line-height:1.4;margin:0 0 8px}
+.qi .lv{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;vertical-align:1px}
+.qi .lv.t{background:var(--goldt)}
+.qi .opts{gap:6px;margin-top:4px}
+.qi .opts button{font-size:18px;padding:5px 12px;min-height:36px;border-radius:10px}
+.qi .opts button b{width:28px;height:28px}
+.qi .ans{font-size:18px;padding:9px 14px;margin-top:8px}
+.qi table{font-size:16px;margin:4px 0 8px}.qi th,.qi td{padding:4px 8px}
+.pcc{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;color:var(--ink)}
+.pcc .sy{font-size:30px;font-weight:800}
+.pcc .pn{font-size:16px;color:var(--mute);min-height:22px}
+.pcc.on{border-color:var(--gold);background:#fbf6ec}
+.pcc.on .pn{color:var(--ink);font-weight:700}
+.isoc{border:1.5px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;background:#fff}
+.isoc b{display:block;font-size:30px}
+.isoc span{font-size:16px;color:var(--mute)}
+.isoc.ng{border-color:var(--gold);background:#fbf6ec}
+.bpr{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:12px;margin:0 0 12px;font-size:21px}
+.bpr i{display:block;height:30px;border-radius:8px;background:var(--cold)}
+.bpr span:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+/* toolbar */
+#bar{position:fixed;right:10px;bottom:10px;opacity:.55;width:max-content;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:7px 9px;background:#ffffffee;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #00214122;z-index:100;transition:opacity .3s,transform .3s}
+#bar:hover{opacity:1}
+#bar.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+#bar button{width:36px;height:36px;border-radius:10px;border:1.5px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#bar button:hover{background:var(--soft)}
+#bar button.on{border-color:var(--gold);background:#fdf6e3}
+#bar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .sw{width:22px;height:22px;border-radius:50%;display:block}
+#bar .sz{border-radius:50%;background:var(--ink);display:block}
+#bar .sep{width:1px;height:26px;background:var(--line);margin:0 3px}
+#bar .cnt{font-size:14px;color:var(--mute);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#help{position:fixed;inset:0;display:none;place-items:center;background:#00214155;z-index:120}
+#help.on{display:grid}
+#help div{background:#fff;border-radius:18px;padding:28px 34px;max-width:min(700px,92vw);font-size:16px;line-height:1.9;color:var(--text)}
+#help kbd{display:inline-block;min-width:28px;text-align:center;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin-right:6px;font-family:inherit}
+#help h3{font-size:22px}
+#ink,#laser{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#ink{z-index:50}#laser{z-index:51}
+@media (prefers-reduced-motion:reduce){.slide,.f{transition:none}.spin,.bub{animation:none}}
+.we{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:0 0 12px}
+.spec{transition:color .4s}
+.spec.x{color:#9aa4b5;text-decoration:line-through;text-decoration-color:#d6342c;text-decoration-thickness:4px}
+.bal{animation:floaty 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.rise{animation:rise 2.4s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.95}100%{transform:translateY(-110px);opacity:0}}
+.slide .we{font-size:22px}
+.def{background:#eef4fb;border:1px solid #cfe0f6;border-radius:16px;padding:14px 20px}
+select.ctrl{font:inherit;border:1.5px solid var(--ink);border-radius:10px;padding:4px 10px;background:#fff;color:var(--ink)}
+.fall{animation:fall 1.1s ease-in infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(70px);opacity:0}}
+.wisp{animation:wisp 2.2s ease-out infinite}
+@keyframes wisp{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-70px);opacity:0}}
+.drip{animation:drip .9s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(46px);opacity:.2}}
+.why{cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;min-height:150px;font-size:20px;line-height:1.35}
+.why .a{display:none;margin-top:8px;color:var(--ok);font-weight:600}
+.why.on{border-color:var(--ok);background:#f1faf4}.why.on .a{display:block}
+.tint{transition:fill .9s}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- NEW (Phase 3): whole Chapter 12 deck, built on the Ch10 white-deck engine; content from the 5070 syllabus 2026-2028, 12.1-12.5 (pp. 31-32, 41-42) -->
+<!-- ================= TITLE ================= -->
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide" id="start">
+  <div class="title">
+    <div class="lock"><img src="logo-full.png" alt="Catalyze Academy" style="width:520px;height:auto"><div class="tl">Understand Deeper. Connect Faster.</div></div>
+    <div>
+      <p class="tag" style="font-size:24px">Cambridge O Level Chemistry 5070</p>
+      <h2 style="font-size:72px;margin-bottom:16px">Experimental Techniques and Chemical Analysis</h2>
+      <p style="font-size:30px;color:var(--goldt);font-weight:700;margin-top:6px">Chapter 12</p>
+      <p class="mute" style="font-size:24px;margin-top:30px;max-width:640px">Apparatus and titration · chromatography · separation and purity · tests for ions and gases</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12.1–12.2 ================= -->
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide cover" id="s12-1" data-sec="12.1–12.2 Apparatus and titration">
+  <div class="wmk"></div>
+  <div class="big">12.1</div>
+  <h2>Apparatus, Key Words and Titration</h2>
+  <ul><li class="f">Which apparatus measures what</li><li class="f">Solvent, solute, solution, residue, filtrate</li><li class="f">Acid–base titration and the end-point</li></ul>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide">
+  <p class="tag">12.1 Measuring in the lab</p>
+  <h2 style="margin-bottom:12px">Pick the right apparatus</h2>
+  <table style="font-size:21px">
+    <tr><th style="width:18%">Measure</th><th style="width:30%">Apparatus</th><th>Use it when…</th></tr>
+    <tr class="f"><td>time</td><td><b>stop-watch</b></td><td>timing a reaction, e.g. until a cross disappears</td></tr>
+    <tr class="f"><td>temperature</td><td><b>thermometer</b></td><td>energy changes; checking melting and boiling points</td></tr>
+    <tr class="f"><td>mass</td><td><b>balance</b></td><td>weighing solids; mass lost as a gas escapes</td></tr>
+    <tr class="f"><td>volume of liquid</td><td><b>burette</b> · <b>volumetric pipette</b></td><td>accurate volumes in a titration (pipette: one fixed volume, e.g. 25.0 cm³)</td></tr>
+    <tr class="f"><td>volume of liquid</td><td><b>measuring cylinder</b></td><td>a rough volume is good enough</td></tr>
+    <tr class="f"><td>volume of gas</td><td><b>gas syringe</b></td><td>collecting and measuring a gas, e.g. in a rate experiment</td></tr>
+  </table>
+  <div class="tip f" style="margin-top:14px;font-size:20px"><b>Advantages and disadvantages:</b> a burette or pipette is <b>more accurate</b> than a measuring cylinder; a gas syringe measures gas volume directly, but some gases (e.g. CO₂) dissolve if you collect them over water instead.</div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide">
+  <p class="tag">12.1 Key words</p>
+  <h2 style="margin-bottom:12px">Six words you must define</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="def f" style="font-size:22px"><b>Solvent:</b> a substance that dissolves a solute.</div>
+    <div class="def f" style="font-size:22px"><b>Solute:</b> a substance that is dissolved in a solvent.</div>
+    <div class="def f" style="font-size:22px"><b>Solution:</b> a mixture of one or more solutes dissolved in a solvent.</div>
+    <div class="def f" style="font-size:22px"><b>Saturated solution:</b> contains the maximum concentration of a solute dissolved in the solvent <b>at a specified temperature</b>.</div>
+    <div class="def f" style="font-size:22px"><b>Residue:</b> a substance that remains after evaporation, distillation, filtration or any similar process.</div>
+    <div class="def f" style="font-size:22px"><b>Filtrate:</b> a liquid or solution that has passed through a filter.</div>
+  </div>
+  <p class="f mute" style="font-size:17px;margin-top:14px">Wording from the 5070 syllabus, 12.1.3 (p. 31).</p>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide" data-k="titr">
+  <p class="tag">12.2 Acid–base titration</p>
+  <h2 style="margin-bottom:10px">Find the exact volume that neutralises</h2>
+  <div class="row" id="tiSteps" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:24px;align-items:start">
+    <svg id="tiSvg" viewBox="0 0 760 470" style="width:760px;background:var(--soft);border-radius:20px"></svg>
+    <div id="tiOut"></div>
+  </div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide qb" data-qb="D" data-qi="0"></section>
+
+<!-- ================= 12.3 ================= -->
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide cover" id="s12-3" data-sec="12.3 Chromatography">
+  <div class="wmk"></div>
+  <div class="big">12.3</div>
+  <h2>Paper Chromatography</h2>
+  <ul><li class="f">Separating soluble substances</li><li class="f">Identifying unknowns; pure or impure?</li><li class="f">Locating agents and R<sub>f</sub> values</li></ul>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide" data-k="chrom">
+  <p class="tag">12.3 Run a chromatogram</p>
+  <h2 style="margin-bottom:10px">Is X a mixture? What is in it?</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl pri" id="crGo">Run the solvent</button><button class="ctrl" id="crLoc">Spray locating agent</button><button class="ctrl" id="crRule">Measure R<sub>f</sub></button><button class="ctrl" id="crBad">Mistake: solvent above the baseline</button><button class="ctrl" id="crReset">Reset</button></div>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:24px;align-items:start">
+    <svg id="crSvg" viewBox="0 0 760 470" style="width:760px;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+    <div id="crOut"></div>
+  </div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide">
+  <p class="tag">12.3 Getting it right</p>
+  <h2 style="margin-bottom:12px">Four rules and one equation</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="we f" style="font-size:21px;margin:0"><b>1. Baseline in pencil.</b> Pencil (graphite) does not dissolve in the solvent; ink would dissolve and separate too.</div>
+    <div class="we f" style="font-size:21px;margin:0"><b>2. Solvent level below the baseline.</b> Otherwise the spots dissolve into the solvent in the beaker instead of moving up the paper.</div>
+    <div class="we f" style="font-size:21px;margin:0"><b>3. Colourless substances:</b> spray the dried chromatogram with a <b>locating agent</b> so the spots become visible.</div>
+    <div class="we f" style="font-size:21px;margin:0"><b>4. Reading it:</b> a <b>pure</b> substance gives <b>one</b> spot. Same R<sub>f</sub> (same height) as a known substance → same substance.</div>
+  </div>
+  <div class="card f" style="background:#fff;margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center">
+    <p style="margin:0;font-size:30px;font-weight:800;color:var(--ink)">R<sub>f</sub> = <span style="display:inline-grid;text-align:center;vertical-align:middle"><span style="border-bottom:3px solid var(--ink);padding:0 8px">distance travelled by substance</span><span style="padding:0 8px">distance travelled by solvent</span></span></p>
+    <p style="margin:0;font-size:21px">Both distances are measured <b>from the baseline</b>. R<sub>f</sub> has <b>no units</b> and is always less than 1. Example: spot 3.6 cm, solvent front 8.0 cm → R<sub>f</sub> = 3.6 ÷ 8.0 = <b>0.45</b>.</p>
+  </div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide qb" data-qb="B" data-qi="0"></section>
+
+<!-- ================= 12.4 ================= -->
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide cover" id="s12-4" data-sec="12.4 Separation and purification">
+  <div class="wmk"></div>
+  <div class="big">12.4</div>
+  <h2>Separation and Purification</h2>
+  <ul><li class="f">Filtration, crystallisation, simple and fractional distillation</li><li class="f">Choosing the right method</li><li class="f">Purity from melting and boiling points</li></ul>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide" data-k="sep">
+  <p class="tag">12.4 Apparatus you must be able to label</p>
+  <h2 style="margin-bottom:10px">Four separation methods</h2>
+  <div class="row" id="spSteps" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:900px 1fr;gap:22px;align-items:start">
+    <svg id="spSvg" viewBox="0 0 900 470" style="width:900px;background:var(--soft);border-radius:20px"></svg>
+    <div id="spOut"></div>
+  </div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide">
+  <p class="tag">12.4 Choosing a method</p>
+  <h2 style="margin-bottom:12px">What do you want to separate?</h2>
+  <table style="font-size:21px">
+    <tr><th style="width:44%">You have…</th><th style="width:22%">Method</th><th>Because…</th></tr>
+    <tr><td style="color:var(--ink);font-weight:600">sand in salt water</td><td><span class="f"><b>filtration</b></span></td><td><span class="f">sand is insoluble: it stays as the residue</span></td></tr>
+    <tr><td style="color:var(--ink);font-weight:600">salt crystals from salt solution</td><td><span class="f"><b>crystallisation</b></span></td><td><span class="f">evaporate to the point of crystallisation, then cool</span></td></tr>
+    <tr><td style="color:var(--ink);font-weight:600">pure water from sea water</td><td><span class="f"><b>simple distillation</b></span></td><td><span class="f">water boils off and condenses; the salt stays behind</span></td></tr>
+    <tr><td style="color:var(--ink);font-weight:600">ethanol from water; petroleum fractions</td><td><span class="f"><b>fractional distillation</b></span></td><td><span class="f">liquids with <b>different boiling points</b> that mix</span></td></tr>
+    <tr><td style="color:var(--ink);font-weight:600">salt from a salt + sand mixture</td><td><span class="f"><b>suitable solvent</b>, then filter</span></td><td><span class="f">add water: salt dissolves, sand does not; filter, then crystallise the filtrate</span></td></tr>
+    <tr><td style="color:var(--ink);font-weight:600">the dyes in an ink</td><td><span class="f"><b>chromatography</b></span></td><td><span class="f">soluble substances move different distances</span></td></tr>
+  </table>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide">
+  <p class="tag">12.4 Is it pure?</p>
+  <h2 style="margin-bottom:12px">Melting and boiling points tell you</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card f" style="background:#fff;border-color:var(--ok)"><h3 class="okc">Pure substance</h3><p style="font-size:22px;margin:0">melts and boils at <b>sharp, fixed</b> temperatures that match the data book. Pure water: m.p. <b>0 °C</b>, b.p. <b>100 °C</b>.</p></div>
+    <div class="card f" style="background:#fff;border-color:var(--bad)"><h3 class="hot">Impure substance</h3><p style="font-size:22px;margin:0">melts over a <b>range</b> of temperatures and <b>below</b> the pure value; boils <b>above</b> the pure value.</p></div>
+  </div>
+  <div class="card f" style="background:#fff;margin-top:16px">
+    <p style="margin:0 0 8px;font-size:22px"><b>Use it:</b> three white solids should be pure aspirin (m.p. 136 °C).</p>
+    <table style="font-size:20px"><tr><th>Sample</th><th>Melting point</th><th>Conclusion</th></tr>
+      <tr><td>A</td><td>136 °C</td><td><span class="f okc"><b>pure</b> aspirin</span></td></tr>
+      <tr><td>B</td><td>128–133 °C</td><td><span class="f hot"><b>impure</b>: melts over a range, below 136 °C</span></td></tr>
+      <tr><td>C</td><td>80 °C</td><td><span class="f hot"><b>not aspirin</b>: a different substance</span></td></tr></table>
+  </div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide qb" data-qb="C" data-qi="0"></section>
+
+<!-- ================= 12.5 ================= -->
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide cover" id="s12-5" data-sec="12.5 Tests for ions and gases">
+  <div class="wmk"></div>
+  <div class="big">12.5</div>
+  <h2>Identifying Ions and Gases</h2>
+  <ul><li class="f">Cations: aqueous sodium hydroxide and aqueous ammonia</li><li class="f">Anions: carbonate, halides, nitrate, sulfate, sulfite</li><li class="f">Flame tests and the six gas tests</li></ul>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide" data-k="cat">
+  <p class="tag">12.5 Tests for aqueous cations</p>
+  <h2 style="margin-bottom:10px">Add a few drops, then add excess</h2>
+  <div class="row" id="ctPick" style="gap:8px;margin-bottom:8px"></div>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl" data-rg="0">aqueous NaOH</button><button class="ctrl" data-rg="1">aqueous NH₃</button><span style="width:18px"></span><button class="ctrl pri" id="ctDrop">Add a few drops</button><button class="ctrl pri" id="ctEx">Add excess</button><button class="ctrl" id="ctReset">Reset</button></div>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:24px;align-items:start">
+    <svg id="ctSvg" viewBox="0 0 760 420" style="width:760px;background:var(--soft);border-radius:20px"></svg>
+    <div id="ctOut"></div>
+  </div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide">
+  <p class="tag">12.5 The cation table</p>
+  <h2 style="margin-bottom:10px">Learn both columns</h2>
+  <table style="font-size:19px">
+    <tr><th style="width:18%">Cation</th><th>Aqueous sodium hydroxide</th><th>Aqueous ammonia</th></tr>
+    <tr class="f"><td>aluminium, Al³⁺</td><td>white ppt., <b>soluble in excess</b>, giving a colourless solution</td><td>white ppt., <b>insoluble</b> in excess</td></tr>
+    <tr class="f"><td>ammonium, NH₄⁺</td><td>ammonia produced on warming</td><td>—</td></tr>
+    <tr class="f"><td>calcium, Ca²⁺</td><td>white ppt., insoluble in excess</td><td><b>no ppt.</b> or very slight white ppt.</td></tr>
+    <tr class="f"><td>chromium(III), Cr³⁺</td><td><b>green</b> ppt., soluble in excess</td><td>green ppt., insoluble in excess</td></tr>
+    <tr class="f"><td>copper(II), Cu²⁺</td><td><b>light blue</b> ppt., insoluble in excess</td><td>light blue ppt., soluble in excess, giving a <b>dark blue solution</b></td></tr>
+    <tr class="f"><td>iron(II), Fe²⁺</td><td><b>green</b> ppt., insoluble in excess, turns brown near surface on standing</td><td>same as with sodium hydroxide</td></tr>
+    <tr class="f"><td>iron(III), Fe³⁺</td><td><b>red-brown</b> ppt., insoluble in excess</td><td>red-brown ppt., insoluble in excess</td></tr>
+    <tr class="f"><td>zinc, Zn²⁺</td><td>white ppt., <b>soluble in excess</b>, giving a colourless solution</td><td>white ppt., <b>soluble in excess</b>, giving a colourless solution</td></tr>
+  </table>
+  <p class="f mute" style="font-size:16px;margin-top:8px">From the 5070 syllabus, “Notes for use in qualitative analysis”, p. 41. Al³⁺ and Zn²⁺ look the same with NaOH: use aqueous ammonia to tell them apart.</p>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide" data-k="an">
+  <p class="tag">12.5 Tests for anions</p>
+  <h2 style="margin-bottom:10px">Choose an anion and run its test</h2>
+  <div class="row" id="anPick" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:640px 1fr;gap:24px;align-items:start">
+    <svg id="anSvg" viewBox="0 0 640 430" style="width:640px;background:var(--soft);border-radius:20px"></svg>
+    <div id="anOut"></div>
+  </div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide" data-k="flame">
+  <p class="tag">12.5 Flame tests</p>
+  <h2 style="margin-bottom:10px">Hold the sample in a hot flame</h2>
+  <div class="row" id="flPick" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:24px;align-items:start">
+    <svg id="flSvg" viewBox="0 0 560 430" style="width:560px;background:#1b2433;border-radius:20px"></svg>
+    <div>
+      <div id="flOut"></div>
+      <div class="we f" style="font-size:20px;margin-top:12px"><b>Method:</b> dip a clean wire loop into the sample and hold it in the hottest part of a blue Bunsen flame. Clean the wire between samples.</div>
+      <table style="font-size:19px;margin-top:6px"><tr><th>Ion</th><th>Flame colour</th><th>Ion</th><th>Flame colour</th></tr>
+        <tr><td>Li⁺</td><td>red</td><td>Ca²⁺</td><td>orange-red</td></tr>
+        <tr><td>Na⁺</td><td>yellow</td><td>Ba²⁺</td><td>light green</td></tr>
+        <tr><td>K⁺</td><td>lilac</td><td>Cu²⁺</td><td>blue-green</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide">
+  <p class="tag">12.5 Tests for gases</p>
+  <h2 style="margin-bottom:12px">All six gas tests on one page</h2>
+  <table style="font-size:22px">
+    <tr><th style="width:24%">Gas</th><th style="width:34%">Test</th><th>Result</th></tr>
+    <tr class="f"><td>ammonia, NH₃</td><td>damp <b>red</b> litmus paper</td><td>turns <b>blue</b></td></tr>
+    <tr class="f"><td>carbon dioxide, CO₂</td><td>bubble through limewater</td><td>limewater turns <b>milky</b></td></tr>
+    <tr class="f"><td>chlorine, Cl₂</td><td>damp litmus paper</td><td><b>bleached</b> (turns white)</td></tr>
+    <tr class="f"><td>hydrogen, H₂</td><td>lighted splint</td><td><b>“pops”</b></td></tr>
+    <tr class="f"><td>oxygen, O₂</td><td>glowing splint</td><td><b>relights</b></td></tr>
+    <tr class="f"><td>sulfur dioxide, SO₂</td><td>acidified aqueous potassium manganate(VII)</td><td><b>purple → colourless</b></td></tr>
+  </table>
+  <div class="tip f" style="margin-top:14px;font-size:20px">Litmus must be <b>damp</b>: the gas has to dissolve to act. Lighted splint for hydrogen, <b>glowing</b> splint for oxygen: don't swap them. <span class="mute" style="font-size:16px">(syllabus p. 42)</span></div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide">
+  <p class="tag">12.5 Exam wording</p>
+  <h2 style="margin-bottom:12px">Write what you see, in the examiner's words</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div class="card f" style="background:#fff"><h3 class="okc">✓ “white precipitate”</h3><p style="font-size:21px;margin:0">For a precipitate from an ion test, say <b>precipitate</b> (or solid) and its <b>colour</b>. “Goes milky” or “cloudy” was <b>ignored</b> for a white precipitate in 2026.</p></div>
+    <div class="card f" style="background:#fff"><h3 class="okc">✓ “dissolves in excess”</h3><p style="font-size:21px;margin:0">Link the dissolving to <b>excess</b> reagent: “white precipitate, soluble in excess, giving a colourless solution”. “Soluble white precipitate” alone was worth less.</p></div>
+    <div class="card f" style="background:#fff"><h3 class="okc">✓ Name the test, then the result</h3><p style="font-size:21px;margin:0">“Add aqueous ammonia: light blue precipitate, soluble in excess, dark blue solution.” Reagent + what you see.</p></div>
+    <div class="card f" style="background:#fff"><h3 class="okc">✓ Colour words from the table</h3><p style="font-size:21px;margin:0">light blue (Cu²⁺), green (Fe²⁺, Cr³⁺), red-brown (Fe³⁺), cream (Br⁻), yellow (I⁻). Use exactly these words.</p></div>
+  </div>
+  <p class="f mute" style="font-size:16px;margin-top:12px">Source: 5070 mark scheme May/June 2026 Paper 21 Q5(g), p. 22; colour words from the syllabus, p. 41. Limewater for CO₂ still “turns milky” (syllabus p. 42).</p>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide qb" data-qb="A" data-qi="0"></section>
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide qb" data-qb="A" data-qi="1"></section>
+
+<!-- ================= SUMMARY ================= -->
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide" id="sum" data-sec="Chapter 12 summary">
+  <p class="tag">Chapter 12 summary</p>
+  <h2 style="margin-bottom:10px">Experimental chemistry on one page</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:16px">
+    <div class="card" style="border-color:var(--cold)"><h3 class="cold">12.1–12.2</h3><p style="font-size:19px;margin:0">Burette and pipette for accurate volumes; gas syringe for gases.<br>Titration: pipette 25.0 cm³, add indicator, add from burette until the colour <b>just</b> changes; repeat for concordant results.</p></div>
+    <div class="card" style="border-color:var(--ok)"><h3 style="color:var(--ok)">12.3</h3><p style="font-size:19px;margin:0">Pencil baseline; solvent below it.<br>Pure = one spot.<br>Locating agent for colourless spots.<br>R<sub>f</sub> = substance ÷ solvent distance.</p></div>
+    <div class="card" style="border-color:var(--gold)"><h3 class="gold">12.4</h3><p style="font-size:19px;margin:0">Insoluble solid: filter.<br>Dissolved solid: crystallise.<br>Liquid from solution: simple distillation.<br>Mixed liquids: fractional distillation.<br>Pure: sharp m.p./b.p.</p></div>
+    <div class="card" style="border-color:var(--hot)"><h3 class="hot">12.5</h3><p style="font-size:19px;margin:0">NaOH and NH₃: ppt. colour, then excess.<br>Halides: HNO₃ + AgNO₃.<br>Sulfate: HNO₃ + Ba(NO₃)₂.<br>Nitrate: NaOH + Al, warm → NH₃.<br>Flames and gas tests: learn the table.</p></div>
+  </div>
+</section>
+
+<section data-new="phase3" data-notes="NEW (Phase 3)" class="slide blank" data-sec="Notes">
+  <p class="tag">Worked examples and notes</p>
+</section>
+
+<canvas id="ink" width="3200" height="1800"></canvas>
+<canvas id="laser" width="3200" height="1800"></canvas>
+</div>
+
+<div id="bar">
+  <button data-t="cursor" title="Cursor (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
+  <button data-t="pen" title="Pen (P)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+  <button data-t="hl" title="Highlighter (M)"><svg viewBox="0 0 24 24"><path d="M9 15l-3 3h5l1-1"/><path d="M9 15l8-11 4 3-8 11z"/></svg></button>
+  <button data-t="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/></svg></button>
+  <button data-t="laser" title="Laser pointer (L)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <span class="sep"></span>
+  <span id="colors" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <span id="sizes" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <button id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button id="clear" title="Clear this slide (C)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  <button id="addBlank" title="New blank board after this slide (B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg></button>
+  <span class="sep"></span>
+  <button id="home" title="Contents (Home)"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <button id="prev" title="Back (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1</span>
+  <button id="next" title="Next step (→ or Space)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="fs" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="hideBar" title="Hide toolbar (H)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="helpBtn" title="Shortcuts (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+</div>
+
+<div id="help"><div>
+  <h3>Recording shortcuts</h3>
+  <kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next step or slide &nbsp; <kbd>←</kbd><kbd>PgUp</kbd> back &nbsp; <kbd>Home</kbd> contents<br>
+  <kbd>P</kbd> pen &nbsp; <kbd>M</kbd> highlighter &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>L</kbd> laser &nbsp; <kbd>V</kbd> cursor<br>
+  <kbd>1</kbd>–<kbd>5</kbd> pen colour &nbsp; <kbd>[</kbd> <kbd>]</kbd> thinner / thicker<br>
+  <kbd>Z</kbd> undo &nbsp; <kbd>C</kbd> clear slide &nbsp; <kbd>B</kbd> new blank board<br>
+  <kbd>F</kbd> full screen &nbsp; <kbd>H</kbd> hide or show toolbar &nbsp; <kbd>?</kbd> this help<br>
+  <span style="color:var(--mute)">Buttons, sliders and 3D models keep working while the pen is on. In a multiple-choice question, press → to reveal the answer, or tap an option. Writing stays on each slide until you reload.</span>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+const NAVY='#002141',GOLD='#c1954b',HOT='#e4572e',COLD='#1f7fd0';
+
+/* ---------- logo ---------- */
+const logo=(anim)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M155 45A78 78 0 1 0 155 155" fill="none" stroke="${NAVY}" stroke-width="24" stroke-linecap="round"/><path d="M90 60h20M93 62v30L70 133q-5 11 7 11h46q12 0 7-11L107 92V62" fill="#fff" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/><path d="M80 114h40l10 19q5 9-7 9H77q-12 0-7-9z" fill="${GOLD}"/><g fill="${GOLD}"><circle ${anim?'class="bub" style="transform-box:fill-box"':''} cx="96" cy="100" r="4"/><circle ${anim?'class="bub" style="animation-delay:1.1s;transform-box:fill-box"':''} cx="106" cy="88" r="3"/><circle ${anim?'class="bub" style="animation-delay:2.2s;transform-box:fill-box"':''} cx="99" cy="76" r="2.5"/><circle cx="112" cy="44" r="6"/><circle cx="126" cy="28" r="4"/><circle cx="108" cy="20" r="3"/></g></svg>`;
+$$('.wmk').forEach(w=>w.innerHTML='<img src="logo-mark.png" alt="">');
+
+/* ---------- fit ---------- */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- seeded random ---------- */
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+
+/* ================= shared helpers (from the Ch10 engine) ================= */
+const TICK=[];
+const fmt=str=>str.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+const live=el=>el&&el.closest('.slide').classList.contains('active');
+const N=NAVY;
+const MK=p=>`<defs>${[['R','#e4572e'],['B','#1f7fd0'],['G','#16935a'],['N','#002141'],['O','#c1954b']].map(c=>`<marker id="${p}${c[0]}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c[1]}"/></marker>`).join('')}</defs>`;
+const CL={R:'#e4572e',B:'#1f7fd0',G:'#16935a',N:'#002141',O:'#c1954b'};
+const AR=(p,c,x1,y1,x2,y2,w=3.5)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${CL[c]}" stroke-width="${w}" marker-end="url(#${p}${c})"/>`;
+const TX=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
+const sorter=(poolId,aId,bId,items,colA,colB)=>{const pool=$('#'+poolId);pool.innerHTML=items.map((s,i)=>`<button class="ctrl" data-st="${i}" style="font-size:19px;padding:8px 14px;font-weight:500">${s[1]}</button>`).join('');
+ pool.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const s=items[+b.dataset.st],a=s[0]==='a',d=document.createElement('div');d.className='we';d.style.cssText=`font-size:20px;margin:0 0 8px;padding:8px 14px;border-color:${a?colA:colB};background:${a?colA+'18':colB+'18'}`;d.textContent=s[1];$('#'+(a?aId:bId)).appendChild(d);b.remove()})};
+
+const UIC=['#b2182b','#d6342c','#e8582a','#f08a24','#f6b329','#f5d330','#d6dc3a','#5fb548','#2e9b6a','#2a8fa8','#2f6fc0','#3b4fb5','#4b3aa6','#5b2c91','#4a1f7a'];
+const UIN=['red','red','red','orange','orange','yellow','yellow','green','blue-green','blue-green','blue','blue','purple','purple','purple'];
+const bold=(x,y,t,o='')=>TX(x,y,t,`font-size="20" font-weight="800" fill="#002141" ${o}`);
+const grey=(x,y,t,o='')=>TX(x,y,t,`font-size="16" fill="#5d6779" ${o}`);
+const ion=(x,y,r,fill,stroke,lab,fs=15,tc='#002141')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`+TX(x,y+fs*.36,lab,`text-anchor="middle" font-size="${fs}" font-weight="800" fill="${tc}"`);
+/* lab glassware */
+const GL={
+ beaker:(x,y,w,h,liq,lev,extra='')=>`<path d="M${x} ${y+h-lev}h${w}v${lev-10}a10 10 0 0 1-10 10h${-w+20}a10 10 0 0 1-10-10z" fill="${liq}" class="tint"/>${extra}<path d="M${x-6} ${y}h6v${h-10}a10 10 0 0 0 10 10h${w-20}a10 10 0 0 0 10-10V${y}h6" fill="none" stroke="#002141" stroke-width="3"/>`,
+ wtube:(x,y,h,w,liq,lev,extra='')=>`<path d="M${x-w} ${y+h-lev}h${2*w}v${lev}a${w} ${w} 0 0 1-${2*w} 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-w} ${y}v${h}a${w} ${w} 0 0 0 ${2*w} 0V${y}" fill="none" stroke="#002141" stroke-width="3.5"/>`,
+ tube:(x,y,h,liq,lev,extra='')=>`<path d="M${x-22} ${y+h-lev}h44v${lev}a22 22 0 0 1-44 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-22} ${y}v${h}a22 22 0 0 0 44 0V${y}" fill="none" stroke="#002141" stroke-width="3"/>`,
+ flask:(x,y,liq,extra='')=>`<path d="M${x-50} ${y+100}h100l14 26a10 10 0 0 1-9 15h-110a10 10 0 0 1-9-15z" fill="${liq}" class="tint"/>${extra}<path d="M${x-12} ${y}v40l-60 92a10 10 0 0 0 9 15h126a10 10 0 0 0 9-15l-60-92v-40" fill="none" stroke="#002141" stroke-width="3"/>`,
+ bunsen:(x,y,on)=>`<rect x="${x-10}" y="${y}" width="20" height="60" fill="#7a8494"/><rect x="${x-34}" y="${y+60}" width="68" height="12" rx="4" fill="#5d6779"/>`+(on?`<path d="M${x} ${y-4}q-20-34 0-74q20 40 0 74z" fill="#5aa9e6" opacity=".85"/><path d="M${x} ${y-6}q-9-18 0-40q9 22 0 40z" fill="#f6c042"/>`:''),
+ tripod:(x,y,w)=>`<path d="M${x-w/2} ${y}h${w}" stroke="#5d6779" stroke-width="6"/><path d="M${x-w/2+10} ${y}l-14 92M${x+w/2-10} ${y}l14 92M${x} ${y}v92" stroke="#5d6779" stroke-width="4"/>`,
+ basin:(x,y,w,liq,extra='')=>`<path d="M${x-w/2+16} ${y+18}q${w/2-16} ${44} ${w-32} 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-w/2} ${y}q${w/2} ${80} ${w} 0" fill="none" stroke="#002141" stroke-width="3"/>`,
+ funnel:(x,y,paper=true,res='')=>`<path d="M${x-70} ${y}L${x-10} ${y+80}v60M${x+70} ${y}L${x+10} ${y+80}v60" fill="none" stroke="#002141" stroke-width="3"/>`+(paper?`<path d="M${x-62} ${y+6}L${x} ${y+86}L${x+62} ${y+6}" fill="#fff" stroke="#9aa4b5" stroke-width="2"/>`:'')+res,
+ crystals:(x,y,n,col='#2f7fd6',seed=3,sp=120)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++){const cx=x+(R()-.5)*sp,cy=y+(R()-.5)*16,k=8+R()*8;s+=`<path d="M${cx} ${cy-k}l${k*.8} ${k}l${-k*.8} ${k}l${-k*.8} ${-k}z" fill="${col}" stroke="#1b4f8f" stroke-width="1.2"/>`}return s},
+ bubbles:(x,y,w,n,seed=1,cls='rise')=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle class="${cls}" cx="${x+(R()-.5)*w}" cy="${y-R()*10}" r="${3+R()*4}" fill="#fff" stroke="#5d6779" stroke-width="1.2" style="animation-delay:${(R()*2.2).toFixed(2)}s"/>`;return s}
+};
+const stepper=(btnId,svgId,outId,steps,draw)=>{const host=$('#'+btnId);host.innerHTML=steps.map((s,i)=>`<button class="ctrl" data-sp="${i}" style="font-size:18px;padding:8px 14px">${i+1}. ${s[0]}</button>`).join('');
+ const show=i=>{$$('#'+btnId+' [data-sp]').forEach(b=>b.classList.toggle('sel',+b.dataset.sp===i));$('#'+svgId).innerHTML=draw(i);$('#'+outId).innerHTML=`<div class="card" style="background:#fff;font-size:22px;line-height:1.45"><h3 style="margin-bottom:6px">Step ${i+1}: ${steps[i][0]}</h3>${steps[i][1]}</div>`+(steps[i][2]?`<div class="tip" style="margin-top:12px;font-size:20px">${steps[i][2]}</div>`:'')};
+ host.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b)show(+b.dataset.sp)});show(0)};
+const TB=(x,y,w,n,t,seed,sp=60,h=110)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++){const ox=(R()-.5)*w,ph=R(),r=3+R()*3,k=((t/1000)*sp/h+ph)%1;s+=`<circle cx="${(x+ox+Math.sin(k*9+i)*3).toFixed(1)}" cy="${(y-k*h).toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" stroke="#5d6779" stroke-width="1.2" opacity="${(k<.1?k*10:1-k*.5).toFixed(2)}"/>`}return s};
+
+/* ---------- big lab kit for method slides ---------- */
+const LB=(px,py,tx,ty,t,a='start',c='#002141')=>`<circle cx="${px}" cy="${py}" r="4.5" fill="#c1954b"/><path d="M${px} ${py}L${tx} ${ty}" stroke="#c1954b" stroke-width="2.2"/>`+TX(tx+(a==='end'?-8:8),ty+7,t,`text-anchor="${a}" font-size="21" font-weight="800" fill="${c}"`);
+const LBs=(x,y,t,a='start')=>TX(x,y,t,`text-anchor="${a}" font-size="17" fill="#5d6779"`);
+const KIT={
+ rig:(cx,gy,flame)=>{let s=`<rect x="${cx-150}" y="${gy}" width="300" height="9" rx="2" fill="#9aa4b5"/>`;for(let i=0;i<14;i++)s+=`<path d="M${cx-140+i*20} ${gy+1}v7" stroke="#e6e9ee" stroke-width="2"/>`;
+  s+=`<path d="M${cx-128} ${gy+9}L${cx-150} 452M${cx+128} ${gy+9}L${cx+150} 452" stroke="#5d6779" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<rect x="${cx-12}" y="${gy+70}" width="24" height="${372-gy}" fill="#7a8494"/><rect x="${cx-48}" y="440" width="96" height="14" rx="5" fill="#5d6779"/><circle cx="${cx}" cy="420" r="6" fill="#3f4652"/>`;
+  if(flame)s+=`<path d="M${cx} ${gy+68}q-26-34 0-62q26 30 0 62z" fill="#5aa9e6" opacity=".85"/><path d="M${cx} ${gy+66}q-11-16 0-34q11 18 0 34z" fill="#f6c042"/>`;return s},
+ stand:(rx,top,clampY,toX)=>`<rect x="${rx-70}" y="440" width="200" height="14" rx="4" fill="#5d6779"/><rect x="${rx-5}" y="${top}" width="10" height="${440-top}" fill="#7a8494"/><path d="M${rx+5} ${clampY}H${toX}" stroke="#5d6779" stroke-width="8"/><rect x="${rx-9}" y="${clampY-9}" width="18" height="18" rx="3" fill="#3f4652"/>`,
+ tile:(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="14" rx="3" fill="#fff" stroke="#9aa4b5" stroke-width="2"/>`,
+ flask:(cx,top,liq,extra='')=>{const b=top+190;return `<path d="M${cx-78} ${b-46}h156l14 28a12 12 0 0 1-11 18h-162a12 12 0 0 1-11-18z" fill="${liq}" class="tint"/>${extra}<path d="M${cx-16} ${top}v60l-80 110a12 12 0 0 0 11 18h170a12 12 0 0 0 11-18l-80-110v-60" fill="none" stroke="#002141" stroke-width="3.5"/>`},
+ funnel:(cx,top,res='')=>`<path d="M${cx-90} ${top}L${cx-12} ${top+100}v70M${cx+90} ${top}L${cx+12} ${top+100}v70" fill="none" stroke="#002141" stroke-width="3.5"/><path d="M${cx-80} ${top+6}L${cx} ${top+104}L${cx+80} ${top+6}" fill="#fff" stroke="#9aa4b5" stroke-width="2.5"/>${res}`,
+ basin:(cx,rim,w,liq,extra='')=>`<path d="M${cx-w/2+22} ${rim+16}Q${cx} ${rim+66} ${cx+w/2-22} ${rim+16}z" fill="${liq}" class="tint"/>${extra}<path d="M${cx-w/2} ${rim}Q${cx} ${rim+84} ${cx+w/2} ${rim}" fill="none" stroke="#002141" stroke-width="3.5"/>`,
+ rod:(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#aab3c0" stroke-width="8" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#e7ebf0" stroke-width="3" stroke-linecap="round"/>`,
+ steam:(cx,y,n=3)=>Array.from({length:n},(_,k)=>`<path class="wisp" d="M${cx-30+k*30} ${y}q10-12 0-24q-10-12 0-24" fill="none" stroke="#9aa4b5" stroke-width="3" style="animation-delay:${k*.6}s"/>`).join(''),
+ burette:(cx,top,lev,liq='#eef4fb')=>{let s=`<rect x="${cx-18}" y="${top}" width="36" height="270" rx="4" fill="#fff" stroke="#002141" stroke-width="3"/><rect x="${cx-15}" y="${top+4+(1-lev)*260}" width="30" height="${lev*260}" fill="${liq}"/>`;for(let k=0;k<=12;k++)s+=`<path d="M${cx+18} ${top+10+k*20}h-${k%5?8:14}" stroke="#002141" stroke-width="1.5"/>`;
+  return s+`<path d="M${cx} ${top+270}v42" stroke="#002141" stroke-width="6"/><rect x="${cx-22}" y="${top+280}" width="44" height="10" rx="3" fill="#3f4652"/>`},
+ bottle:(x,y)=>`<path d="M${x} ${y+40}h90v110a10 10 0 0 1-10 10h-70a10 10 0 0 1-10-10z" fill="#eef4fb" stroke="#002141" stroke-width="3"/><rect x="${x+30}" y="${y}" width="30" height="40" fill="#fff" stroke="#002141" stroke-width="3"/><path d="M${x+60} ${y+12}q70-10 80 40" fill="none" stroke="#002141" stroke-width="4"/>`,
+ blackLayer:(cx,y,w,n,seed)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${cx+(R()-.5)*w}" cy="${y+R()*16}" r="${3+R()*3}" fill="#1d1d1d"/>`;return s},
+ whiteLayer:(cx,y,w,n,seed)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${cx+(R()-.5)*w}" cy="${y+R()*20}" r="${3+R()*3}" fill="#fff" stroke="#9aa4b5" stroke-width="1.2"/>`;return s}
+};
+
+/* ================= NEW (Phase 3): Chapter 12 interactive parts ================= */
+const mix=(a,b,k)=>{const p=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*Math.max(0,Math.min(1,k)))).join(',')+')'};
+const burner=(cx,gy)=>`<path d="M${cx-70} ${gy}h140" stroke="#5d6779" stroke-width="5"/><path d="M${cx-58} ${gy}l-12 ${440-gy}M${cx+58} ${gy}l12 ${440-gy}" stroke="#5d6779" stroke-width="4"/><path d="M${cx} ${gy+38}q-16-16 0-32q16 16 0 32z" fill="#5aa9e6" opacity=".85"/><rect x="${cx-8}" y="${gy+38}" width="16" height="${Math.max(4,392-gy)}" fill="#7a8494"/><rect x="${cx-30}" y="430" width="60" height="12" rx="4" fill="#5d6779"/>`;
+const cond=(x1,y1,x2,y2,w=18)=>{const L=Math.hypot(x2-x1,y2-y1),dx=(x2-x1)/L,dy=(y2-y1)/L,nx=-dy,ny=dx,P=(t,k)=>[+(x1+dx*L*t+nx*k).toFixed(1),+(y1+dy*L*t+ny*k).toFixed(1)];
+ const a=P(.12,-w),b=P(.88,-w),c=P(.88,w),d=P(.12,w),i0=P(.82,w),i1=P(.82,w+34),o0=P(.18,-w),o1=P(.18,-w-34);
+ let s=`<path d="M${i0}L${i1}M${o0}L${o1}" stroke="#002141" stroke-width="9"/><path d="M${i0}L${i1}M${o0}L${o1}" stroke="#dcebf9" stroke-width="4"/>`;
+ s+=`<path d="M${a}L${b}L${c}L${d}z" fill="#dcebf9" stroke="#002141" stroke-width="3"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#002141" stroke-width="10" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+ return {s,win:i1,wout:o1,mid:P(.55,w)}};
+const rbf=(cx,cy,r,liq)=>`<path d="M${(cx-Math.sqrt(r*r-484)).toFixed(1)} ${cy+22}A${r} ${r} 0 0 0 ${(cx+Math.sqrt(r*r-484)).toFixed(1)} ${cy+22}z" fill="${liq}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#002141" stroke-width="3.5"/>`;
+
+/* ---------- titration stepper ---------- */
+{const steps=[
+ ['Fill the burette','Rinse the burette with the acid, then fill it. Run a little out so the jet below the tap is full. Read the starting volume at the <b>bottom of the meniscus</b>, with your eye level with it.','Burette readings are recorded to the nearest 0.05 cm³, e.g. 0.00 cm³ and 24.15 cm³.'],
+ ['Pipette the alkali','Use a <b>pipette filler</b> and a <b>volumetric pipette</b> to transfer exactly 25.0 cm³ of the alkali into a conical flask.','Never measure this volume with a measuring cylinder: it is not accurate enough.'],
+ ['Add indicator','Add a few drops of a suitable indicator, e.g. methyl orange. It is yellow in the alkali.',''],
+ ['Titrate to the end-point','Stand the flask on a <b>white tile</b>. Add acid from the burette while swirling. Near the end, add it drop by drop. Stop when the indicator <b>just</b> changes colour (methyl orange: yellow → orange). This is the <b>end-point</b>.','The white tile makes the colour change easier to see.'],
+ ['Repeat and average','Titre = final reading − initial reading. Do a rough titration first, then repeat until titres are <b>concordant</b> (within 0.10 cm³ of each other). Use the mean of the concordant titres.<table style="font-size:18px;margin-top:8px"><tr><th></th><th>rough</th><th>1</th><th>2</th></tr><tr><td>final / cm³</td><td>25.00</td><td>24.20</td><td>24.10</td></tr><tr><td>initial / cm³</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>titre / cm³</td><td>25.00</td><td><b>24.20</b></td><td><b>24.10</b></td></tr></table>Mean = (24.20 + 24.10) ÷ 2 = <b>24.15 cm³</b>','']];
+ const liqs=['none','#eef4fb','#f6d23c','#f39c34','#f39c34'];
+ const draw=i=>{let s=MK('ti')+KIT.stand(560,20,90,398)+KIT.burette(380,20,i<3?.96:.56,'#fde3e0')+KIT.tile(250,428,260)+KIT.flask(380,240,liqs[i]);
+  s+=LB(362,150,230,150,'burette (acid)','end')+LB(300,436,190,452,'white tile','end')+LB(318,380,190,340,'conical flask','end');
+  if(i===0)s+=LB(362,46,190,70,'read here','end')+LBs(190,96,'bottom of meniscus','end')+`<path d="M366 45h28" stroke="#d6342c" stroke-width="3"/>`;
+  if(i===1)s+=`<rect x="605" y="40" width="20" height="40" rx="5" fill="#e57373"/><path d="M615 80V160" stroke="#002141" stroke-width="6"/><ellipse cx="615" cy="200" rx="18" ry="40" fill="#eef4fb" stroke="#002141" stroke-width="3"/><path d="M615 240V330" stroke="#002141" stroke-width="6"/><path d="M601 120h28" stroke="#d6342c" stroke-width="3"/>`+LB(629,120,660,120,'25.0 cm³')+LB(625,56,660,40,'filler')+AR('ti','N',600,330,470,370);
+  if(i===2)s+=`<path d="M300 150h40l-14 60h-12z" fill="#f6d23c" stroke="#002141" stroke-width="2.5"/><circle class="drip" cx="320" cy="222" r="6" fill="#f6d23c"/>`+LB(300,170,180,160,'indicator','end');
+  if(i>=3)s+=`<circle class="drip" cx="380" cy="340" r="6" fill="#f29b8f"/>`;
+  return s};
+ stepper('tiSteps','tiSvg','tiOut',steps,draw)}
+
+/* ---------- chromatography ---------- */
+{const sv=$('#crSvg'),out=$('#crOut');let t0=0,loc=false,rule=false,bad=false;
+ const BL=370,FR=240,XS=[235,295,355,415],LN=[['A',[[.45,'#d6342c']]],['B',[[.80,'#1f7fd0']]],['C',[[.20,null]]],['X',[[.45,'#d6342c'],[.20,null]]]];
+ const msg=(p)=>{const c=(h,b,cl='')=>`<div class="card" style="background:#fff;font-size:21px;line-height:1.45${cl}"><h3 style="margin-bottom:6px">${h}</h3>${b}</div>`;
+  if(bad)return c('What went wrong?','The solvent is <b>above</b> the baseline. The spots <b>dissolve into the solvent</b> in the beaker instead of moving up the paper. Nothing separates.',';border-color:var(--bad)');
+  if(!t0)return c('Set-up','Spots of known dyes <b>A</b>, <b>B</b>, <b>C</b> and unknown <b>X</b> are put on a <b>pencil</b> baseline. The solvent is <b>below</b> the baseline. <b>C is colourless.</b>');
+  if(p<1)return c('Running…','The solvent soaks up the paper. Each substance moves a different distance.');
+  let s=loc?'A second spot appears in <b>X</b>, level with <b>C</b>. So X is a <b>mixture</b> of A and C. B is not in X.':'X shows <b>one</b> visible spot, level with A. Is X pure A? Not yet: C is colourless. Spray a <b>locating agent</b>.';
+  if(rule)s+=`<div class="we" style="font-size:20px;margin:10px 0 0">R<sub>f</sub>(A) = 3.6 ÷ 8.0 = <b>0.45</b><br>R<sub>f</sub>(B) = 6.4 ÷ 8.0 = <b>0.80</b><br>R<sub>f</sub>(C) = 1.6 ÷ 8.0 = <b>0.20</b></div>`;
+  return c('Read the chromatogram',s)};
+ let last='';
+ function draw(t){const p=t0?Math.min(1,(t-t0)/(bad?2500:4000)):0,SL=bad?352:395,front=SL-(SL-(BL-FR))*p,run=Math.max(0,BL-front);
+  let s=MK('cr')+`<rect x="152" y="${SL}" width="336" height="${432-SL}" fill="#cfe3f7"/>`;
+  s+=`<rect x="190" y="112" width="260" height="${426-112}" fill="#fff" stroke="#9aa4b5" stroke-width="2"/>`;
+  if(!bad&&p>0)s+=`<rect x="191" y="${front}" width="258" height="${425-front}" fill="#e3effa"/>`;
+  s+=`<path d="M195 ${BL}H445" stroke="#4a4a4a" stroke-width="2.5"/>`;
+  LN.forEach((l,k)=>{s+=TX(XS[k],BL+20,l[0],'text-anchor="middle" font-size="16" font-weight="800" fill="#5d6779"');
+   l[1].forEach(([rf,col])=>{let y=bad?BL:BL-rf*run,op=bad?1-p:1;
+    if(col)s+=`<ellipse cx="${XS[k]}" cy="${y}" rx="11" ry="8" fill="${col}" opacity="${op}"/>`;
+    else if(loc)s+=`<ellipse cx="${XS[k]}" cy="${y}" rx="11" ry="8" fill="#8e5bb5"/>`;
+    else if(!t0)s+=`<ellipse cx="${XS[k]}" cy="${y}" rx="11" ry="8" fill="#f1f2f4" stroke="#c9ced6" stroke-width="1.5"/>`})});
+  if(bad&&p>0)s+=`<ellipse cx="300" cy="${SL+30}" rx="${60+90*p}" ry="${10+10*p}" fill="#d6342c" opacity="${.25*p}"/><ellipse cx="350" cy="${SL+50}" rx="${40+70*p}" ry="8" fill="#1f7fd0" opacity="${.2*p}"/>`;
+  s+=`<path d="M150 106V420a14 14 0 0 0 14 14H476a14 14 0 0 0 14-14V106" fill="none" stroke="#002141" stroke-width="4"/><path d="M140 104H500" stroke="#002141" stroke-width="6" stroke-linecap="round"/>`;
+  s+=LB(445,BL,560,BL-10,'pencil baseline')+LB(488,SL+14,560,SL+44,'solvent')+LB(320,104,560,80,'lid');
+  if(!bad&&p>0)s+=`<path d="M192 ${front}H448" stroke="#1f7fd0" stroke-width="2" stroke-dasharray="7 5"/>`+LB(448,front,560,front+30,'solvent front');
+  if(rule&&p>=1&&!bad)s+=`<path d="M175 ${BL}V${BL-FR}M168 ${BL}h14M168 ${BL-FR}h14" stroke="#16935a" stroke-width="2.5"/><path d="M212 ${BL}V${BL-.45*FR}M205 ${BL}h14M205 ${BL-.45*FR}h14" stroke="#d6342c" stroke-width="2.5"/>`+TX(140,BL-FR/2,'8.0 cm','text-anchor="end" font-size="20" font-weight="800" fill="#16935a"')+TX(140,BL-.45*FR/2,'3.6 cm','text-anchor="end" font-size="20" font-weight="800" fill="#d6342c"');
+  sv.innerHTML=s;const m=msg(p);if(m!==last){out.innerHTML=m;last=m}}
+ const done=()=>t0&&performance.now()-t0>=4000&&!bad;
+ $('#crGo').onclick=()=>{bad=false;loc=false;rule=false;t0=performance.now()};
+ $('#crLoc').onclick=()=>{if(done())loc=true};
+ $('#crRule').onclick=()=>{if(done())rule=true};
+ $('#crBad').onclick=()=>{bad=true;loc=false;rule=false;t0=performance.now()};
+ $('#crReset').onclick=()=>{bad=false;loc=false;rule=false;t0=0};
+ TICK.push(t=>{if(live(sv))draw(t)});draw(0)}
+
+/* ---------- separation methods ---------- */
+{const steps=[
+ ['Filtration','Separates an <b>insoluble solid</b> from a liquid or solution. The solid stays on the filter paper as the <b>residue</b>; the liquid that passes through is the <b>filtrate</b>.','Example: sand from salt water. The salt is dissolved, so it passes through with the water.'],
+ ['Crystallisation','Gets a <b>dissolved solid</b> back from its solution. Heat to evaporate some of the water until the <b>point of crystallisation</b> (crystals form on a cold glass rod dipped in). Leave to cool: crystals form. Filter, wash with a little cold water, dry between filter papers.','Do not heat to dryness for a hydrated salt such as copper(II) sulfate: you would lose the water of crystallisation.'],
+ ['Simple distillation','Separates a <b>solvent</b> from a solution, e.g. pure water from sea water. The water boils; the vapour cools in the <b>condenser</b> and collects as the <b>distillate</b>. The salt stays in the flask.','Thermometer bulb level with the side arm. Cooling water goes <b>in at the bottom</b> and out at the top of the condenser.'],
+ ['Fractional distillation','Separates <b>miscible liquids with different boiling points</b>, e.g. ethanol (b.p. 78 °C) from water (b.p. 100 °C). The liquid with the <b>lower boiling point</b> reaches the top of the fractionating column first and distils first.','Used in industry to separate petroleum into fractions (Chapter 11).']];
+ const draw=i=>{let s=MK('sp');
+  if(i===0){s+=TX(300,40,'sand + salt water poured in','text-anchor="middle" font-size="20" font-weight="800" fill="#5d6779"');
+   s+=KIT.funnel(300,70)+`<path d="M240 96L300 168L360 96z" fill="#cfe3f7" opacity=".85"/>`+[...Array(26)].map((_,k)=>{const R=rng(k+5),y=138+R()*26,hw=(170-y)*.7;return `<circle cx="${(300+(R()-.5)*2*hw).toFixed(1)}" cy="${y.toFixed(1)}" r="${(3+R()*2).toFixed(1)}" fill="#a07a4a"/>`}).join('');
+   s+=`<rect x="140" y="418" width="320" height="10" rx="3" fill="#9aa4b5"/>`+KIT.flask(300,230,'#eef4fb')+`<circle class="drip" cx="300" cy="244" r="5" fill="#9cc7ee"/>`;
+   s+=LB(370,96,470,70,'filter funnel')+LB(352,112,470,130,'filter paper')+LB(306,160,470,190,'residue (sand)')+LB(340,380,470,350,'filtrate (salt water)')}
+  if(i===1){s+=TX(260,40,'1. heat to the point of crystallisation','text-anchor="middle" font-size="20" font-weight="800" fill="#5d6779"');
+   s+=KIT.rig(260,260,true)+KIT.basin(260,218,280,'#7fb6ea')+KIT.steam(260,196);
+   s+=LB(380,224,440,150,'evaporating basin')+LB(140,262,40,320,'gauze')+LB(252,300,150,390,'heat','end');
+   s+=TX(720,250,'2. leave to cool','text-anchor="middle" font-size="20" font-weight="800" fill="#5d6779"')+KIT.basin(720,300,220,'#b7d6f2',GL.crystals(720,330,9,'#2f7fd6',5,110))+LB(760,330,800,410,'crystals')}
+  if(i===2){s+=burner(220,360)+rbf(220,290,64,'#cfe3f7')+[...Array(5)].map((_,k)=>`<circle cx="${190+k*15}" cy="${338-(k%2)*6}" r="4" fill="#8a93a2"/>`).join('');
+   s+=`<path d="M208 228V150h24v78" fill="none" stroke="#002141" stroke-width="3.5"/><rect x="204" y="140" width="32" height="14" rx="3" fill="#3f4652"/><path d="M220 100V168" stroke="#5d6779" stroke-width="5"/><circle cx="220" cy="172" r="6" fill="#d6342c"/><path d="M232 172L282 190" stroke="#002141" stroke-width="10"/><path d="M232 172L282 190" stroke="#fff" stroke-width="4"/>`;
+   const c=cond(280,190,610,320);s+=c.s+`<path d="M610 320L626 360" stroke="#002141" stroke-width="10"/><path d="M610 320L626 360" stroke="#fff" stroke-width="4"/>`+GL.beaker(576,352,110,88,'#eef4fb',26)+`<circle class="drip" cx="626" cy="366" r="5" fill="#9cc7ee"/>`;
+   s+=AR('sp','B',c.win[0],c.win[1]+34,c.win[0],c.win[1]+4)+AR('sp','B',c.wout[0],c.wout[1],c.wout[0],c.wout[1]-30);
+   s+=LB(220,120,300,62,'thermometer')+LB(c.wout[0],c.wout[1]-20,c.wout[0]+60,c.wout[1]-48,'water out')+LB(c.win[0],c.win[1]+20,c.win[0]-40,c.win[1]+70,'water in','end')+LB(c.mid[0],c.mid[1],700,240,'condenser')+LB(640,420,712,400,'distillate')+LB(190,310,40,250,'salt water')+LB(205,412,60,452,'heat')}
+  if(i===3){s+=burner(200,382)+rbf(200,318,60,'#f3e1b8');
+   s+=`<path d="M186 262V100h28v162" fill="#fff" stroke="#002141" stroke-width="3.5"/>`+[...Array(30)].map((_,k)=>`<circle cx="${193+(k%2)*14}" cy="${150+Math.floor(k/2)*8}" r="5" fill="#eef4fb" stroke="#9aa4b5" stroke-width="1.2"/>`).join('');
+   s+=`<rect x="182" y="88" width="36" height="14" rx="3" fill="#3f4652"/><path d="M200 50V120" stroke="#5d6779" stroke-width="5"/><circle cx="200" cy="124" r="6" fill="#d6342c"/><path d="M214 124L272 140" stroke="#002141" stroke-width="10"/><path d="M214 124L272 140" stroke="#fff" stroke-width="4"/>`;
+   const c=cond(270,140,600,290);s+=c.s+`<path d="M600 290L616 330" stroke="#002141" stroke-width="10"/><path d="M600 290L616 330" stroke="#fff" stroke-width="4"/>`+GL.beaker(566,352,110,88,'#eef4fb',26)+`<circle class="drip" cx="616" cy="338" r="5" fill="#9cc7ee"/>`;
+   s+=AR('sp','B',c.win[0],c.win[1]+34,c.win[0],c.win[1]+4)+AR('sp','B',c.wout[0],c.wout[1],c.wout[0],c.wout[1]-30);
+   s+=LB(200,70,290,40,'thermometer')+LB(186,200,162,170,'fractionating','end')+TX(154,198,'column','text-anchor="end" font-size="21" font-weight="800" fill="#002141"')+LB(c.wout[0],c.wout[1]-20,c.wout[0]+60,c.wout[1]-48,'water out')+LB(c.win[0],c.win[1]+20,c.win[0]-40,c.win[1]+70,'water in','end')+LB(c.mid[0],c.mid[1],700,215,'condenser')+LB(630,420,712,400,'distillate')+LB(170,338,30,290,'mixture')+LB(185,418,60,452,'heat')}
+  return s};
+ stepper('spSteps','spSvg','spOut',steps,draw)}
+
+/* ---------- cation tests ---------- */
+{const sv=$('#ctSvg'),out=$('#ctOut'),W='#ffffff';let ci=4,rg=0,st=0,t0=0;
+ const CT=[
+  ['Al³⁺','aluminium','#f3f6fa',[[W,'dis','white precipitate','precipitate dissolves, giving a colourless solution'],[W,'stay','white precipitate','precipitate does not dissolve']]],
+  ['NH₄⁺','ammonium','#f3f6fa',[[null,'gas','no precipitate; warm gently','ammonia gas is given off: damp red litmus turns blue'],[null,'na','not used','aqueous ammonia is not a test for NH₄⁺']]],
+  ['Ca²⁺','calcium','#f3f6fa',[[W,'stay','white precipitate','precipitate does not dissolve'],['slight','none','no precipitate, or a very slight white precipitate','no further change']]],
+  ['Cr³⁺','chromium(III)','#cfe3c4',[['#3f8f4e','disG','green precipitate','precipitate dissolves'],['#3f8f4e','stay','green precipitate','precipitate does not dissolve']]],
+  ['Cu²⁺','copper(II)','#9cc7ee',[['#7fb7e8','stay','light blue precipitate','precipitate does not dissolve'],['#7fb7e8','deep','light blue precipitate','precipitate dissolves, giving a dark blue solution']]],
+  ['Fe²⁺','iron(II)','#dcebd2',[['#5d8c4a','brown','green precipitate','does not dissolve; turns brown near the surface on standing'],['#5d8c4a','brown','green precipitate','does not dissolve; turns brown near the surface on standing']]],
+  ['Fe³⁺','iron(III)','#f1d79a',[['#a0522d','stay','red-brown precipitate','precipitate does not dissolve'],['#a0522d','stay','red-brown precipitate','precipitate does not dissolve']]],
+  ['Zn²⁺','zinc','#f3f6fa',[[W,'dis','white precipitate','precipitate dissolves, giving a colourless solution'],[W,'dis','white precipitate','precipitate dissolves, giving a colourless solution']]]];
+ const RG=['aqueous sodium hydroxide','aqueous ammonia'];
+ $('#ctPick').innerHTML=CT.map((c,k)=>`<button class="ctrl" data-ct="${k}" style="font-size:19px">${c[0]}</button>`).join('');
+ const sync=()=>{$$('[data-ct]').forEach(b=>b.classList.toggle('sel',+b.dataset.ct===ci));$$('[data-rg]').forEach(b=>b.classList.toggle('sel',+b.dataset.rg===rg))};
+ let last='';
+ function draw(t){const c=CT[ci],r=c[3][rg],k=t0?Math.min(1,(t-t0)/1200):1,X=300,Y=60,H=230,R=48;
+  let liq=c[2],lev=st===0?110:st===1?150:215;
+  if(st===2&&k>.3){const kk=(k-.3)/.7;if(r[1]==='dis')liq=mix(c[2],'#f3f6fa',kk);if(r[1]==='disG')liq=mix(c[2],'#7cbf86',kk);if(r[1]==='deep')liq=mix(c[2],'#1d4fb8',kk)}
+  let ex='';const top=Y+H-lev,bot=Y+H+R*.6;
+  const pptK=st===0?0:st===1?k:(['dis','disG','deep'].includes(r[1])?1-Math.max(0,(k-.2)/.8):1);
+  if(r[0]&&pptK>0){const n=r[0]==='slight'?7:60,col=r[0]==='slight'?W:r[0],Rn=rng(ci*7+3);
+   for(let j=0;j<n;j++){let y=top+12+Rn()*(bot-top-12),x=X+(Rn()-.5)*R*1.6,cc=col;if(r[1]==='brown'&&st===2&&y<top+40&&k>.5)cc='#9a5b2e';
+    ex+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3+Rn()*3).toFixed(1)}" fill="${cc}" stroke="${cc===W?'#9aa4b5':'none'}" stroke-width="1" opacity="${(pptK*(r[0]==='slight'?.6:.95)).toFixed(2)}"/>`}}
+  let s=GL.wtube(X,Y,H,R,liq,lev,ex);
+  if(st>0&&k<1&&r[1]!=='na')for(let j=0;j<3;j++){const y=20+((k*3+j/3)%1)*(top-30);s+=`<circle cx="${X}" cy="${y.toFixed(1)}" r="6" fill="#cfd8e6" stroke="#5d6779" stroke-width="1"/>`}
+  s+=`<path d="M${X-14} 0h28l-6 22h-16z" fill="#e57373"/>`;
+  if(r[1]==='gas'&&st>0){s+=`<path d="M${X} ${Y+H+R+34}q-14-18 0-34q14 16 0 34z" fill="#5aa9e6" opacity=".9"/>`;
+   s+=GL.bubbles(X,top-6,60,8,4)+`<rect x="${X+60}" y="${Y-10}" width="80" height="22" rx="3" fill="${k>.6?'#3b6fd0':'#d6342c'}"/>`+TX(X+150,Y+6,'damp red litmus','font-size="17" fill="#5d6779"')}
+  s+=TX(X,Y+H+R+66,c[0]+' ('+c[1]+')','text-anchor="middle" font-size="22" font-weight="800" fill="#002141"');
+  s+=TX(600,200,'adding:','text-anchor="middle" font-size="17" fill="#5d6779"')+TX(600,228,RG[rg],'text-anchor="middle" font-size="20" font-weight="800" fill="#002141"');
+  s+=TX(600,270,['solution only','a few drops','excess'][st],'text-anchor="middle" font-size="20" font-weight="800" fill="#946c2c"');
+  sv.innerHTML=s;
+  const m=`<div class="card" style="background:#fff;font-size:21px;line-height:1.45"><h3 style="margin-bottom:8px">${c[0]} + ${RG[rg]}</h3>`+
+   `<p style="margin:0 0 8px"><b>A few drops:</b> ${st>=1?r[2]:'<span class="mute">press “Add a few drops”</span>'}</p>`+
+   `<p style="margin:0"><b>Excess:</b> ${st>=2?r[3]:'<span class="mute">press “Add excess”</span>'}</p></div>`+
+   (ci===0||ci===7?`<div class="tip" style="margin-top:12px;font-size:19px">Al³⁺ and Zn²⁺ behave the same with NaOH. Aqueous ammonia tells them apart: only the Zn²⁺ precipitate dissolves in excess.</div>`:'')+
+   (ci===3||ci===5?`<div class="tip" style="margin-top:12px;font-size:19px">Cr³⁺ and Fe²⁺ both give a green precipitate. With excess NaOH, only the Cr³⁺ precipitate dissolves.</div>`:'');
+  if(m!==last){out.innerHTML=m;last=m}}
+ $('#ctPick').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;ci=+b.dataset.ct;st=0;t0=0;sync()});
+ $$('[data-rg]').forEach(b=>b.onclick=()=>{rg=+b.dataset.rg;st=0;t0=0;sync()});
+ $('#ctDrop').onclick=()=>{if(st===0){st=1;t0=performance.now()}};
+ $('#ctEx').onclick=()=>{if(st===0){st=1;t0=performance.now();return}if(st===1){st=2;t0=performance.now()}};
+ $('#ctReset').onclick=()=>{st=0;t0=0};
+ sync();TICK.push(t=>{if(live(sv))draw(t)});draw(0)}
+
+/* ---------- anion tests ---------- */
+{const sv=$('#anSvg'),out=$('#anOut');let ai=1,t0=0;
+ const AN=[
+  ['CO₃²⁻','carbonate',['add dilute acid','test the gas with limewater'],'effervescence; carbon dioxide is produced (limewater turns milky)','fizz','','CO₃²⁻ + 2H⁺ → CO₂ + H₂O'],
+  ['Cl⁻','chloride',['acidify with dilute nitric acid','add aqueous silver nitrate'],'<b>white</b> precipitate','ppt','#ffffff','Ag⁺ + Cl⁻ → AgCl'],
+  ['Br⁻','bromide',['acidify with dilute nitric acid','add aqueous silver nitrate'],'<b>cream</b> precipitate','ppt','#efe0b0','Ag⁺ + Br⁻ → AgBr'],
+  ['I⁻','iodide',['acidify with dilute nitric acid','add aqueous silver nitrate'],'<b>yellow</b> precipitate','ppt','#f2d43a','Ag⁺ + I⁻ → AgI'],
+  ['NO₃⁻','nitrate',['add aqueous sodium hydroxide','add aluminium foil; warm carefully'],'ammonia is produced (damp red litmus turns blue)','nh3','',''],
+  ['SO₄²⁻','sulfate',['acidify with dilute nitric acid','add aqueous barium nitrate'],'<b>white</b> precipitate','ppt','#ffffff','Ba²⁺ + SO₄²⁻ → BaSO₄'],
+  ['SO₃²⁻','sulfite',['add a small volume of acidified aqueous potassium manganate(VII)'],'the potassium manganate(VII) changes from <b>purple to colourless</b>','kmno4','','']];
+ $('#anPick').innerHTML=AN.map((a,k)=>`<button class="ctrl" data-an="${k}" style="font-size:19px">${a[0]}</button>`).join('')+`<button class="ctrl pri" id="anGo">Run the test</button>`;
+ let last='';
+ function draw(t){const a=AN[ai],k=t0?Math.min(1,(t-t0)/3000):0,res=t0?Math.max(0,(k-.55)/.45):0,X=170,Y=70,H=230,R=44;
+  let liq='#f3f6fa',ex='';const lev=110+(k>.25?30:0)+(k>.5&&a[2].length>1?30:0),top=Y+H-lev,bot=Y+H+R*.6;
+  if(a[4]==='kmno4'&&t0)liq=k<.3?mix('#f3f6fa','#7b2d8e',k/.3):mix('#7b2d8e','#f3f6fa',res);
+  if(a[4]==='ppt'&&res>0){const Rn=rng(ai*11+2);for(let j=0;j<60;j++){const y=top+10+Rn()*(bot-top-10),x=X+(Rn()-.5)*R*1.6;ex+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3+Rn()*3).toFixed(1)}" fill="${a[5]}" stroke="${a[5]==='#ffffff'?'#9aa4b5':'none'}" stroke-width="1" opacity="${res.toFixed(2)}"/>`}}
+  if(a[4]==='fizz'&&k>.25)ex+=GL.bubbles(X,bot-10,60,12,6);
+  let s=GL.wtube(X,Y,H,R,liq,lev,ex);
+  if(t0&&k<.55){const y=10+((k*4)%1)*(top-20);s+=`<circle cx="${X}" cy="${y.toFixed(1)}" r="6" fill="#cfd8e6" stroke="#5d6779" stroke-width="1"/>`}
+  if(a[4]==='fizz'){s+=`<path d="M${X} ${Y-6}V30H360V230" fill="none" stroke="#002141" stroke-width="5"/>`+GL.wtube(360,200,120,30,mix('#e6f1fc','#f4f4f4',res),70,res>0?GL.bubbles(360,330,30,6,8):'')+TX(360,390,'limewater','text-anchor="middle" font-size="18" font-weight="800" fill="#5d6779"');
+   if(res>0)s+=`<rect x="332" y="${320-70}" width="56" height="70" fill="#ffffff" opacity="${(res*.85).toFixed(2)}"/>`}
+  if(a[4]==='nh3'&&k>.5){s+=`<rect x="${X+50}" y="${Y-30}" width="80" height="22" rx="3" fill="${res>.3?'#3b6fd0':'#d6342c'}"/>`+TX(X+140,Y-14,'damp red litmus','font-size="17" fill="#5d6779"')+GL.bubbles(X,top-4,50,6,3)+`<path d="M${X} ${Y+H+R+36}q-14-18 0-34q14 16 0 34z" fill="#5aa9e6" opacity=".9"/>`}
+  s+=TX(X,Y+H+R+70,a[0]+' ('+a[1]+')','text-anchor="middle" font-size="22" font-weight="800" fill="#002141"');
+  sv.innerHTML=s;
+  const m=`<div class="card" style="background:#fff;font-size:21px;line-height:1.45"><h3 style="margin-bottom:8px">Test for ${a[1]}, ${a[0]}</h3><p style="margin:0 0 8px"><b>Test:</b> ${a[2].join(', then ')}.</p><p style="margin:0"><b>Result:</b> ${res>.9?a[3]:'<span class="mute">press “Run the test”</span>'}</p>${a[6]&&res>.9?`<p style="margin:8px 0 0;color:var(--ink);font-weight:700">${a[6]}</p>`:''}</div>`+
+   (a[4]==='ppt'?`<div class="tip" style="margin-top:12px;font-size:19px">Why <b>nitric</b> acid first? It removes carbonate ions, which would also give a precipitate. Hydrochloric acid would add Cl⁻ ions; sulfuric acid would add SO₄²⁻ ions.</div>`:'')+
+   (a[4]==='nh3'?`<div class="tip" style="margin-top:12px;font-size:19px">Test for ammonium ions <b>first</b> (NaOH and warm, no aluminium). If ammonia comes off then, it is not from the nitrate.</div>`:'');
+  if(m!==last){out.innerHTML=m;last=m}}
+ $('#anPick').addEventListener('click',e=>{const b=e.target.closest('[data-an]');if(b){ai=+b.dataset.an;t0=0}else if(e.target.closest('#anGo'))t0=performance.now();$$('[data-an]').forEach(x=>x.classList.toggle('sel',+x.dataset.an===ai))});
+ $$('[data-an]').forEach(x=>x.classList.toggle('sel',+x.dataset.an===ai));
+ TICK.push(t=>{if(live(sv))draw(t)});draw(0)}
+
+/* ---------- flame tests ---------- */
+{const sv=$('#flSvg'),out=$('#flOut');let fi=-1,t0=0;
+ const FL=[['Li⁺','lithium','red','#e8283c'],['Na⁺','sodium','yellow','#ffc21a'],['K⁺','potassium','lilac','#c08ee6'],['Ca²⁺','calcium','orange-red','#ff6a2a'],['Ba²⁺','barium','light green','#9be36a'],['Cu²⁺','copper(II)','blue-green','#2ec4a6']];
+ $('#flPick').innerHTML=FL.map((f,k)=>`<button class="ctrl" data-fl="${k}" style="font-size:19px">${f[0]}</button>`).join('')+`<button class="ctrl" data-fl="-1" style="font-size:19px">clean wire</button>`;
+ let last='';
+ function draw(t){const k=t0?Math.min(1,(t-t0)/600):1,col=fi<0?'#5aa9e6':mix('#5aa9e6',FL[fi][3],k),w=Math.sin(t/90)*6,h=Math.sin(t/130)*8;
+  let s=`<rect x="262" y="300" width="36" height="96" fill="#7a8494"/><rect x="220" y="392" width="120" height="16" rx="5" fill="#5d6779"/>`;
+  s+=`<path d="M280 300C${200+w} ${250} ${250-w} ${120+h} 280 ${70+h}C${310+w} ${120+h} ${360-w} 250 280 300z" fill="${col}" opacity=".85"/>`;
+  s+=`<path d="M280 300C252 270 262 220 280 196C298 220 308 270 280 300z" fill="#3f7fd8" opacity=".9"/>`;
+  s+=`<path d="M520 180L330 236" stroke="#c9ced6" stroke-width="5"/><circle cx="318" cy="240" r="13" fill="none" stroke="#c9ced6" stroke-width="4"/><rect x="500" y="168" width="44" height="22" rx="4" fill="#8a6a4a"/>`;
+  s+=TX(280,40,fi<0?'clean wire: blue flame':FL[fi][0]+' → '+FL[fi][2],`text-anchor="middle" font-size="26" font-weight="800" fill="${fi<0?'#cfe0f6':FL[fi][3]}"`);
+  sv.innerHTML=s;
+  const m=fi<0?`<div class="card" style="background:#fff;font-size:21px">Pick an ion to dip the wire into.</div>`:`<div class="card" style="background:#fff;font-size:22px"><b>${FL[fi][1]} ion, ${FL[fi][0]}:</b> <span style="color:${FL[fi][3]==='#ffc21a'?'#b58300':FL[fi][3]};font-weight:800">${FL[fi][2]}</span> flame</div>`;
+  if(m!==last){out.innerHTML=m;last=m}}
+ $('#flPick').addEventListener('click',e=>{const b=e.target.closest('[data-fl]');if(!b)return;fi=+b.dataset.fl;t0=performance.now();$$('[data-fl]').forEach(x=>x.classList.toggle('sel',x===b))});
+ TICK.push(t=>{if(live(sv))draw(t)});draw(0)}
+
+const QBL={D:'12.1–12.2 Apparatus and titration',B:'12.3 Chromatography',C:'12.4 Separation and purity',A:'12.5 Tests for ions and gases'};
+const QB={
+D:[[
+ {t:'m',q:'Which apparatus measures exactly 25.0 cm³ of alkali for a titration?',o:['measuring cylinder','volumetric pipette','gas syringe','beaker'],a:1},
+ {t:'m',q:'The liquid that passes through a filter paper is called the…',o:['residue','solute','filtrate','solvent'],a:2},
+ {t:'t',q:'A student titrates 25.0 cm³ of aqueous sodium hydroxide with dilute hydrochloric acid. Titres: rough 25.00 cm³, then 24.20 cm³ and 24.10 cm³. (a) Name the apparatus used to add the acid. (b) Why is the flask placed on a white tile? (c) Calculate the mean titre.',mk:4,ans:'(a) <b>burette</b> [1] (b) so the <b>colour change</b> of the indicator is easier to see [1] (c) use the concordant titres only: (24.20 + 24.10) ÷ 2 [1] = <b>24.15 cm³</b> [1]'}
+]],
+B:[[
+ {t:'m',q:'Why is the baseline on a chromatogram drawn in pencil, not ink?',o:['pencil is easy to rub out','pencil does not dissolve in the solvent','pencil marks move up the paper','ink is too dark to see the spots'],a:1},
+ {t:'m',q:'A dye moves 4.2 cm from the baseline. The solvent front is 7.0 cm from the baseline. What is the R<sub>f</sub> value?',o:['0.6','1.67','2.8','0.42'],a:0},
+ {t:'t',q:'A food colouring F is tested with three known dyes P, Q and R. F gives two spots, at the same heights as P and R. (a) What does this show about F? (b) A colourless sample is also tested. What must be done to see its spots? (c) Why must the solvent level be below the baseline?',mk:4,ans:'(a) F is a <b>mixture</b> (not pure) [1]; it contains <b>P and R</b> but not Q [1] (b) spray with a <b>locating agent</b> [1] (c) otherwise the substances <b>dissolve into the solvent</b> in the beaker [1]'}
+]],
+C:[[
+ {t:'m',q:'Which method separates ethanol (b.p. 78 °C) from water?',o:['filtration','crystallisation','fractional distillation','chromatography'],a:2},
+ {t:'m',q:'A solid should melt at 122 °C. A sample melts from 115 °C to 120 °C. What does this show?',o:['it is pure','it is impure','it is a liquid','it is a different element'],a:1},
+ {t:'t',q:'Describe how you would get pure, dry crystals of copper(II) sulfate from a mixture of copper(II) sulfate and sand.',mk:5,ans:'add <b>water</b> and stir (warm) so the copper(II) sulfate dissolves [1]; <b>filter</b>: sand is the residue [1]; heat the filtrate to evaporate some water, to the <b>point of crystallisation</b> [1]; leave to <b>cool</b> so crystals form, then filter them off [1]; wash with a little cold water and <b>dry between filter papers</b> [1]'}
+]],
+A:[[
+ {t:'m',q:'A solution gives a light blue precipitate with aqueous sodium hydroxide. The precipitate does not dissolve in excess. Which ion is present?',o:['Fe²⁺','Cu²⁺','Zn²⁺','Fe³⁺'],a:1},
+ {t:'m',q:'Which gas relights a glowing splint?',o:['hydrogen','oxygen','carbon dioxide','chlorine'],a:1},
+ {t:'t',q:'Solid Y dissolves in water to give a colourless solution. With aqueous sodium hydroxide: white precipitate, soluble in excess. With aqueous ammonia: white precipitate, insoluble in excess. Acidified with dilute nitric acid, then aqueous silver nitrate added: cream precipitate. (a) Identify the cation and explain how the ammonia result helps. (b) Identify the anion. (c) Name Y.',mk:4,ans:'(a) <b>aluminium, Al³⁺</b> [1]; a zinc precipitate would dissolve in excess aqueous ammonia, but this one does not [1] (b) <b>bromide, Br⁻</b> [1] (c) <b>aluminium bromide</b> [1]'}
+],[
+ {t:'m',q:'Which ion gives a lilac flame colour?',o:['Li⁺','Na⁺','K⁺','Ca²⁺'],a:2},
+ {t:'m',q:'Which gas turns acidified aqueous potassium manganate(VII) from purple to colourless?',o:['sulfur dioxide','ammonia','carbon dioxide','hydrogen'],a:0},
+ {t:'t',q:'Describe a test for nitrate ions in a solution. Give the result.',mk:3,ans:'add aqueous <b>sodium hydroxide</b>, then <b>aluminium foil</b> [1]; <b>warm</b> carefully [1]; <b>ammonia</b> is given off: it turns damp red litmus blue [1]'},
+ {t:'t',q:'A green solution contains either Fe²⁺ or Cr³⁺ ions. Describe how aqueous sodium hydroxide tells them apart.',mk:3,ans:'add a few drops, then <b>excess</b> aqueous sodium hydroxide [1]; Cr³⁺: green precipitate that <b>dissolves in excess</b> [1]; Fe²⁺: green precipitate, <b>insoluble in excess</b> (turns brown near the surface on standing) [1]'}
+]]};
+Object.values(QB).forEach(pg=>pg.flat().forEach(it=>{if(it.t==='m'&&it.x===undefined)it.x=''}));
+
+
+/* ---------- MCQ ---------- */
+$$('.opts button').forEach(b=>{const sp=document.createElement('span');[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='B')).forEach(n=>sp.appendChild(n));b.appendChild(sp)});
+$$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+$$('section.qb').forEach(sec=>{
+  const k=sec.dataset.qb,i=+sec.dataset.qi,items=QB[k][i],nm=QB[k].length;let qn=QB[k].slice(0,i).reduce((a,pg)=>a+pg.length,0);
+  sec.dataset.sec='';
+  const body=items.map(it=>{
+    if(it.t==='m'){const short=it.o.every(o=>o.length<26);
+      return `<div class="qi mcq"><p class="q"><span class="lv">Q${++qn}</span>${it.q}</p><div class="opts" style="grid-template-columns:${short?'1fr 1fr':'1fr'}">${it.o.map((o,j)=>`<button class="ctrl"${j===it.a?' data-ok':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div><div class="ans f"><b>${'ABCD'[it.a]}.</b> ${it.x}</div></div>`}
+    return `<div class="qi"><p class="q"><span class="lv">Q${++qn}</span>${it.q} <span class="mk">[${it.mk}]</span></p><div class="ans f">${it.ans}</div></div>`}).join('');
+  sec.innerHTML=`<p class="tag">${QBL[k]||k} · Practice${nm>1?` · ${i+1} of ${nm}`:''}</p><h2 style="margin-bottom:16px">${items.every(x=>x.t==='m')?'Multiple choice':items.every(x=>x.t==='t')?'Structured questions':'Practice questions'}</h2><div class="qbg${items.filter(x=>x.t==='m'&&!x.o.every(o=>o.length<26)).length>1?' tight':''}">${body}</div>`;
+});
+$$('section.qb .opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+
+/* ---------- slides, fragments, footer ---------- */
+let slides=[],cur=0,uid=0;
+const LOGO_S='<img src="logo-mark.png" alt="">';
+function refresh(){
+  slides=$$('#stage .slide');let sec='';
+  slides.forEach((s,i)=>{if(!s.dataset.id)s.dataset.id='k'+(uid++);if(s.dataset.sec)sec=s.dataset.sec;
+    if(i===0)return;
+    let f=s.querySelector('.foot');if(!f){f=document.createElement('div');f.className='foot';s.appendChild(f)}
+    f.innerHTML=LOGO_S+`<span class="wm">CATALYZE <i>ACADEMY</i></span><span>· O Level Chemistry 5070 · ${sec}</span><span class="num">${i+1} / ${slides.length}</span>`});
+  $('#cnt').textContent=(cur+1)+' / '+slides.length;
+}
+/* config grid reveals in rows of 5: treat each row as one fragment */
+function frags(s){const fs=[...s.querySelectorAll('.f')];return fs}
+function go(i,all){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
+  frags(s).forEach(f=>f.classList.toggle('on',!!all));
+  if(s.querySelector('#cfgGrid'))syncCfg();
+  refresh();renderInk();
+}
+function syncCfg(){const cards=$$('#cfgGrid .card');cards.forEach((c,i)=>{if(i%5){const lead=cards[i-i%5];c.style.opacity=lead.classList.contains('on')?1:0;c.style.transition='opacity .45s'}})}
+function next(){const f=slides[cur].querySelector('.f:not(.on)');if(f){f.classList.add('on');syncCfg()}else go(cur+1,false)}
+function prev(){const on=slides[cur].querySelectorAll('.f.on');if(on.length){on[on.length-1].classList.remove('on');syncCfg()}else go(cur-1,true)}
+refresh();slides[0].classList.add('active');
+const goId=id=>{const i=slides.findIndex(s=>s.id===id);if(i>=0)go(i,false)};
+$$('[data-go]').forEach(b=>b.onclick=()=>goId(b.dataset.go));
+
+/* ---------- ink ---------- */
+const ink=$('#ink'),ic=ink.getContext('2d'),las=$('#laser'),lc=las.getContext('2d');
+ic.setTransform(2,0,0,2,0,0);lc.setTransform(2,0,0,2,0,0);
+const COLORS=['#002141','#d6342c','#1f6feb','#16935a','#c1954b'],SIZES=[3,5,9];
+let tool='pen',color=COLORS[0],size=SIZES[1],drawing=null,erasing=false,laserPts=[];
+const inks={},undos={};
+const sid=()=>slides[cur].dataset.id;
+const strokes=()=>inks[sid()]||(inks[sid()]=[]);
+const snap=()=>(undos[sid()]||(undos[sid()]=[])).push(strokes().slice());
+function drawStroke(s){
+  const P=s.pts;ic.save();ic.lineCap=ic.lineJoin='round';ic.strokeStyle=ic.fillStyle=s.c;
+  if(s.t==='hl'){ic.globalAlpha=.35;ic.lineWidth=s.s*5;ic.beginPath();ic.moveTo(P[0][0],P[0][1]);for(const p of P)ic.lineTo(p[0],p[1]);ic.stroke()}
+  else if(P.length<2){ic.beginPath();ic.arc(P[0][0],P[0][1],s.s*(0.35+P[0][2]*1.3)/2,0,6.283);ic.fill()}
+  else for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];ic.lineWidth=s.s*(0.35+(a[2]+b[2])*0.65);ic.beginPath();ic.moveTo(a[0],a[1]);ic.lineTo(b[0],b[1]);ic.stroke()}
+  ic.restore();
+}
+function renderInk(){ic.clearRect(0,0,1600,900);for(const s of strokes())drawStroke(s)}
+const pt=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*900,e.pointerType==='pen'&&e.pressure>0?e.pressure:0.5]};
+function eraseAt(p){const S=strokes(),keep=S.filter(s=>!s.pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<18+s.s));if(keep.length!==S.length){inks[sid()]=keep;renderInk()}}
+stage.addEventListener('pointerdown',e=>{
+  if(tool==='cursor'||e.target.closest('.ctrl'))return;
+  e.preventDefault();stage.setPointerCapture(e.pointerId);const p=pt(e);
+  if(tool==='pen'||tool==='hl'){snap();drawing={t:tool,c:tool==='hl'?(color===COLORS[0]?'#ffd400':color):color,s:size,pts:[p]};strokes().push(drawing);renderInk()}
+  else if(tool==='eraser'){snap();erasing=true;eraseAt(p)}
+});
+stage.addEventListener('pointermove',e=>{
+  if(tool==='laser'){laserPts.push([...pt(e),performance.now()]);return}
+  if(drawing){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)drawing.pts.push(pt(ev));renderInk()}
+  else if(erasing)eraseAt(pt(e));
+});
+const end=()=>{drawing=null;erasing=false};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerleave',()=>{if(tool==='laser')laserPts=[]});
+function drawLaser(t){
+  lc.clearRect(0,0,1600,900);laserPts=laserPts.filter(p=>t-p[3]<350);if(!laserPts.length)return;
+  lc.lineCap='round';for(let i=1;i<laserPts.length;i++){const a=laserPts[i-1],b=laserPts[i],k=1-(t-b[3])/350;lc.strokeStyle=`rgba(230,40,40,${k*.7})`;lc.lineWidth=10*k;lc.beginPath();lc.moveTo(a[0],a[1]);lc.lineTo(b[0],b[1]);lc.stroke()}
+  const h=laserPts[laserPts.length-1];lc.fillStyle='rgba(230,40,40,.3)';lc.beginPath();lc.arc(h[0],h[1],18,0,6.283);lc.fill();lc.fillStyle='#e62828';lc.beginPath();lc.arc(h[0],h[1],8,0,6.283);lc.fill();
+}
+
+/* ---------- toolbar ---------- */
+$('#colors').innerHTML=COLORS.map((c,i)=>`<button data-c="${i}" title="Colour ${i+1}"><span class="sw" style="background:${c}"></span></button>`).join('');
+$('#sizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" title="Size"><span class="sz" style="width:${4+s*1.4}px;height:${4+s*1.4}px"></span></button>`).join('');
+function setTool(t){tool=t;stage.classList.toggle('pen',t!=='cursor');if(t!=='laser')laserPts=[];$$('#bar [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+function setColor(i){color=COLORS[i];$$('#bar [data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));if(tool!=='hl')setTool('pen')}
+function setSize(i){size=SIZES[i];$$('#bar [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===i))}
+function undo(){const u=undos[sid()];if(u&&u.length){inks[sid()]=u.pop();renderInk()}}
+function clearInk(){if(!strokes().length)return;snap();inks[sid()]=[];renderInk()}
+function addBlank(){const s=document.createElement('section');s.className='slide blank';s.innerHTML='<p class="tag">Whiteboard</p>';slides[cur].after(s);refresh();go(cur+1,false)}
+function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)setTool(b.dataset.t);else if(b.dataset.c)setColor(+b.dataset.c);else if(b.dataset.s)setSize(+b.dataset.s);
+  else ({undo,clear:clearInk,addBlank,prev,next,home:()=>go(0,false),fs:fullscreen,hideBar:()=>$('#bar').classList.add('hide'),helpBtn:()=>$('#help').classList.toggle('on')})[b.id]?.();
+  b.blur()});
+$('#help').onclick=()=>$('#help').classList.remove('on');
+setTool('pen');setColor(0);setSize(1);
+document.addEventListener('pointerup',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur()});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home'){e.preventDefault();go(0,false)}
+  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();undo()}
+  else if(e.ctrlKey||e.metaKey||e.altKey)return;
+  else if(k==='p'||k==='P')setTool('pen');else if(k==='m'||k==='M')setTool('hl');else if(k==='e'||k==='E')setTool('eraser');
+  else if(k==='l'||k==='L')setTool('laser');else if(k==='v'||k==='V')setTool('cursor');
+  else if(k>='1'&&k<='5')setColor(+k-1);
+  else if(k==='[')setSize(Math.max(0,SIZES.indexOf(size)-1));else if(k===']')setSize(Math.min(2,SIZES.indexOf(size)+1));
+  else if(k==='z'||k==='Z')undo();else if(k==='c'||k==='C')clearInk();else if(k==='b'||k==='B')addBlank();
+  else if(k==='f'||k==='F')fullscreen();else if(k==='h'||k==='H')$('#bar').classList.toggle('hide');
+  else if(k==='?'||k==='/')$('#help').classList.toggle('on');else if(k==='Escape')$('#help').classList.remove('on');
+});
+
+if(location.hash)goId(location.hash.slice(1));
+addEventListener('hashchange',()=>goId(location.hash.slice(1)));
+/* ---------- loop ---------- */
+function loop(t){drawLaser(t);TICK.forEach(f=>f(t));requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
