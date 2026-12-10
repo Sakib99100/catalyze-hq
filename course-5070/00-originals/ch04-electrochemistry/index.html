@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrochemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Roboto+Slab:wght@600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching, premium and calm: a recorded O Level 5070 lecture board
+   IDEA a clean white lab notebook page carrying the Catalyze Academy mark
+   PICTURE working models: atom builder, electron transfer, dot-and-cross, rotating lattices, electron sea
+   COLOUR white ground, brand navy ink, brand gold accent, blue and coral only inside diagrams
+   TYPE Plus Jakarta Sans, 800 titles, 400/500 text
+   LAYOUT fixed 16:9 stage scaled to the window, logo mark in every footer, pen bar bottom centre (H hides) */
+:root{color-scheme:light;--bg:#fbfaf7;--soft:#f3f2ed;--line:#e3e7ef;--ink:#002141;--text:#1c2434;--mute:#5d6779;--gold:#c1954b;--goldt:#946c2c;--hot:#e4572e;--cold:#1f7fd0;--ok:#16935a;--bad:#d6342c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#dfe3ea;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.pen{cursor:crosshair}
+.slide{position:absolute;inset:0;padding:54px 80px 100px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.slide.active{opacity:1;visibility:visible}
+.slide.blank{background-image:linear-gradient(#0021410d 1px,transparent 1px),linear-gradient(90deg,#0021410d 1px,transparent 1px);background-size:50px 50px}
+.tag{color:var(--goldt);font-size:21px;font-weight:600;margin:0 0 6px}
+h2{font-size:50px;line-height:1.06;letter-spacing:-.02em;margin:0 0 28px;font-weight:800;color:var(--ink)}
+h3{font-size:30px;margin:0 0 10px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+p,li{font-size:26px;line-height:1.45;margin:0 0 14px}
+ul{margin:0;padding-left:28px}
+b,strong{color:var(--ink);font-weight:800}
+.mute{color:var(--mute)}.gold{color:var(--goldt)}.hot{color:var(--hot)}.cold{color:var(--cold)}.okc{color:var(--ok)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.f.on{opacity:1;transform:none}
+g.f{transform:none}
+.f path.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.f.on path.draw{stroke-dashoffset:0}
+.grid{display:grid;gap:32px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.tip{background:#fdf6e3;border:1px solid #f0dfb0;border-radius:16px;padding:16px 22px;font-size:22px;line-height:1.45}
+.tip b{color:var(--goldt)}
+.foot{position:absolute;left:80px;right:80px;bottom:30px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:17px;border-top:1px solid var(--line);padding-top:14px}
+.foot img{height:38px;width:auto;flex:none}
+.foot .wm{font-family:'Roboto Slab',serif;font-weight:600;color:var(--ink);letter-spacing:.06em;font-size:18px}
+.foot .wm i{font-family:Montserrat,sans-serif;font-weight:500;font-style:normal;color:var(--gold);letter-spacing:.28em;font-size:14px;margin-left:6px}
+.foot .num{margin-left:auto;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:800;background:var(--soft)}
+td:first-child{color:var(--mute);font-weight:600}
+button.ctrl{font:inherit;font-size:21px;font-weight:600;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:10px 20px;cursor:pointer;min-height:46px}
+button.ctrl:hover{background:var(--soft)}
+button.ctrl.pri{background:var(--ink);color:#fff}
+button.ctrl.sel{background:var(--ink);color:#fff}
+button.ctrl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range].ctrl{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;background:var(--line);cursor:pointer}
+input[type=range].ctrl::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 2px var(--goldt)}
+input[type=range].ctrl::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #fff}
+canvas.c3{display:block;border-radius:20px;background:var(--soft);cursor:grab}
+svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* covers */
+.cover{background:linear-gradient(120deg,var(--bg) 55%,#f5eedd)}
+.cover .big{font-size:230px;font-weight:800;line-height:.9;color:var(--gold);letter-spacing:-.04em;margin:70px 0 10px}
+.cover h2{font-size:68px;margin-bottom:34px}
+.cover .wmk{position:absolute;right:20px;top:120px;width:470px;opacity:.08}
+.cover .wmk img{width:100%}
+.cover li{font-size:27px}
+/* title */
+.title{display:grid;grid-template-columns:600px 1fr;gap:70px;align-items:center;padding-top:80px}
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center}
+.lock svg{width:330px;height:330px}
+.lock .w1{font-size:92px;font-weight:800;color:var(--ink);letter-spacing:.08em;line-height:1;margin-top:10px}
+.lock .w2{font-size:46px;font-weight:600;color:var(--gold);letter-spacing:.42em;margin:8px 0 0 .42em}
+.lock .tl{font-size:24px;color:var(--mute);margin-top:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:26px}
+.chips button{text-align:left;font-size:20px;border-color:var(--line);font-weight:500}
+.chips button b{color:var(--goldt);margin-right:8px}
+.bub{animation:bub 3.4s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+/* questions */
+.qk{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:4px 12px;margin-bottom:12px}
+.mk{color:var(--mute);font-weight:600;white-space:nowrap}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opts button{text-align:left;border-color:var(--line);font-weight:500;display:flex;gap:14px;align-items:center}
+.opts button b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);flex:none}
+.opts button.right,.mcq:has(.ans.on) .opts button[data-ok]{border-color:var(--ok);background:#e9f7ef}
+.opts button.wrong{border-color:var(--bad);background:#fdecea}
+.ans{background:#e9f7ef;border-radius:14px;padding:14px 20px;font-size:22px;margin-top:12px;line-height:1.45}
+.ans b{color:var(--ok)}
+/* atom builder */
+.pt{display:grid;grid-template-columns:repeat(8,62px);grid-template-rows:repeat(4,54px);gap:6px}
+.pt button{font:inherit;font-weight:800;font-size:20px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.pt button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.step{display:grid;grid-template-columns:150px 46px 64px 46px;align-items:center;gap:8px;font-size:22px}
+.step button{width:46px;padding:0}
+.step .v{text-align:center;font-weight:800;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nota{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:800}
+.nota .ms{display:flex;flex-direction:column;align-items:flex-end;font-size:30px;line-height:1.05}
+.nota .sym{font-size:84px;line-height:1}
+.nota .chg{font-size:34px;align-self:flex-start;color:var(--hot)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:23px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){font-weight:800;color:var(--ink)}
+.spin{transform-origin:0 0;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* classify */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles button{font:inherit;min-height:112px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:24px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tiles button span{font-size:18px;font-weight:600;color:var(--mute)}
+.tiles button.el{background:#eaf2fc;border-color:var(--cold)}
+.tiles button.co{background:#fdf3df;border-color:var(--gold)}
+.tiles button.mi{background:#fdeee9;border-color:var(--hot)}
+.tiles button.el span{color:var(--cold)}.tiles button.co span{color:var(--goldt)}.tiles button.mi span{color:var(--hot)}
+/* question bank */
+.qbg.tight .opts button{font-size:16px;min-height:30px;padding:3px 10px}
+.qbg.tight .opts{gap:4px}
+.qbg.tight .qi{padding:12px 16px;margin-bottom:12px}
+.qbg.tight .q{font-size:19px}
+.qbg{column-count:2;column-gap:22px}
+.qi{break-inside:avoid;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 16px}
+.qi .q{font-size:20px;line-height:1.4;margin:0 0 8px}
+.qi .lv{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;vertical-align:1px}
+.qi .lv.t{background:var(--goldt)}
+.qi .opts{gap:6px;margin-top:4px}
+.qi .opts button{font-size:18px;padding:5px 12px;min-height:36px;border-radius:10px}
+.qi .opts button b{width:28px;height:28px}
+.qi .ans{font-size:18px;padding:9px 14px;margin-top:8px}
+.qi table{font-size:16px;margin:4px 0 8px}.qi th,.qi td{padding:4px 8px}
+.pcc{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;color:var(--ink)}
+.pcc .sy{font-size:30px;font-weight:800}
+.pcc .pn{font-size:16px;color:var(--mute);min-height:22px}
+.pcc.on{border-color:var(--gold);background:#fbf6ec}
+.pcc.on .pn{color:var(--ink);font-weight:700}
+.isoc{border:1.5px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;background:#fff}
+.isoc b{display:block;font-size:30px}
+.isoc span{font-size:16px;color:var(--mute)}
+.isoc.ng{border-color:var(--gold);background:#fbf6ec}
+.bpr{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:12px;margin:0 0 12px;font-size:21px}
+.bpr i{display:block;height:30px;border-radius:8px;background:var(--cold)}
+.bpr span:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+/* toolbar */
+#bar{position:fixed;right:10px;bottom:10px;opacity:.55;width:max-content;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:7px 9px;background:#ffffffee;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #00214122;z-index:100;transition:opacity .3s,transform .3s}
+#bar:hover{opacity:1}
+#bar.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+#bar button{width:36px;height:36px;border-radius:10px;border:1.5px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#bar button:hover{background:var(--soft)}
+#bar button.on{border-color:var(--gold);background:#fdf6e3}
+#bar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .sw{width:22px;height:22px;border-radius:50%;display:block}
+#bar .sz{border-radius:50%;background:var(--ink);display:block}
+#bar .sep{width:1px;height:26px;background:var(--line);margin:0 3px}
+#bar .cnt{font-size:14px;color:var(--mute);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#help{position:fixed;inset:0;display:none;place-items:center;background:#00214155;z-index:120}
+#help.on{display:grid}
+#help div{background:#fff;border-radius:18px;padding:28px 34px;max-width:min(700px,92vw);font-size:16px;line-height:1.9;color:var(--text)}
+#help kbd{display:inline-block;min-width:28px;text-align:center;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin-right:6px;font-family:inherit}
+#help h3{font-size:22px}
+#ink,#laser{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#ink{z-index:50}#laser{z-index:51}
+@media (prefers-reduced-motion:reduce){.slide,.f{transition:none}.spin,.bub{animation:none}}
+.we{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:0 0 12px}
+.spec{transition:color .4s}
+.spec.x{color:#9aa4b5;text-decoration:line-through;text-decoration-color:#d6342c;text-decoration-thickness:4px}
+.bal{animation:floaty 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.rise{animation:rise 2.4s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.95}100%{transform:translateY(-110px);opacity:0}}
+.isoc b{line-height:1.1}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- ================= TITLE ================= -->
+<section class="slide" id="start">
+  <div class="title">
+    <div class="lock"><img src="logo-full.png" alt="Catalyze Academy" style="width:520px;height:auto"><div class="tl">Understand Deeper. Connect Faster.</div></div>
+    <div>
+      <p class="tag" style="font-size:24px">Cambridge O Level Chemistry 5070</p>
+      <h2 style="font-size:92px;margin-bottom:16px">Electrochemistry</h2>
+      <p style="font-size:30px;color:var(--goldt);font-weight:700;margin-top:6px">Chapter 4</p>
+      <p class="mute" style="font-size:24px;margin-top:30px;max-width:620px">Electrolysis of molten and aqueous compounds · half equations · electroplating · hydrogen fuel cells</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4.1 ================= -->
+<section class="slide cover" id="s4-1" data-sec="4.1 Electrolysis">
+  <div class="wmk"></div>
+  <div class="big">4.1</div>
+  <h2>Electrolysis</h2>
+  <ul><li class="f">Why ionic compounds conduct only when molten or dissolved</li><li class="f">Predict the products for molten and aqueous electrolytes</li><li class="f">Write ionic half equations: oxidation and reduction</li><li class="f">Electroplating, and the observations examiners ask for</li></ul>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 What is electrolysis?</p>
+  <h2>Breaking a compound down with electricity</h2>
+  <div class="card" style="font-size:30px;line-height:1.45;padding:26px 34px;margin-bottom:26px"><b>Electrolysis</b> is the breakdown of an <b>ionic compound</b>, <b class="gold">molten or in aqueous solution</b>, by the passage of <b>electricity</b>.</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:24px">
+    <div class="card f" style="border-color:var(--bad)"><h3 class="hot" style="color:var(--bad)">✗ Solid ionic</h3><svg viewBox="0 0 300 110" style="width:100%;height:110px" id="ilSolid"></svg><p style="font-size:22px;margin:8px 0 0">Ions are held in fixed positions in the lattice. They can only vibrate, so no charge flows.</p></div>
+    <div class="card f" style="border-color:var(--ok)"><h3 style="color:var(--ok)">✓ Molten or aqueous</h3><svg viewBox="0 0 300 110" style="width:100%;height:110px" id="ilFree"></svg><p style="font-size:22px;margin:8px 0 0">The lattice has broken up. Ions are <b>free to move</b> and carry charge to the electrodes.</p></div>
+    <div class="card f" style="border-color:var(--bad)"><h3 style="color:var(--bad)">✗ Covalent</h3><svg viewBox="0 0 300 110" style="width:100%;height:110px" id="ilCov"></svg><p style="font-size:22px;margin:8px 0 0">Simple molecules such as sugar or ethanol have no ions at all, so there is nothing to carry the charge.</p></div>
+  </div>
+  <div class="tip f" style="margin-top:22px"><b>Exam wording [2 marks]:</b> "breakdown of an ionic compound" (1) "when molten or in aqueous solution, by electricity" (1). Write "decomposition", not "dissolving".</div>
+</section>
+
+<section class="slide" data-k="carry">
+  <p class="tag">4.1 Charge transfer</p>
+  <h2 style="margin-bottom:14px">Who carries the charge?</h2>
+  <div class="grid" style="grid-template-columns:1000px 1fr;gap:34px;align-items:start">
+    <canvas id="carryCv" width="2000" height="1100" style="width:1000px;height:550px;border-radius:20px;background:var(--soft)"></canvas>
+    <div>
+      <div class="row" style="margin-bottom:16px"><button class="ctrl" data-cm="solid">Solid PbBr₂</button><button class="ctrl pri" data-cm="molten">Molten PbBr₂</button></div>
+      <p id="carryMsg" style="font-size:23px;min-height:100px"></p>
+      <div class="card f" style="padding:16px 20px;margin-bottom:12px"><p style="font-size:22px;margin:0"><b class="gold">In the wires:</b> electrons carry the charge</p></div>
+      <div class="card f" style="padding:16px 20px;margin-bottom:12px"><p style="font-size:22px;margin:0"><b class="gold">In the electrolyte:</b> ions carry the charge</p></div>
+      <div class="tip f"><b>Classic trap:</b> electrons never travel through the electrolyte. They leave at the anode and enter at the cathode.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 Key terms</p>
+  <h2 style="margin-bottom:10px">Inside an electrolytic cell</h2>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:40px;align-items:start">
+    <svg viewBox="0 0 760 570" style="width:760px">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#946c2c"/></marker></defs>
+      <path d="M250 150V80h95M415 80h95v70" fill="none" stroke="#002141" stroke-width="4"/>
+      <line x1="345" y1="55" x2="345" y2="105" stroke="#002141" stroke-width="5"/><line x1="365" y1="68" x2="365" y2="92" stroke="#002141" stroke-width="9"/>
+      <line x1="395" y1="55" x2="395" y2="105" stroke="#002141" stroke-width="5"/><line x1="415" y1="68" x2="415" y2="92" stroke="#002141" stroke-width="9"/>
+      <text x="327" y="48" font-size="26" font-weight="800" fill="#1f7fd0">−</text><text x="420" y="48" font-size="26" font-weight="800" fill="#e4572e">+</text>
+      <path d="M150 210v290a20 20 0 0 0 20 20h420a20 20 0 0 0 20-20V210" fill="none" stroke="#002141" stroke-width="5"/>
+      <path d="M154 290h452v210a16 16 0 0 1-16 16H170a16 16 0 0 1-16-16z" fill="#dbe9f7"/>
+      <rect x="236" y="150" width="28" height="300" rx="4" fill="#3a4558"/><rect x="496" y="150" width="28" height="300" rx="4" fill="#3a4558"/>
+      <g font-size="22" font-weight="800"><circle cx="330" cy="360" r="20" fill="#f6c3b0" stroke="#e4572e" stroke-width="2"/><text x="330" y="368" text-anchor="middle" fill="#002141">+</text>
+      <circle cx="420" cy="420" r="20" fill="#cfe0f6" stroke="#1f7fd0" stroke-width="2"/><text x="420" y="428" text-anchor="middle" fill="#002141">−</text>
+      <circle cx="380" cy="470" r="20" fill="#f6c3b0" stroke="#e4572e" stroke-width="2"/><text x="380" y="478" text-anchor="middle" fill="#002141">+</text>
+      <circle cx="440" cy="340" r="20" fill="#cfe0f6" stroke="#1f7fd0" stroke-width="2"/><text x="440" y="348" text-anchor="middle" fill="#002141">−</text></g>
+      <path d="M305 360h-30" stroke="#e4572e" stroke-width="3" marker-end="url(#ar)"/><path d="M445 420h30" stroke="#1f7fd0" stroke-width="3" marker-end="url(#ar)"/>
+      <g class="f"><path d="M236 190H120" stroke="#c1954b" stroke-width="2"/><text x="20" y="182" font-size="24" font-weight="800" fill="#002141">Cathode</text><text x="20" y="208" font-size="19" fill="#5d6779">negative (−)</text></g>
+      <g class="f"><path d="M524 190h116" stroke="#c1954b" stroke-width="2"/><text x="648" y="182" font-size="24" font-weight="800" fill="#002141">Anode</text><text x="648" y="208" font-size="19" fill="#5d6779">positive (+)</text></g>
+      <g class="f"><path d="M306 350l-150-30" stroke="#c1954b" stroke-width="2"/><text x="20" y="320" font-size="24" font-weight="800" fill="#e4572e">Cation</text><text x="20" y="346" font-size="19" fill="#5d6779">(+) to cathode</text></g>
+      <g class="f"><path d="M462 340l150-30" stroke="#c1954b" stroke-width="2"/><text x="620" y="310" font-size="24" font-weight="800" fill="#1f7fd0">Anion</text><text x="620" y="336" font-size="19" fill="#5d6779">(−) to anode</text></g>
+      <g class="f"><path d="M380 500v34" stroke="#c1954b" stroke-width="2"/><text x="380" y="558" font-size="22" font-weight="800" fill="#002141" text-anchor="middle">Electrolyte <tspan font-size="18" font-weight="400" fill="#5d6779">molten or dissolved</tspan></text></g>
+    </svg>
+    <div>
+      <table style="font-size:21px">
+        <tr><td>Electrode</td><td>rod of metal or graphite that carries current into or out of the electrolyte</td></tr>
+        <tr><td>Electrolyte</td><td>ionic compound, molten or in solution, that conducts and is broken down</td></tr>
+        <tr><td>Cation</td><td>positive ion: metal ions and H⁺</td></tr>
+        <tr><td>Anion</td><td>negative ion: non-metal ions and OH⁻</td></tr>
+      </table>
+      <div class="tip f" style="margin-top:20px;font-size:26px"><b>PANIC:</b> <b>P</b>ositive <b>A</b>node, <b>N</b>egative <b>I</b>s <b>C</b>athode</div>
+      <p class="f" style="font-size:22px;margin-top:16px">So metals and hydrogen form at the <b>cathode</b>; non-metals (except hydrogen) form at the <b>anode</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 Choosing the electrodes</p>
+  <h2>Why graphite or platinum?</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:36px">
+    <div>
+      <p>Most cells use <b>inert</b> electrodes, which do not take part in the reaction:</p>
+      <div class="card f" style="margin-bottom:14px"><h3>Graphite (carbon)</h3><p style="font-size:23px;margin:0">cheap, conducts electricity, very high melting point, unreactive</p></div>
+      <div class="card f"><h3>Platinum</h3><p style="font-size:23px;margin:0">conducts and is very unreactive, but expensive</p></div>
+    </div>
+    <div>
+      <p class="f"><b>Question bank favourite:</b> "Give one property the electrodes must have, other than conducting."</p>
+      <div class="tip f" style="margin-bottom:16px"><b>Answer:</b> inert / unreactive, so it does not react with the products. For molten electrolytes: a high melting point.</div>
+      <p class="f"><b>"Why is iron not used for lead(II) bromide?"</b></p>
+      <div class="tip f"><b>Answer:</b> iron would react with the bromine formed at the anode (and is not inert).</div>
+      <p class="f mute" style="font-size:22px;margin-top:16px">Later you will meet an <b>active</b> electrode on purpose: a copper anode dissolves during copper purification and electroplating.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 Molten compounds</p>
+  <h2 style="margin-bottom:12px">Electrolysis of molten lead(II) bromide</h2>
+  <div class="grid" style="grid-template-columns:640px 1fr;gap:40px;align-items:start">
+    <svg viewBox="0 0 640 600" style="width:640px">
+      <path d="M210 120V60h75M355 60h75v60" fill="none" stroke="#002141" stroke-width="4"/>
+      <line x1="285" y1="38" x2="285" y2="82" stroke="#002141" stroke-width="5"/><line x1="303" y1="48" x2="303" y2="72" stroke="#002141" stroke-width="9"/>
+      <line x1="337" y1="38" x2="337" y2="82" stroke="#002141" stroke-width="5"/><line x1="355" y1="48" x2="355" y2="72" stroke="#002141" stroke-width="9"/>
+      <text x="268" y="32" font-size="24" font-weight="800" fill="#1f7fd0">−</text><text x="360" y="32" font-size="24" font-weight="800" fill="#e4572e">+</text>
+      <path d="M150 210h340l-30 190H180z" fill="#fff" stroke="#002141" stroke-width="4"/>
+      <path d="M160 250h320l-23 146H183z" fill="#f6e7b8"/>
+      <rect x="198" y="120" width="24" height="250" rx="4" fill="#3a4558"/><rect x="418" y="120" width="24" height="250" rx="4" fill="#3a4558"/>
+      <ellipse cx="213" cy="388" rx="34" ry="9" fill="#7d8794" class="f"/>
+      <g class="f"><g class="bub"><circle cx="420" cy="300" r="7" fill="#b5651d" opacity=".8"/></g><g class="bub" style="animation-delay:1.2s"><circle cx="440" cy="330" r="6" fill="#b5651d" opacity=".8"/></g><g class="bub" style="animation-delay:2.2s"><circle cx="430" cy="280" r="8" fill="#b5651d" opacity=".8"/></g>
+        <path d="M440 200c30-20 10-50 40-70s10-40 30-60" fill="none" stroke="#b5651d" stroke-width="14" stroke-linecap="round" opacity=".35"/></g>
+      <path d="M140 400h360M170 400l-30 120M470 400l30 120" stroke="#5d6779" stroke-width="6" fill="none"/>
+      <path d="M300 500q20-60 20-80q0 20 20 80z" fill="#1f7fd0" opacity=".75"/><path d="M308 500q12-34 12-48q0 14 12 48z" fill="#f6c042"/>
+      <rect x="290" y="500" width="60" height="70" rx="6" fill="#5d6779"/>
+      <g font-size="21" font-weight="700" fill="#002141">
+        <text x="10" y="150">graphite</text><text x="10" y="174">cathode (−)</text><path d="M140 166h56" stroke="#c1954b" stroke-width="2"/>
+        <text x="490" y="300">bromine</text><text x="490" y="324" fill="#b5651d">brown gas</text>
+        <text x="10" y="300">molten</text><text x="10" y="324">PbBr₂</text><path d="M84 318h96" stroke="#c1954b" stroke-width="2"/>
+        <g class="f"><text x="10" y="590" fill="#5d6779">lead collects under the cathode</text><path d="M60 570L190 396" stroke="#c1954b" stroke-width="2"/></g>
+        <text x="370" y="560">heat</text>
+      </g>
+    </svg>
+    <div>
+      <p style="font-size:23px">Solid PbBr₂ does <b>not</b> conduct. Heat until molten, then the bulb lights.</p>
+      <table style="font-size:21px">
+        <thead><tr><th></th><th>Cathode (−)</th><th>Anode (+)</th></tr></thead>
+        <tr class="f"><td>Ion arriving</td><td>Pb²⁺</td><td>Br⁻</td></tr>
+        <tr class="f"><td>Seen</td><td>grey/silvery liquid lead forms</td><td>brown fumes of bromine</td></tr>
+        <tr class="f"><td>Half equation</td><td>Pb²⁺ + 2e⁻ → Pb</td><td>2Br⁻ → Br₂ + 2e⁻</td></tr>
+      </table>
+      <div class="tip f" style="margin-top:16px"><b>Practical questions:</b> do it in a <b>fume cupboard</b> because bromine (and lead vapour) is toxic. Wear goggles. Damp blue litmus held in the brown gas turns <b>red then white</b> (bleached).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="molten">
+  <p class="tag">4.1 Molten binary compounds</p>
+  <h2 style="margin-bottom:14px">Predict the products: molten</h2>
+  <p style="font-size:23px;margin-bottom:12px">A <b>binary</b> ionic compound has two elements. Molten, it always splits into those two elements: <b>metal at the cathode</b>, <b>non-metal at the anode</b>.</p>
+  <div class="row" id="molPick" style="margin-bottom:18px"></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px" id="molOut"></div>
+  <div class="tip f" style="margin-top:18px"><b>Worked example:</b> molten potassium chloride contains K⁺ and Cl⁻ → potassium at the cathode, chlorine at the anode. The electrolyte is <b>used up</b>.</div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 From the question bank: an industrial molten electrolysis</p>
+  <h2 style="margin-bottom:12px">Extracting aluminium</h2>
+  <div class="grid" style="grid-template-columns:620px 1fr;gap:40px;align-items:start">
+    <svg viewBox="0 0 620 520" style="width:620px">
+      <rect x="40" y="150" width="540" height="300" rx="14" fill="#5d6779"/>
+      <rect x="64" y="170" width="492" height="256" rx="8" fill="#3a4558"/>
+      <rect x="74" y="210" width="472" height="150" fill="#f3c27a"/>
+      <rect x="74" y="360" width="472" height="56" fill="#b8c0cc"/>
+      <g fill="#2b313b"><rect x="120" y="70" width="70" height="210" rx="6"/><rect x="275" y="70" width="70" height="210" rx="6"/><rect x="430" y="70" width="70" height="210" rx="6"/></g>
+      <g class="bub"><circle cx="150" cy="250" r="7" fill="#fff" opacity=".8"/></g><g class="bub" style="animation-delay:1.5s"><circle cx="310" cy="255" r="6" fill="#fff" opacity=".8"/></g><g class="bub" style="animation-delay:.7s"><circle cx="465" cy="245" r="7" fill="#fff" opacity=".8"/></g>
+      <path d="M100 40h450" stroke="#e4572e" stroke-width="5"/><path d="M155 70V40M310 70V40M465 70V40" stroke="#e4572e" stroke-width="5"/>
+      <g font-size="20" font-weight="700" fill="#002141">
+        <text x="560" y="34" fill="#e4572e">+</text><text x="60" y="30">carbon anodes (+)</text>
+        <text x="310" y="345" fill="#5d3a1a" text-anchor="middle" font-size="18">alumina dissolved in molten cryolite</text>
+        <text x="190" y="398" fill="#002141">molten aluminium</text>
+        <text x="60" y="490">carbon lining = cathode (−)</text>
+        <text x="510" y="500" font-size="18" fill="#5d6779">≈ 950 °C</text>
+      </g>
+    </svg>
+    <div>
+      <p style="font-size:22px;margin-bottom:10px">Ore: <b>bauxite</b> → purified to <b>alumina</b>, Al₂O₃</p>
+      <div class="we f"><b>Cathode (−):</b> Al³⁺ + 3e⁻ → Al &nbsp; <span class="mute">reduction</span></div>
+      <div class="we f"><b>Anode (+):</b> 2O²⁻ → O₂ + 4e⁻ &nbsp; <span class="mute">oxidation</span></div>
+      <div class="we f"><b>Then:</b> C + O₂ → CO₂ &nbsp;so the <b>anodes burn away</b> and must be replaced</div>
+      <div class="tip f"><b>Why cryolite?</b> It <b>lowers the melting point</b> (saving energy) and <b>improves conductivity</b>. All the aluminium comes from the alumina.</div>
+      <p class="f" style="font-size:21px;margin-top:12px">Anode products: <b>oxygen</b> and <b>carbon dioxide</b>. The process is endothermic: electrical energy breaks the compound down.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="A" data-qi="0"></section>
+<section class="slide qb" data-qb="A" data-qi="1"></section>
+<section class="slide qb" data-qb="A" data-qi="2"></section>
+
+<section class="slide" data-sec="4.1 Aqueous solutions">
+  <p class="tag">4.1 Aqueous solutions</p>
+  <h2>Water adds two extra ions</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:40px;align-items:start">
+    <div>
+      <div class="card" style="text-align:center;font-size:44px;font-weight:800;color:var(--ink);padding:30px">H₂O ⇌ H⁺ + OH⁻</div>
+      <p style="margin-top:18px">A tiny fraction of water molecules split into ions. So every aqueous electrolyte has <b>four</b> kinds of ion competing.</p>
+      <p class="f">Only <b>one</b> ion is discharged at each electrode. Which one depends on <b>reactivity</b> (cathode) and <b>concentration</b> (anode).</p>
+    </div>
+    <div>
+      <h3>Example: sodium chloride solution</h3>
+      <svg viewBox="0 0 640 360" style="width:100%">
+        <rect x="10" y="10" width="300" height="340" rx="18" fill="#fdeee9" stroke="#e4572e" stroke-width="2"/>
+        <rect x="330" y="10" width="300" height="340" rx="18" fill="#eaf2fc" stroke="#1f7fd0" stroke-width="2"/>
+        <text x="160" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#002141">to the cathode (−)</text>
+        <text x="480" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#002141">to the anode (+)</text>
+        <g font-size="30" font-weight="800" text-anchor="middle">
+          <g class="f"><text x="90" y="150" fill="#e4572e">Na⁺</text><text x="90" y="186" font-size="18" fill="#5d6779">from NaCl</text></g>
+          <g class="f"><text x="230" y="150" fill="#e4572e">H⁺</text><text x="230" y="186" font-size="18" fill="#5d6779">from water</text></g>
+          <g class="f"><text x="410" y="150" fill="#1f7fd0">Cl⁻</text><text x="410" y="186" font-size="18" fill="#5d6779">from NaCl</text></g>
+          <g class="f"><text x="550" y="150" fill="#1f7fd0">OH⁻</text><text x="550" y="186" font-size="18" fill="#5d6779">from water</text></g>
+        </g>
+        <g class="f" font-size="22" font-weight="700" text-anchor="middle"><text x="160" y="270" fill="#002141">H⁺ wins → hydrogen</text><text x="160" y="300" fill="#5d6779" font-size="19">Na is more reactive than H</text>
+        <text x="480" y="270" fill="#002141">Cl⁻ wins → chlorine</text><text x="480" y="300" fill="#5d6779" font-size="19">concentrated halide</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="ladder">
+  <p class="tag">4.1 Rule at the cathode (−)</p>
+  <h2 style="margin-bottom:14px">Metal or hydrogen? Ask the reactivity series</h2>
+  <div class="grid" style="grid-template-columns:430px 1fr;gap:44px;align-items:start">
+    <div id="ladder"></div>
+    <div>
+      <div class="card" style="margin-bottom:18px"><p style="font-size:25px;margin:0">The <b>less reactive</b> of the metal and hydrogen is discharged.</p>
+        <p style="font-size:23px;margin:10px 0 0">Metal <b>above</b> hydrogen → <b class="cold">hydrogen gas</b> bubbles · metal <b>below</b> hydrogen → the <b class="gold">metal</b> is deposited</p></div>
+      <div id="ladOut" class="card" style="min-height:190px;background:#fff"></div>
+      <div class="tip f" style="margin-top:18px"><b>Why sodium can never form from solution:</b> Na⁺ stays in solution and H⁺ is discharged instead. That is also why sodium cannot be electroplated from an aqueous solution.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 Rule at the anode (+)</p>
+  <h2>Halogen or oxygen? Check the halide and its concentration</h2>
+  <svg viewBox="0 0 1440 520" style="width:100%">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#002141"/></marker></defs>
+    <rect x="20" y="190" width="300" height="120" rx="18" fill="#fff" stroke="#002141" stroke-width="3"/>
+    <text x="170" y="240" text-anchor="middle" font-size="26" font-weight="800" fill="#002141">Is a halide ion</text><text x="170" y="274" text-anchor="middle" font-size="26" font-weight="800" fill="#002141">(Cl⁻, Br⁻, I⁻) present?</text>
+    <g class="f"><path d="M320 230L470 120" stroke="#002141" stroke-width="3" marker-end="url(#ar2)"/><text x="360" y="150" font-size="24" font-weight="800" fill="#16935a">yes</text>
+      <rect x="480" y="50" width="330" height="130" rx="18" fill="#fff" stroke="#002141" stroke-width="3"/><text x="645" y="104" text-anchor="middle" font-size="26" font-weight="800" fill="#002141">Is the solution</text><text x="645" y="140" text-anchor="middle" font-size="26" font-weight="800" fill="#002141">concentrated?</text></g>
+    <g class="f"><path d="M810 90L960 60" stroke="#002141" stroke-width="3" marker-end="url(#ar2)"/><text x="860" y="60" font-size="24" font-weight="800" fill="#16935a">yes</text>
+      <rect x="970" y="10" width="450" height="110" rx="18" fill="#eef5d8" stroke="#8aa13a" stroke-width="3"/><text x="1195" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="#002141">halogen forms</text><text x="1195" y="94" text-anchor="middle" font-size="21" fill="#5d6779">Cl₂ · Br₂ · I₂</text></g>
+    <g class="f"><path d="M810 150L960 200" stroke="#002141" stroke-width="3" marker-end="url(#ar2)"/><text x="860" y="210" font-size="24" font-weight="800" fill="#d6342c">dilute</text>
+      <rect x="970" y="150" width="450" height="110" rx="18" fill="#eaf2fc" stroke="#1f7fd0" stroke-width="3"/><text x="1195" y="198" text-anchor="middle" font-size="28" font-weight="800" fill="#002141">oxygen forms</text><text x="1195" y="234" text-anchor="middle" font-size="21" fill="#5d6779">from OH⁻ (halide stays)</text></g>
+    <g class="f"><path d="M320 270L470 380" stroke="#002141" stroke-width="3" marker-end="url(#ar2)"/><text x="360" y="360" font-size="24" font-weight="800" fill="#d6342c">no</text>
+      <rect x="480" y="330" width="330" height="130" rx="18" fill="#fff" stroke="#002141" stroke-width="3"/><text x="645" y="384" text-anchor="middle" font-size="24" font-weight="800" fill="#002141">sulfate, nitrate</text><text x="645" y="418" text-anchor="middle" font-size="24" font-weight="800" fill="#002141">or no anion from the salt</text>
+      <path d="M810 395L960 395" stroke="#002141" stroke-width="3" marker-end="url(#ar2)"/>
+      <rect x="970" y="330" width="450" height="130" rx="18" fill="#eaf2fc" stroke="#1f7fd0" stroke-width="3"/><text x="1195" y="380" text-anchor="middle" font-size="28" font-weight="800" fill="#002141">oxygen forms</text><text x="1195" y="418" text-anchor="middle" font-size="21" fill="#5d6779">4OH⁻ → O₂ + 2H₂O + 4e⁻</text></g>
+  </svg>
+  <div class="tip f"><b>Concentration matters:</b> concentrated barium chloride solution gives chlorine at the anode; a dilute solution gives oxygen. The ion left behind stays in solution.</div>
+</section>
+
+<section class="slide" data-k="aq">
+  <p class="tag">4.1 Electrolysis lab</p>
+  <h2 style="margin-bottom:12px">Pick an electrolyte, switch on, predict</h2>
+  <div class="row" id="aqPick" style="margin-bottom:14px;gap:8px"></div>
+  <div class="grid" style="grid-template-columns:640px 1fr;gap:34px;align-items:start">
+    <div style="position:relative">
+      <svg id="aqSvg" viewBox="0 0 640 470" style="width:640px;background:var(--soft);border-radius:20px"></svg>
+      <button class="ctrl pri" id="aqRun" style="position:absolute;right:16px;top:14px">Switch on</button>
+    </div>
+    <div id="aqInfo"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 Concentrated sodium chloride (brine)</p>
+  <h2 style="margin-bottom:16px">Brine gives three useful products</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:22px">
+    <div class="card f"><h3 class="cold">Hydrogen</h3><p style="font-size:21px;margin:0 0 8px">cathode: 2H⁺ + 2e⁻ → H₂</p><p class="mute" style="font-size:20px;margin:0">use: making margarine, ammonia; a fuel</p></div>
+    <div class="card f"><h3 style="color:#6b8a1e">Chlorine</h3><p style="font-size:21px;margin:0 0 8px">anode: 2Cl⁻ → Cl₂ + 2e⁻</p><p class="mute" style="font-size:20px;margin:0">use: bleach, sterilising water, making PVC</p></div>
+    <div class="card f"><h3 class="gold">Sodium hydroxide</h3><p style="font-size:21px;margin:0 0 8px">left in solution: Na⁺ + OH⁻</p><p class="mute" style="font-size:20px;margin:0">use: soap and detergents, paper; purifying bauxite</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div class="card f" style="background:#fff"><h3>How does NaOH form? [2]</h3><p style="font-size:22px;margin:0">H⁺ ions (from water) are removed at the cathode. More water ionises to replace them, so OH⁻ ions build up. Na⁺ and OH⁻ are left behind → <b>sodium hydroxide solution</b>.</p></div>
+    <div class="card f" style="background:#fff"><h3>Overall equation (extended)</h3><p style="font-size:26px;font-weight:800;color:var(--ink);margin:6px 0">2NaCl + 2H₂O → 2NaOH + H₂ + Cl₂</p><p class="mute" style="font-size:20px;margin:0">check: 2 Na, 2 Cl, 4 H, 2 O on each side</p></div>
+  </div>
+</section>
+
+<section class="slide" data-k="ind">
+  <p class="tag">4.1 Observations examiners love</p>
+  <h2 style="margin-bottom:12px">Brine with universal indicator</h2>
+  <div class="grid" style="grid-template-columns:660px 1fr;gap:40px;align-items:start">
+    <div style="position:relative"><svg id="indSvg" viewBox="0 0 660 500" style="width:660px;background:var(--soft);border-radius:20px"></svg>
+      <button class="ctrl pri" id="indRun" style="position:absolute;right:16px;top:14px">Switch on</button></div>
+    <div>
+      <div class="we f"><b>Cathode (−):</b> bubbles at once; indicator turns <b>blue/purple</b> because OH⁻ (sodium hydroxide) builds up → alkaline.</div>
+      <div class="we f"><b>Anode (+):</b> indicator turns <b>red</b>, then <b>colourless</b>: chlorine is acidic and then bleaches it.</div>
+      <div class="we f"><b>Why are anode bubbles late?</b> Chlorine is fairly soluble: the first chlorine dissolves in the water before bubbles appear.</div>
+      <div class="tip f"><b>Litmus version:</b> anode → litmus bleached (colourless); cathode → litmus blue.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="hof">
+  <p class="tag">4.1 Dilute sulfuric acid and gas volumes</p>
+  <h2 style="margin-bottom:12px">Collect the gases: which volume is bigger?</h2>
+  <div class="grid" style="grid-template-columns:600px 1fr;gap:40px;align-items:start">
+    <div style="position:relative"><svg id="hofSvg" viewBox="0 0 600 560" style="width:600px;background:var(--soft);border-radius:20px"></svg></div>
+    <div>
+      <div class="row" id="hofPick" style="margin-bottom:14px;gap:8px"></div>
+      <div class="row" style="margin-bottom:16px"><button class="ctrl pri" id="hofRun">Run</button><button class="ctrl" id="hofReset">Reset</button></div>
+      <div id="hofInfo" class="card" style="background:#fff;min-height:150px"></div>
+      <div class="tip f" style="margin-top:16px"><b>Dilute sulfuric acid:</b> H₂ at the cathode, O₂ at the anode, in a <b>2 : 1</b> ratio. Water is used up, so the acid becomes <b>more concentrated</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 Why 2 : 1? Count the electrons</p>
+  <h2>The same electrons pass through both electrodes</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:36px">
+    <div class="card">
+      <h3>Dilute H₂SO₄ or dilute NaCl</h3>
+      <p class="f" style="font-size:25px">cathode: <b>4H⁺ + 4e⁻ → 2H₂</b></p>
+      <p class="f" style="font-size:25px">anode: <b>4OH⁻ → O₂ + 2H₂O + 4e⁻</b></p>
+      <p class="f" style="font-size:25px;margin:0">4 electrons → <b class="cold">2 H₂</b> : <b class="hot">1 O₂</b></p>
+    </div>
+    <div class="card">
+      <h3>Concentrated NaCl or HCl</h3>
+      <p class="f" style="font-size:25px">cathode: <b>2H⁺ + 2e⁻ → H₂</b></p>
+      <p class="f" style="font-size:25px">anode: <b>2Cl⁻ → Cl₂ + 2e⁻</b></p>
+      <p class="f" style="font-size:25px;margin:0">2 electrons → <b class="cold">1 H₂</b> : <b style="color:#6b8a1e">1 Cl₂</b></p>
+    </div>
+  </div>
+  <div class="tip f" style="margin-top:24px"><b>Past paper twist:</b> concentrated NaCl in one cell and dilute NaCl in another → equal volumes only in the concentrated cell, and <b>three</b> different gases overall (H₂, Cl₂, O₂).</div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 Identifying the gases</p>
+  <h2>Three gas tests to know cold</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:26px">
+    <div class="card f" style="text-align:center"><svg viewBox="0 0 260 220" style="width:240px"><path d="M95 150V30a10 10 0 0 1 10-10h50a10 10 0 0 1 10 10v120" fill="#fff" stroke="#002141" stroke-width="4"/><path d="M130 215V168" stroke="#b5651d" stroke-width="6"/><path d="M120 168q10-30 10-40q0 10 10 40z" fill="#f6c042"/><text x="205" y="100" text-anchor="middle" font-size="26" font-weight="800" fill="#e4572e">POP!</text></svg>
+      <h3>Hydrogen</h3><p style="font-size:22px;margin:0">lighted splint → burns with a <b>squeaky pop</b></p></div>
+    <div class="card f" style="text-align:center"><svg viewBox="0 0 260 220" style="width:240px"><rect x="95" y="20" width="70" height="150" rx="10" fill="#fff" stroke="#002141" stroke-width="4"/><path d="M130 200V120" stroke="#b5651d" stroke-width="6"/><circle cx="130" cy="116" r="9" fill="#e4572e"/><path d="M120 112q10-30 10-40q0 10 10 40z" fill="#f6c042"/></svg>
+      <h3>Oxygen</h3><p style="font-size:22px;margin:0"><b>glowing</b> splint → <b>relights</b></p></div>
+    <div class="card f" style="text-align:center"><svg viewBox="0 0 260 220" style="width:240px"><rect x="95" y="20" width="70" height="150" rx="10" fill="#e8f0c8" stroke="#002141" stroke-width="4"/><rect x="118" y="100" width="24" height="100" rx="3" fill="#1f7fd0"/><rect x="118" y="100" width="24" height="34" fill="#e4572e"/><rect x="118" y="100" width="24" height="16" fill="#fff"/></svg>
+      <h3>Chlorine</h3><p style="font-size:22px;margin:0">damp <b>blue litmus</b> → red, then <b>bleached</b> white</p></div>
+  </div>
+  <div class="tip f" style="margin-top:22px"><b>Trap from the question bank:</b> "damp red litmus turns blue" tests for <b>ammonia</b>, not for any gas from electrolysis of sodium chloride.</div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 Copper(II) sulfate solution</p>
+  <h2 style="margin-bottom:16px">Same solution, different electrodes</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:32px">
+    <div class="card">
+      <h3>Graphite (inert) electrodes</h3>
+      <p style="font-size:21px" class="mute">ions: Cu²⁺, H⁺, SO₄²⁻, OH⁻</p>
+      <p class="f" style="font-size:23px"><b>Cathode:</b> Cu²⁺ + 2e⁻ → Cu · <span class="gold">pink-brown solid</span></p>
+      <p class="f" style="font-size:23px"><b>Anode:</b> 4OH⁻ → O₂ + 2H₂O + 4e⁻ · <span class="cold">colourless bubbles</span></p>
+      <p class="f" style="font-size:23px"><b>Solution:</b> blue colour <b>fades</b> as Cu²⁺ is removed; it becomes <b>sulfuric acid</b></p>
+    </div>
+    <div class="card">
+      <h3>Copper (active) electrodes</h3>
+      <p style="font-size:21px" class="mute">the copper anode itself reacts</p>
+      <p class="f" style="font-size:23px"><b>Cathode:</b> Cu²⁺ + 2e⁻ → Cu · gains mass</p>
+      <p class="f" style="font-size:23px"><b>Anode:</b> Cu → Cu²⁺ + 2e⁻ · <b>loses mass</b>, no gas</p>
+      <p class="f" style="font-size:23px"><b>Solution:</b> stays <b>blue</b>: Cu²⁺ is made at the anode as fast as it is removed at the cathode</p>
+    </div>
+  </div>
+  <div class="tip f" style="margin-top:22px"><b>Large-scale use: purifying copper.</b> Impure copper is the anode, pure copper is the cathode. Mass lost by the anode = mass gained by the cathode; impurities fall below the anode as sludge.</div>
+</section>
+
+<section class="slide" data-k="graph">
+  <p class="tag">4.1 Alternative to practical</p>
+  <h2 style="margin-bottom:12px">Weighing the cathode during electrolysis</h2>
+  <div class="grid" style="grid-template-columns:780px 1fr;gap:36px;align-items:start">
+    <svg id="grSvg" viewBox="0 0 780 540" style="width:780px;background:#fff;border-radius:20px;border:1px solid var(--line)"></svg>
+    <div>
+      <p style="font-size:21px;margin-bottom:10px">Copper(II) sulfate, inert electrodes. The cathode is removed, washed, dried and weighed every 10 min.</p>
+      <div class="row" style="margin-bottom:14px"><button class="ctrl pri" id="grNext">Plot next point</button><button class="ctrl" id="grLines">Draw lines</button></div>
+      <table id="grTab" style="font-size:19px"></table>
+      <div class="tip f" style="margin-top:12px"><b>Why does it level off?</b> All the Cu²⁺ ions have been deposited, so no more copper can form. <b>Wash</b> with distilled water; <b>dry</b> quickly with propanone or a warm oven.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 What happens to the electrolyte?</p>
+  <h2 style="margin-bottom:16px">The "change to electrolyte" column</h2>
+  <table style="font-size:21px">
+    <thead><tr><th>Electrolyte (inert electrodes)</th><th>Cathode</th><th>Anode</th><th>Electrolyte becomes</th></tr></thead>
+    <tbody>
+      <tr class="f"><td>molten lead(II) bromide</td><td>lead</td><td>bromine</td><td>used up</td></tr>
+      <tr class="f"><td>concentrated NaCl(aq) / KCl(aq)</td><td>hydrogen</td><td>chlorine</td><td>sodium / potassium hydroxide</td></tr>
+      <tr class="f"><td>concentrated KBr(aq)</td><td>hydrogen</td><td>bromine</td><td>potassium hydroxide</td></tr>
+      <tr class="f"><td>dilute NaCl(aq) · dilute H₂SO₄</td><td>hydrogen</td><td>oxygen</td><td>more concentrated (water removed)</td></tr>
+      <tr class="f"><td>copper(II) sulfate(aq)</td><td>copper</td><td>oxygen</td><td>sulfuric acid (blue fades)</td></tr>
+      <tr class="f"><td>silver nitrate(aq)</td><td>silver</td><td>oxygen</td><td>nitric acid</td></tr>
+      <tr class="f"><td>copper(II) sulfate(aq), copper electrodes</td><td>copper</td><td>copper dissolves</td><td>unchanged (stays blue)</td></tr>
+    </tbody>
+  </table>
+  <div class="tip f" style="margin-top:16px"><b>Rule of thumb:</b> the ions that are <b>not</b> discharged stay behind and pair up. In K⁺/Br⁻/H⁺/OH⁻, H⁺ and Br⁻ leave, so K⁺ and OH⁻ remain → KOH.</div>
+</section>
+
+<section class="slide qb" data-qb="B" data-qi="0"></section>
+<section class="slide qb" data-qb="B" data-qi="1"></section>
+<section class="slide qb" data-qb="B" data-qi="2"></section>
+<section class="slide qb" data-qb="B" data-qi="3"></section>
+<section class="slide qb" data-qb="B" data-qi="4"></section>
+
+<section class="slide" data-sec="4.1 Ionic half equations">
+  <p class="tag">4.1 Ionic half equations</p>
+  <h2>Oxidation and reduction at the electrodes</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:36px">
+    <div class="card" style="border-color:var(--cold)"><h3 class="cold">Cathode (−) · REDUCTION</h3><p style="font-size:24px">Positive ions <b>gain</b> electrons</p><p style="font-size:30px;font-weight:800;color:var(--ink)">Cu²⁺ + 2e⁻ → Cu</p><p class="mute" style="font-size:20px;margin:0">electrons on the left</p></div>
+    <div class="card" style="border-color:var(--hot)"><h3 class="hot">Anode (+) · OXIDATION</h3><p style="font-size:24px">Negative ions <b>lose</b> electrons</p><p style="font-size:30px;font-weight:800;color:var(--ink)">2Cl⁻ → Cl₂ + 2e⁻</p><p class="mute" style="font-size:20px;margin:0">electrons on the right</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:36px;margin-top:24px">
+    <div class="tip f" style="font-size:26px"><b>OIL RIG:</b> Oxidation Is Loss, Reduction Is Gain (of electrons)</div>
+    <div class="tip f" style="font-size:26px"><b>AN OX · RED CAT:</b> anode oxidation, reduction at the cathode</div>
+  </div>
+  <p class="f" style="margin-top:20px;font-size:23px">Balance two things: the <b>atoms</b> (Cl₂ needs 2Cl⁻) and the <b>charge</b> (total charge on each side must be equal).</p>
+</section>
+
+<section class="slide" data-k="heb">
+  <p class="tag">4.1 Half equation builder</p>
+  <h2 style="margin-bottom:12px">Build it, then check atoms and charge</h2>
+  <div class="row" id="hePick" style="margin-bottom:18px;gap:8px"></div>
+  <div class="card" style="background:#fff;padding:28px 30px">
+    <div id="heEq" style="display:flex;align-items:center;justify-content:center;gap:16px;font-size:44px;font-weight:800;color:var(--ink);min-height:120px;flex-wrap:wrap"></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="ctrl" id="heSide">Move electrons to the other side</button><button class="ctrl pri" id="heCheck">Check</button></div>
+  </div>
+  <div id="heRes" style="margin-top:18px"></div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 Half equations to learn</p>
+  <h2 style="margin-bottom:16px">The ones that keep coming up</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:32px">
+    <table style="font-size:23px">
+      <thead><tr><th colspan="2">Cathode (−) · reduction</th></tr></thead>
+      <tr class="f"><td>hydrogen</td><td><b>2H⁺ + 2e⁻ → H₂</b></td></tr>
+      <tr class="f"><td>copper</td><td><b>Cu²⁺ + 2e⁻ → Cu</b></td></tr>
+      <tr class="f"><td>silver</td><td><b>Ag⁺ + e⁻ → Ag</b></td></tr>
+      <tr class="f"><td>lead</td><td><b>Pb²⁺ + 2e⁻ → Pb</b></td></tr>
+      <tr class="f"><td>aluminium</td><td><b>Al³⁺ + 3e⁻ → Al</b></td></tr>
+      <tr class="f"><td>nickel / chromium</td><td><b>Ni²⁺ + 2e⁻ → Ni</b> · <b>Cr³⁺ + 3e⁻ → Cr</b></td></tr>
+    </table>
+    <table style="font-size:23px">
+      <thead><tr><th colspan="2">Anode (+) · oxidation</th></tr></thead>
+      <tr class="f"><td>chlorine</td><td><b>2Cl⁻ → Cl₂ + 2e⁻</b></td></tr>
+      <tr class="f"><td>bromine</td><td><b>2Br⁻ → Br₂ + 2e⁻</b></td></tr>
+      <tr class="f"><td>oxygen (aq)</td><td><b>4OH⁻ → O₂ + 2H₂O + 4e⁻</b></td></tr>
+      <tr class="f"><td>oxygen (molten oxide)</td><td><b>2O²⁻ → O₂ + 4e⁻</b></td></tr>
+      <tr class="f"><td>copper anode</td><td><b>Cu → Cu²⁺ + 2e⁻</b></td></tr>
+      <tr class="f"><td>silver anode</td><td><b>Ag → Ag⁺ + e⁻</b></td></tr>
+    </table>
+  </div>
+  <div class="tip f" style="margin-top:18px"><b>Common mark-losers:</b> "2Cl⁻ + 2e⁻ → Cl₂" (electrons on the wrong side), "Cl⁻ → Cl + e⁻" (chlorine is diatomic), "Al²⁺" (aluminium is 3+).</div>
+</section>
+
+<section class="slide qb" data-qb="C" data-qi="0"></section>
+<section class="slide qb" data-qb="C" data-qi="1"></section>
+
+<section class="slide" data-sec="4.1 Electroplating" data-k="plate">
+  <p class="tag">4.1 Electroplating</p>
+  <h2 style="margin-bottom:12px">Coating a spoon with silver</h2>
+  <div class="grid" style="grid-template-columns:640px 1fr;gap:40px;align-items:start">
+    <div style="position:relative"><svg id="plSvg" viewBox="0 0 640 520" style="width:640px;background:var(--soft);border-radius:20px"></svg>
+      <button class="ctrl pri" id="plRun" style="position:absolute;right:16px;top:14px">Switch on</button></div>
+    <div>
+      <div class="we f"><b>Cathode (−) = the object</b> to be plated (the spoon)</div>
+      <div class="we f"><b>Anode (+) = the pure plating metal</b> (silver)</div>
+      <div class="we f"><b>Electrolyte = a soluble salt</b> of the plating metal: silver nitrate solution</div>
+      <div class="we f">Anode: Ag → Ag⁺ + e⁻ &nbsp;·&nbsp; Cathode: Ag⁺ + e⁻ → Ag</div>
+      <div class="tip f">Silver dissolves at the anode as fast as it deposits on the spoon, so the <b>concentration of Ag⁺ stays constant</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="fix">
+  <p class="tag">4.1 Electroplating: spot the mistake</p>
+  <h2 style="margin-bottom:12px">Set up the cell yourself</h2>
+  <div class="grid" style="grid-template-columns:600px 1fr;gap:36px;align-items:start">
+    <svg id="fxSvg" viewBox="0 0 600 500" style="width:600px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <p class="mute" style="font-size:20px;margin:0 0 6px">Object</p><div class="row" id="fxObj" style="margin-bottom:12px"></div>
+      <p class="mute" style="font-size:20px;margin:0 0 6px">Object connected to</p><div class="row" id="fxTerm" style="margin-bottom:12px"></div>
+      <p class="mute" style="font-size:20px;margin:0 0 6px">Electrolyte</p><div class="row" id="fxEl" style="margin-bottom:12px"></div>
+      <p class="mute" style="font-size:20px;margin:0 0 6px">Other electrode</p><div class="row" id="fxAn" style="margin-bottom:14px"></div>
+      <div id="fxMsg" class="card" style="background:#fff;font-size:22px;min-height:120px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.1 Electroplating: why and what goes wrong</p>
+  <h2 style="margin-bottom:16px">Reasons, rules and exam traps</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:32px">
+    <div>
+      <h3>Why electroplate?</h3>
+      <ul><li class="f">to <b>resist corrosion</b>: chromium or nickel on steel, tin on food cans</li><li class="f">to <b>improve appearance</b>: silver on cutlery, gold on jewellery</li><li class="f">harder, scratch-resistant surface (chromium)</li></ul>
+      <h3 style="margin-top:16px">What can be plated?</h3>
+      <p class="f" style="font-size:23px">The object must <b>conduct</b>. Glass and plastic cannot be plated unless first coated with <b>graphite</b> (or a metal film).</p>
+    </div>
+    <div>
+      <div class="we f"><b>AgCl or CuO as electrolyte?</b> No: insoluble, so no free ions. Use AgNO₃(aq) or CuSO₄(aq).</div>
+      <div class="we f"><b>Plating with sodium?</b> Impossible from solution: H⁺ is discharged instead of Na⁺.</div>
+      <div class="we f"><b>Chromium plating</b> uses an inert anode, so Cr³⁺ is used up and more chromium(III) sulfate must be added. With a copper anode, CuSO₄ never needs topping up.</div>
+      <div class="we f"><b>Spoon erodes, other electrode gets coated?</b> The connections are the wrong way round.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="cell">
+  <p class="tag">4.1 From the question bank: simple cells</p>
+  <h2 style="margin-bottom:12px">Two metals in an electrolyte make electricity</h2>
+  <div class="grid" style="grid-template-columns:640px 1fr;gap:40px;align-items:start">
+    <svg id="ceSvg" viewBox="0 0 640 480" style="width:640px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <p class="mute" style="font-size:20px;margin:0 0 6px">Left metal</p><div class="row" id="ceL" style="margin-bottom:12px;gap:8px"></div>
+      <p class="mute" style="font-size:20px;margin:0 0 6px">Right metal</p><div class="row" id="ceR" style="margin-bottom:14px;gap:8px"></div>
+      <div id="ceMsg" class="card" style="background:#fff;font-size:22px"></div>
+      <div class="tip f" style="margin-top:14px"><b>Rules:</b> a cell turns <b>chemical</b> energy into <b>electrical</b> energy. The <b>more reactive</b> metal is the <b>negative</b> electrode (it loses electrons). A bigger difference in reactivity gives a bigger voltage.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="D" data-qi="0"></section>
+<section class="slide qb" data-qb="D" data-qi="1"></section>
+<section class="slide qb" data-qb="D" data-qi="2"></section>
+
+<!-- ================= 4.2 ================= -->
+<section class="slide cover" id="s4-2" data-sec="4.2 Hydrogen fuel cells">
+  <div class="wmk"></div>
+  <div class="big">4.2</div>
+  <h2>Hydrogen Fuel Cells</h2>
+  <ul><li class="f">How a fuel cell makes electricity from hydrogen and oxygen</li><li class="f">The overall equation and the half equations</li><li class="f">Advantages and disadvantages compared with petrol engines</li></ul>
+</section>
+
+<section class="slide">
+  <p class="tag">4.2 What is a fuel cell?</p>
+  <h2>Burning hydrogen without a flame</h2>
+  <div class="grid" style="grid-template-columns:1fr 560px;gap:40px;align-items:start">
+    <div>
+      <p>A <b>fuel</b> releases energy when it reacts with oxygen. Hydrogen fuels rockets and some cars.</p>
+      <p class="f">A <b>fuel cell</b> is an electrochemical cell: the fuel <b>gives electrons</b> at one electrode and oxygen <b>gains electrons</b> at the other.</p>
+      <div class="card f" style="text-align:center;margin:18px 0"><p style="font-size:24px;margin:0 0 6px" class="mute">hydrogen + oxygen → water</p><p style="font-size:44px;font-weight:800;color:var(--ink);margin:0">2H₂ + O₂ → 2H₂O</p></div>
+      <p class="f">Energy change: <b>chemical → electrical</b>. The only chemical product is <b>water</b>.</p>
+    </div>
+    <div class="f">
+      <h3>Reaction pathway</h3>
+      <svg viewBox="0 0 560 400" style="width:100%">
+        <path d="M60 30v330h480" fill="none" stroke="#002141" stroke-width="3"/>
+        <text x="30" y="200" font-size="20" fill="#5d6779" transform="rotate(-90 30 200)" text-anchor="middle">energy</text>
+        <path d="M80 130h120q60-100 120 0q30 60 70 120h130" fill="none" stroke="#c1954b" stroke-width="5"/>
+        <text x="90" y="118" font-size="20" font-weight="800" fill="#002141">2H₂ + O₂</text>
+        <text x="400" y="240" font-size="20" font-weight="800" fill="#002141">2H₂O</text>
+        <path d="M200 130H500" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="6 5"/><path d="M500 132v114" stroke="#e4572e" stroke-width="3" marker-end="url(#ar)"/>
+        <text x="490" y="182" font-size="16" font-weight="700" fill="#e4572e" text-anchor="end">energy released</text>
+        <path d="M260 130V84" stroke="#1f7fd0" stroke-width="3" stroke-dasharray="6 5"/><text x="270" y="116" font-size="17" fill="#1f7fd0">Eₐ</text>
+        <text x="300" y="385" font-size="18" fill="#5d6779" text-anchor="middle">progress of reaction · exothermic</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="fuel">
+  <p class="tag">4.2 Inside a hydrogen-oxygen fuel cell</p>
+  <h2 style="margin-bottom:12px">Follow the hydrogen, the electrons and the water</h2>
+  <div class="grid" style="grid-template-columns:860px 1fr;gap:34px;align-items:start">
+    <svg id="fcSvg" viewBox="0 0 860 560" style="width:860px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <div class="we f"><b>Anode (−):</b> H₂ → 2H⁺ + 2e⁻ <span class="mute">oxidation</span></div>
+      <div class="we f"><b>Electrons</b> flow through the external circuit and do work (light, motor)</div>
+      <div class="we f"><b>Cathode (+):</b> O₂ + 4H⁺ + 4e⁻ → 2H₂O <span class="mute">reduction</span></div>
+      <div class="tip f">Fuel and air are fed in <b>continuously</b>, so a fuel cell never needs recharging. It runs as long as the fuel lasts.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.2 Half equations three ways</p>
+  <h2 style="margin-bottom:16px">Same overall reaction, different electrolytes</h2>
+  <table style="font-size:23px">
+    <thead><tr><th></th><th>Hydrogen electrode (oxidation)</th><th>Oxygen electrode (reduction)</th></tr></thead>
+    <tr class="f"><td>Your notes</td><td><b>H₂ → 2H⁺ + 2e⁻</b></td><td><b>O₂ + 4e⁻ → 2O²⁻</b></td></tr>
+    <tr class="f"><td>Acidic electrolyte</td><td><b>2H₂ → 4H⁺ + 4e⁻</b></td><td><b>O₂ + 4H⁺ + 4e⁻ → 2H₂O</b></td></tr>
+    <tr class="f"><td>Alkaline (KOH) electrolyte</td><td><b>2H₂ + 4OH⁻ → 4H₂O + 4e⁻</b></td><td><b>O₂ + 2H₂O + 4e⁻ → 4OH⁻</b></td></tr>
+  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px;margin-top:24px">
+    <div class="tip f"><b>Add the two halves</b> (with 4e⁻ each) and cancel what appears on both sides → <b>2H₂ + O₂ → 2H₂O</b> every time.</div>
+    <div class="tip f"><b>Roles (past paper):</b> KOH solution = electrolyte · hydrogen = fuel · oxygen from air = oxidant · water = waste product.</div>
+  </div>
+</section>
+
+<section class="slide" data-k="sort">
+  <p class="tag">4.2 Fuel cell or petrol engine?</p>
+  <h2 style="margin-bottom:12px">Tap each statement to sort it</h2>
+  <div id="soPool" class="row" style="gap:10px;margin-bottom:18px;min-height:60px"></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div class="card" style="border-color:var(--ok);min-height:380px"><h3 style="color:var(--ok)">Advantages of fuel cells</h3><div id="soAdv"></div></div>
+    <div class="card" style="border-color:var(--bad);min-height:380px"><h3 style="color:var(--bad)">Disadvantages of fuel cells</h3><div id="soDis"></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">4.2 From the question bank: beyond hydrogen</p>
+  <h2 style="margin-bottom:16px">Questions that stretch the topic</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div class="card f"><h3>Other fuels</h3><p style="font-size:22px;margin:0 0 8px">Methane or methanol can be used. They contain carbon, so <b>carbon dioxide</b> is also made.</p><p style="font-size:22px;margin:0"><b>2CH₃OH + 3O₂ → 2CO₂ + 4H₂O</b><br><span class="mute">methanol is a liquid: easier to store and transport than hydrogen</span></p></div>
+    <div class="card f"><h3>Is it carbon neutral?</h3><p style="font-size:22px;margin:0">Not really. Most hydrogen is made from <b>methane (steam reforming)</b> or with electricity from <b>fossil fuels</b>, which releases CO₂.</p></div>
+    <div class="card f"><h3>Redox</h3><p style="font-size:22px;margin:0">Hydrogen is <b>oxidised</b> (loses electrons); oxygen is <b>reduced</b> (gains electrons). Both water and hydrocarbons can supply hydrogen.</p></div>
+    <div class="card f"><h3>Calculation (extended)</h3><p style="font-size:22px;margin:0">500 cm³ H₂ burns: 500 ÷ 24 000 = 0.0208 mol H₂ → 0.0208 mol H₂O × 18 = <b>0.375 g</b> water</p></div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="E" data-qi="0"></section>
+<section class="slide qb" data-qb="E" data-qi="1"></section>
+<section class="slide qb" data-qb="E" data-qi="2"></section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="slide" id="sum" data-sec="Chapter 4 summary">
+  <p class="tag">Chapter 4 summary</p>
+  <h2 style="margin-bottom:10px">Predicting the products of electrolysis</h2>
+  <svg viewBox="0 0 1440 640" style="width:100%">
+    <defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#002141"/></marker></defs>
+    <rect x="560" y="10" width="320" height="80" rx="18" fill="#002141"/><text x="720" y="60" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">Ionic compound</text>
+    <path d="M640 90L330 170" stroke="#002141" stroke-width="3" marker-end="url(#ar3)"/><path d="M800 90L1100 170" stroke="#002141" stroke-width="3" marker-end="url(#ar3)"/>
+    <g class="f"><rect x="80" y="175" width="500" height="100" rx="18" fill="#fdf3df" stroke="#c1954b" stroke-width="3"/><text x="330" y="218" text-anchor="middle" font-size="28" font-weight="800" fill="#002141">MOLTEN</text><text x="330" y="255" text-anchor="middle" font-size="21" fill="#5d6779">two ions only, no water</text>
+      <rect x="80" y="320" width="235" height="140" rx="18" fill="#fff" stroke="#1f7fd0" stroke-width="3"/><text x="197" y="365" text-anchor="middle" font-size="22" font-weight="800" fill="#1f7fd0">Cathode (−)</text><text x="197" y="405" text-anchor="middle" font-size="24" font-weight="800" fill="#002141">the metal</text><text x="197" y="440" text-anchor="middle" font-size="18" fill="#5d6779">Pb, Na, Al …</text>
+      <rect x="345" y="320" width="235" height="140" rx="18" fill="#fff" stroke="#e4572e" stroke-width="3"/><text x="462" y="365" text-anchor="middle" font-size="22" font-weight="800" fill="#e4572e">Anode (+)</text><text x="462" y="405" text-anchor="middle" font-size="24" font-weight="800" fill="#002141">the non-metal</text><text x="462" y="440" text-anchor="middle" font-size="18" fill="#5d6779">Br₂, Cl₂, O₂ …</text></g>
+    <g class="f"><rect x="860" y="175" width="500" height="100" rx="18" fill="#eaf2fc" stroke="#1f7fd0" stroke-width="3"/><text x="1110" y="218" text-anchor="middle" font-size="28" font-weight="800" fill="#002141">AQUEOUS</text><text x="1110" y="255" text-anchor="middle" font-size="21" fill="#5d6779">+ H⁺ and OH⁻ from water</text>
+      <rect x="860" y="320" width="235" height="190" rx="18" fill="#fff" stroke="#1f7fd0" stroke-width="3"/><text x="977" y="362" text-anchor="middle" font-size="22" font-weight="800" fill="#1f7fd0">Cathode (−)</text><text x="977" y="400" text-anchor="middle" font-size="20" fill="#002141">metal below H?</text><text x="977" y="434" text-anchor="middle" font-size="22" font-weight="800" fill="#002141">yes → metal</text><text x="977" y="468" text-anchor="middle" font-size="22" font-weight="800" fill="#002141">no → hydrogen</text>
+      <rect x="1125" y="320" width="235" height="190" rx="18" fill="#fff" stroke="#e4572e" stroke-width="3"/><text x="1242" y="362" text-anchor="middle" font-size="22" font-weight="800" fill="#e4572e">Anode (+)</text><text x="1242" y="400" text-anchor="middle" font-size="20" fill="#002141">conc. halide?</text><text x="1242" y="434" text-anchor="middle" font-size="22" font-weight="800" fill="#002141">yes → halogen</text><text x="1242" y="468" text-anchor="middle" font-size="22" font-weight="800" fill="#002141">no → oxygen</text></g>
+    <g class="f"><rect x="80" y="540" width="1280" height="86" rx="18" fill="#fdf6e3" stroke="#f0dfb0" stroke-width="2"/><text x="720" y="578" text-anchor="middle" font-size="23" font-weight="800" fill="#946c2c">Cathode = reduction (gain e⁻) · Anode = oxidation (lose e⁻) · Electrons in wires, ions in the electrolyte</text><text x="720" y="610" text-anchor="middle" font-size="20" fill="#5d6779">Active anode (copper, silver): the anode itself dissolves — used for purifying copper and electroplating</text></g>
+  </svg>
+</section>
+
+<section class="slide blank" data-sec="Notes">
+  <p class="tag">Worked examples and notes</p>
+</section>
+
+<canvas id="ink" width="3200" height="1800"></canvas>
+<canvas id="laser" width="3200" height="1800"></canvas>
+</div>
+
+<div id="bar">
+  <button data-t="cursor" title="Cursor (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
+  <button data-t="pen" title="Pen (P)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+  <button data-t="hl" title="Highlighter (M)"><svg viewBox="0 0 24 24"><path d="M9 15l-3 3h5l1-1"/><path d="M9 15l8-11 4 3-8 11z"/></svg></button>
+  <button data-t="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/></svg></button>
+  <button data-t="laser" title="Laser pointer (L)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <span class="sep"></span>
+  <span id="colors" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <span id="sizes" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <button id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button id="clear" title="Clear this slide (C)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  <button id="addBlank" title="New blank board after this slide (B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg></button>
+  <span class="sep"></span>
+  <button id="home" title="Contents (Home)"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <button id="prev" title="Back (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1</span>
+  <button id="next" title="Next step (→ or Space)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="fs" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="hideBar" title="Hide toolbar (H)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="helpBtn" title="Shortcuts (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+</div>
+
+<div id="help"><div>
+  <h3>Recording shortcuts</h3>
+  <kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next step or slide &nbsp; <kbd>←</kbd><kbd>PgUp</kbd> back &nbsp; <kbd>Home</kbd> contents<br>
+  <kbd>P</kbd> pen &nbsp; <kbd>M</kbd> highlighter &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>L</kbd> laser &nbsp; <kbd>V</kbd> cursor<br>
+  <kbd>1</kbd>–<kbd>5</kbd> pen colour &nbsp; <kbd>[</kbd> <kbd>]</kbd> thinner / thicker<br>
+  <kbd>Z</kbd> undo &nbsp; <kbd>C</kbd> clear slide &nbsp; <kbd>B</kbd> new blank board<br>
+  <kbd>F</kbd> full screen &nbsp; <kbd>H</kbd> hide or show toolbar &nbsp; <kbd>?</kbd> this help<br>
+  <span style="color:var(--mute)">Buttons, sliders and 3D models keep working while the pen is on. In a multiple-choice question, press → to reveal the answer, or tap an option. Writing stays on each slide until you reload.</span>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+const NAVY='#002141',GOLD='#c1954b',HOT='#e4572e',COLD='#1f7fd0';
+
+/* ---------- logo ---------- */
+const logo=(anim)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M155 45A78 78 0 1 0 155 155" fill="none" stroke="${NAVY}" stroke-width="24" stroke-linecap="round"/><path d="M90 60h20M93 62v30L70 133q-5 11 7 11h46q12 0 7-11L107 92V62" fill="#fff" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/><path d="M80 114h40l10 19q5 9-7 9H77q-12 0-7-9z" fill="${GOLD}"/><g fill="${GOLD}"><circle ${anim?'class="bub" style="transform-box:fill-box"':''} cx="96" cy="100" r="4"/><circle ${anim?'class="bub" style="animation-delay:1.1s;transform-box:fill-box"':''} cx="106" cy="88" r="3"/><circle ${anim?'class="bub" style="animation-delay:2.2s;transform-box:fill-box"':''} cx="99" cy="76" r="2.5"/><circle cx="112" cy="44" r="6"/><circle cx="126" cy="28" r="4"/><circle cx="108" cy="20" r="3"/></g></svg>`;
+$$('.wmk').forEach(w=>w.innerHTML='<img src="logo-mark.png" alt="">');
+
+/* ---------- fit ---------- */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- seeded random ---------- */
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+
+/* ================= Chapter 4 interactive parts ================= */
+const TICK=[];
+const fmt=str=>str.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+const live=el=>el&&el.closest('.slide').classList.contains('active');
+const qs=q=>q>0?(q>1?q:'')+'+':q<0?(q<-1?-q:'')+'−':'0';
+const SVGNS='http://www.w3.org/2000/svg';
+const ion=(x,y,r,pos,lab,fs)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${pos?'#f6c3b0':'#cfe0f6'}" stroke="${pos?'#e4572e':'#1f7fd0'}" stroke-width="2"/><text x="${x}" y="${y+(fs||14)*.36}" text-anchor="middle" font-size="${fs||14}" font-weight="800" fill="#002141">${lab}</text>`;
+const BEAKER=(x1,x2,yt,yb)=>`<path d="M${x1} ${yt}V${yb-18}a18 18 0 0 0 18 18H${x2-18}a18 18 0 0 0 18-18V${yt}" fill="none" stroke="#002141" stroke-width="5"/>`;
+const BATT=(cx,y)=>`<line x1="${cx-30}" y1="${y-22}" x2="${cx-30}" y2="${y+22}" stroke="#002141" stroke-width="5"/><line x1="${cx-12}" y1="${y-11}" x2="${cx-12}" y2="${y+11}" stroke="#002141" stroke-width="9"/><line x1="${cx+12}" y1="${y-22}" x2="${cx+12}" y2="${y+22}" stroke="#002141" stroke-width="5"/><line x1="${cx+30}" y1="${y-11}" x2="${cx+30}" y2="${y+11}" stroke="#002141" stroke-width="9"/>`;
+
+/* ---------- three small particle pictures ---------- */
+{let a='',b='',c='';const R=rng(7);
+ for(let r=0;r<3;r++)for(let k=0;k<8;k++){const p=(r+k)%2===0;a+=ion(30+k*34,22+r*33,14,p,p?'+':'−',16)}
+ for(let k=0;k<12;k++){const p=k%2===0,x=25+R()*250,y=18+R()*74;b+=ion(x,y,14,p,p?'+':'−',16)+`<path d="M${x+(p?-20:20)} ${y}h${p?-14:14}" stroke="${p?'#e4572e':'#1f7fd0'}" stroke-width="2.5"/>`}
+ for(let k=0;k<6;k++){const x=40+(k%3)*95+R()*20,y=30+Math.floor(k/3)*50+R()*10;c+=`<circle cx="${x}" cy="${y}" r="15" fill="#e9ecf2" stroke="#5d6779" stroke-width="2"/><circle cx="${x+22}" cy="${y+4}" r="11" fill="#e9ecf2" stroke="#5d6779" stroke-width="2"/>`}
+ $('#ilSolid').innerHTML=a;$('#ilFree').innerHTML=b;$('#ilCov').innerHTML=c}
+
+/* ---------- charge carriers canvas ---------- */
+{const cv=$('#carryCv'),g=cv.getContext('2d');g.setTransform(2,0,0,2,0,0);
+ let mode='molten';const R=rng(11),CX=343,AX=663,TOP=270,BOT=500,L=215,Rr=785;
+ const ions=[];for(let i=0;i<30;i++){const pos=i<10;ions.push({pos,x:L+30+R()*(Rr-L-60),y:TOP+20+R()*(BOT-TOP-40),hx:0,hy:0})}
+ {let pi=0,ni=0;for(let r=0;r<5;r++)for(let k=0;k<6;k++){const pos=(r+k)%3===0;const pool=ions.filter(o=>o.pos===pos);const o=pos?pool[pi++]:pool[ni++];if(o){o.hx=410+k*38;o.hy=300+r*38}}
+  ions.forEach(o=>{if(!o.hx){o.hx=410+R()*200;o.hy=300+R()*150}})}
+ const path=[[AX,140],[AX,70],[CX,70],[CX,140]],segL=[];let tot=0;for(let i=1;i<path.length;i++){const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);segL.push(d);tot+=d}
+ const at=s=>{s=((s%tot)+tot)%tot;for(let i=0;i<segL.length;i++){if(s<=segL[i]){const t=s/segL[i];return[path[i][0]+(path[i+1][0]-path[i][0])*t,path[i][1]+(path[i+1][1]-path[i][1])*t]}s-=segL[i]}return path[0]};
+ let off=0,flashes=[];
+ function draw(t){g.clearRect(0,0,1000,550);const on=mode==='molten';
+  g.lineWidth=4;g.strokeStyle=NAVY;g.beginPath();g.moveTo(CX,140);g.lineTo(CX,70);g.lineTo(470,70);g.moveTo(530,70);g.lineTo(AX,70);g.lineTo(AX,140);g.stroke();
+  g.lineWidth=5;g.beginPath();g.moveTo(472,48);g.lineTo(472,92);g.moveTo(508,48);g.lineTo(508,92);g.stroke();g.lineWidth=9;g.beginPath();g.moveTo(490,58);g.lineTo(490,82);g.moveTo(526,58);g.lineTo(526,82);g.stroke();
+  g.font='800 22px "Plus Jakarta Sans"';g.fillStyle=COLD;g.fillText('−',455,44);g.fillStyle=HOT;g.fillText('+',530,44);
+  /* bulb */
+  g.beginPath();g.arc(600,70,18,0,6.283);g.fillStyle=on?'#ffe27a':'#fff';g.fill();g.lineWidth=3;g.strokeStyle=NAVY;g.stroke();
+  if(on){g.fillStyle='rgba(255,214,60,.25)';g.beginPath();g.arc(600,70,34,0,6.283);g.fill()}
+  /* beaker */
+  g.fillStyle=on?'#f6e7b8':'#eceff4';g.fillRect(L+4,TOP,Rr-L-8,BOT-TOP+16);
+  g.strokeStyle=NAVY;g.lineWidth=5;g.beginPath();g.moveTo(L,200);g.lineTo(L,BOT+20);g.lineTo(Rr,BOT+20);g.lineTo(Rr,200);g.stroke();
+  g.fillStyle='#3a4558';g.fillRect(CX-13,140,26,320);g.fillRect(AX-13,140,26,320);
+  g.font='800 20px "Plus Jakarta Sans"';g.fillStyle=NAVY;g.textAlign='center';g.fillText('cathode (−)',CX-90,170);g.fillText('anode (+)',AX+84,170);
+  g.font='600 18px "Plus Jakarta Sans"';g.fillStyle='#5d6779';g.fillText(on?'molten lead(II) bromide':'solid lead(II) bromide',500,BOT+48);g.textAlign='left';
+  /* ions */
+  for(const o of ions){
+    if(on){o.x+=(R()-.5)*2.4+(o.pos?-.9:.9);o.y+=(R()-.5)*2.4;o.y=Math.max(TOP+16,Math.min(BOT-4,o.y));
+      if(o.pos&&o.x<CX+28){flashes.push([CX+16,o.y,t,1]);o.x=AX-40-R()*80;o.y=TOP+20+R()*(BOT-TOP-40)}
+      if(!o.pos&&o.x>AX-28){flashes.push([AX-16,o.y,t,0]);o.x=CX+40+R()*80;o.y=TOP+20+R()*(BOT-TOP-40)}
+      o.x=Math.max(L+16,Math.min(Rr-16,o.x))}
+    else{o.x+=(o.hx-o.x)*.08+(R()-.5)*2;o.y+=(o.hy-o.y)*.08+(R()-.5)*2}
+    g.beginPath();g.arc(o.x,o.y,o.pos?16:13,0,6.283);g.fillStyle=o.pos?'#f6c3b0':'#cfe0f6';g.fill();g.lineWidth=2;g.strokeStyle=o.pos?HOT:COLD;g.stroke();
+    g.fillStyle=NAVY;g.font=`800 ${o.pos?12:12}px "Plus Jakarta Sans"`;g.textAlign='center';g.fillText(o.pos?'Pb²⁺':'Br⁻',o.x,o.y+4);g.textAlign='left'}
+  flashes=flashes.filter(f=>t-f[2]<500);for(const f of flashes){const k=1-(t-f[2])/500;g.fillStyle=f[3]?`rgba(125,135,148,${k})`:`rgba(181,101,29,${k})`;g.beginPath();g.arc(f[0],f[1],8+10*(1-k),0,6.283);g.fill()}
+  /* electrons */
+  if(on){off+=2.2;for(let s=0;s<tot;s+=36){const p=at(s+off);g.beginPath();g.arc(p[0],p[1],7,0,6.283);g.fillStyle='#f6c042';g.fill();g.strokeStyle=NAVY;g.lineWidth=1.5;g.stroke();g.fillStyle=NAVY;g.font='800 11px sans-serif';g.textAlign='center';g.fillText('−',p[0],p[1]+4);g.textAlign='left'}
+    g.font='700 17px "Plus Jakarta Sans"';g.fillStyle=GOLD;g.fillText('← electrons',360,58);}
+ }
+ const MSG={solid:'<b>Solid:</b> the ions only vibrate about fixed positions. Nothing moves to the electrodes, so no current flows and the bulb stays off.',molten:'<b>Molten:</b> the ions are free to move. Pb²⁺ drifts to the cathode, Br⁻ to the anode. Electrons flow in the wires from the anode, through the power supply, to the cathode.'};
+ function setM(m){mode=m;$$('[data-cm]').forEach(b=>b.classList.toggle('sel',b.dataset.cm===m));$('#carryMsg').innerHTML=MSG[m]}
+ $$('[data-cm]').forEach(b=>b.onclick=()=>setM(b.dataset.cm));setM('solid');
+ TICK.push(t=>{if(live(cv))draw(t)});draw(0)}
+
+/* ---------- molten predictor ---------- */
+{const M=[
+ ['PbBr2','lead(II) bromide','Pb²⁺','Br⁻','lead','bromine','Pb²⁺ + 2e⁻ → Pb','2Br⁻ → Br₂ + 2e⁻','grey / silvery liquid metal','brown gas'],
+ ['NaCl','sodium chloride','Na⁺','Cl⁻','sodium','chlorine','Na⁺ + e⁻ → Na','2Cl⁻ → Cl₂ + 2e⁻','silvery liquid metal','pale yellow-green gas'],
+ ['KCl','potassium chloride','K⁺','Cl⁻','potassium','chlorine','K⁺ + e⁻ → K','2Cl⁻ → Cl₂ + 2e⁻','silvery liquid metal','pale yellow-green gas'],
+ ['LiI','lithium iodide','Li⁺','I⁻','lithium','iodine','Li⁺ + e⁻ → Li','2I⁻ → I₂ + 2e⁻','silvery liquid metal','purple vapour'],
+ ['MgBr2','magnesium bromide','Mg²⁺','Br⁻','magnesium','bromine','Mg²⁺ + 2e⁻ → Mg','2Br⁻ → Br₂ + 2e⁻','silvery metal','brown gas'],
+ ['ZnCl2','zinc chloride','Zn²⁺','Cl⁻','zinc','chlorine','Zn²⁺ + 2e⁻ → Zn','2Cl⁻ → Cl₂ + 2e⁻','grey metal','pale yellow-green gas'],
+ ['Na2O','sodium oxide','Na⁺','O²⁻','sodium','oxygen','Na⁺ + e⁻ → Na','2O²⁻ → O₂ + 4e⁻','silvery liquid metal','colourless gas'],
+ ['Al2O3','aluminium oxide','Al³⁺','O²⁻','aluminium','oxygen','Al³⁺ + 3e⁻ → Al','2O²⁻ → O₂ + 4e⁻','silvery liquid metal','colourless gas']];
+ $('#molPick').innerHTML=M.map((m,i)=>`<button class="ctrl" data-mo="${i}" style="font-size:24px;min-width:96px">${fmt(m[0])}</button>`).join('');
+ const card=(h,c,io,p,eq,see,kind)=>`<div class="card" style="border-color:${c};background:#fff"><h3 style="color:${c}">${h}</h3><div class="kv" style="font-size:24px"><span>ion attracted</span><span>${io}</span><span>product</span><span>${p}</span><span>half equation</span><span>${eq}</span><span>you see</span><span>${see}</span><span>process</span><span>${kind}</span></div></div>`;
+ function show(i){const m=M[i];$$('[data-mo]').forEach(b=>b.classList.toggle('sel',+b.dataset.mo===i));
+  $('#molOut').innerHTML=card('Cathode (−)',COLD,m[2],m[4],m[6],m[8],'reduction (gain of e⁻)')+card('Anode (+)',HOT,m[3],m[5],m[7],m[9],'oxidation (loss of e⁻)')}
+ $('#molPick').addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(b)show(+b.dataset.mo)});show(0)}
+
+/* ---------- reactivity ladder ---------- */
+{const L=[['K','potassium','K⁺'],['Na','sodium','Na⁺'],['Ca','calcium','Ca²⁺'],['Mg','magnesium','Mg²⁺'],['Al','aluminium','Al³⁺'],['Zn','zinc','Zn²⁺'],['Fe','iron','Fe²⁺'],['Pb','lead','Pb²⁺'],['H','hydrogen'],['Cu','copper','Cu²⁺'],['Ag','silver','Ag⁺'],['Au','gold','Au³⁺']];
+ const hi=L.findIndex(x=>x[0]==='H');
+ $('#ladder').innerHTML=`<div style="display:flex;justify-content:space-between;font-size:17px;color:var(--mute);margin-bottom:4px"><span>▲ most reactive</span></div>`+L.map((m,i)=>m[0]==='H'?`<div style="margin:4px 0;padding:8px 16px;border-radius:12px;background:#002141;color:#fff;font-weight:800;font-size:21px">H &nbsp;hydrogen <span style="font-weight:500;opacity:.8;font-size:17px">— the dividing line</span></div>`:`<button class="ctrl" data-la="${i}" style="display:flex;width:100%;margin:0 0 4px;min-height:38px;padding:4px 16px;font-size:20px;border-color:var(--line);border-left:8px solid ${i<hi?'#1f7fd0':'#c1954b'}"><b style="width:46px">${m[0]}</b>${m[1]}</button>`).join('')+`<div style="font-size:17px;color:var(--mute);margin-top:4px">▼ least reactive</div>`;
+ function show(i){const m=L[i],above=i<hi;$$('[data-la]').forEach(b=>b.classList.toggle('sel',+b.dataset.la===i));
+  $('#ladOut').innerHTML=`<h3>A ${m[1]} salt in water</h3><p style="font-size:23px;margin:0 0 8px">Ions at the cathode: <b>${m[2]}</b> and <b>H⁺</b></p>`+
+   (above?`<p style="font-size:23px;margin:0 0 6px">${m[1][0].toUpperCase()+m[1].slice(1)} is <b>more reactive</b> than hydrogen, so it stays in solution as ${m[2]}.</p><p style="font-size:26px;font-weight:800;color:var(--cold);margin:0">2H⁺ + 2e⁻ → H₂ &nbsp;(bubbles)</p>`+(m[0]==='Zn'?`<p class="mute" style="font-size:18px;margin:8px 0 0">Exam note: in the industrial electrolysis of zinc sulfate, zinc is deposited. Questions will say so when this happens.</p>`:'')
+   :`<p style="font-size:23px;margin:0 0 6px">${m[1][0].toUpperCase()+m[1].slice(1)} is <b>less reactive</b> than hydrogen, so its ions are discharged.</p><p style="font-size:26px;font-weight:800;color:var(--goldt);margin:0">${m[2]} + ${m[2].includes('³')?3:m[2].includes('²')?2:''}e⁻ → ${m[0]} &nbsp;(metal coats the cathode)</p>`)}
+ $('#ladder').addEventListener('click',e=>{const b=e.target.closest('[data-la]');if(b)show(+b.dataset.la)});show(9)}
+
+/* ---------- aqueous electrolysis lab ---------- */
+{const H2={p:'hydrogen',k:'gas',c:'#ffffff',eq:'2H⁺ + 2e⁻ → H₂',see:'colourless gas bubbles'},
+ O2={p:'oxygen',k:'gas',c:'#ffffff',eq:'4OH⁻ → O₂ + 2H₂O + 4e⁻',see:'colourless gas bubbles'},
+ CL={p:'chlorine',k:'gas',c:'#d4e27a',eq:'2Cl⁻ → Cl₂ + 2e⁻',see:'pale yellow-green gas'},
+ CU={p:'copper',k:'solid',c:'#c9744a',eq:'Cu²⁺ + 2e⁻ → Cu',see:'pink-brown solid coats the cathode'};
+ const A=[
+ {n:'NaCl conc.',f:'concentrated sodium chloride',ions:['Na⁺','H⁺','Cl⁻','OH⁻'],s:'#eef4fb',e:'#eef4fb',c:H2,a:CL,left:'Na⁺ and OH⁻ stay → <b>sodium hydroxide</b> solution'},
+ {n:'NaCl dilute',f:'dilute sodium chloride',ions:['Na⁺','H⁺','Cl⁻','OH⁻'],s:'#f3f7fc',e:'#f3f7fc',c:H2,a:O2,left:'water is used up → NaCl solution gets <b>more concentrated</b>'},
+ {n:'H₂SO₄ dilute',f:'dilute sulfuric acid',ions:['H⁺','SO₄²⁻','OH⁻'],s:'#f3f7fc',e:'#f3f7fc',c:H2,a:O2,left:'water is used up → acid gets <b>more concentrated</b>'},
+ {n:'HCl conc.',f:'concentrated hydrochloric acid',ions:['H⁺','Cl⁻','OH⁻'],s:'#f1f5f0',e:'#f1f5f0',c:H2,a:CL,left:'H⁺ and Cl⁻ are used up → acid gets <b>more dilute</b>'},
+ {n:'CuSO₄ graphite',f:'copper(II) sulfate, graphite electrodes',ions:['Cu²⁺','H⁺','SO₄²⁻','OH⁻'],s:'#5aa9e6',e:'#e3f0fa',c:CU,a:O2,left:'H⁺ and SO₄²⁻ stay → <b>sulfuric acid</b>; blue colour fades'},
+ {n:'CuSO₄ copper',f:'copper(II) sulfate, copper electrodes',ions:['Cu²⁺','H⁺','SO₄²⁻','OH⁻'],s:'#5aa9e6',e:'#5aa9e6',cu:1,c:CU,a:{p:'copper dissolves',k:'dissolve',eq:'Cu → Cu²⁺ + 2e⁻',see:'anode gets thinner, no gas'},left:'Cu²⁺ is replaced as fast as it is removed → <b>stays blue</b>'},
+ {n:'KBr conc.',f:'concentrated potassium bromide',ions:['K⁺','H⁺','Br⁻','OH⁻'],s:'#eef4fb',e:'#eef4fb',c:H2,a:{p:'bromine',k:'colour',c:'#c8742a',eq:'2Br⁻ → Br₂ + 2e⁻',see:'orange-brown colour spreads'},left:'K⁺ and OH⁻ stay → <b>potassium hydroxide</b>'},
+ {n:'AgNO₃',f:'silver nitrate',ions:['Ag⁺','H⁺','NO₃⁻','OH⁻'],s:'#f3f7fc',e:'#f3f7fc',c:{p:'silver',k:'solid',c:'#aeb6c2',eq:'Ag⁺ + e⁻ → Ag',see:'grey-silver solid coats the cathode'},a:O2,left:'H⁺ and NO₃⁻ stay → <b>nitric acid</b>'},
+ {n:'Na₂SO₄',f:'sodium sulfate',ions:['Na⁺','H⁺','SO₄²⁻','OH⁻'],s:'#f3f7fc',e:'#f3f7fc',c:H2,a:O2,left:'only water is used up → <b>more concentrated</b>'}];
+ const sv=$('#aqSvg');let cur=0,on=false;
+ sv.innerHTML=`<path d="M233 70V40h57M350 40h57v30" fill="none" stroke="#002141" stroke-width="4"/>${BATT(320,40)}<text x="282" y="18" font-size="20" font-weight="800" fill="#1f7fd0">−</text><text x="352" y="18" font-size="20" font-weight="800" fill="#e4572e">+</text>
+ <rect id="aqSol" x="124" y="190" width="392" height="246" rx="14" style="transition:fill 7s"/>
+ <ellipse id="aqHal" cx="407" cy="300" rx="70" ry="110" fill="#c8742a" opacity="0" style="transition:opacity 5s"/>
+ ${BEAKER(120,520,130,440)}
+ <rect id="aqCat" x="220" y="70" width="26" height="320" rx="4"/>
+ <rect id="aqDep" x="212" y="200" width="42" height="196" rx="8" opacity="0" style="transition:opacity 5s"/>
+ <rect id="aqAn" x="394" y="70" width="26" height="320" rx="4" style="transition:all 7s"/>
+ <g id="aqBc"></g><g id="aqBa"></g>
+ <text x="110" y="100" font-size="20" font-weight="800" fill="#1f7fd0" text-anchor="middle">cathode</text><text x="110" y="122" font-size="18" fill="#5d6779" text-anchor="middle">(−)</text>
+ <text x="540" y="100" font-size="20" font-weight="800" fill="#e4572e" text-anchor="middle">anode</text><text x="540" y="122" font-size="18" fill="#5d6779" text-anchor="middle">(+)</text>
+ <text id="aqLab" x="320" y="464" font-size="18" fill="#5d6779" text-anchor="middle"></text>`;
+ $('#aqPick').innerHTML=A.map((a,i)=>`<button class="ctrl" data-aq="${i}" style="font-size:19px;padding:8px 14px">${a.n}</button>`).join('');
+ const bubbles=(x,col,delay)=>{let s='';const R=rng(x*7+3);for(let i=0;i<12;i++){const bx=x+(R()-.5)*44,by=385-R()*80,r=4+R()*5;s+=`<circle class="rise" cx="${bx}" cy="${by}" r="${r}" fill="${col}" stroke="#5d6779" stroke-width="1.2" style="animation-delay:${delay+R()*2.4}s"/>`}return s};
+ const box=(h,c,o,show)=>`<div class="card" style="border-color:${c};background:#fff;padding:14px 20px;margin-bottom:12px"><h3 style="color:${c};font-size:24px;margin-bottom:6px">${h}</h3>${show?`<p style="font-size:22px;margin:0 0 4px"><b>${o.p}</b> · ${o.see}</p><p style="font-size:24px;font-weight:800;color:var(--ink);margin:0">${o.eq}</p>`:`<p class="mute" style="font-size:21px;margin:0">Predict first, then switch on.</p>`}</div>`;
+ function info(){const a=A[cur];$('#aqInfo').innerHTML=`<p style="font-size:20px;margin:0 0 8px" class="mute">${a.f}</p><div class="row" style="margin-bottom:14px;gap:8px">${a.ions.map(x=>`<span class="isoc" style="padding:6px 14px"><b style="font-size:24px;color:${/⁺/.test(x)?'#e4572e':'#1f7fd0'}">${x}</b></span>`).join('')}</div>`+box('Cathode (−)',COLD,a.c,on)+box('Anode (+)',HOT,a.a,on)+(on?`<div class="tip" style="font-size:21px"><b>Left behind:</b> ${a.left}</div>`:'')}
+ function draw(){const a=A[cur],ec=a.cu?'#c97b3a':'#3a4558';
+  $$('[data-aq]').forEach(b=>b.classList.toggle('sel',+b.dataset.aq===cur));
+  $('#aqSol').style.transition='none';$('#aqSol').setAttribute('fill',a.s);$('#aqCat').setAttribute('fill',ec);
+  const an=$('#aqAn');an.style.transition='none';an.setAttribute('fill',ec);an.setAttribute('x',394);an.setAttribute('width',26);
+  $('#aqDep').style.transition='none';$('#aqDep').setAttribute('opacity',0);$('#aqDep').setAttribute('fill',a.c.c||'#ccc');
+  $('#aqHal').style.transition='none';$('#aqHal').setAttribute('opacity',0);
+  $('#aqBc').innerHTML='';$('#aqBa').innerHTML='';$('#aqLab').textContent=a.f;
+  $('#aqRun').textContent=on?'Reset':'Switch on';
+  if(on)requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    $('#aqSol').style.transition='fill 7s';$('#aqSol').setAttribute('fill',a.e);
+    if(a.c.k==='gas')$('#aqBc').innerHTML=bubbles(233,a.c.c,0);else{$('#aqDep').style.transition='opacity 5s';$('#aqDep').setAttribute('opacity',1)}
+    if(a.a.k==='gas')$('#aqBa').innerHTML=bubbles(407,a.a.c,.3);
+    else if(a.a.k==='colour'){$('#aqHal').style.transition='opacity 5s';$('#aqHal').setAttribute('opacity',.55)}
+    else if(a.a.k==='dissolve'){an.style.transition='all 8s';an.setAttribute('x',400);an.setAttribute('width',14)}}));
+  info()}
+ $('#aqPick').addEventListener('click',e=>{const b=e.target.closest('[data-aq]');if(b){cur=+b.dataset.aq;on=false;draw()}});
+ $('#aqRun').onclick=()=>{on=!on;draw()};draw()}
+
+/* ---------- brine with indicator ---------- */
+{const sv=$('#indSvg');let on=false,tm=[];
+ sv.innerHTML=`<path d="M243 70V40h50M367 40h50v30" fill="none" stroke="#002141" stroke-width="4"/>${BATT(330,40)}
+ <defs><radialGradient id="gP"><stop offset="0" stop-color="#6a3fb0"/><stop offset="1" stop-color="#6a3fb0" stop-opacity="0"/></radialGradient><radialGradient id="gR"><stop offset="0" stop-color="#e0463c"/><stop offset="1" stop-color="#e0463c" stop-opacity="0"/></radialGradient><radialGradient id="gW"><stop offset="0" stop-color="#fbfbf6"/><stop offset=".7" stop-color="#fbfbf6"/><stop offset="1" stop-color="#fbfbf6" stop-opacity="0"/></radialGradient></defs>
+ <rect x="124" y="190" width="412" height="246" rx="14" fill="#6cbf5a"/>
+ <ellipse id="inP" cx="243" cy="320" rx="120" ry="150" fill="url(#gP)" opacity="0" style="transition:opacity 4s"/>
+ <ellipse id="inR" cx="417" cy="320" rx="120" ry="150" fill="url(#gR)" opacity="0" style="transition:opacity 2.5s"/>
+ <ellipse id="inW" cx="417" cy="310" rx="95" ry="130" fill="url(#gW)" opacity="0" style="transition:opacity 4s"/>
+ ${BEAKER(120,540,130,440)}
+ <rect x="230" y="70" width="26" height="320" rx="4" fill="#3a4558"/><rect x="404" y="70" width="26" height="320" rx="4" fill="#3a4558"/>
+ <g id="inBc"></g><g id="inBa"></g>
+ <text x="110" y="100" font-size="20" font-weight="800" fill="#1f7fd0" text-anchor="middle">cathode</text><text x="110" y="122" font-size="18" fill="#5d6779" text-anchor="middle">(−)</text>
+ <text x="560" y="100" font-size="20" font-weight="800" fill="#e4572e" text-anchor="middle">anode</text><text x="560" y="122" font-size="18" fill="#5d6779" text-anchor="middle">(+)</text>
+ <text x="330" y="478" font-size="18" fill="#5d6779" text-anchor="middle">concentrated NaCl(aq) + universal indicator (green = neutral)</text>`;
+ const bub=(x,col,d)=>{let s='';const R=rng(x);for(let i=0;i<12;i++)s+=`<circle class="rise" cx="${x+(R()-.5)*44}" cy="${385-R()*80}" r="${4+R()*5}" fill="${col}" stroke="#5d6779" stroke-width="1.2" style="animation-delay:${d+R()*2.4}s"/>`;return s};
+ function set(){tm.forEach(clearTimeout);tm=[];$('#indRun').textContent=on?'Reset':'Switch on';
+  ['#inP','#inR','#inW'].forEach(s=>{$(s).style.transition='none';$(s).setAttribute('opacity',0)});$('#inBc').innerHTML='';$('#inBa').innerHTML='';
+  if(!on)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{['#inP','#inR','#inW'].forEach(s=>$(s).style.transition='');
+   $('#inBc').innerHTML=bub(243,'#fff',0);$('#inP').setAttribute('opacity',.9);$('#inR').setAttribute('opacity',.9);
+   tm.push(setTimeout(()=>$('#inW').setAttribute('opacity',1),3000));
+   tm.push(setTimeout(()=>{$('#inBa').innerHTML=bub(417,'#d4e27a',0)},3500))}))}
+ $('#indRun').onclick=()=>{on=!on;set()};set()}
+
+/* ---------- gas volumes (Hofmann voltameter) ---------- */
+{const H=[{n:'dilute H₂SO₄',c:'H₂',a:'O₂',r:.5,lag:0,ac:'#ffffff',why:'4e⁻ make 2H₂ but only 1O₂ → <b>2 : 1</b>'},
+ {n:'conc. NaCl',c:'H₂',a:'Cl₂',r:1,lag:3,ac:'#d4e27a',why:'2e⁻ make 1H₂ and 1Cl₂ → <b>1 : 1</b>. Chlorine starts slower: some dissolves in the water.'},
+ {n:'dilute NaCl',c:'H₂',a:'O₂',r:.5,lag:0,ac:'#ffffff',why:'dilute chloride: OH⁻ is discharged → oxygen, <b>2 : 1</b>'},
+ {n:'conc. HCl',c:'H₂',a:'Cl₂',r:1,lag:3,ac:'#d4e27a',why:'<b>1 : 1</b> (chlorine slightly less at first: it dissolves)'}];
+ const sv=$('#hofSvg');let cur=0,v=0,run=false,last=0;const S=7.5,TOP=70;
+ let grad='';for(let k=0;k<=40;k+=5){const y=TOP+k*S;grad+=`<path d="M150 ${y}h14M430 ${y}h14" stroke="#5d6779" stroke-width="1.5"/>${k%10===0?`<text x="118" y="${y+6}" font-size="14" fill="#5d6779" text-anchor="end">${k}</text>`:''}`}
+ sv.innerHTML=`<rect x="140" y="60" width="60" height="390" rx="10" fill="#e9f2fb" stroke="#002141" stroke-width="3"/><rect x="420" y="60" width="60" height="390" rx="10" fill="#e9f2fb" stroke="#002141" stroke-width="3"/>
+ <rect x="276" y="90" width="48" height="360" fill="#e9f2fb" stroke="#002141" stroke-width="3"/><ellipse cx="300" cy="74" rx="46" ry="34" fill="#e9f2fb" stroke="#002141" stroke-width="3"/>
+ <rect x="140" y="440" width="340" height="40" rx="8" fill="#e9f2fb" stroke="#002141" stroke-width="3"/>
+ <rect id="hoC" x="143" y="${TOP}" width="54" height="0" fill="#fff" stroke="#9aa4b5"/><rect id="hoA" x="423" y="${TOP}" width="54" height="0"/>
+ ${grad}<text x="96" y="60" font-size="14" fill="#5d6779">cm³</text>
+ <rect x="160" y="400" width="20" height="44" fill="#5d6779"/><rect x="440" y="400" width="20" height="44" fill="#5d6779"/>
+ <path d="M170 480v40h90M340 520h110v-40" fill="none" stroke="#002141" stroke-width="3"/>${BATT(300,520)}
+ <text x="170" y="40" font-size="20" font-weight="800" fill="#1f7fd0" text-anchor="middle">cathode (−)</text><text x="450" y="40" font-size="20" font-weight="800" fill="#e4572e" text-anchor="middle">anode (+)</text>
+ <text id="hoCt" x="170" y="250" font-size="22" font-weight="800" fill="#002141" text-anchor="middle"></text><text id="hoAt" x="450" y="250" font-size="22" font-weight="800" fill="#002141" text-anchor="middle"></text>
+ <g class="rise-g" id="hoB"></g>`;
+ $('#hofPick').innerHTML=H.map((h,i)=>`<button class="ctrl" data-ho="${i}" style="font-size:19px;padding:8px 14px">${h.n}</button>`).join('');
+ function draw(){const h=H[cur],a=Math.max(0,v-h.lag)*h.r;
+  $('#hoC').setAttribute('height',v*S);$('#hoA').setAttribute('height',a*S);$('#hoA').setAttribute('fill',h.ac);$('#hoA').setAttribute('stroke','#9aa4b5');
+  $('#hoCt').textContent=v>0?h.c:'';$('#hoAt').textContent=a>0?h.a:'';$('#hoCt').setAttribute('y',TOP+v*S/2+8);$('#hoAt').setAttribute('y',TOP+Math.max(a*S,20)/2+8);
+  $('#hofInfo').innerHTML=`<p style="font-size:24px;margin:0 0 8px"><b class="cold">${h.c}: ${v.toFixed(1)} cm³</b> &nbsp; <b style="color:${h.a==='Cl₂'?'#6b8a1e':'#e4572e'}">${h.a}: ${a.toFixed(1)} cm³</b></p><p style="font-size:21px;margin:0">${v>=40?h.why:'Run it and compare the volumes.'}</p>`;
+  $$('[data-ho]').forEach(b=>b.classList.toggle('sel',+b.dataset.ho===cur))}
+ $('#hofPick').addEventListener('click',e=>{const b=e.target.closest('[data-ho]');if(b){cur=+b.dataset.ho;v=0;run=false;draw()}});
+ $('#hofRun').onclick=()=>{if(v>=40)v=0;run=true};$('#hofReset').onclick=()=>{v=0;run=false;draw()};
+ TICK.push(t=>{const dt=Math.min(50,t-last);last=t;if(run&&live(sv)){v=Math.min(40,v+dt*.006);if(v>=40)run=false;draw()}});draw()}
+
+/* ---------- cathode mass graph ---------- */
+{const T=[0,10,20,30,40,50,60,70],M=[3.75,4.00,4.25,4.50,4.75,4.90,4.90,4.90];const sv=$('#grSvg');let n=0;
+ const X=t=>90+t*9.2,Y=m=>470-m*320;let ax='';
+ for(let t=0;t<=70;t+=10)ax+=`<path d="M${X(t)} 70V470" stroke="#e3e7ef"/><text x="${X(t)}" y="496" text-anchor="middle" font-size="17" fill="#5d6779">${t}</text>`;
+ for(let m=0;m<=1.2001;m+=.2)ax+=`<path d="M90 ${Y(m)}H${X(70)}" stroke="#e3e7ef"/><text x="78" y="${Y(m)+6}" text-anchor="end" font-size="17" fill="#5d6779">${m.toFixed(1)}</text>`;
+ sv.innerHTML=ax+`<path d="M90 60V470H${X(70)+10}" fill="none" stroke="#002141" stroke-width="3"/><text x="${X(35)}" y="528" text-anchor="middle" font-size="19" fill="#002141" font-weight="700">time / min</text><text x="26" y="270" font-size="19" fill="#002141" font-weight="700" transform="rotate(-90 26 270)" text-anchor="middle">total increase in mass / g</text><g id="grL"></g><g id="grP"></g>`;
+ function draw(){$('#grP').innerHTML=T.slice(0,n).map((t,i)=>`<path d="M${X(t)-7} ${Y(M[i]-3.75)-7}l14 14M${X(t)+7} ${Y(M[i]-3.75)-7}l-14 14" stroke="#e4572e" stroke-width="3"/>`).join('');
+  $('#grTab').innerHTML=`<thead><tr><th>time / min</th><th>mass of electrode / g</th><th>total increase / g</th></tr></thead>`+T.map((t,i)=>`<tr><td style="padding:3px 14px">${t}</td><td style="padding:3px 14px">${M[i].toFixed(2)}</td><td style="padding:3px 14px">${i<n?'<b>'+(M[i]-3.75).toFixed(2)+'</b>':'?'}</td></tr>`).join('')}
+ $('#grNext').onclick=()=>{n=Math.min(8,n+1);draw()};
+ $('#grLines').onclick=()=>{n=8;draw();$('#grL').innerHTML=`<path d="M${X(0)} ${Y(0)}L${X(46)} ${Y(1.15)}H${X(70)}" fill="none" stroke="#1f7fd0" stroke-width="3.5"/><circle cx="${X(46)}" cy="${Y(1.15)}" r="7" fill="#c1954b"/><text x="${X(46)}" y="${Y(1.15)-18}" font-size="17" fill="#946c2c" font-weight="800" text-anchor="middle">Cu²⁺ used up</text>`};
+ draw()}
+
+/* ---------- half equation builder ---------- */
+{const S=[['Cu²⁺',2,1,'Cu',0,1],['Pb²⁺',2,1,'Pb',0,1],['Al³⁺',3,1,'Al',0,1],['Ag⁺',1,1,'Ag',0,1],['Na⁺',1,1,'Na',0,1],['H⁺',1,1,'H₂',0,2],['Cl⁻',-1,1,'Cl₂',0,2],['Br⁻',-1,1,'Br₂',0,2],['O²⁻',-2,1,'O₂',0,2],['Cu',0,1,'Cu²⁺',2,1]];
+ let s=0,n=1,m=1,e=0,side='L',checked=false;
+ $('#hePick').innerHTML=S.map((x,i)=>`<button class="ctrl" data-he="${i}" style="font-size:22px;min-width:84px">${x[0]} → ${x[3]}</button>`).join('');
+ const st=(k,v)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;gap:2px"><button class="ctrl" data-st="${k}+" style="padding:0 12px;min-height:30px;font-size:16px">▲</button><span style="color:var(--goldt);min-width:40px;text-align:center">${v}</span><button class="ctrl" data-st="${k}-" style="padding:0 12px;min-height:30px;font-size:16px">▼</button></span>`;
+ const E=`<span style="display:inline-flex;align-items:center;gap:4px">+ ${st('e',e)}<span>e⁻</span></span>`;
+ function draw(){const x=S[s];$$('[data-he]').forEach(b=>b.classList.toggle('sel',+b.dataset.he===s));
+  const Ee=`<span style="display:inline-flex;align-items:center;gap:6px">+ ${st('e',e)}<span>e⁻</span></span>`;
+  $('#heEq').innerHTML=`${st('n',n)}<span>${x[0]}</span>${side==='L'?Ee:''}<span style="margin:0 14px">→</span>${st('m',m)}<span>${x[3]}</span>${side==='R'?Ee:''}`;
+  if(!checked){$('#heRes').innerHTML='<p class="mute" style="font-size:22px">Use the arrows to set the numbers. Press <b>Check</b> when you think it balances.</p>';return}
+  const la=n*x[2],ra=m*x[5],lq=n*x[1]-(side==='L'?e:0),rq=m*x[4]-(side==='R'?e:0),okA=la===ra,okQ=lq===rq,red=side==='L';
+  const sym=x[0].replace(/[⁺⁻²³]/g,''),g=(a,b)=>b?g(b,a%b):a,simple=g(g(n,m),e)===1;
+  const ok=okA&&okQ&&e>0,row=(o,t)=>`<div class="we" style="border-color:${o?'#16935a':'#d6342c'};background:${o?'#e9f7ef':'#fdecea'};font-size:22px;margin:0">${o?'✓':'✗'} ${t}</div>`;
+  $('#heRes').innerHTML=`<div class="grid" style="grid-template-columns:1fr 1fr 1.3fr;gap:14px">${row(okA,`Atoms: ${la} ${sym} on the left, ${ra} on the right`)}${row(okQ,`Charge: ${qs(lq)} on the left, ${qs(rq)} on the right`)}${ok?row(true,`${red?'Reduction (electrons gained) → at the <b>cathode</b>':'Oxidation (electrons lost) → at the <b>anode</b>'}${simple?'':' · simplify the numbers'}`):row(false,e===0?'Electrons are needed to change the charge':'Not balanced yet: adjust and check again')}</div>`}
+ $('#hePick').addEventListener('click',ev=>{const b=ev.target.closest('[data-he]');if(b){s=+b.dataset.he;n=m=1;e=0;side='L';checked=false;draw()}});
+ $('#heEq').addEventListener('click',ev=>{const b=ev.target.closest('[data-st]');if(!b)return;const k=b.dataset.st[0],d=b.dataset.st[1]==='+'?1:-1;
+  if(k==='n')n=Math.max(1,Math.min(6,n+d));if(k==='m')m=Math.max(1,Math.min(6,m+d));if(k==='e')e=Math.max(0,Math.min(8,e+d));checked=false;draw()});
+ $('#heSide').onclick=()=>{side=side==='L'?'R':'L';checked=false;draw()};$('#heCheck').onclick=()=>{checked=true;draw()};draw()}
+
+/* ---------- electroplating animation ---------- */
+{const sv=$('#plSvg');let on=false,parts=[],last=0,acc=0;
+ sv.innerHTML=`<path d="M198 80V44h82M360 44h82v36" fill="none" stroke="#002141" stroke-width="4"/>${BATT(320,44)}<text x="272" y="22" font-size="20" font-weight="800" fill="#1f7fd0">−</text><text x="362" y="22" font-size="20" font-weight="800" fill="#e4572e">+</text>
+ <rect x="104" y="190" width="432" height="266" rx="14" fill="#eef4fb"/>${BEAKER(100,540,140,460)}
+ <g id="plSpoon"><rect x="190" y="80" width="16" height="250" rx="6" fill="#8a7a6a"/><ellipse cx="198" cy="370" rx="34" ry="56" fill="#8a7a6a"/></g>
+ <g id="plCoat" opacity="0" style="transition:opacity 6s"><rect x="186" y="190" width="24" height="142" rx="8" fill="#d5dae2" stroke="#9aa4b5" stroke-width="2"/><ellipse cx="198" cy="370" rx="38" ry="60" fill="#d5dae2" stroke="#9aa4b5" stroke-width="2"/></g>
+ <rect id="plAn" x="420" y="80" width="40" height="330" rx="5" fill="#c9ced6" stroke="#9aa4b5" stroke-width="2" style="transition:all 9s"/>
+ <g id="plIons"></g>
+ <text x="120" y="110" font-size="19" font-weight="800" fill="#1f7fd0" text-anchor="middle">spoon</text><text x="120" y="132" font-size="17" fill="#5d6779" text-anchor="middle">cathode (−)</text>
+ <text x="540" y="110" font-size="19" font-weight="800" fill="#e4572e" text-anchor="middle">pure silver</text><text x="540" y="132" font-size="17" fill="#5d6779" text-anchor="middle">anode (+)</text>
+ <text x="320" y="490" font-size="18" fill="#5d6779" text-anchor="middle">silver nitrate solution</text>`;
+ function set(){$('#plRun').textContent=on?'Reset':'Switch on';const c=$('#plCoat'),a=$('#plAn');c.style.transition=a.style.transition='none';c.setAttribute('opacity',0);a.setAttribute('x',420);a.setAttribute('width',40);parts=[];$('#plIons').innerHTML='';
+  if(on)requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition='opacity 7s';a.style.transition='all 9s';c.setAttribute('opacity',1);a.setAttribute('x',428);a.setAttribute('width',24)}))}
+ $('#plRun').onclick=()=>{on=!on;set()};
+ TICK.push(t=>{const dt=Math.min(50,t-last);last=t;if(!on||!live(sv))return;acc+=dt;if(acc>380){acc=0;parts.push({x:412,y:210+Math.random()*220})}
+  parts.forEach(p=>p.x-=dt*.12);parts=parts.filter(p=>p.x>236);
+  $('#plIons').innerHTML=parts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="13" fill="#f6c3b0" stroke="#e4572e" stroke-width="2"/><text x="${p.x}" y="${p.y+4}" font-size="11" font-weight="800" text-anchor="middle" fill="#002141">Ag⁺</text>`).join('')});set()}
+
+/* ---------- fix the electroplating set-up ---------- */
+{const sv=$('#fxSvg');const st={obj:'iron',term:'pos',el:'AgNO3',an:'Ag'};
+ const OPT={fxObj:[['obj','iron','iron spoon'],['obj','plastic','plastic spoon']],fxTerm:[['term','neg','negative (−)'],['term','pos','positive (+)']],fxEl:[['el','AgNO3','AgNO₃(aq)'],['el','AgCl','AgCl(s) + water'],['el','CuSO4','CuSO₄(aq)']],fxAn:[['an','Ag','pure silver'],['an','C','carbon rod']]};
+ for(const id in OPT)$('#'+id).innerHTML=OPT[id].map(o=>`<button class="ctrl" data-fx="${o[0]}:${o[1]}" style="font-size:19px;padding:8px 14px">${o[2]}</button>`).join('');
+ function outcome(){const s=st;
+  if(s.obj==='plastic')return['bad','<b>✗ No current flows.</b> Plastic is an insulator. Coat the object with graphite first.',{}];
+  if(s.el==='AgCl')return['bad','<b>✗ Nothing happens.</b> Silver chloride is insoluble, so there are no free Ag⁺ ions to carry the current. Use silver nitrate solution.',{}];
+  if(s.term==='pos')return['bad','<b>✗ Wrong way round.</b> The spoon is now the anode, so it <b>erodes</b>, and the other electrode gets the coating. Connect the object to the negative terminal.',{erode:1,coatOther:s.an==='Ag'?(s.el==='CuSO4'?'#c9744a':'#d5dae2'):(s.el==='CuSO4'?'#c9744a':'#d5dae2')}];
+  if(s.el==='CuSO4')return['bad','<b>✗ Pink coating, not silver.</b> The spoon is plated with copper. The electrolyte must contain ions of the plating metal.',{coat:'#c9744a',anShrink:s.an==='Ag',bub:s.an==='C'}];
+  if(s.an==='C')return['mid','<b>◐ Partly works.</b> Silver plates the spoon, but the carbon anode is inert: oxygen bubbles off and Ag⁺ ions are used up, so plating soon stops. Use a pure silver anode.',{coat:'#d5dae2',bub:1}];
+  return['ok','<b>✓ Silver-plated!</b> Anode: Ag → Ag⁺ + e⁻. Spoon: Ag⁺ + e⁻ → Ag. Silver dissolves as fast as it deposits, so [Ag⁺] stays constant.',{coat:'#d5dae2',anShrink:1}]}
+ function draw(){const s=st,[k,msg,fx]=outcome(),R=rng(5);
+  $$('[data-fx]').forEach(b=>{const [a,v]=b.dataset.fx.split(':');b.classList.toggle('sel',s[a]===v)});
+  const objCol=s.obj==='plastic'?'#e4572e':'#8a7a6a',anCol=s.an==='Ag'?'#c9ced6':'#3a4558',solCol=s.el==='CuSO4'?'#7fbbe9':'#eef4fb';
+  const L=s.term==='neg'?['−','#1f7fd0','+','#e4572e']:['+','#e4572e','−','#1f7fd0'];
+  let bub='';if(fx.bub)for(let i=0;i<10;i++)bub+=`<circle class="rise" cx="${440+(R()-.5)*40}" cy="${390-R()*80}" r="${4+R()*4}" fill="#fff" stroke="#5d6779" style="animation-delay:${R()*2.4}s"/>`;
+  sv.innerHTML=`<path d="M188 90V44h70M342 44h70v46" fill="none" stroke="#002141" stroke-width="4"/>${BATT(300,44)}
+  <text x="250" y="22" font-size="22" font-weight="800" fill="${L[1]}">${L[0]}</text><text x="346" y="22" font-size="22" font-weight="800" fill="${L[3]}">${L[2]}</text>
+  <rect x="94" y="180" width="412" height="266" rx="14" fill="${solCol}"/>${s.el==='AgCl'?'<ellipse cx="300" cy="438" rx="180" ry="12" fill="#fff" stroke="#c9ced6"/>':''}${BEAKER(90,510,130,450)}
+  <g style="transition:opacity 4s" opacity="${fx.erode?.55:1}"><rect x="180" y="90" width="16" height="240" rx="6" fill="${objCol}"/><ellipse cx="188" cy="366" rx="${fx.erode?24:34}" ry="${fx.erode?42:56}" fill="${objCol}"/></g>
+  ${fx.coat?`<g><rect x="176" y="180" width="24" height="152" rx="8" fill="${fx.coat}" stroke="#5d6779" stroke-width="1.5"/><ellipse cx="188" cy="366" rx="38" ry="60" fill="${fx.coat}" stroke="#5d6779" stroke-width="1.5"/></g>`:''}
+  <rect x="${fx.anShrink?428:420}" y="90" width="${fx.anShrink?24:40}" height="320" rx="5" fill="${anCol}" stroke="#5d6779" stroke-width="1.5"/>
+  ${fx.coatOther?`<rect x="414" y="180" width="52" height="236" rx="8" fill="${fx.coatOther}" stroke="#5d6779" stroke-width="1.5" opacity=".9"/>`:''}${bub}
+  <text x="110" y="100" font-size="18" font-weight="800" fill="${L[1]}" text-anchor="middle">object</text><text x="110" y="122" font-size="16" fill="#5d6779" text-anchor="middle">${s.term==='neg'?'cathode':'anode'}</text>
+  <text x="530" y="100" font-size="18" font-weight="800" fill="${L[3]}" text-anchor="middle">${s.an==='Ag'?'silver':'carbon'}</text><text x="530" y="122" font-size="16" fill="#5d6779" text-anchor="middle">${s.term==='neg'?'anode':'cathode'}</text>`;
+  const box=$('#fxMsg');box.innerHTML=msg;box.style.borderColor=k==='ok'?'#16935a':k==='mid'?'#c1954b':'#d6342c';box.style.background=k==='ok'?'#e9f7ef':k==='mid'?'#fdf6e3':'#fdecea'}
+ sv.parentNode.parentNode.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const [a,v]=b.dataset.fx.split(':');st[a]=v;draw()});draw()}
+
+/* ---------- simple cells ---------- */
+{const MET=[['Mg','magnesium',-2.37,'#9aa4b5'],['Zn','zinc',-0.76,'#8aa1b1'],['Fe','iron',-0.44,'#b5651d'],['Pb','lead',-0.13,'#6f7887'],['Cu','copper',0.34,'#c97b3a'],['Ag','silver',0.80,'#c9ced6']];
+ let l=1,r=4,off=0;const sv=$('#ceSvg');
+ $('#ceL').innerHTML=MET.map((m,i)=>`<button class="ctrl" data-ce="l${i}" style="font-size:20px;min-width:64px">${m[0]}</button>`).join('');
+ $('#ceR').innerHTML=MET.map((m,i)=>`<button class="ctrl" data-ce="r${i}" style="font-size:20px;min-width:64px">${m[0]}</button>`).join('');
+ function draw(){const A=MET[l],B=MET[r],V=Math.abs(A[2]-B[2]),neg=A[2]<B[2]?'l':'r';
+  $$('[data-ce]').forEach(b=>b.classList.toggle('sel',b.dataset.ce==='l'+l||b.dataset.ce==='r'+r));
+  sv.innerHTML=`<path d="M200 140V60h80M360 60h80v80" fill="none" stroke="#002141" stroke-width="4"/><circle cx="320" cy="60" r="40" fill="#fff" stroke="#002141" stroke-width="4"/><text x="320" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="#002141">${V.toFixed(2)}</text><text x="320" y="80" text-anchor="middle" font-size="16" fill="#5d6779">volts</text>
+  <rect x="104" y="220" width="432" height="216" rx="14" fill="#eef4fb"/>${BEAKER(100,540,170,440)}
+  <rect x="180" y="140" width="40" height="260" rx="4" fill="${A[3]}" stroke="#5d6779" stroke-width="1.5"/><rect x="420" y="140" width="40" height="260" rx="4" fill="${B[3]}" stroke="#5d6779" stroke-width="1.5"/>
+  <text x="200" y="420" text-anchor="middle" font-size="20" font-weight="800" fill="#002141">${A[0]}</text><text x="440" y="420" text-anchor="middle" font-size="20" font-weight="800" fill="#002141">${B[0]}</text>
+  ${V>0?`<text x="200" y="130" text-anchor="middle" font-size="30" font-weight="800" fill="${neg==='l'?'#1f7fd0':'#e4572e'}">${neg==='l'?'−':'+'}</text><text x="440" y="130" text-anchor="middle" font-size="30" font-weight="800" fill="${neg==='r'?'#1f7fd0':'#e4572e'}">${neg==='r'?'−':'+'}</text>`:''}
+  <g id="ceE"></g><text x="320" y="466" text-anchor="middle" font-size="17" fill="#5d6779">electrolyte (e.g. dilute acid or a salt solution)</text>`;
+  const N=neg==='l'?A:B,P=neg==='l'?B:A;
+  $('#ceMsg').innerHTML=V===0?'<b>0 V.</b> Two identical metals give no voltage: the metals must differ in reactivity.':`<b>${N[1][0].toUpperCase()+N[1].slice(1)}</b> is more reactive, so it is the <b>negative</b> electrode: ${N[0]} → ${N[0]}${N[0]==='Ag'?'⁺ + e⁻':'²⁺ + 2e⁻'}. Electrons flow through the wire from ${N[0]} to ${P[0]}. The ${N[1]} electrode slowly dissolves (loses mass). <span class="mute">Voltage ≈ ${V.toFixed(2)} V (standard values).</span>`;
+  sv.dataset.dir=V===0?0:neg==='l'?1:-1}
+ sv.parentNode.parentNode.addEventListener('click',e=>{const b=e.target.closest('[data-ce]');if(!b)return;const k=b.dataset.ce;if(k[0]==='l')l=+k.slice(1);else r=+k.slice(1);draw()});
+ const P=[[200,140],[200,60],[280,60],[360,60],[440,60],[440,140]];const segs=[];let tot=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);segs.push(d);tot+=d}
+ const at=s=>{s=((s%tot)+tot)%tot;for(let i=0;i<segs.length;i++){if(s<=segs[i]){const t=s/segs[i];return[P[i][0]+(P[i+1][0]-P[i][0])*t,P[i][1]+(P[i+1][1]-P[i][1])*t]}s-=segs[i]}return P[0]};
+ TICK.push(()=>{if(!live(sv))return;const d=+sv.dataset.dir,g=$('#ceE');if(!d){g.innerHTML='';return}off+=1.6*d;let h='';for(let s=0;s<tot;s+=40){const p=at(s+off);if(Math.hypot(p[0]-320,p[1]-60)<44)continue;h+=`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#f6c042" stroke="#002141" stroke-width="1.5"/>`}g.innerHTML=h});
+ draw()}
+
+/* ---------- fuel cell animation ---------- */
+{const sv=$('#fcSvg');let parts=[],last=0,acc=0,eoff=0;
+ sv.innerHTML=`<rect x="220" y="150" width="420" height="330" rx="16" fill="#fff" stroke="#002141" stroke-width="4"/>
+ <rect x="330" y="154" width="200" height="322" fill="#fdf3df"/><rect x="300" y="154" width="30" height="322" fill="#3a4558"/><rect x="530" y="154" width="30" height="322" fill="#3a4558"/>
+ <path d="M315 150V70h100M445 70h100v80" fill="none" stroke="#002141" stroke-width="4"/><circle id="fcBulb" cx="430" cy="70" r="20" fill="#ffe27a" stroke="#002141" stroke-width="3"/><circle cx="430" cy="70" r="36" fill="#ffd63c" opacity=".25"/>
+ <path d="M60 230h150" stroke="#1f7fd0" stroke-width="3" marker-end="url(#ar)"/><text x="60" y="215" font-size="22" font-weight="800" fill="#1f7fd0">H₂ in</text>
+ <path d="M800 230H650" stroke="#e4572e" stroke-width="3" marker-end="url(#ar)"/><text x="700" y="215" font-size="22" font-weight="800" fill="#e4572e">O₂ (air) in</text>
+ <path d="M650 420h150" stroke="#1f7fd0" stroke-width="3" marker-end="url(#ar)"/><text x="672" y="455" font-size="22" font-weight="800" fill="#002141">H₂O out</text>
+ <g id="fcP"></g>
+ <text x="315" y="510" text-anchor="middle" font-size="19" font-weight="800" fill="#002141">anode (−)</text><text x="545" y="510" text-anchor="middle" font-size="19" font-weight="800" fill="#002141">cathode (+)</text><text x="430" y="510" text-anchor="middle" font-size="18" fill="#5d6779">electrolyte</text>
+ <text x="430" y="125" text-anchor="middle" font-size="18" fill="#946c2c" font-weight="700">electrons → do work</text>`;
+ const H2=(x,y)=>`<circle cx="${x-7}" cy="${y}" r="9" fill="#fff" stroke="#1f7fd0" stroke-width="2"/><circle cx="${x+7}" cy="${y}" r="9" fill="#fff" stroke="#1f7fd0" stroke-width="2"/>`;
+ const O2=(x,y)=>`<circle cx="${x-8}" cy="${y}" r="10" fill="#f6c3b0" stroke="#e4572e" stroke-width="2"/><circle cx="${x+8}" cy="${y}" r="10" fill="#f6c3b0" stroke="#e4572e" stroke-width="2"/>`;
+ const W=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="#f6c3b0" stroke="#e4572e" stroke-width="2"/><circle cx="${x-11}" cy="${y+8}" r="6" fill="#fff" stroke="#1f7fd0" stroke-width="2"/><circle cx="${x+11}" cy="${y+8}" r="6" fill="#fff" stroke="#1f7fd0" stroke-width="2"/>`;
+ const HP=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#fde0d5" stroke="#e4572e" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="800" fill="#e4572e">H⁺</text>`;
+ const EP=[[315,150],[315,70],[545,70],[545,150]];const seg=[80,230,80],tot=390;
+ const at=s=>{s=((s%tot)+tot)%tot;for(let i=0;i<3;i++){if(s<=seg[i]){const t=s/seg[i];return[EP[i][0]+(EP[i+1][0]-EP[i][0])*t,EP[i][1]+(EP[i+1][1]-EP[i][1])*t]}s-=seg[i]}return EP[0]};
+ TICK.push(t=>{const dt=Math.min(50,t-last);last=t;if(!live(sv))return;acc+=dt;eoff+=dt*.08;
+  if(acc>700){acc=0;const y=190+Math.random()*260;parts.push({k:'h2',x:60,y});parts.push({k:'o2',x:800,y:190+Math.random()*200,d:Math.random()<.5})}
+  for(const p of parts){const v=dt*.09;
+   if(p.k==='h2'){p.x+=v;if(p.x>=292){p.k='hp';p.x=338;p.y2=p.y}}
+   else if(p.k==='hp'){p.x+=v*.8;if(p.x>=520)p.dead=1}
+   else if(p.k==='o2'){p.x-=v;if(p.x<=575){p.k='w';p.x=575;p.y=Math.max(p.y,300)}}
+   else if(p.k==='w'){p.x+=v*.7;p.y+=(420-p.y)*.03;if(p.x>800)p.dead=1}}
+  parts=parts.filter(p=>!p.dead);
+  let h=parts.map(p=>p.k==='h2'?H2(p.x,p.y):p.k==='hp'?HP(p.x,p.y):p.k==='o2'?O2(p.x,p.y):W(p.x,p.y)).join('');
+  for(let s=0;s<tot;s+=32){const q=at(s+eoff);if(Math.hypot(q[0]-430,q[1]-70)<26)continue;h+=`<circle cx="${q[0]}" cy="${q[1]}" r="7" fill="#f6c042" stroke="#002141" stroke-width="1.5"/>`}
+  $('#fcP').innerHTML=h})}
+
+/* ---------- advantage / disadvantage sorter ---------- */
+{const ST=[['a','The only product is water: no CO₂, CO or NOₓ'],['d','Fuel cell materials are expensive'],['a','More energy released per kilogram than petrol'],['d','Hydrogen is hard to store: flammable, explosive under pressure'],['a','No moving parts, so less energy is lost'],['d','Less efficient at low temperatures'],['a','Quieter: less noise pollution'],['d','Few hydrogen filling stations'],['d','Hydrogen is often made from fossil fuels, releasing CO₂']];
+ const pool=$('#soPool');pool.innerHTML=ST.map((s,i)=>`<button class="ctrl" data-so="${i}" style="font-size:19px;padding:8px 14px;font-weight:500">${s[1]}</button>`).join('');
+ pool.addEventListener('click',e=>{const b=e.target.closest('[data-so]');if(!b)return;const s=ST[+b.dataset.so],d=document.createElement('div');d.className='we';d.style.cssText=`font-size:20px;margin:0 0 8px;padding:8px 14px;border-color:${s[0]==='a'?'#16935a':'#d6342c'};background:${s[0]==='a'?'#e9f7ef':'#fdecea'}`;d.textContent=s[1];$(s[0]==='a'?'#soAdv':'#soDis').appendChild(d);b.remove()})}
+
+/* ================= question bank ================= */
+const QBL={A:'4.1 Molten electrolytes',B:'4.1 Aqueous solutions',C:'4.1 Half equations',D:'4.1 Electroplating and cells',E:'4.2 Hydrogen fuel cells'};
+const QB={A:[[
+ {t:'m',q:'A student tries to electrolyse zinc chloride, but nothing happens. What is the correct reason?',o:['Solid zinc chloride has been used','The electrodes do not conduct electricity','The power supply is not connected properly','The crucible is too small to allow ions to flow'],a:0},
+ {t:'m',q:'Molten lead(II) bromide is electrolysed. Which substances form at each electrode?',o:['anode: bromine · cathode: lead','anode: lead · cathode: bromine','anode: bromine · cathode: hydrogen','anode: hydrogen · cathode: lead'],a:0},
+ {t:'m',q:'Which statement about electrolysis is correct?',o:['Electrons move through the electrolyte from the cathode to the anode.','Electrons move towards the cathode in the external circuit.','Negative ions move towards the anode in the external circuit.','Positive ions move through the electrolyte towards the anode.'],a:1},
+ {t:'m',q:'Concentrated NaCl(aq), concentrated HCl, molten PbBr₂ and molten Na₂O are electrolysed. Which statement is correct?',o:['A colourless gas forms at the anode with molten sodium oxide.','A green gas forms at the cathode with concentrated hydrochloric acid.','A metal forms at the anode with molten lead(II) bromide.','A metal forms at the cathode with concentrated aqueous sodium chloride.'],a:0},
+ {t:'m',q:'Which reactions take place when aluminium is extracted from aluminium oxide using carbon electrodes? &nbsp;1: 2O²⁻ → O₂ + 4e⁻ &nbsp;2: C + O₂ → CO₂ &nbsp;3: Al²⁺ + 2e⁻ → Al',o:['1 only','1 and 2 only','2 and 3 only','1, 2 and 3'],a:1},
+ {t:'m',q:'Concentrated NaCl(aq) (1), dilute sulfuric acid (2) and molten lead bromide (3) are electrolysed separately. Which statement is correct?',o:['Metals form at the anode in 1 and 3 only','Metals form at the cathode in 1 and 3 only','Gases are given off at the cathode in 1 and 2 only','Gases are given off at the anode in 2 and 3 only'],a:2}
+],[
+ {t:'t',q:'Molten magnesium bromide is electrolysed. (i) Name a suitable element for the electrodes. (ii) Predict the product at the positive and at the negative electrode. (iii) Give one property, other than conducting, that the electrodes must have.',mk:4,ans:'(i) <b>graphite (carbon)</b> or platinum (ii) positive: <b>bromine</b>; negative: <b>magnesium</b> (iii) <b>inert / unreactive</b> (or a high melting point)'},
+ {t:'t',q:'Molten lead(II) bromide is electrolysed and a brown gas forms at the positive electrode. (i) Give one other observation. (ii) Suggest why iron is not used for the electrodes. (iii) Give the result of testing the gas with damp blue litmus. (iv) State one safety precaution.',mk:4,ans:'(i) <b>grey / silvery molten lead</b> at the negative electrode (or the bulb lights) (ii) iron <b>reacts with bromine</b>: it is not inert (iii) <b>red, then bleached</b> (iv) <b>fume cupboard</b>: bromine is toxic (or goggles)'},
+ {t:'t',q:'Molten lithium iodide is electrolysed. (i) Explain why solid lithium iodide does not conduct but molten lithium iodide does. (ii) Electrons are supplied to the external circuit. How and where does this happen?',mk:3,ans:'(i) solid: <b>ions fixed</b> in the lattice; molten: <b>ions free to move</b> (ii) at the <b>anode</b>: iodide ions <b>lose electrons</b> (2I⁻ → I₂ + 2e⁻) and these enter the wire'},
+ {t:'t',q:'Aluminium forms at the cathode when molten alumina in cryolite is electrolysed. (i) Write the half equation at the negative electrode. (ii) Complete: 2O²⁻ → …… + …… (iii) Name two products at the anode. (iv) Give two reasons for using cryolite.',mk:7,ans:'(i) <b>Al³⁺ + 3e⁻ → Al</b> (ii) <b>O₂ + 4e⁻</b> (iii) <b>oxygen</b> and <b>carbon dioxide</b> (iv) <b>lowers the melting point</b> (saves energy); <b>improves conductivity</b>'},
+ {t:'t',q:'Molten lithium bromide is electrolysed. (i) Write the ionic equation at the cathode. (ii) Write the ionic equation at the anode. (iii) Which ion is oxidised? Explain.',mk:5,ans:'(i) <b>Li⁺ + e⁻ → Li</b> (ii) <b>2Br⁻ → Br₂ + 2e⁻</b> (iii) the <b>bromide</b> ion: it <b>loses electrons</b>'}
+]],
+B:[[
+ {t:'m',q:'Concentrated aqueous sodium chloride is electrolysed. Which statement is correct?',o:['Hydrogen forms at the anode and chlorine at the cathode.','Hydrogen forms at the cathode and chlorine at the anode.','Sodium forms at the anode and chlorine at the cathode.','Sodium forms at the cathode and chlorine at the anode.'],a:1},
+ {t:'m',q:'Dilute sulfuric acid is electrolysed using inert electrodes. What are the products?',o:['cathode: oxygen · anode: sulfur','cathode: hydrogen · anode: sulfur dioxide','cathode: oxygen · anode: hydrogen','cathode: hydrogen · anode: oxygen'],a:3},
+ {t:'m',q:'Concentrated KBr(aq) contains K⁺, Br⁻, H⁺ and OH⁻. To which electrodes are the ions attracted?',o:['anode: Br⁻, K⁺ · cathode: H⁺, OH⁻','anode: Br⁻, OH⁻ · cathode: H⁺, K⁺','anode: H⁺, K⁺ · cathode: Br⁻, OH⁻','anode: H⁺, OH⁻ · cathode: Br⁻, K⁺'],a:1},
+ {t:'m',q:'Which positive ions are present in aqueous copper(II) sulfate?',o:['copper(II) ions only','copper(II) ions and hydrogen ions','sulfate ions only','sulfate ions and hydroxide ions'],a:1},
+ {t:'m',q:'Carbon electrodes are used to electrolyse aqueous copper(II) sulfate. Which observations are made?',o:['anode: colourless gas · blue fades · cathode: pink solid','anode: colourless gas · blue fades · cathode: colourless gas','anode: gains mass · blue fades · cathode: pink solid','anode: gains mass · no change · cathode: pink solid'],a:0},
+ {t:'m',q:'Concentrated aqueous magnesium chloride is electrolysed with graphite electrodes. What is seen?',o:['cathode: colourless gas · anode: colourless gas','cathode: colourless gas · anode: pale yellow-green gas','cathode: silvery solid · anode: colourless gas','cathode: silvery solid · anode: pale yellow-green gas'],a:1}
+],[
+ {t:'m',q:'Concentrated NaCl(aq) is electrolysed with litmus near each electrode. What colour is the litmus after five minutes?',o:['anode: blue · cathode: red','anode: red · cathode: blue','anode: red · cathode: colourless','anode: colourless · cathode: blue'],a:3},
+ {t:'m',q:'Which two give a colourless gas at the anode? &nbsp;1: dilute NaCl(aq), carbon &nbsp;2: CuSO₄(aq), copper &nbsp;3: conc. HCl, carbon &nbsp;4: dilute H₂SO₄, carbon',o:['1 and 2','1 and 4','2 and 3','3 and 4'],a:1},
+ {t:'m',q:'What is the correct test for the gas made at the negative electrode when NaCl(aq) is electrolysed?',o:['A glowing splint relights','A burning splint gives a squeaky pop','Damp litmus paper is bleached','Damp red litmus paper turns blue'],a:1},
+ {t:'m',q:'Concentrated NaCl(aq) is electrolysed in one cell (gases collected in W and X) and dilute NaCl(aq) in another (gases in Y and Z). Which are correct? &nbsp;1: W and X have about equal volumes &nbsp;2: Y and Z have about equal volumes &nbsp;3: three different gases are made',o:['1, 2 and 3','1 and 2 only','2 and 3 only','1 and 3 only'],a:3},
+ {t:'m',q:'During the electrolysis of brine, a gas is made at the cathode. What is the half equation?',o:['2Cl⁻ → Cl₂ + 2e⁻','2Cl⁻ + 2e⁻ → Cl₂','2H⁺ + 2e⁻ → H₂','2H⁺ → H₂ + 2e⁻'],a:2}
+],[
+ {t:'t',q:'Concentrated NaCl(aq) (ions Na⁺, H⁺, Cl⁻, OH⁻) is electrolysed with inert electrodes. (i) Write the equation for the discharge of hydrogen ions. (ii) The H⁺ ions come from water: H₂O ⇌ H⁺ + OH⁻. Explain why the concentration of OH⁻ increases. (iii) With dilute NaCl(aq) a different gas forms at the anode. Name it.',mk:5,ans:'(i) <b>2H⁺ + 2e⁻ → H₂</b> (ii) H⁺ is <b>removed</b> at the cathode; more water ionises, so <b>OH⁻ ions are left</b> in solution (iii) <b>oxygen</b>'},
+ {t:'t',q:'Inert electrodes. Give: (i) the cathode product and the change to the electrolyte for aqueous copper(II) sulfate (ii) the cathode product and the change to the electrolyte for concentrated aqueous potassium chloride (iii) both products for dilute aqueous sodium chloride (iv) the electrolyte that gives hydrogen, bromine and potassium hydroxide.',mk:6,ans:'(i) <b>copper</b>; becomes <b>sulfuric acid</b> (ii) <b>hydrogen</b>; becomes <b>potassium hydroxide</b> (iii) <b>hydrogen</b> and <b>oxygen</b> (iv) <b>concentrated aqueous potassium bromide</b>'},
+ {t:'t',q:'Dilute sulfuric acid is electrolysed. (i) Write the equation at the cathode. (ii) Complete: 4OH⁻ → O₂ + …H₂O + …… (iii) Suggest why the concentration of the sulfuric acid increases.',mk:4,ans:'(i) <b>2H⁺ + 2e⁻ → H₂</b> (ii) <b>2</b>H₂O + <b>4e⁻</b> (iii) H⁺ and OH⁻ from <b>water</b> are discharged, so <b>water is removed</b>'}
+],[
+ {t:'t',q:'Concentrated NaCl(aq) with universal indicator is electrolysed. Bubbles appear at once at the negative electrode, but only after some time at the positive electrode. The solution turns blue near the negative electrode and colourless near the positive electrode. (i) Why are bubbles not seen at first at the positive electrode? (ii) Explain the colour at each electrode.',mk:3,ans:'(i) the <b>chlorine dissolves</b> in the water at first (ii) negative: <b>OH⁻ (sodium hydroxide)</b> forms, so alkaline; positive: <b>chlorine bleaches</b> the indicator'},
+ {t:'t',q:'Copper(II) sulfate solution is electrolysed. (i) With carbon electrodes, a colourless gas forms at the anode and the solution turns from blue to colourless. Explain. (ii) With copper electrodes, the anode gets smaller and the solution stays blue. Why does the colour not change? (iii) State the large-scale use of this.',mk:4,ans:'(i) <b>oxygen</b> from OH⁻; <b>Cu²⁺ ions are removed</b> as copper (ii) <b>Cu²⁺ made at the anode</b> replaces the Cu²⁺ deposited at the cathode (iii) <b>purifying (refining) copper</b>'},
+ {t:'t',q:'Aqueous lithium bromide is electrolysed. A colourless gas forms at the negative electrode and the solution becomes alkaline. Explain these observations, including an equation.',mk:3,ans:'Lithium is <b>more reactive than hydrogen</b>, so H⁺ is discharged: <b>2H⁺ + 2e⁻ → H₂</b>. <b>OH⁻ ions remain</b> (with Li⁺), so the solution is alkaline.'}
+]],
+C:[[
+ {t:'m',q:'Which equation shows chlorine forming at the anode during the electrolysis of concentrated sodium chloride solution?',o:['Cl + e⁻ → Cl⁻','2Cl⁻ + 2e⁻ → Cl₂','2Cl⁻ → Cl₂ + 2e⁻','Cl⁻ → Cl + e⁻'],a:2},
+ {t:'m',q:'An object is electroplated with nickel. Which half equation happens at the cathode?',o:['Ni²⁺ → Ni + e⁻','Ni + e⁻ → Ni²⁺','Ni²⁺ + 2e⁻ → Ni','Ni + 2e⁻ → Ni²⁺'],a:2},
+ {t:'m',q:'A mixture of aqueous copper(II) nitrate and silver nitrate is electrolysed with pure copper electrodes. Which half equation describes the change at the anode?',o:['Cu → Cu²⁺ + 2e⁻','Cu²⁺ + 2e⁻ → Cu','Ag → Ag⁺ + e⁻','Ag⁺ + e⁻ → Ag'],a:0},
+ {t:'m',q:'Concentrated hydrochloric acid is electrolysed. Which statement describes what happens to the electrons?',o:['They are added to chloride ions.','They are added to hydrogen ions.','They move through the circuit from negative to positive.','They move through the solution from negative to positive.'],a:1}
+],[
+ {t:'t',q:'Aqueous silver nitrate is electrolysed using inert electrodes; silver and oxygen form. (i) Construct the ionic equation for the reduction at the cathode. (ii) Hydroxide ions are oxidised to oxygen and water at the anode. Construct this ionic equation. (iii) Explain why solid silver nitrate cannot be electrolysed.',mk:3,ans:'(i) <b>Ag⁺ + e⁻ → Ag</b> (ii) <b>4OH⁻ → O₂ + 2H₂O + 4e⁻</b> (iii) the ions in the solid <b>cannot move</b>'},
+ {t:'t',q:'In industry, aqueous zinc sulfate is electrolysed with inert electrodes and zinc forms at the cathode. (i) Write the equation at the cathode. (ii) Write the equation at the anode. (iii) The electrolyte changes from zinc sulfate to ……',mk:4,ans:'(i) <b>Zn²⁺ + 2e⁻ → Zn</b> (ii) <b>4OH⁻ → O₂ + 2H₂O + 4e⁻</b> (iii) <b>sulfuric acid</b>'},
+ {t:'t',q:'When a spoon is copper-plated: Cu²⁺ + 2e⁻ → Cu. (i) Explain how this shows that copper is reduced. (ii) At which electrode does oxidation happen?',mk:2,ans:'(i) copper ions <b>gain electrons</b> (ii) the <b>anode</b>'},
+ {t:'t',q:'In a cell, bromine solution in one beaker turns from brown to colourless, while Fe²⁺ ions react in the other. (i) Complete: Br₂ + …… → …… (ii) Is this oxidation or reduction? Give a reason. (iii) What does Fe²⁺ change into?',mk:4,ans:'(i) Br₂ + <b>2e⁻ → 2Br⁻</b> (ii) <b>reduction</b>: bromine gains electrons (iii) <b>Fe³⁺</b>'}
+]],
+D:[[
+ {t:'m',q:'Which metal could not be used for electroplating from an aqueous solution?',o:['Chromium','Copper','Silver','Sodium'],a:3},
+ {t:'m',q:'Aqueous copper(II) sulfate is electrolysed using copper electrodes. What forms at each electrode?',o:['anode: copper(II) ions · cathode: copper','anode: copper(II) ions · cathode: hydrogen','anode: oxygen · cathode: copper','anode: oxygen · cathode: hydrogen'],a:0},
+ {t:'m',q:'An attempt to copper-plate a pan has failed. What should be done to plate the pan with copper?',o:['Cool the copper sulfate solution in an ice bath','Heat the copper sulfate solution to boiling','Increase the voltage from 3 V to 6 V','Make the pan the cathode and the copper the anode'],a:3},
+ {t:'m',q:'An iron spoon is to be silver-plated using an aqueous silver salt. Which set-up is used?',o:['spoon: cathode · other electrode: silver','spoon: anode · other electrode: silver','spoon: cathode · other electrode: carbon','spoon: anode · other electrode: carbon'],a:0}
+],[
+ {t:'m',q:'A coin is silver-plated by electrolysis. Which row is correct?',o:['coin: anode · AgCl(aq)','coin: anode · AgNO₃(aq)','coin: cathode · AgCl(aq)','coin: cathode · AgNO₃(aq)'],a:3},
+ {t:'m',q:'A spoon is silver-plated using a silver electrode. Which are correct? &nbsp;1: the silver electrode goes to the negative terminal &nbsp;2: the spoon goes to the negative terminal &nbsp;3: at the cathode, silver ions lose electrons &nbsp;4: at the anode, silver atoms lose electrons',o:['2 only','1 and 4 only','2 and 4 only','1, 2 and 3'],a:2},
+ {t:'m',q:'False teeth are coated with carbon powder and then gold-plated. Terminal X is connected to the teeth. Which row is correct?',o:['X negative · carbon is diamond','X negative · carbon is graphite','X positive · carbon is diamond','X positive · carbon is graphite'],a:1},
+ {t:'m',q:'A simple cell has zinc and copper electrodes in an electrolyte. Which statement is correct while the cell operates?',o:['Cu²⁺ ions are formed in solution','Electrons travel through the solution','The reaction Zn → Zn²⁺ + 2e⁻ occurs','The zinc electrode increases in mass'],a:2}
+],[
+ {t:'t',q:'Describe how a metal spoon can be silver-plated. Include the positive and negative electrodes, the electrolyte and an ionic half equation for the formation of silver. Give one reason for silver-plating spoons.',mk:5,ans:'<b>positive: pure silver</b>; <b>negative: the spoon</b>; electrolyte: <b>silver nitrate solution</b>; <b>Ag⁺ + e⁻ → Ag</b>; better appearance or resists corrosion'},
+ {t:'t',q:'A spoon is to be silver-plated, but the spoon erodes and a thin layer of copper forms on the pure silver electrode. (i) Explain two changes needed. (ii) Suggest why it is difficult to electroplate a plastic object.',mk:5,ans:'(i) <b>swap the connections</b> so the spoon is the cathode (negative); use an electrolyte of <b>silver ions</b> (silver nitrate), not copper ions (ii) plastic <b>does not conduct</b> electricity'},
+ {t:'t',q:'Steel is chromium-plated using an inert anode. (i) Give two reasons for chromium plating. (ii) Give the formula of chromium(III) sulfate. (iii) Write the cathode equation. (iv) Why must more chromium(III) sulfate be added, when copper(II) sulfate need not be added during copper plating with a copper anode?',mk:7,ans:'(i) <b>shiny appearance</b>; <b>prevents rusting</b> (or harder) (ii) <b>Cr₂(SO₄)₃</b> (iii) <b>Cr³⁺ + 3e⁻ → Cr</b> (iv) the inert anode does not dissolve, so <b>Cr³⁺ ions are used up</b>; a copper anode <b>dissolves and replaces Cu²⁺</b>'},
+ {t:'t',q:'A simple cell has zinc and iron electrodes. Which is the negative electrode? Give a reason.',mk:2,ans:'<b>zinc</b>: it is <b>more reactive</b>, so it loses electrons more readily'}
+]],
+E:[[
+ {t:'m',q:'In a fuel cell, ……(1)…… energy is converted to ……(2)…… energy.',o:['1 electrical · 2 heat','1 chemical · 2 electrical','1 potential · 2 chemical','1 chemical · 2 heat'],a:1},
+ {t:'m',q:'What is the balanced equation for the reaction in a hydrogen-oxygen fuel cell?',o:['H₂O → H₂ + O₂','H₂ + O₂ → 2H₂O','2H₂ + O₂ → 2H₂O','H₂ + O₂ → H₂O'],a:2},
+ {t:'m',q:'What does a hydrogen-oxygen fuel cell produce? &nbsp;1 water &nbsp;2 oxygen &nbsp;3 hydrogen',o:['1 only','1 and 2','2 and 3','1, 2 and 3'],a:0},
+ {t:'m',q:'Which is the balanced equation for the overall reaction in a hydrogen-oxygen fuel cell?',o:['2H₂ → 4H⁺ + 4e⁻','4H⁺ + O₂ + 4e⁻ → 2H₂O','2H₂ + O₂ → 2H₂O','2H₂O → 2H₂ + O₂'],a:2}
+],[
+ {t:'m',q:'Which is an advantage of a hydrogen fuel cell for powering a car?',o:['No power is lost in transmission: fewer moving parts than a combustion engine.','Power is lost in transmission: more moving parts than a combustion engine.','It produces carbon dioxide.','It produces oxides of nitrogen.'],a:0},
+ {t:'m',q:'Three statements compare petrol engines with fuel cells. 1: burning petrol and forming water are exothermic, with a positive ΔH &nbsp;2: engines pollute more, as incomplete combustion gives CO and particulates &nbsp;3: petrol is harder and more expensive to store than hydrogen. Which are correct?',o:['1 and 2','2 only','2 and 3','1, 2 and 3'],a:1},
+ {t:'m',q:'1: water and hydrocarbons can both be a source of hydrogen &nbsp;2: in a fuel cell, hydrogen reacts with oxygen to generate electricity &nbsp;3: the fuel cell reaction is a redox reaction. Which are correct?',o:['1 and 2 only','1 and 3 only','2 and 3 only','1, 2 and 3'],a:3}
+],[
+ {t:'t',q:'(i) Complete: water is made when hydrogen undergoes ……; this makes the fuel cell produce …… (ii) Give the function in the cell of: potassium hydroxide solution, hydrogen, water.',mk:5,ans:'(i) <b>oxidation</b>; <b>electricity</b> (ii) KOH: <b>electrolyte</b>; hydrogen: <b>fuel</b>; water: <b>waste product</b>'},
+ {t:'t',q:'(i) Explain one environmental advantage of a fuel cell over a petrol engine. (ii) Suggest an advantage of methanol over hydrogen as a fuel. (iii) Write the balanced equation for methanol reacting with oxygen in a fuel cell.',mk:5,ans:'(i) only <b>water</b> is made: <b>no CO₂</b> (greenhouse gas), CO or NOₓ (ii) methanol is a <b>liquid</b>: easier to store and transport (iii) <b>2CH₃OH + 3O₂ → 2CO₂ + 4H₂O</b>'},
+ {t:'t',q:'(i) Hydrogen loses electrons at the anode. Write the half equation. (ii) Calculate the mass of water made when 500 cm³ of hydrogen burns in excess oxygen at r.t.p.',mk:5,ans:'(i) <b>H₂ → 2H⁺ + 2e⁻</b> (ii) 500 ÷ 24 000 = 0.0208 mol H₂ → 0.0208 mol H₂O × 18 = <b>0.375 g</b>'},
+ {t:'t',q:'(i) Suggest why a fuel cell does not need to be recharged. (ii) Suggest why hydrogen fuel cells cannot really be called carbon neutral.',mk:2,ans:'(i) fuel and oxygen are <b>supplied continuously</b> (ii) hydrogen is mostly made from <b>fossil fuels</b> such as methane, releasing CO₂'}
+]]};
+const QX={A:['Solid ionic compounds have no mobile ions. It must be molten or dissolved.','Molten binary compound: metal at the cathode, non-metal at the anode. No water, so no hydrogen.','Electrons only flow in the wires, from the anode to the cathode. Ions only move in the electrolyte.','O²⁻ is discharged at the anode as oxygen, a colourless gas.','Oxygen forms at the anode and burns the carbon anode. The ion is Al³⁺, so 3 is wrong.','Both solutions give hydrogen at the cathode; molten PbBr₂ gives lead. 1 also gives a gas at the anode, so D fails.'],
+B:['H⁺ is discharged at the cathode (Na is above H); Cl⁻ at the anode.','H⁺ gives hydrogen at the cathode; OH⁻ gives oxygen at the anode.','Negative ions go to the anode, positive ions to the cathode.','Water supplies H⁺ ions as well as the Cu²⁺ from the salt.','Oxygen bubbles at the anode, copper at the cathode; Cu²⁺ is removed so the blue fades.','Mg is above H, so hydrogen; concentrated chloride gives chlorine.','Chlorine bleaches the litmus at the anode; OH⁻ builds up at the cathode, so blue.','Both give oxygen. 2 has an active copper anode (no gas); 3 gives green chlorine.','The gas is hydrogen. Red litmus turning blue is the test for ammonia.','Concentrated: H₂ and Cl₂, 1 : 1. Dilute: H₂ and O₂, 2 : 1. Gases: H₂, Cl₂ and O₂.','Reduction at the cathode: H⁺ gains electrons.'],
+C:['Oxidation: electrons on the right, and chlorine is diatomic.','Reduction at the cathode: Ni²⁺ gains two electrons.','The copper anode is active: it dissolves. There is no silver anode.','H⁺ gains electrons at the cathode. In the wire, electrons flow from the positive electrode to the negative one, never through the solution.'],
+D:['Sodium is above hydrogen: H⁺ is discharged instead of Na⁺.','The active copper anode dissolves to Cu²⁺; copper deposits on the cathode.','The object to be plated must be the cathode.','Object at the cathode; anode made of the plating metal.','Object at the cathode. AgCl is insoluble, so use AgNO₃.','The silver electrode is the anode (+). At the cathode, Ag⁺ gains electrons.','The object is the cathode (−). Graphite conducts; diamond does not.','Zinc is more reactive: it loses electrons and dissolves, losing mass.'],
+E:['A fuel cell converts chemical energy into electrical energy.','Balanced: 4 H and 2 O on each side.','The only product is water.','A and B are half equations; D is the electrolysis of water.','No moving parts means less energy wasted. C and D describe petrol engines.','Exothermic means ΔH is negative. Hydrogen, not petrol, is the harder fuel to store.','All three are true: H₂ comes from water or hydrocarbons, H₂ is oxidised and O₂ reduced.']};
+for(const k in QX){let i=0;QB[k].flat().forEach(it=>{if(it.t==='m')it.x=QX[k][i++]})}
+const regroup=(k,sz)=>{const all=QB[k].flat();QB[k]=sz.map(n=>all.splice(0,n))};regroup('A',[3,3,5]);regroup('B',[4,4,3,3,3]);
+
+/* ---------- MCQ ---------- */
+$$('.opts button').forEach(b=>{const sp=document.createElement('span');[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='B')).forEach(n=>sp.appendChild(n));b.appendChild(sp)});
+$$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+$$('section.qb').forEach(sec=>{
+  const k=sec.dataset.qb,i=+sec.dataset.qi,items=QB[k][i],nm=QB[k].length;let qn=QB[k].slice(0,i).reduce((a,pg)=>a+pg.length,0);
+  sec.dataset.sec='';
+  const body=items.map(it=>{
+    if(it.t==='m'){const short=it.o.every(o=>o.length<26);
+      return `<div class="qi mcq"><p class="q"><span class="lv">Q${++qn}</span>${it.q}</p><div class="opts" style="grid-template-columns:${short?'1fr 1fr':'1fr'}">${it.o.map((o,j)=>`<button class="ctrl"${j===it.a?' data-ok':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div><div class="ans f"><b>${'ABCD'[it.a]}.</b> ${it.x}</div></div>`}
+    return `<div class="qi"><p class="q"><span class="lv">Q${++qn}</span>${it.q} <span class="mk">[${it.mk}]</span></p><div class="ans f">${it.ans}</div></div>`}).join('');
+  sec.innerHTML=`<p class="tag">${QBL[k]||k} · Past paper practice${nm>1?` · ${i+1} of ${nm}`:''}</p><h2 style="margin-bottom:16px">${items.every(x=>x.t==='m')?'Multiple choice':items.every(x=>x.t==='t')?'Structured questions':'Practice questions'}</h2><div class="qbg${items.filter(x=>x.t==='m'&&!x.o.every(o=>o.length<26)).length>1?' tight':''}">${body}</div>`;
+});
+$$('section.qb .opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+
+/* ---------- slides, fragments, footer ---------- */
+let slides=[],cur=0,uid=0;
+const LOGO_S='<img src="logo-mark.png" alt="">';
+function refresh(){
+  slides=$$('#stage .slide');let sec='';
+  slides.forEach((s,i)=>{if(!s.dataset.id)s.dataset.id='k'+(uid++);if(s.dataset.sec)sec=s.dataset.sec;
+    if(i===0)return;
+    let f=s.querySelector('.foot');if(!f){f=document.createElement('div');f.className='foot';s.appendChild(f)}
+    f.innerHTML=LOGO_S+`<span class="wm">CATALYZE <i>ACADEMY</i></span><span>· O Level Chemistry 5070 · ${sec}</span><span class="num">${i+1} / ${slides.length}</span>`});
+  $('#cnt').textContent=(cur+1)+' / '+slides.length;
+}
+/* config grid reveals in rows of 5: treat each row as one fragment */
+function frags(s){const fs=[...s.querySelectorAll('.f')];return fs}
+function go(i,all){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
+  frags(s).forEach(f=>f.classList.toggle('on',!!all));
+  if(s.querySelector('#cfgGrid'))syncCfg();
+  refresh();renderInk();
+}
+function syncCfg(){const cards=$$('#cfgGrid .card');cards.forEach((c,i)=>{if(i%5){const lead=cards[i-i%5];c.style.opacity=lead.classList.contains('on')?1:0;c.style.transition='opacity .45s'}})}
+function next(){const f=slides[cur].querySelector('.f:not(.on)');if(f){f.classList.add('on');syncCfg()}else go(cur+1,false)}
+function prev(){const on=slides[cur].querySelectorAll('.f.on');if(on.length){on[on.length-1].classList.remove('on');syncCfg()}else go(cur-1,true)}
+refresh();slides[0].classList.add('active');
+const goId=id=>{const i=slides.findIndex(s=>s.id===id);if(i>=0)go(i,false)};
+$$('[data-go]').forEach(b=>b.onclick=()=>goId(b.dataset.go));
+
+/* ---------- ink ---------- */
+const ink=$('#ink'),ic=ink.getContext('2d'),las=$('#laser'),lc=las.getContext('2d');
+ic.setTransform(2,0,0,2,0,0);lc.setTransform(2,0,0,2,0,0);
+const COLORS=['#002141','#d6342c','#1f6feb','#16935a','#c1954b'],SIZES=[3,5,9];
+let tool='pen',color=COLORS[0],size=SIZES[1],drawing=null,erasing=false,laserPts=[];
+const inks={},undos={};
+const sid=()=>slides[cur].dataset.id;
+const strokes=()=>inks[sid()]||(inks[sid()]=[]);
+const snap=()=>(undos[sid()]||(undos[sid()]=[])).push(strokes().slice());
+function drawStroke(s){
+  const P=s.pts;ic.save();ic.lineCap=ic.lineJoin='round';ic.strokeStyle=ic.fillStyle=s.c;
+  if(s.t==='hl'){ic.globalAlpha=.35;ic.lineWidth=s.s*5;ic.beginPath();ic.moveTo(P[0][0],P[0][1]);for(const p of P)ic.lineTo(p[0],p[1]);ic.stroke()}
+  else if(P.length<2){ic.beginPath();ic.arc(P[0][0],P[0][1],s.s*(0.35+P[0][2]*1.3)/2,0,6.283);ic.fill()}
+  else for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];ic.lineWidth=s.s*(0.35+(a[2]+b[2])*0.65);ic.beginPath();ic.moveTo(a[0],a[1]);ic.lineTo(b[0],b[1]);ic.stroke()}
+  ic.restore();
+}
+function renderInk(){ic.clearRect(0,0,1600,900);for(const s of strokes())drawStroke(s)}
+const pt=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*900,e.pointerType==='pen'&&e.pressure>0?e.pressure:0.5]};
+function eraseAt(p){const S=strokes(),keep=S.filter(s=>!s.pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<18+s.s));if(keep.length!==S.length){inks[sid()]=keep;renderInk()}}
+stage.addEventListener('pointerdown',e=>{
+  if(tool==='cursor'||e.target.closest('.ctrl'))return;
+  e.preventDefault();stage.setPointerCapture(e.pointerId);const p=pt(e);
+  if(tool==='pen'||tool==='hl'){snap();drawing={t:tool,c:tool==='hl'?(color===COLORS[0]?'#ffd400':color):color,s:size,pts:[p]};strokes().push(drawing);renderInk()}
+  else if(tool==='eraser'){snap();erasing=true;eraseAt(p)}
+});
+stage.addEventListener('pointermove',e=>{
+  if(tool==='laser'){laserPts.push([...pt(e),performance.now()]);return}
+  if(drawing){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)drawing.pts.push(pt(ev));renderInk()}
+  else if(erasing)eraseAt(pt(e));
+});
+const end=()=>{drawing=null;erasing=false};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerleave',()=>{if(tool==='laser')laserPts=[]});
+function drawLaser(t){
+  lc.clearRect(0,0,1600,900);laserPts=laserPts.filter(p=>t-p[3]<350);if(!laserPts.length)return;
+  lc.lineCap='round';for(let i=1;i<laserPts.length;i++){const a=laserPts[i-1],b=laserPts[i],k=1-(t-b[3])/350;lc.strokeStyle=`rgba(230,40,40,${k*.7})`;lc.lineWidth=10*k;lc.beginPath();lc.moveTo(a[0],a[1]);lc.lineTo(b[0],b[1]);lc.stroke()}
+  const h=laserPts[laserPts.length-1];lc.fillStyle='rgba(230,40,40,.3)';lc.beginPath();lc.arc(h[0],h[1],18,0,6.283);lc.fill();lc.fillStyle='#e62828';lc.beginPath();lc.arc(h[0],h[1],8,0,6.283);lc.fill();
+}
+
+/* ---------- toolbar ---------- */
+$('#colors').innerHTML=COLORS.map((c,i)=>`<button data-c="${i}" title="Colour ${i+1}"><span class="sw" style="background:${c}"></span></button>`).join('');
+$('#sizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" title="Size"><span class="sz" style="width:${4+s*1.4}px;height:${4+s*1.4}px"></span></button>`).join('');
+function setTool(t){tool=t;stage.classList.toggle('pen',t!=='cursor');if(t!=='laser')laserPts=[];$$('#bar [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+function setColor(i){color=COLORS[i];$$('#bar [data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));if(tool!=='hl')setTool('pen')}
+function setSize(i){size=SIZES[i];$$('#bar [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===i))}
+function undo(){const u=undos[sid()];if(u&&u.length){inks[sid()]=u.pop();renderInk()}}
+function clearInk(){if(!strokes().length)return;snap();inks[sid()]=[];renderInk()}
+function addBlank(){const s=document.createElement('section');s.className='slide blank';s.innerHTML='<p class="tag">Whiteboard</p>';slides[cur].after(s);refresh();go(cur+1,false)}
+function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)setTool(b.dataset.t);else if(b.dataset.c)setColor(+b.dataset.c);else if(b.dataset.s)setSize(+b.dataset.s);
+  else ({undo,clear:clearInk,addBlank,prev,next,home:()=>go(0,false),fs:fullscreen,hideBar:()=>$('#bar').classList.add('hide'),helpBtn:()=>$('#help').classList.toggle('on')})[b.id]?.();
+  b.blur()});
+$('#help').onclick=()=>$('#help').classList.remove('on');
+setTool('pen');setColor(0);setSize(1);
+document.addEventListener('pointerup',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur()});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home'){e.preventDefault();go(0,false)}
+  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();undo()}
+  else if(e.ctrlKey||e.metaKey||e.altKey)return;
+  else if(k==='p'||k==='P')setTool('pen');else if(k==='m'||k==='M')setTool('hl');else if(k==='e'||k==='E')setTool('eraser');
+  else if(k==='l'||k==='L')setTool('laser');else if(k==='v'||k==='V')setTool('cursor');
+  else if(k>='1'&&k<='5')setColor(+k-1);
+  else if(k==='[')setSize(Math.max(0,SIZES.indexOf(size)-1));else if(k===']')setSize(Math.min(2,SIZES.indexOf(size)+1));
+  else if(k==='z'||k==='Z')undo();else if(k==='c'||k==='C')clearInk();else if(k==='b'||k==='B')addBlank();
+  else if(k==='f'||k==='F')fullscreen();else if(k==='h'||k==='H')$('#bar').classList.toggle('hide');
+  else if(k==='?'||k==='/')$('#help').classList.toggle('on');else if(k==='Escape')$('#help').classList.remove('on');
+});
+
+if(location.hash)goId(location.hash.slice(1));
+addEventListener('hashchange',()=>goId(location.hash.slice(1)));
+/* ---------- loop ---------- */
+function loop(t){drawLaser(t);TICK.forEach(f=>f(t));requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

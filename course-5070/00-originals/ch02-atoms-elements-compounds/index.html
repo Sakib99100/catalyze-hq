@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atoms, Elements and Compounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Roboto+Slab:wght@600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching, premium and calm: a recorded O Level 5070 lecture board
+   IDEA a clean white lab notebook page carrying the Catalyze Academy mark
+   PICTURE working models: atom builder, electron transfer, dot-and-cross, rotating lattices, electron sea
+   COLOUR white ground, brand navy ink, brand gold accent, blue and coral only inside diagrams
+   TYPE Plus Jakarta Sans, 800 titles, 400/500 text
+   LAYOUT fixed 16:9 stage scaled to the window, logo mark in every footer, pen bar bottom centre (H hides) */
+:root{color-scheme:light;--bg:#fbfaf7;--soft:#f3f2ed;--line:#e3e7ef;--ink:#002141;--text:#1c2434;--mute:#5d6779;--gold:#c1954b;--goldt:#946c2c;--hot:#e4572e;--cold:#1f7fd0;--ok:#16935a;--bad:#d6342c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#dfe3ea;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.pen{cursor:crosshair}
+.slide{position:absolute;inset:0;padding:54px 80px 100px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.slide.active{opacity:1;visibility:visible}
+.slide.blank{background-image:linear-gradient(#0021410d 1px,transparent 1px),linear-gradient(90deg,#0021410d 1px,transparent 1px);background-size:50px 50px}
+.tag{color:var(--goldt);font-size:21px;font-weight:600;margin:0 0 6px}
+h2{font-size:50px;line-height:1.06;letter-spacing:-.02em;margin:0 0 28px;font-weight:800;color:var(--ink)}
+h3{font-size:30px;margin:0 0 10px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+p,li{font-size:26px;line-height:1.45;margin:0 0 14px}
+ul{margin:0;padding-left:28px}
+b,strong{color:var(--ink);font-weight:800}
+.mute{color:var(--mute)}.gold{color:var(--goldt)}.hot{color:var(--hot)}.cold{color:var(--cold)}.okc{color:var(--ok)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.f.on{opacity:1;transform:none}
+g.f{transform:none}
+.f path.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.f.on path.draw{stroke-dashoffset:0}
+.grid{display:grid;gap:32px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.tip{background:#fdf6e3;border:1px solid #f0dfb0;border-radius:16px;padding:16px 22px;font-size:22px;line-height:1.45}
+.tip b{color:var(--goldt)}
+.foot{position:absolute;left:80px;right:80px;bottom:30px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:17px;border-top:1px solid var(--line);padding-top:14px}
+.foot img{height:38px;width:auto;flex:none}
+.foot .wm{font-family:'Roboto Slab',serif;font-weight:600;color:var(--ink);letter-spacing:.06em;font-size:18px}
+.foot .wm i{font-family:Montserrat,sans-serif;font-weight:500;font-style:normal;color:var(--gold);letter-spacing:.28em;font-size:14px;margin-left:6px}
+.foot .num{margin-left:auto;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:800;background:var(--soft)}
+td:first-child{color:var(--mute);font-weight:600}
+button.ctrl{font:inherit;font-size:21px;font-weight:600;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:10px 20px;cursor:pointer;min-height:46px}
+button.ctrl:hover{background:var(--soft)}
+button.ctrl.pri{background:var(--ink);color:#fff}
+button.ctrl.sel{background:var(--ink);color:#fff}
+button.ctrl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range].ctrl{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;background:var(--line);cursor:pointer}
+input[type=range].ctrl::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 2px var(--goldt)}
+input[type=range].ctrl::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #fff}
+canvas.c3{display:block;border-radius:20px;background:var(--soft);cursor:grab}
+svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* covers */
+.cover{background:linear-gradient(120deg,var(--bg) 55%,#f5eedd)}
+.cover .big{font-size:230px;font-weight:800;line-height:.9;color:var(--gold);letter-spacing:-.04em;margin:70px 0 10px}
+.cover h2{font-size:68px;margin-bottom:34px}
+.cover .wmk{position:absolute;right:20px;top:120px;width:470px;opacity:.08}
+.cover .wmk img{width:100%}
+.cover li{font-size:27px}
+/* title */
+.title{display:grid;grid-template-columns:600px 1fr;gap:70px;align-items:center;padding-top:80px}
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center}
+.lock svg{width:330px;height:330px}
+.lock .w1{font-size:92px;font-weight:800;color:var(--ink);letter-spacing:.08em;line-height:1;margin-top:10px}
+.lock .w2{font-size:46px;font-weight:600;color:var(--gold);letter-spacing:.42em;margin:8px 0 0 .42em}
+.lock .tl{font-size:24px;color:var(--mute);margin-top:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:26px}
+.chips button{text-align:left;font-size:20px;border-color:var(--line);font-weight:500}
+.chips button b{color:var(--goldt);margin-right:8px}
+.bub{animation:bub 3.4s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+/* questions */
+.qk{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:4px 12px;margin-bottom:12px}
+.mk{color:var(--mute);font-weight:600;white-space:nowrap}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opts button{text-align:left;border-color:var(--line);font-weight:500;display:flex;gap:14px;align-items:center}
+.opts button b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);flex:none}
+.opts button.right,.mcq:has(.ans.on) .opts button[data-ok]{border-color:var(--ok);background:#e9f7ef}
+.opts button.wrong{border-color:var(--bad);background:#fdecea}
+.ans{background:#e9f7ef;border-radius:14px;padding:14px 20px;font-size:22px;margin-top:12px;line-height:1.45}
+.ans b{color:var(--ok)}
+/* atom builder */
+.pt{display:grid;grid-template-columns:repeat(8,62px);grid-template-rows:repeat(4,54px);gap:6px}
+.pt button{font:inherit;font-weight:800;font-size:20px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.pt button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.step{display:grid;grid-template-columns:150px 46px 64px 46px;align-items:center;gap:8px;font-size:22px}
+.step button{width:46px;padding:0}
+.step .v{text-align:center;font-weight:800;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nota{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:800}
+.nota .ms{display:flex;flex-direction:column;align-items:flex-end;font-size:30px;line-height:1.05}
+.nota .sym{font-size:84px;line-height:1}
+.nota .chg{font-size:34px;align-self:flex-start;color:var(--hot)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:23px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){font-weight:800;color:var(--ink)}
+.spin{transform-origin:0 0;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* classify */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles button{font:inherit;min-height:112px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:24px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tiles button span{font-size:18px;font-weight:600;color:var(--mute)}
+.tiles button.el{background:#eaf2fc;border-color:var(--cold)}
+.tiles button.co{background:#fdf3df;border-color:var(--gold)}
+.tiles button.mi{background:#fdeee9;border-color:var(--hot)}
+.tiles button.el span{color:var(--cold)}.tiles button.co span{color:var(--goldt)}.tiles button.mi span{color:var(--hot)}
+/* question bank */
+.qbg.tight .opts button{font-size:16px;min-height:30px;padding:3px 10px}
+.qbg.tight .opts{gap:4px}
+.qbg.tight .qi{padding:12px 16px;margin-bottom:12px}
+.qbg.tight .q{font-size:19px}
+.qbg{column-count:2;column-gap:22px}
+.qi{break-inside:avoid;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 16px}
+.qi .q{font-size:20px;line-height:1.4;margin:0 0 8px}
+.qi .lv{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;vertical-align:1px}
+.qi .lv.t{background:var(--goldt)}
+.qi .opts{gap:6px;margin-top:4px}
+.qi .opts button{font-size:18px;padding:5px 12px;min-height:36px;border-radius:10px}
+.qi .opts button b{width:28px;height:28px}
+.qi .ans{font-size:18px;padding:9px 14px;margin-top:8px}
+.qi table{font-size:16px;margin:4px 0 8px}.qi th,.qi td{padding:4px 8px}
+.pcc{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;color:var(--ink)}
+.pcc .sy{font-size:30px;font-weight:800}
+.pcc .pn{font-size:16px;color:var(--mute);min-height:22px}
+.pcc.on{border-color:var(--gold);background:#fbf6ec}
+.pcc.on .pn{color:var(--ink);font-weight:700}
+.isoc{border:1.5px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;background:#fff}
+.isoc b{display:block;font-size:30px}
+.isoc span{font-size:16px;color:var(--mute)}
+.isoc.ng{border-color:var(--gold);background:#fbf6ec}
+.bpr{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:12px;margin:0 0 12px;font-size:21px}
+.bpr i{display:block;height:30px;border-radius:8px;background:var(--cold)}
+.bpr span:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+/* toolbar */
+#bar{position:fixed;right:10px;bottom:10px;opacity:.55;width:max-content;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:7px 9px;background:#ffffffee;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #00214122;z-index:100;transition:opacity .3s,transform .3s}
+#bar:hover{opacity:1}
+#bar.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+#bar button{width:36px;height:36px;border-radius:10px;border:1.5px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#bar button:hover{background:var(--soft)}
+#bar button.on{border-color:var(--gold);background:#fdf6e3}
+#bar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .sw{width:22px;height:22px;border-radius:50%;display:block}
+#bar .sz{border-radius:50%;background:var(--ink);display:block}
+#bar .sep{width:1px;height:26px;background:var(--line);margin:0 3px}
+#bar .cnt{font-size:14px;color:var(--mute);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#help{position:fixed;inset:0;display:none;place-items:center;background:#00214155;z-index:120}
+#help.on{display:grid}
+#help div{background:#fff;border-radius:18px;padding:28px 34px;max-width:min(700px,92vw);font-size:16px;line-height:1.9;color:var(--text)}
+#help kbd{display:inline-block;min-width:28px;text-align:center;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin-right:6px;font-family:inherit}
+#help h3{font-size:22px}
+#ink,#laser{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#ink{z-index:50}#laser{z-index:51}
+@media (prefers-reduced-motion:reduce){.slide,.f{transition:none}.spin,.bub{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ================= TITLE ================= -->
+<section class="slide" id="start">
+  <div class="title">
+    <div class="lock"><img src="logo-full.png" alt="Catalyze Academy" style="width:520px;height:auto"><div class="tl">Understand Deeper. Connect Faster.</div></div>
+    <div>
+      <p class="tag" style="font-size:24px">Cambridge O Level Chemistry 5070</p>
+      <h2 style="font-size:84px;margin-bottom:16px">Atoms, Elements<br>and Compounds</h2>
+      <p style="font-size:30px;color:var(--goldt);font-weight:700;margin-top:6px">Chapter 2</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2.1 ================= -->
+<section class="slide cover" id="s2-1" data-sec="2.1 Elements, compounds and mixtures">
+  <div class="wmk"></div>
+  <div class="big">2.1</div>
+  <h2>Elements, compounds<br>and mixtures</h2>
+  <ul><li class="f">Define element, compound and mixture</li><li class="f">Recognise each one from a particle diagram</li><li class="f">Know how a mixture can be separated</li></ul>
+</section>
+
+<section class="slide">
+  <p class="tag">2.1 Elements, compounds and mixtures</p>
+  <h2>Every substance is one of three types</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><svg class="pbox" data-items="A2:7" data-seed="3" viewBox="0 0 400 230" style="width:100%"></svg><h3 class="cold">Element</h3><p class="f" style="font-size:22px">A substance made of only <b>one type of atom</b> (all with the same proton number). It cannot be broken down into anything simpler by chemical means.</p></div>
+    <div class="card"><svg class="pbox" data-items="AB:8" data-seed="5" viewBox="0 0 400 230" style="width:100%"></svg><h3 class="gold">Compound</h3><p class="f" style="font-size:22px">Two or more elements <b>chemically combined in a fixed ratio</b>. Cannot be separated by physical means. e.g. CO<sub>2</sub>, CaCO<sub>3</sub>, CuSO<sub>4</sub></p></div>
+    <div class="card"><svg class="pbox" data-items="A2:3,B:5,AB:3" data-seed="9" viewBox="0 0 400 230" style="width:100%"></svg><h3 class="hot">Mixture</h3><p class="f" style="font-size:22px">Two or more substances <b>not chemically combined</b>. Composition can vary, each part keeps its own properties, and it can be separated by physical methods.</p></div>
+  </div>
+  <p class="f mute" style="font-size:22px;margin-top:20px">Examples of mixtures: sand and water · oil and water · sulfur powder and iron filings</p>
+</section>
+
+<section class="slide">
+  <p class="tag">2.1 Reading particle diagrams</p>
+  <h2>Exam diagrams: atoms, molecules and mixtures</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:22px">
+    <div><svg class="pbox" data-items="B:8" data-seed="31" viewBox="0 0 400 260" style="width:100%"></svg><p style="font-size:21px;margin:8px 0 0"><b>Element, single atoms</b><br><span class="mute">e.g. neon, argon</span></p></div>
+    <div><svg class="pbox" data-items="A2:6" data-seed="32" viewBox="0 0 400 260" style="width:100%"></svg><p style="font-size:21px;margin:8px 0 0"><b>Element, diatomic molecules</b><br><span class="mute">e.g. N₂, O₂, Cl₂, H₂</span></p></div>
+    <div><svg class="pbox" data-items="AB:6" data-seed="33" viewBox="0 0 400 260" style="width:100%"></svg><p style="font-size:21px;margin:8px 0 0"><b>Compound</b><br><span class="mute">different atoms joined</span></p></div>
+    <div><svg class="pbox" data-items="A2:4,B2:4" data-seed="34" viewBox="0 0 400 260" style="width:100%"></svg><p style="font-size:21px;margin:8px 0 0"><b>Mixture of two elements</b><br><span class="mute">e.g. N₂ + O₂ in a balloon</span></p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px">
+    <div class="card f" style="padding:16px 20px"><p style="font-size:21px;margin:0"><b>1.</b> Are all the atoms the same kind? → <b class="cold">element</b></p></div>
+    <div class="card f" style="padding:16px 20px"><p style="font-size:21px;margin:0"><b>2.</b> Are different atoms joined together? → <b class="gold">compound</b></p></div>
+    <div class="card f" style="padding:16px 20px"><p style="font-size:21px;margin:0"><b>3.</b> More than one kind of particle in the box? → <b class="hot">mixture</b></p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.1 Metals and non-metals</p>
+  <h2>One property separates metals from non-metals</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:44px;align-items:start">
+    <div>
+      <p style="font-size:44px;font-weight:800;color:var(--ink);margin:0 0 6px">Electrical conductivity</p>
+      <p class="f">All metals conduct electricity. Only <b>one non-metal</b> does: <b>graphite</b> (a form of carbon).</p>
+      <div class="tip f"><b>Exam answer:</b> “conducts electricity” (when solid). Shininess or high melting point are not enough, because some non-metals share them.</div>
+    </div>
+    <table class="f" style="font-size:22px">
+      <thead><tr><th></th><th>Metals</th><th>Non-metals</th></tr></thead>
+      <tbody>
+        <tr><td>Conduct?</td><td>Yes</td><td>No (except graphite)</td></tr>
+        <tr><td>Appearance</td><td>Shiny</td><td>Usually dull</td></tr>
+        <tr><td>Melting point</td><td>Usually high</td><td>Usually low</td></tr>
+        <tr><td>Solid form</td><td>Malleable, ductile</td><td>Brittle</td></tr>
+        <tr><td>Ions formed</td><td>Positive</td><td>Negative</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.1 Activity</p>
+  <h2>Element, compound or mixture? Tap to check</h2>
+  <div class="grid" style="grid-template-columns:1fr 340px;align-items:start">
+    <div class="tiles" id="tiles"></div>
+    <div>
+      <div class="card"><p style="font-size:22px;margin:0 0 10px"><b class="cold">Element</b>: one type of atom</p><p style="font-size:22px;margin:0 0 10px"><b class="gold">Compound</b>: elements bonded in a fixed ratio</p><p style="font-size:22px;margin:0"><b class="hot">Mixture</b>: substances just mixed, not bonded</p></div>
+      <div class="row" style="margin-top:18px"><button class="ctrl" id="tilesAll">Reveal all</button><button class="ctrl" id="tilesReset">Reset</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.1 Warm-up</p>
+  <h2>Which box shows a mixture of an element and a compound?</h2>
+  <div class="mcq">
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:22px">
+      <div><svg class="pbox" data-items="B:9" data-seed="21" viewBox="0 0 400 260" style="width:100%"></svg></div>
+      <div><svg class="pbox" data-items="AB:7" data-seed="22" viewBox="0 0 400 260" style="width:100%"></svg></div>
+      <div><svg class="pbox" data-items="B:5,AB:4" data-seed="23" viewBox="0 0 400 260" style="width:100%"></svg></div>
+      <div><svg class="pbox" data-items="A2:4,B:5" data-seed="24" viewBox="0 0 400 260" style="width:100%"></svg></div>
+    </div>
+    <div class="opts" style="grid-template-columns:repeat(4,1fr)"><button class="ctrl"><b>A</b>Box A</button><button class="ctrl"><b>B</b>Box B</button><button class="ctrl" data-ok><b>C</b>Box C</button><button class="ctrl"><b>D</b>Box D</button></div>
+    <div class="ans f"><b>Answer: C.</b> Single atoms of one element mixed with molecules of a compound. A is one element, B is one compound, and D is a mixture of two elements.</div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="2.1" data-qi="0"></section>
+
+<!-- ================= 2.2 ================= -->
+<section class="slide cover" id="s2-2" data-sec="2.2 Atomic structure and the Periodic Table">
+  <div class="wmk"></div>
+  <div class="big">2.2</div>
+  <h2>Atomic structure and<br>the Periodic Table</h2>
+  <ul><li class="f">Protons, neutrons and electrons: mass and charge</li><li class="f">Proton number and nucleon number</li><li class="f">Electronic configuration of the first 20 elements and their ions</li><li class="f">How configuration gives the period and group</li></ul>
+</section>
+
+<section class="slide">
+  <p class="tag">2.2 Inside the atom</p>
+  <h2>Three subatomic particles</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;align-items:center">
+    <svg viewBox="-235 -235 470 470" style="width:540px" id="carbonSvg"></svg>
+    <div>
+      <table>
+        <thead><tr><th>Particle</th><th>Relative mass</th><th>Charge</th><th>Where?</th></tr></thead>
+        <tbody>
+          <tr class="f"><td>Proton</td><td>1</td><td>1+</td><td>nucleus</td></tr>
+          <tr class="f"><td>Neutron</td><td>1</td><td>0</td><td>nucleus</td></tr>
+          <tr class="f"><td>Electron</td><td>1/1840</td><td>1−</td><td>shells</td></tr>
+        </tbody>
+      </table>
+      <p class="f" style="margin-top:22px;font-size:24px">Almost all the mass is in the <b>nucleus</b>. An electron’s mass is negligible.</p>
+      <div class="tip f"><b>Exam tip:</b> you don’t need the exact mass of an electron. “Negligible” or “almost zero” is enough.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.2 Atomic notation</p>
+  <h2>Two numbers describe every atom</h2>
+  <div class="grid" style="grid-template-columns:620px 1fr;align-items:center">
+    <svg viewBox="0 0 620 440" style="width:620px">
+      <text x="300" y="170" text-anchor="end" font-size="64" font-weight="800" fill="#c1954b">23</text>
+      <text x="300" y="320" text-anchor="end" font-size="64" font-weight="800" fill="#1f7fd0">11</text>
+      <text x="310" y="290" font-size="200" font-weight="800" fill="#002141">Na</text>
+      <g class="f"><path class="draw" pathLength="1" d="M215 140 C160 120 120 90 90 60" stroke="#c1954b" stroke-width="4" fill="none"/><text x="20" y="44" font-size="26" font-weight="800" fill="#946c2c">nucleon (mass) number, A</text></g>
+      <g class="f"><path class="draw" pathLength="1" d="M215 300 C160 330 120 360 90 390" stroke="#1f7fd0" stroke-width="4" fill="none"/><text x="20" y="425" font-size="26" font-weight="800" fill="#1f7fd0">proton (atomic) number, Z</text></g>
+    </svg>
+    <div>
+      <p class="f"><b class="cold">Z</b> = number of protons. In a neutral atom, it is also the number of electrons. It fixes the element’s place in the Periodic Table.</p>
+      <p class="f"><b class="gold">A</b> = protons + neutrons (together called nucleons).</p>
+      <p class="f" style="font-size:30px;font-weight:800;color:var(--ink)">neutrons = A − Z</p>
+      <div class="tip f"><b>Remember:</b> MASS = MASSIVE. The nucleon number is always the bigger of the two numbers.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.2 Worked example</p>
+  <h2>Element X has Z = 29 and A = 63. Find p, n and e.</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card f"><p class="mute" style="font-size:20px;margin:0">Step 1 · protons</p><p style="font-size:30px;margin:6px 0 0">protons = Z = <b>29</b></p></div>
+    <div class="card f"><p class="mute" style="font-size:20px;margin:0">Step 2 · electrons</p><p style="font-size:30px;margin:6px 0 0">neutral atom, so electrons = <b>29</b></p></div>
+    <div class="card f"><p class="mute" style="font-size:20px;margin:0">Step 3 · neutrons</p><p style="font-size:30px;margin:6px 0 0">63 − 29 = <b>34</b></p></div>
+  </div>
+  <p class="f mute" style="margin-top:30px">Use the empty space below to try ²⁷₁₃Al and ³⁵₁₇Cl with the class.</p>
+</section>
+
+<section class="slide" data-k="pc">
+  <p class="tag">2.2 Counting particles in atoms and ions</p>
+  <h2 style="margin-bottom:16px">The method that answers every particle table</h2>
+  <div class="grid" style="grid-template-columns:470px 1fr;gap:40px;align-items:start">
+    <div>
+      <div class="card" style="padding:18px 22px">
+        <p style="font-size:22px;margin:0 0 8px"><b>protons</b> = proton number (from the Periodic Table)</p>
+        <p style="font-size:22px;margin:0 0 8px"><b>neutrons</b> = nucleon number − protons</p>
+        <p style="font-size:22px;margin:0 0 8px"><b>electrons:</b> atom = protons</p>
+        <p style="font-size:22px;margin:0 0 8px">positive ion: protons − charge</p>
+        <p style="font-size:22px;margin:0">negative ion: protons + charge</p>
+      </div>
+      <div class="tip" style="margin-top:16px;font-size:20px"><b>Atom or ion?</b> p = e → atom · e &lt; p → positive ion · e &gt; p → negative ion</div>
+    </div>
+    <div>
+      <div id="pcCards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"></div>
+      <p class="mute" style="font-size:19px;margin-top:12px">Tap a particle to reveal p, n and e. These come straight from your question bank.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="atom">
+  <p class="tag">2.2 Atom builder</p>
+  <h2 style="margin-bottom:14px">Build any of the first 20 atoms or ions</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:40px;align-items:start">
+    <svg viewBox="-280 -280 560 560" style="width:560px;height:560px" id="atomSvg"></svg>
+    <div>
+      <div class="pt" id="ptab"></div>
+      <div class="grid" style="grid-template-columns:auto 1fr;gap:30px;margin-top:22px;align-items:center">
+        <div style="display:grid;gap:10px">
+          <div class="step"><span class="hot" style="font-weight:800">Protons</span><button class="ctrl" data-d="p,-1">−</button><span class="v" id="vp"></span><button class="ctrl" data-d="p,1">+</button></div>
+          <div class="step"><span class="mute" style="font-weight:800">Neutrons</span><button class="ctrl" data-d="n,-1">−</button><span class="v" id="vn"></span><button class="ctrl" data-d="n,1">+</button></div>
+          <div class="step"><span class="cold" style="font-weight:800">Electrons</span><button class="ctrl" data-d="e,-1">−</button><span class="v" id="ve"></span><button class="ctrl" data-d="e,1">+</button></div>
+        </div>
+        <div>
+          <div class="nota" id="nota"></div>
+          <div class="kv" id="akv" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.2 Electronic configuration</p>
+  <h2>Fill the shells from the inside out: 2, 8, 8</h2>
+  <div class="grid" style="grid-template-columns:420px 1fr;align-items:start">
+    <div>
+      <p class="f">Shell 1 holds <b>2</b>, shell 2 holds <b>8</b>, shell 3 holds <b>8</b> (for this course).</p>
+      <p class="f">Then the 4th shell starts filling: K is 2,8,8,1 and Ca is 2,8,8,2.</p>
+      <p class="f">The outer shell is the <b>valence shell</b>. Its electrons are called valency electrons.</p>
+    </div>
+    <div id="cfgGrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.2 Configuration and the Periodic Table</p>
+  <h2>Read the period and group straight from 2,8,7</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:50px;align-items:start">
+    <div>
+      <div style="font-size:110px;font-weight:800;color:var(--ink);letter-spacing:.04em;line-height:1">2,8,<span class="gold">7</span></div>
+      <p class="mute" style="font-size:22px;margin-top:6px">chlorine, Z = 17</p>
+      <p class="f"><b>3 numbers</b> = 3 occupied shells → <b>Period 3</b></p>
+      <p class="f"><b class="gold">Last number 7</b> = 7 outer electrons → <b>Group VII</b></p>
+      <div class="tip f"><b>Noble gases</b> (Group VIII/0) have full outer shells: He 2 · Ne 2,8 · Ar 2,8,8. That is why they are unreactive.</div>
+    </div>
+    <div>
+      <h3>Ions: add or remove electrons</h3>
+      <div class="card f" style="margin-bottom:16px"><p style="margin:0;font-size:24px">Mg atom 2,8,2 → loses 2 e⁻ → <b>Mg²⁺ is 2,8</b></p></div>
+      <div class="card f" style="margin-bottom:16px"><p style="margin:0;font-size:24px">Cl atom 2,8,7 → gains 1 e⁻ → <b>Cl⁻ is 2,8,8</b></p></div>
+      <p class="f mute" style="font-size:22px">Positive ion: electrons lost. Negative ion: electrons gained. The size of the charge = number of electrons moved.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.2 Same electronic structure</p>
+  <h2>Different elements, identical electron shells</h2>
+  <div style="display:grid;gap:22px">
+    <div class="card f"><p class="mute" style="font-size:20px;margin:0 0 10px">All have <b style="font-size:26px">2,8</b>, like neon</p>
+      <div class="row" style="gap:14px" id="iso1"></div></div>
+    <div class="card f"><p class="mute" style="font-size:20px;margin:0 0 10px">All have <b style="font-size:26px">2,8,8</b>, like argon</p>
+      <div class="row" style="gap:14px" id="iso2"></div></div>
+  </div>
+  <p class="f" style="margin-top:22px;font-size:24px">Same electrons, but <b>different numbers of protons</b>, so they are different particles. e.g. Na⁺ and O²⁻ have the same electronic structure; Ca²⁺ matches an argon atom.</p>
+</section>
+
+<section class="slide">
+  <p class="tag">2.2 Outer electrons predict behaviour</p>
+  <h2 style="margin-bottom:18px">From group number to ion, valency and formula</h2>
+  <table style="font-size:21px">
+    <thead><tr><th>Group</th><th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th><th>VI</th><th>VII</th><th>VIII / 0</th></tr></thead>
+    <tbody>
+      <tr><td>Outer electrons</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8 (He 2)</td></tr>
+      <tr class="f"><td>Metal or non-metal</td><td>metal</td><td>metal</td><td>metal</td><td>C, Si non-metal</td><td>non-metal</td><td>non-metal</td><td>non-metal</td><td>non-metal</td></tr>
+      <tr class="f"><td>Ion formed</td><td>1+</td><td>2+</td><td>3+</td><td>none (shares 4)</td><td>3−</td><td>2−</td><td>1−</td><td>none</td></tr>
+      <tr class="f"><td>Valency</td><td>1</td><td>2</td><td>3</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+      <tr class="f"><td>Example</td><td>NaCl</td><td>MgCl<sub>2</sub></td><td>AlCl<sub>3</sub></td><td>CH<sub>4</sub>, SiH<sub>4</sub></td><td>NH<sub>3</sub>, Li<sub>3</sub>N</td><td>H<sub>2</sub>O, Na<sub>2</sub>O</td><td>HCl, NaCl</td><td>single atoms</td></tr>
+    </tbody>
+  </table>
+  <div class="tip f" style="margin-top:20px"><b>Bigger atoms:</b> exam configurations may look like 2,8,18,18,5. The last number still gives the group (V) and the count of numbers gives the period (5).</div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.2 Explain questions</p>
+  <h2>Model answers examiners look for</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:22px">
+    <div class="card"><p style="font-size:23px;margin:0"><b>Why is an atom neutral?</b></p><p class="f" style="font-size:22px;margin:8px 0 0">It has equal numbers of protons (+) and electrons (−), so the charges cancel.</p></div>
+    <div class="card"><p style="font-size:23px;margin:0"><b>How does an atom form a positive ion?</b></p><p class="f" style="font-size:22px;margin:8px 0 0">It loses electrons, so it has more protons than electrons.</p></div>
+    <div class="card"><p style="font-size:23px;margin:0"><b>Why can atoms of one element have different masses?</b></p><p class="f" style="font-size:22px;margin:8px 0 0">They have different numbers of neutrons (isotopes). The proton number stays the same.</p></div>
+    <div class="card"><p style="font-size:23px;margin:0"><b>How do we know no element is missing from H to Lr?</b></p><p class="f" style="font-size:22px;margin:8px 0 0">Every proton number from 1 to 103 belongs to a known element, with no gaps.</p></div>
+  </div>
+  <p class="f mute" style="margin-top:20px;font-size:21px"><b>Atomic (proton) number:</b> the number of protons in the nucleus of an atom. <b>Nucleon number:</b> the total number of protons and neutrons in the nucleus.</p>
+</section>
+
+<section class="slide qb" data-qb="2.2" data-qi="0"></section>
+<section class="slide qb" data-qb="2.2" data-qi="1"></section>
+
+<!-- ================= 2.3 ================= -->
+<section class="slide cover" id="s2-3" data-sec="2.3 Isotopes">
+  <div class="wmk"></div>
+  <div class="big">2.3</div>
+  <h2>Isotopes</h2>
+  <ul><li class="f">Define isotopes and write their symbols</li><li class="f">Explain why isotopes react in the same way</li><li class="f">Calculate relative atomic mass, A<sub>r</sub>, from abundances</li></ul>
+</section>
+
+<section class="slide">
+  <p class="tag">2.3 Isotopes</p>
+  <h2>Same element, different number of neutrons</h2>
+  <svg viewBox="0 0 1440 400" style="width:100%;margin-bottom:10px" id="hIso"></svg>
+  <p class="f"><b>Isotopes</b> are atoms of the same element with the <b>same number of protons</b> but a <b>different number of neutrons</b> (so a different nucleon number).</p>
+  <p class="f mute" style="font-size:23px">Written as element–mass number: carbon-14 (C-14, ¹⁴C) has 6 protons, 6 electrons and 14 − 6 = 8 neutrons.</p>
+</section>
+
+<section class="slide">
+  <p class="tag">2.3 Isotopes</p>
+  <h2>Why do isotopes react in the same way?</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card f"><h3 class="okc">Same chemical properties</h3><p style="font-size:24px">Same number of electrons, so the <b>same number of outer-shell electrons</b>. Outer electrons decide how an atom reacts.</p></div>
+    <div class="card f"><h3 class="hot">Different physical properties</h3><p style="font-size:24px">Extra neutrons only add <b>mass</b>. So density, melting point and boiling point differ slightly.</p></div>
+  </div>
+  <div class="tip f" style="margin-top:26px"><b>Heavy water</b>, made with deuterium (H-2), has M<sub>r</sub> = 20 instead of 18. It looks, feels and tastes like normal water, but it is toxic to cells.</div>
+</section>
+
+<section class="slide" data-k="ar">
+  <p class="tag">2.3 Relative atomic mass</p>
+  <h2 style="margin-bottom:10px">A<sub>r</sub> is a weighted average of the isotopes</h2>
+  <p class="mute" style="font-size:22px">A<sub>r</sub>: the average mass of the isotopes of an element compared with 1/12 of the mass of a carbon-12 atom</p>
+  <div class="grid" style="grid-template-columns:820px 1fr;gap:40px;align-items:start;margin-top:10px">
+    <div>
+      <svg viewBox="0 0 820 300" style="width:820px" id="arSvg"></svg>
+      <div class="grid" style="grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:6px">
+        <input type="range" class="ctrl" id="arS" min="0" max="100" value="75" aria-label="Abundance of lighter isotope">
+        <div class="row" id="arPre"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card"><p class="mute" style="font-size:20px;margin:0 0 8px">Working</p><p id="arW" style="font-size:26px;margin:0;line-height:1.6;font-variant-numeric:tabular-nums"></p></div>
+      <p class="f" style="font-size:22px;margin-top:20px">A<sub>r</sub> = (% × mass of isotope 1 + % × mass of isotope 2) ÷ 100</p>
+      <p class="f mute" style="font-size:21px">A<sub>r</sub> has no units. It is rarely a whole number, which is why chlorine is 35.5.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.3 Relative atomic mass: three exam twists</p>
+  <h2>Ratios, three isotopes, and naming the element</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:24px">
+    <div class="card"><p class="mute" style="font-size:19px;margin:0">Twist 1 · given a ratio</p><p style="font-size:23px;margin:6px 0 12px">⁶⁹Y : ⁷¹Y = 3 : 2. Find A<sub>r</sub> and identify Y.</p>
+      <p class="f" style="font-size:22px;margin:0 0 6px">(3 × 69 + 2 × 71) ÷ (3 + 2)</p><p class="f" style="font-size:22px;margin:0 0 6px">= 349 ÷ 5 = <b>69.8</b></p><p class="f" style="font-size:22px;margin:0">Closest A<sub>r</sub> on the Periodic Table: <b>gallium</b></p></div>
+    <div class="card"><p class="mute" style="font-size:19px;margin:0">Twist 2 · three isotopes</p><p style="font-size:23px;margin:6px 0 12px">Mg-24 79.0%, Mg-25 10.0%, Mg-26 11.0%</p>
+      <p class="f" style="font-size:22px;margin:0 0 6px">(79 × 24 + 10 × 25 + 11 × 26) ÷ 100</p><p class="f" style="font-size:22px;margin:0 0 6px">= (1896 + 250 + 286) ÷ 100</p><p class="f" style="font-size:22px;margin:0">= 2432 ÷ 100 = <b>24.3</b> (1 d.p.)</p></div>
+    <div class="card"><p class="mute" style="font-size:19px;margin:0">Twist 3 · decimals</p><p style="font-size:23px;margin:6px 0 12px">Ir-191 62.7%, Ir-193 37.3%</p>
+      <p class="f" style="font-size:22px;margin:0 0 6px">(62.7 × 191 + 37.3 × 193) ÷ 100</p><p class="f" style="font-size:22px;margin:0 0 6px">= (11 975.7 + 7198.9) ÷ 100</p><p class="f" style="font-size:22px;margin:0">= <b>191.7</b></p></div>
+  </div>
+  <div class="tip f" style="margin-top:22px"><b>Check:</b> the answer must lie between the isotope masses, closer to the more abundant one.</div>
+</section>
+
+<section class="slide qb" data-qb="2.3" data-qi="0"></section>
+<section class="slide qb" data-qb="2.3" data-qi="1"></section>
+
+<!-- ================= 2.4 ================= -->
+<section class="slide cover" id="s2-4" data-sec="2.4 Ions and ionic bonds">
+  <div class="wmk"></div>
+  <div class="big">2.4</div>
+  <h2>Ions and ionic bonds</h2>
+  <ul><li class="f">How metals and non-metals form ions</li><li class="f">Dot-and-cross diagrams for ionic compounds</li><li class="f">The giant ionic lattice</li><li class="f">Explain the properties of ionic compounds</li></ul>
+</section>
+
+<section class="slide" data-k="ionic">
+  <p class="tag">2.4 Forming ions</p>
+  <h2 style="margin-bottom:10px">Electrons move from the metal to the non-metal</h2>
+  <div class="row" style="margin-bottom:6px"><button class="ctrl sel" data-ion="nacl">Sodium chloride</button><button class="ctrl" data-ion="mgo">Magnesium oxide</button><span style="width:20px"></span><button class="ctrl pri" id="ionGo">Transfer electrons</button><button class="ctrl" id="ionReset">Reset</button></div>
+  <svg viewBox="-600 -235 1200 470" style="width:1440px;height:500px;display:block;margin-top:-10px" id="ionSvg"></svg>
+  <p class="mute" style="font-size:21px;margin:0">Metals lose electrons to form positive ions (<b>cations</b>). Non-metals gain electrons to form negative ions (<b>anions</b>). Both end with a noble gas configuration.</p>
+</section>
+
+<section class="slide">
+  <p class="tag">2.4 The ionic bond</p>
+  <h2>What holds the ions together?</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:44px">
+    <div>
+      <p class="f">The <b>ionic bond</b> is the strong <b>electrostatic attraction</b> between oppositely charged ions.</p>
+      <p class="f">An ionic compound has <b>no overall charge</b>. The charges must cancel: MgO, NaCl, but MgCl<sub>2</sub> and Na<sub>2</sub>O.</p>
+    </div>
+    <div class="tip f" style="align-self:start"><b>Dot-and-cross rules for ionic compounds</b><br>· show the outer shell only (or all shells if asked)<br>· put square brackets round each ion<br>· write the charge at the top right of each bracket<br>· check the charges add up to zero</div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.4 Writing ionic formulas</p>
+  <h2>Balance the charges to get the formula</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:40px;align-items:start">
+    <div>
+      <p class="f" style="font-size:24px">The total positive charge must equal the total negative charge.</p>
+      <table class="f" style="font-size:22px">
+        <thead><tr><th>Ions</th><th>Balance</th><th>Formula</th></tr></thead>
+        <tbody>
+          <tr><td>Mg²⁺, Cl⁻</td><td>+2 = 2 × (−1)</td><td><b>MgCl<sub>2</sub></b></td></tr>
+          <tr><td>Li⁺, N³⁻</td><td>3 × (+1) = −3</td><td><b>Li<sub>3</sub>N</b></td></tr>
+          <tr><td>Ca²⁺, N³⁻</td><td>3 × (+2) = 2 × (−3)</td><td><b>Ca<sub>3</sub>N<sub>2</sub></b></td></tr>
+          <tr><td>Al³⁺, O²⁻</td><td>2 × (+3) = 3 × (−2)</td><td><b>Al<sub>2</sub>O<sub>3</sub></b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="card f"><p style="font-size:22px;margin:0"><b>Why is the ratio in Ca<sub>3</sub>N<sub>2</sub> 3 : 2?</b><br>Ca²⁺ and N³⁻: three 2+ ions (+6) balance two 3− ions (−6).</p></div>
+      <div class="card f" style="margin-top:16px"><p style="font-size:22px;margin:0"><b>Lattice</b> = a regular, repeating arrangement of alternating positive and negative ions.</p></div>
+      <div class="tip f" style="margin-top:16px;font-size:20px"><b>Redox link:</b> the metal <b>loses</b> electrons (oxidised, the reducing agent). The non-metal <b>gains</b> electrons (reduced, the oxidising agent).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="ib">
+  <p class="tag">2.4 Ionic dot-and-cross builder</p>
+  <h2 style="margin-bottom:12px">Any metal + any non-metal, drawn the exam way</h2>
+  <div class="row" id="ibM" style="margin-bottom:8px"></div>
+  <div class="row" id="ibX"></div>
+  <svg id="ibSvg" viewBox="0 0 1440 330" style="width:1440px;height:330px;display:block;margin-top:6px"></svg>
+  <div class="grid" style="grid-template-columns:auto 1fr;gap:40px;align-items:center">
+    <div style="font-size:52px;font-weight:800;color:var(--ink)" id="ibF"></div>
+    <div style="font-size:22px" id="ibT"></div>
+  </div>
+</section>
+
+<section class="slide" data-k="nacl3d">
+  <p class="tag">2.4 Giant ionic lattice</p>
+  <h2>Sodium chloride: a giant lattice of ions</h2>
+  <div class="grid" style="grid-template-columns:640px 1fr;gap:44px;align-items:start">
+    <canvas class="c3 ctrl" id="v3nacl" data-w="640" data-h="560"></canvas>
+    <div>
+      <p style="font-size:22px" class="mute"><span style="color:#a87d36;font-weight:800">● Na⁺</span> (small) &nbsp; <span style="color:#1f7a8c;font-weight:800">● Cl⁻</span> (large) &nbsp; drag to turn</p>
+      <p class="f">A <b>regular, repeating</b> arrangement of <b>alternating</b> positive and negative ions in three dimensions.</p>
+      <p class="f">Each Na⁺ is surrounded by 6 Cl⁻, and each Cl⁻ by 6 Na⁺.</p>
+      <p class="f">The attractions act in <b>all directions</b> through the whole lattice.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="cond">
+  <p class="tag">2.4 Properties of ionic compounds</p>
+  <h2 style="margin-bottom:16px">High melting points, and they conduct only when molten or dissolved</h2>
+  <div class="grid" style="grid-template-columns:720px 1fr;gap:40px;align-items:start">
+    <div>
+      <canvas class="c3" id="condCv" data-w="720" data-h="420" style="cursor:default"></canvas>
+      <div class="row" style="margin-top:14px"><button class="ctrl sel" id="condSolid">Solid</button><button class="ctrl" id="condMolten">Molten or in solution</button></div>
+    </div>
+    <div>
+      <p class="f" style="font-size:24px"><b>High melting and boiling points:</b> strong electrostatic forces act in all directions, so lots of energy is needed to overcome them.</p>
+      <p class="f" style="font-size:24px">Bigger charges give stronger forces: MgO (2+, 2−) melts higher than NaCl (1+, 1−).</p>
+      <p class="f" style="font-size:24px"><b>Solid:</b> ions are held in fixed positions and cannot move, so it does not conduct.</p>
+      <p class="f" style="font-size:24px"><b>Molten or aqueous:</b> the ions are free to move and carry charge, so it conducts.</p>
+      <p class="f mute" style="font-size:21px">Also typical: usually soluble in water; hard but brittle crystals.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="2.4" data-qi="0"></section>
+<section class="slide qb" data-qb="2.4" data-qi="1"></section>
+
+<!-- ================= 2.5 ================= -->
+<section class="slide cover" id="s2-5" data-sec="2.5 Simple molecules and covalent bonds">
+  <div class="wmk"></div>
+  <div class="big">2.5</div>
+  <h2>Simple molecules and<br>covalent bonds</h2>
+  <ul><li class="f">How a covalent bond forms</li><li class="f">Dot-and-cross diagrams: single, double and triple bonds</li><li class="f">Why simple molecules have low melting and boiling points</li></ul>
+</section>
+
+<section class="slide" data-k="cl2">
+  <p class="tag">2.5 The covalent bond</p>
+  <h2 style="margin-bottom:10px">Non-metal atoms share a pair of electrons</h2>
+  <div class="row"><button class="ctrl pri" id="clGo">Bring the atoms together</button><button class="ctrl" id="clReset">Reset</button></div>
+  <svg viewBox="-300 -150 600 300" style="width:1100px;height:500px;display:block;margin:0 auto" id="clSvg"></svg>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:30px">
+    <p class="f" style="font-size:23px">Each chlorine atom has 7 outer electrons. By sharing one pair, both get a <b>full outer shell</b> of 8.</p>
+    <p class="f" style="font-size:23px">A <b>covalent bond</b> is a shared pair of electrons between two atoms. Only <b>non-metals</b> bond covalently.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.5 How many covalent bonds?</p>
+  <h2>Bonds formed = electrons needed for a full shell</h2>
+  <table style="font-size:23px">
+    <thead><tr><th>Atom</th><th>H</th><th>C, Si</th><th>N, P</th><th>O, S</th><th>F, Cl, Br, I</th><th>Ne, Ar, Xe</th></tr></thead>
+    <tbody>
+      <tr><td>Outer electrons</td><td>1</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+      <tr class="f"><td>Electrons needed</td><td>1 (shell holds 2)</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+      <tr class="f"><td>Covalent bonds</td><td>1</td><td>4</td><td>3</td><td>2</td><td>1</td><td>none</td></tr>
+      <tr class="f"><td>Example</td><td>H₂, HCl</td><td>CH₄, CCl₄</td><td>NH₃, PCl₃</td><td>H₂O, SCl₂</td><td>F₂, I₂</td><td>single atoms</td></tr>
+    </tbody>
+  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:22px;margin-top:22px">
+    <div class="tip f"><b>Why does O share two pairs?</b> It has 6 outer electrons and needs 2 more to reach 8.</div>
+    <div class="tip f"><b>Neon vs fluorine:</b> neon already has a full outer shell, so it stays as single atoms. Fluorine has 7, so two atoms share a pair: F₂.</div>
+  </div>
+</section>
+
+<section class="slide" data-k="dc">
+  <p class="tag">2.5 Dot-and-cross diagrams</p>
+  <h2 style="margin-bottom:12px">The molecules you must be able to draw</h2>
+  <div class="row" id="dcPick" style="margin-bottom:6px"></div>
+  <div class="grid" style="grid-template-columns:900px 1fr;gap:40px;align-items:center">
+    <svg id="dcSvg" style="width:900px;height:500px"></svg>
+    <div>
+      <p id="dcName" style="font-size:40px;font-weight:800;color:var(--ink);margin:0"></p>
+      <p id="dcInfo" style="font-size:24px"></p>
+      <p id="dcLeg" style="font-size:19px;color:var(--mute)"></p>
+      <div class="tip" style="font-size:20px"><b>Check:</b> every atom has a full outer shell. Hydrogen’s only shell is full with 2.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="boil">
+  <p class="tag">2.5 Properties of simple molecular substances</p>
+  <h2 style="margin-bottom:14px">Strong bonds inside, weak forces between</h2>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:40px;align-items:start">
+    <div>
+      <svg viewBox="0 0 760 440" style="width:760px;background:var(--soft);border-radius:20px" id="boilSvg"></svg>
+      <div class="row" style="margin-top:14px"><button class="ctrl pri" id="boilGo">Boil it</button><button class="ctrl" id="boilReset">Reset</button></div>
+    </div>
+    <div>
+      <p class="f" style="font-size:24px"><b>Low melting and boiling points:</b> only the <b>weak intermolecular forces</b> need to be overcome. The covalent bonds do not break.</p>
+      <p class="f" style="font-size:24px">Bigger molecules → stronger intermolecular forces → higher melting and boiling points.</p>
+      <p class="f" style="font-size:24px"><b>Poor conductors:</b> there are no free ions or electrons to carry charge (e.g. plastic coating on wires).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.5 Comparing boiling points</p>
+  <h2>Bigger molecules, stronger forces between them</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:50px;align-items:start">
+    <div>
+      <p class="mute" style="font-size:20px;margin:0 0 12px">Boiling point of alkanes / °C</p>
+      <div id="bpBars"></div>
+      <p class="f" style="font-size:22px;margin-top:16px">Propane boils higher than methane: larger molecules → <b>stronger intermolecular forces</b> → more energy needed to separate them.</p>
+    </div>
+    <div>
+      <p class="mute" style="font-size:20px;margin:0 0 12px">Ionic vs simple molecular (from your question bank)</p>
+      <table style="font-size:22px">
+        <thead><tr><th>Substance</th><th>Structure</th><th>m.p. / °C</th></tr></thead>
+        <tbody>
+          <tr><td>MgF₂</td><td>giant ionic</td><td>1263</td></tr>
+          <tr><td>COF₂</td><td>simple molecular</td><td>−111</td></tr>
+          <tr><td>Li₃N</td><td>giant ionic</td><td>813</td></tr>
+          <tr><td>NF₃</td><td>simple molecular</td><td>−207</td></tr>
+        </tbody>
+      </table>
+      <div class="tip f" style="margin-top:16px;font-size:20px"><b>N₂ trap:</b> the N≡N bond is very strong, yet nitrogen boils at −196 °C. Boiling only overcomes the weak forces <b>between</b> molecules; the triple bond is not broken.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="2.5" data-qi="0"></section>
+<section class="slide qb" data-qb="2.5" data-qi="1"></section>
+
+<!-- ================= 2.6 ================= -->
+<section class="slide cover" id="s2-6" data-sec="2.6 Giant covalent structures">
+  <div class="wmk"></div>
+  <div class="big">2.6</div>
+  <h2>Giant covalent structures</h2>
+  <ul><li class="f">Structures of diamond, graphite and silicon(IV) oxide</li><li class="f">Link structure to properties</li><li class="f">Link properties to uses</li></ul>
+</section>
+
+<section class="slide" data-k="dia3d">
+  <p class="tag">2.6 Diamond</p>
+  <h2>Every carbon bonded to four others</h2>
+  <div class="grid" style="grid-template-columns:620px 1fr;gap:44px;align-items:start">
+    <canvas class="c3 ctrl" id="v3dia" data-w="620" data-h="560"></canvas>
+    <div>
+      <p style="font-size:20px" class="mute"><span class="gold" style="font-weight:800">Gold</span>: one carbon and its 4 bonds (a tetrahedron) · drag to turn</p>
+      <p class="f" style="font-size:24px">Giant lattice of carbon atoms, each with <b>4 strong covalent bonds</b> in a tetrahedral arrangement.</p>
+      <p class="f" style="font-size:24px"><b>Very high melting point:</b> a huge number of strong bonds must be broken.</p>
+      <p class="f" style="font-size:24px"><b>Extremely hard:</b> each atom is locked in by 4 bonds.</p>
+      <p class="f" style="font-size:24px"><b>Does not conduct:</b> all outer electrons are used in bonds, so none are free to move.</p>
+      <p class="f gold" style="font-size:22px;font-weight:700">Uses: cutting tools, diamond-tipped drills and saws, jewellery</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="gra3d">
+  <p class="tag">2.6 Graphite</p>
+  <h2>Layers of hexagons that slide</h2>
+  <div class="grid" style="grid-template-columns:620px 1fr;gap:44px;align-items:start">
+    <canvas class="c3 ctrl" id="v3gra" data-w="620" data-h="560"></canvas>
+    <div>
+      <p style="font-size:20px" class="mute"><span class="cold" style="font-weight:800">● blue</span>: delocalised electrons moving along the layers · <span class="gold" style="font-weight:800">- - -</span> weak forces</p>
+      <p class="f" style="font-size:24px">Each carbon has <b>3 covalent bonds</b>, making flat layers of hexagons. The 4th electron is <b>delocalised</b>.</p>
+      <p class="f" style="font-size:24px"><b>Conducts electricity:</b> delocalised electrons move along the layers.</p>
+      <p class="f" style="font-size:24px"><b>Soft and slippery:</b> only <b>weak forces</b> between layers (dashed), so layers slide.</p>
+      <p class="f" style="font-size:24px"><b>Very high melting point:</b> strong covalent bonds within the layers.</p>
+      <p class="f gold" style="font-size:22px;font-weight:700">Uses: pencils, lubricant, electrodes (it conducts and is unreactive)</p>
+      <p class="f mute" style="font-size:20px">Trap: graphite has a <b>high</b> melting point. The weak forces are only between layers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="si3d">
+  <p class="tag">2.6 Silicon(IV) oxide, SiO<sub>2</sub></p>
+  <h2>Sand and quartz: a diamond-like lattice</h2>
+  <div class="grid" style="grid-template-columns:620px 1fr;gap:44px;align-items:start">
+    <canvas class="c3 ctrl" id="v3si" data-w="620" data-h="560"></canvas>
+    <div>
+      <p style="font-size:20px" class="mute"><span style="color:#2f6db5;font-weight:800">● Si</span> &nbsp; <span style="color:#e4572e;font-weight:800">● O</span> &nbsp; <span class="gold" style="font-weight:800">Gold</span>: one SiO₄ tetrahedron</p>
+      <p class="f" style="font-size:24px">Giant 3D lattice. Each Si bonds to <b>4 O</b>; each O bonds to <b>2 Si</b>. Tetrahedral, like diamond.</p>
+      <p class="f" style="font-size:22px"><b>Why SiO₂, not SiO₄?</b> Each O is shared between two Si atoms, so Si : O = 1 : 2.</p>
+      <p class="f" style="font-size:24px">Lots of strong covalent bonds and no weak forces, so it is <b>hard</b>, has a <b>very high melting point</b>, is <b>insoluble</b> and <b>does not conduct</b>.</p>
+      <p class="f gold" style="font-size:22px;font-weight:700">Uses: making glass, sandpaper, lining furnaces. It is an acidic oxide.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.6 Comparison</p>
+  <h2>Structure explains properties</h2>
+  <table>
+    <thead><tr><th></th><th>Diamond</th><th>Graphite</th><th>Silicon(IV) oxide</th></tr></thead>
+    <tbody>
+      <tr class="f"><td>Bonds per atom</td><td>4 (C)</td><td>3 (C) + 1 delocalised e⁻</td><td>Si: 4, O: 2</td></tr>
+      <tr class="f"><td>Hardness</td><td>Extremely hard</td><td>Soft, slippery</td><td>Hard</td></tr>
+      <tr class="f"><td>Melting point</td><td>Very high</td><td>Very high</td><td>Very high</td></tr>
+      <tr class="f"><td>Conducts?</td><td>No</td><td>Yes</td><td>No</td></tr>
+      <tr class="f"><td>Uses</td><td>Cutting tools</td><td>Lubricant, electrodes, pencils</td><td>Sandpaper, furnace lining</td></tr>
+    </tbody>
+  </table>
+  <div class="tip f" style="margin-top:20px"><b>Hard ≠ strong.</b> Diamond is hard but brittle: a hammer can shatter it. The opposite of hard is soft.</div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.6 Same type of formula, different structure</p>
+  <h2>CO₂ vs SiO₂</h2>
+  <table>
+    <thead><tr><th></th><th>Carbon dioxide, CO₂</th><th>Silicon(IV) oxide, SiO₂</th></tr></thead>
+    <tbody>
+      <tr class="f"><td>Structure</td><td>simple molecules</td><td>giant covalent (macromolecular)</td></tr>
+      <tr class="f"><td>Forces broken on melting</td><td>weak intermolecular forces</td><td>many strong covalent bonds</td></tr>
+      <tr class="f"><td>Melting point</td><td>−56 °C</td><td>1610 °C</td></tr>
+      <tr class="f"><td>State at 25 °C</td><td>gas</td><td>solid</td></tr>
+      <tr class="f"><td>Conducts?</td><td>no: no ions or free electrons</td><td>no: no ions or free electrons</td></tr>
+    </tbody>
+  </table>
+  <div class="tip f" style="margin-top:20px"><b>Transfer it:</b> silicon, germanium and silicon carbide have diamond-like structures, so predict: very hard, very high melting point, insoluble.</div>
+</section>
+
+<section class="slide qb" data-qb="2.6" data-qi="0"></section>
+<section class="slide qb" data-qb="2.6" data-qi="1"></section>
+
+<!-- ================= 2.7 ================= -->
+<section class="slide cover" id="s2-7" data-sec="2.7 Metallic bonding">
+  <div class="wmk"></div>
+  <div class="big">2.7</div>
+  <h2>Metallic bonding</h2>
+  <ul><li class="f">Positive ions in a sea of delocalised electrons</li><li class="f">Why metals conduct electricity</li><li class="f">Why metals are malleable and ductile</li></ul>
+</section>
+
+<section class="slide" data-k="metal">
+  <p class="tag">2.7 Metallic bonding</p>
+  <h2 style="margin-bottom:14px">Positive ions in a sea of electrons</h2>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:40px;align-items:start">
+    <div>
+      <canvas class="c3" id="metCv" data-w="760" data-h="420" style="cursor:default"></canvas>
+      <div class="row" style="margin-top:14px"><button class="ctrl" id="metV">Connect a battery</button><button class="ctrl" id="metH">Hammer it</button><button class="ctrl" id="metR">Reset</button></div>
+    </div>
+    <div>
+      <p class="f" style="font-size:24px">Metal atoms lose their outer electrons and become <b>positive ions</b> in a giant lattice.</p>
+      <p class="f" style="font-size:24px">The electrons are <b>delocalised</b>: they belong to no single atom.</p>
+      <p class="f" style="font-size:24px">The <b>metallic bond</b> is the strong electrostatic attraction between the positive ions and the delocalised electrons.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">2.7 Properties of metals</p>
+  <h2>Two properties, one explanation each</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card f"><h3>Conduct electricity</h3><p style="font-size:24px">Delocalised electrons are <b>free to move</b> through the structure and carry charge.</p></div>
+    <div class="card f"><h3>Malleable and ductile</h3><p style="font-size:24px">Layers of ions <b>slide</b> over each other. The electrons move with them, so the bonding is not broken: metals bend, hammer into shape and draw into wires.</p></div>
+  </div>
+  <p class="f" style="font-size:22px;margin-top:22px">Other typical properties: high melting and boiling points, good conductors of heat, shiny, usually high density.</p>
+  <div class="tip f" style="margin-top:16px"><b>Don’t mix them up:</b> metals conduct because of free <b>electrons</b>. Molten or aqueous ionic compounds conduct because of free <b>ions</b>.</div>
+</section>
+
+<section class="slide qb" data-qb="2.7" data-qi="0"></section>
+<section class="slide qb" data-qb="2.7" data-qi="1"></section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="slide" data-sec="Chapter 2 summary">
+  <p class="tag">Chapter 2 skill: identify the structure from data</p>
+  <h2 style="margin-bottom:16px">Structure detective</h2>
+  <div class="grid" style="grid-template-columns:430px 1fr;gap:36px;align-items:start">
+    <div class="card" style="font-size:21px;line-height:1.5">
+      <p style="font-size:21px;margin:0 0 10px"><b>1.</b> Conducts as a solid? → <b>metal</b> (or graphite)</p>
+      <p style="font-size:21px;margin:0 0 10px"><b>2.</b> Conducts only as a liquid? → <b>ionic</b></p>
+      <p style="font-size:21px;margin:0 0 10px"><b>3.</b> Never conducts, very high m.p.? → <b>giant covalent</b></p>
+      <p style="font-size:21px;margin:0"><b>4.</b> Never conducts, low m.p.? → <b>simple molecular</b></p>
+      <p class="mute" style="font-size:18px;margin:12px 0 0">State at 25 °C: solid if m.p. &gt; 25; liquid if m.p. &lt; 25 &lt; b.p.; gas if b.p. &lt; 25.</p>
+    </div>
+    <table style="font-size:21px">
+      <thead><tr><th></th><th>m.p. / °C</th><th>b.p. / °C</th><th>solid conducts</th><th>liquid conducts</th><th>Structure</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>−7</td><td>59</td><td>poor</td><td>poor</td><td><span class="f"><b>simple molecular</b>, liquid</span></td></tr>
+        <tr><td>B</td><td>1083</td><td>2567</td><td>good</td><td>good</td><td><span class="f"><b>metal</b></span></td></tr>
+        <tr><td>C</td><td>755</td><td>1387</td><td>poor</td><td>good</td><td><span class="f"><b>ionic</b></span></td></tr>
+        <tr><td>D</td><td>43</td><td>181</td><td>poor</td><td>poor</td><td><span class="f"><b>simple molecular</b>, solid</span></td></tr>
+        <tr><td>E</td><td>1607</td><td>2227</td><td>poor</td><td>poor</td><td><span class="f"><b>giant covalent</b></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="sum">
+  <p class="tag">Chapter 2 summary</p>
+  <h2>Four types of structure</h2>
+  <table style="font-size:21px">
+    <thead><tr><th></th><th>Giant ionic</th><th>Simple molecular</th><th>Giant covalent</th><th>Metallic</th></tr></thead>
+    <tbody>
+      <tr class="f"><td>Particles</td><td>+ and − ions</td><td>small molecules</td><td>atoms</td><td>+ ions and delocalised e⁻</td></tr>
+      <tr class="f"><td>Forces to overcome</td><td>strong ionic bonds</td><td>weak intermolecular forces</td><td>strong covalent bonds</td><td>strong metallic bonds</td></tr>
+      <tr class="f"><td>Melting point</td><td>high</td><td>low</td><td>very high</td><td>usually high</td></tr>
+      <tr class="f"><td>Conducts?</td><td>only molten or aqueous (ions)</td><td>no</td><td>no (graphite: yes)</td><td>yes (electrons)</td></tr>
+      <tr class="f"><td>Example</td><td>NaCl, MgO</td><td>H<sub>2</sub>O, CH<sub>4</sub>, Cl<sub>2</sub></td><td>diamond, SiO<sub>2</sub></td><td>Cu, Fe, Na</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide blank" data-sec="Notes">
+  <p class="tag">Worked examples and notes</p>
+</section>
+
+<canvas id="ink" width="3200" height="1800"></canvas>
+<canvas id="laser" width="3200" height="1800"></canvas>
+</div>
+
+<div id="bar">
+  <button data-t="cursor" title="Cursor (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
+  <button data-t="pen" title="Pen (P)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+  <button data-t="hl" title="Highlighter (M)"><svg viewBox="0 0 24 24"><path d="M9 15l-3 3h5l1-1"/><path d="M9 15l8-11 4 3-8 11z"/></svg></button>
+  <button data-t="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/></svg></button>
+  <button data-t="laser" title="Laser pointer (L)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <span class="sep"></span>
+  <span id="colors" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <span id="sizes" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <button id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button id="clear" title="Clear this slide (C)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  <button id="addBlank" title="New blank board after this slide (B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg></button>
+  <span class="sep"></span>
+  <button id="home" title="Contents (Home)"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <button id="prev" title="Back (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1</span>
+  <button id="next" title="Next step (→ or Space)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="fs" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="hideBar" title="Hide toolbar (H)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="helpBtn" title="Shortcuts (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+</div>
+
+<div id="help"><div>
+  <h3>Recording shortcuts</h3>
+  <kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next step or slide &nbsp; <kbd>←</kbd><kbd>PgUp</kbd> back &nbsp; <kbd>Home</kbd> contents<br>
+  <kbd>P</kbd> pen &nbsp; <kbd>M</kbd> highlighter &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>L</kbd> laser &nbsp; <kbd>V</kbd> cursor<br>
+  <kbd>1</kbd>–<kbd>5</kbd> pen colour &nbsp; <kbd>[</kbd> <kbd>]</kbd> thinner / thicker<br>
+  <kbd>Z</kbd> undo &nbsp; <kbd>C</kbd> clear slide &nbsp; <kbd>B</kbd> new blank board<br>
+  <kbd>F</kbd> full screen &nbsp; <kbd>H</kbd> hide or show toolbar &nbsp; <kbd>?</kbd> this help<br>
+  <span style="color:var(--mute)">Buttons, sliders and 3D models keep working while the pen is on. In a multiple-choice question, press → to reveal the answer, or tap an option. Writing stays on each slide until you reload.</span>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+const NAVY='#002141',GOLD='#c1954b',HOT='#e4572e',COLD='#1f7fd0';
+
+/* ---------- logo ---------- */
+const logo=(anim)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M155 45A78 78 0 1 0 155 155" fill="none" stroke="${NAVY}" stroke-width="24" stroke-linecap="round"/><path d="M90 60h20M93 62v30L70 133q-5 11 7 11h46q12 0 7-11L107 92V62" fill="#fff" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/><path d="M80 114h40l10 19q5 9-7 9H77q-12 0-7-9z" fill="${GOLD}"/><g fill="${GOLD}"><circle ${anim?'class="bub" style="transform-box:fill-box"':''} cx="96" cy="100" r="4"/><circle ${anim?'class="bub" style="animation-delay:1.1s;transform-box:fill-box"':''} cx="106" cy="88" r="3"/><circle ${anim?'class="bub" style="animation-delay:2.2s;transform-box:fill-box"':''} cx="99" cy="76" r="2.5"/><circle cx="112" cy="44" r="6"/><circle cx="126" cy="28" r="4"/><circle cx="108" cy="20" r="3"/></g></svg>`;
+$$('.wmk').forEach(w=>w.innerHTML='<img src="logo-mark.png" alt="">');
+
+/* ---------- fit ---------- */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- seeded random ---------- */
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+
+/* ---------- particle boxes (2.1) ---------- */
+$$('.pbox').forEach(svg=>{
+  const [,,W,H]=svg.getAttribute('viewBox').split(' ').map(Number),R=rng(+svg.dataset.seed*7919+11),r=17,placed=[];
+  const gid='pg'+Math.random().toString(36).slice(2,7);
+  let out=`<defs><radialGradient id="${gid}A" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#6d8bb5"/><stop offset=".45" stop-color="#1d3d66"/><stop offset="1" stop-color="#00142a"/></radialGradient><radialGradient id="${gid}B" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fbe9c6"/><stop offset=".45" stop-color="#c1954b"/><stop offset="1" stop-color="#7a5a24"/></radialGradient><linearGradient id="${gid}G" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfe"/><stop offset="1" stop-color="#eef2f7"/></linearGradient></defs><rect x="2" y="2" width="${W-4}" height="${H-4}" rx="16" fill="url(#${gid}G)" stroke="#d6dbe5" stroke-width="3"/>`;
+  const atom=(x,y,c)=>`<ellipse cx="${(x+3).toFixed(1)}" cy="${(y+r*.9).toFixed(1)}" rx="${r*.8}" ry="${r*.22}" fill="#00214114"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#${gid}${c})"/><circle cx="${(x-r*.35).toFixed(1)}" cy="${(y-r*.4).toFixed(1)}" r="${r*.22}" fill="#ffffffaa"/>`;
+  for(const part of svg.dataset.items.split(',')){
+    const [t,n]=part.split(':');
+    for(let k=0;k<+n;k++){
+      for(let tries=0;tries<400;tries++){
+        const x=30+R()*(W-60),y=30+R()*(H-60),a=R()*Math.PI,dx=Math.cos(a)*r*1.5,dy=Math.sin(a)*r*1.5;
+        const pts=t.length===2?[[x-dx/2,y-dy/2],[x+dx/2,y+dy/2]]:[[x,y]];
+        if(pts.some(p=>p[0]<r+8||p[0]>W-r-8||p[1]<r+8||p[1]>H-r-8))continue;
+        if(pts.some(p=>placed.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<2*r+10)))continue;
+        placed.push(...pts);
+        if(t.length===2)out+=atom(pts[0][0],pts[0][1],t[0])+atom(pts[1][0],pts[1][1],t[1]==='2'?t[0]:t[1]);
+        else out+=atom(x,y,t);
+        break;
+      }
+    }
+  }
+  svg.innerHTML=out;
+});
+
+/* ---------- classify tiles ---------- */
+const TILES=[['Oxygen gas','el'],['Water','co'],['Air','mi'],['Iron','el'],['Sodium chloride','co'],['Sea water','mi'],['Carbon dioxide','co'],['Brass (alloy)','mi'],['Copper','el'],['Neon','el'],['Magnesium oxide','co'],['Sugar solution','mi']];
+const TN={el:'Element',co:'Compound',mi:'Mixture'};
+$('#tiles').innerHTML=TILES.map(([n,t],i)=>`<button class="ctrl" data-i="${i}">${n}<span>tap to check</span></button>`).join('');
+const showTile=b=>{const t=TILES[b.dataset.i][1];b.className='ctrl '+t;b.querySelector('span').textContent=TN[t]};
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTile(b)});
+$('#tilesAll').onclick=()=>$$('#tiles button').forEach(showTile);
+$('#tilesReset').onclick=()=>$$('#tiles button').forEach(b=>{b.className='ctrl';b.querySelector('span').textContent='tap to check'});
+
+/* ---------- MCQ ---------- */
+$$('.opts button').forEach(b=>{const sp=document.createElement('span');[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='B')).forEach(n=>sp.appendChild(n));b.appendChild(sp)});
+$$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+/* ---------- atom drawing helpers ---------- */
+const SH=[85,135,185,235];
+function cfg(e){const out=[],cap=[2,8,8,2];for(let i=0;i<4&&e>0;i++){const k=i===3?e:Math.min(cap[i],e);out.push(k);e-=k}return out}
+function nucleus(p,n,R=9){
+  const N=p+n,arr=[];let pi=0,ni=0;
+  for(let i=0;i<N;i++){const wantP=pi/(p||1)<=ni/(n||1);if((wantP&&pi<p)||ni>=n){arr.push('p');pi++}else{arr.push('n');ni++}}
+  return arr.map((t,i)=>{const rr=i?R*1.2*Math.sqrt(i)+R*.55:0,a=i*2.39996;const x=rr*Math.cos(a),y=rr*Math.sin(a);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R}" fill="${t==='p'?HOT:'#9aa4b5'}" stroke="#fff" stroke-width="1.5"/>`}).join('');
+}
+function shells(conf,spin,radii=SH,er=9){
+  return conf.map((k,i)=>{const r=radii[i];let s=`<circle r="${r}" fill="none" stroke="#c9d1de" stroke-width="2.5"/>`;
+    let es='';for(let j=0;j<k;j++){const a=-Math.PI/2+j*2*Math.PI/k+(i*0.3);es+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="${er}" fill="${COLD}"/>`}
+    return s+(spin?`<g class="spin" style="animation-duration:${18+i*8}s">${es}</g>`:es)}).join('');
+}
+
+/* carbon slide */
+$('#carbonSvg').innerHTML=shells([2,4],true)+nucleus(6,6,12)+
+ `<g font-size="20" font-weight="700"><text x="-225" y="-205" fill="${HOT}">nucleus: 6 protons + 6 neutrons</text><path d="M-120 -195 L-20 -40" stroke="${HOT}" stroke-width="2"/><text x="-225" y="222" fill="${COLD}">6 electrons in shells: 2,4</text></g>`;
+
+/* ---------- atom builder ---------- */
+const EL=['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca'];
+const NAME=['','hydrogen','helium','lithium','beryllium','boron','carbon','nitrogen','oxygen','fluorine','neon','sodium','magnesium','aluminium','silicon','phosphorus','sulfur','chlorine','argon','potassium','calcium'];
+const MASS=[0,1,4,7,9,11,12,14,16,19,20,23,24,27,28,31,32,35,40,39,40];
+const POS=z=>z===1?[1,1]:z===2?[1,8]:z<=10?[2,z-2]:z<=18?[3,z-10]:[4,z-18];
+const GR=['I','II','III','IV','V','VI','VII','VIII'];
+const A={p:11,n:12,e:11};
+$('#ptab').innerHTML=EL.slice(1).map((s,i)=>{const [r,c]=POS(i+1);return `<button class="ctrl" data-z="${i+1}" style="grid-row:${r};grid-column:${c}">${s}</button>`}).join('');
+$('#ptab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const z=+b.dataset.z;A.p=z;A.e=z;A.n=MASS[z]-z;drawAtom()});
+$$('.step button').forEach(b=>b.onclick=()=>{const [k,d]=b.dataset.d.split(',');A[k]=Math.max(k==='p'?1:0,Math.min(k==='n'?24:20,A[k]+ +d));drawAtom()});
+function drawAtom(){
+  const {p,n,e}=A,c=cfg(e),q=p-e;
+  $('#atomSvg').innerHTML=shells(c,true)+nucleus(p,n,8);
+  $('#vp').textContent=p;$('#vn').textContent=n;$('#ve').textContent=e;
+  const qs=q===0?'':(Math.abs(q)>1?Math.abs(q):'')+(q>0?'+':'−');
+  $('#nota').innerHTML=`<span class="ms"><span style="color:${GOLD}">${p+n}</span><span style="color:${COLD}">${p}</span></span><span class="sym">${EL[p]}</span><span class="chg">${qs}</span>`;
+  const [per,col]=POS(p);
+  $('#akv').innerHTML=`<span>Element</span><span>${NAME[p]}</span><span>Configuration</span><span>${c.join(',')||'none'}</span><span>Particle</span><span>${q===0?'neutral atom':q>0?qs+' ion (electrons lost)':qs+' ion (electrons gained)'}</span><span>Atom position</span><span>Period ${per} · Group ${GR[col-1]}${p===2?' (0)':''}</span>`;
+  $$('#ptab button').forEach(b=>b.classList.toggle('on',+b.dataset.z===p));
+}
+drawAtom();
+
+/* config grid */
+$('#cfgGrid').innerHTML=EL.slice(1).map((s,i)=>`<div class="card f" style="padding:10px 12px;text-align:center"><div style="font-size:15px;color:var(--mute)">${i+1}</div><div style="font-size:28px;font-weight:800;color:${NAVY}">${s}</div><div style="font-size:20px;font-weight:700;color:${GOLD}">${cfg(i+1).join(',')}</div></div>`).join('');
+{const cards=$$('#cfgGrid .f');cards.forEach((c,i)=>{if(i%5)c.classList.remove('f')});
+ /* reveal 5 at a time: wrap rows */
+ cards.forEach((c,i)=>{if(i%5===0){c.dataset.row=i/5}});
+}
+
+/* hydrogen isotopes */
+{
+  const iso=[['hydrogen-1','¹H',1,0],['hydrogen-2 (deuterium)','²H',1,1],['hydrogen-3 (tritium)','³H',1,2]];
+  let s='';iso.forEach(([nm,sym,p,n],i)=>{const cx=240+i*480;
+    s+=`<g transform="translate(${cx} 150)"><g class="f"><circle r="115" fill="none" stroke="#c9d1de" stroke-width="2.5"/><circle cx="0" cy="-115" r="11" fill="${COLD}"/>${nucleus(p,n,14)}<text y="178" text-anchor="middle" font-size="26" font-weight="800" fill="${NAVY}">${nm}</text><text y="210" text-anchor="middle" font-size="22" fill="#5d6779">${p} proton · ${n} neutron${n===1?'':'s'} · 1 electron</text></g></g>`});
+  $('#hIso').innerHTML=s;
+}
+
+/* ---------- Ar balance ---------- */
+const AR={chlorine:[35,37,75],rubidium:[85,87,72],boron:[10,11,20],copper:[63,65,69],iridium:[191,193,63]};
+let arK='chlorine';
+$('#arPre').innerHTML=Object.keys(AR).map(k=>`<button class="ctrl${k==='chlorine'?' sel':''}" data-ar="${k}" style="font-size:18px;padding:8px 14px">${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
+$('#arPre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;arK=b.dataset.ar;$('#arS').value=AR[arK][2];$$('#arPre button').forEach(x=>x.classList.toggle('sel',x===b));drawAr()});
+$('#arS').addEventListener('input',drawAr);
+function drawAr(){
+  const [m1,m2]=AR[arK],a1=+$('#arS').value,a2=100-a1,ar=(a1*m1+a2*m2)/100;
+  const X=m=>80+(m-(m1-1))/(m2-m1+2)*660,by=200;
+  let s=`<line x1="60" y1="${by}" x2="760" y2="${by}" stroke="${NAVY}" stroke-width="6" stroke-linecap="round"/>`;
+  for(let m=m1-1;m<=m2+1;m++)s+=`<line x1="${X(m)}" y1="${by+8}" x2="${X(m)}" y2="${by+20}" stroke="#9aa4b5" stroke-width="2"/><text x="${X(m)}" y="${by+46}" text-anchor="middle" font-size="20" fill="#5d6779">${m}</text>`;
+  const blk=(m,a,c)=>{const sz=14+Math.sqrt(a)*9;return `<rect x="${X(m)-sz/2}" y="${by-3-sz}" width="${sz}" height="${sz}" rx="8" fill="${c}"/><text x="${X(m)}" y="${by-14-sz}" text-anchor="middle" font-size="22" font-weight="800" fill="${c}">${a}%</text>`};
+  s+=blk(m1,a1,COLD)+blk(m2,a2,HOT);
+  s+=`<path d="M${X(ar)} ${by+4} l-22 40 h44 z" fill="${GOLD}"/><text x="${X(ar)}" y="${by+96}" text-anchor="middle" font-size="30" font-weight="800" fill="${NAVY}">A<tspan font-size="20" dy="6">r</tspan><tspan dy="-6"> = ${+ar.toFixed(2)}</tspan></text>`;
+  s+=`<text x="${X(m1)}" y="28" text-anchor="middle" font-size="20" fill="${COLD}" font-weight="700">${arK}-${m1}</text><text x="${X(m2)}" y="28" text-anchor="middle" font-size="20" fill="${HOT}" font-weight="700">${arK}-${m2}</text>`;
+  $('#arSvg').innerHTML=s;
+  $('#arW').innerHTML=`(${a1} × ${m1}) + (${a2} × ${m2})<br>= ${a1*m1} + ${a2*m2} = ${a1*m1+a2*m2}<br>÷ 100 → <b style="font-size:32px">${+ar.toFixed(2)}</b>`;
+}
+drawAr();
+
+/* ---------- ionic transfer ---------- */
+const ION={nacl:{m:['Na',[2,8,1]],x:['Cl',[2,8,7]],k:1,q:['+','−'],u:['⁺','⁻'],after:['2,8','2,8,8']},mgo:{m:['Mg',[2,8,2]],x:['O',[2,6]],k:2,q:['2+','2−'],u:['²⁺','²⁻'],after:['2,8','2,8']}};
+let ionK='nacl';
+const IR=[60,105,150];
+function ionDraw(){
+  const d=ION[ionK],mx=-330,xx=330,mc=d.m[1],xc=d.x[1];
+  let s='';
+  const atomShells=(cx,conf,mark,skipOuterSlots)=>{let o='';conf.forEach((k,i)=>{const r=IR[i],outer=i===conf.length-1;
+      o+=`<circle cx="${cx}" cy="0" r="${r}" fill="none" stroke="#c9d1de" stroke-width="2.5" ${outer&&mark==='m'?'class="mOuter" style="transition:opacity .8s 1.6s"':''}/>`;
+      if(outer&&mark==='x'){for(let j=0;j<8;j++){const a=Math.PI/8+j*Math.PI/4;const isVac=skipOuterSlots.includes(j);if(isVac||j>=8)continue;}
+        const slots=[...Array(8).keys()].filter(j=>!skipOuterSlots.includes(j)).slice(0,k);
+        slots.forEach(j=>{const a=Math.PI/8+j*Math.PI/4;o+=dot(cx+r*Math.cos(a),r*Math.sin(a))});}
+      else if(!(outer&&mark==='m')){for(let j=0;j<k;j++){const a=-Math.PI/2+j*2*Math.PI/k;o+=dot(cx+r*Math.cos(a),r*Math.sin(a))}}
+    });return o};
+  /* vacant slots on non-metal outer shell facing left: slot angles PI/8 + j*PI/4 ; j=3 -> 157.5deg, j=4 -> 202.5deg */
+  const vac=d.k===1?[3]:[3,4];
+  s+=atomShells(mx,mc,'m',[])+atomShells(xx,xc,'x',vac);
+  /* metal outer electrons (crosses) */
+  const ro=IR[mc.length-1],rx=IR[xc.length-1],angs=d.k===1?[0]:[-Math.PI/6,Math.PI/6];
+  angs.forEach((a,i)=>{const sx=mx+ro*Math.cos(a),sy=ro*Math.sin(a),ta=Math.PI/8+vac[i]*Math.PI/4,tx=xx+rx*Math.cos(ta),ty=rx*Math.sin(ta);
+    s+=`<g class="mv" data-dx="${(tx-sx).toFixed(1)}" data-dy="${(ty-sy).toFixed(1)}" style="transition:transform 1.4s cubic-bezier(.5,0,.3,1) ${i*.25}s">${cross(sx,sy)}</g>`});
+  s+=`<text x="${mx}" y="6" text-anchor="middle" dominant-baseline="middle" font-size="40" font-weight="800" fill="${NAVY}">${d.m[0]}</text><text x="${xx}" y="6" text-anchor="middle" dominant-baseline="middle" font-size="40" font-weight="800" fill="${NAVY}">${d.x[0]}</text>`;
+  const br=(cx,r,q)=>`<g class="brk" opacity="0" style="transition:opacity .6s 1.8s"><path d="M${cx-r-14} ${-r-14}h-16v${2*r+28}h16M${cx+r+14} ${-r-14}h16v${2*r+28}h-16" fill="none" stroke="${NAVY}" stroke-width="5"/><text x="${cx+r+38}" y="${-r-6}" font-size="36" font-weight="800" fill="${HOT}">${q}</text></g>`;
+  s+=br(mx,IR[mc.length-2],d.q[0])+br(xx,rx,d.q[1]);
+  s+=`<text class="lab0" x="${mx}" y="${(ro+50)}" text-anchor="middle" font-size="26" fill="#5d6779" style="transition:opacity .5s">${d.m[0]} atom ${mc.join(',')}</text><text class="lab0" x="${xx}" y="${(ro+50)}" text-anchor="middle" font-size="26" fill="#5d6779" style="transition:opacity .5s">${d.x[0]} atom ${xc.join(',')}</text>`;
+  s+=`<g class="brk" opacity="0" style="transition:opacity .6s 1.8s"><text x="${mx}" y="${ro+50}" text-anchor="middle" font-size="26" font-weight="800" fill="${NAVY}">${d.m[0]}${d.u[0]} ion: ${d.after[0]}</text><text x="${xx}" y="${ro+50}" text-anchor="middle" font-size="26" font-weight="800" fill="${NAVY}">${d.x[0]}${d.u[1]} ion: ${d.after[1]}</text></g>`;
+  $('#ionSvg').innerHTML=s;
+}
+const dot=(x,y)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${NAVY}"/>`;
+const cross=(x,y,c='#b3261e')=>`<path d="M${(x-5.5).toFixed(1)} ${(y-5.5).toFixed(1)}l11 11m0 -11l-11 11" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;
+function ionGo(){$$('#ionSvg .mv').forEach(g=>g.style.transform=`translate(${g.dataset.dx}px,${g.dataset.dy}px)`);$$('#ionSvg .mOuter').forEach(c=>c.style.opacity=0);$$('#ionSvg .brk').forEach(b=>b.setAttribute('opacity',1));$$('#ionSvg .lab0').forEach(b=>b.style.opacity=0)}
+$('#ionGo').onclick=ionGo;$('#ionReset').onclick=ionDraw;
+$$('[data-ion]').forEach(b=>b.onclick=()=>{ionK=b.dataset.ion;$$('[data-ion]').forEach(x=>x.classList.toggle('sel',x===b));ionDraw()});
+ionDraw();
+
+/* ---------- dot-and-cross engine ---------- */
+const RAD={H:42,C:58,N:58,O:58,F:54,P:62,S:62,Cl:62},VAL={H:1,C:4,N:5,O:6,F:7,P:5,S:6,Cl:7},OV=30;
+const MOL={
+  H2:{n:'Hydrogen, H₂',a:[{e:'H',m:'x'},{e:'H',m:'d',p:0,a:0}]},
+  Cl2:{n:'Chlorine, Cl₂',a:[{e:'Cl',m:'x'},{e:'Cl',m:'d',p:0,a:0}]},
+  HCl:{n:'Hydrogen chloride, HCl',a:[{e:'H',m:'d'},{e:'Cl',m:'x',p:0,a:0}]},
+  H2O:{n:'Water, H₂O',a:[{e:'O',m:'x'},{e:'H',m:'d',p:0,a:135},{e:'H',m:'d',p:0,a:45}]},
+  CH4:{n:'Methane, CH₄',a:[{e:'C',m:'x'},{e:'H',m:'d',p:0,a:0},{e:'H',m:'d',p:0,a:90},{e:'H',m:'d',p:0,a:180},{e:'H',m:'d',p:0,a:270}]},
+  NH3:{n:'Ammonia, NH₃',a:[{e:'N',m:'x'},{e:'H',m:'d',p:0,a:0},{e:'H',m:'d',p:0,a:90},{e:'H',m:'d',p:0,a:180}]},
+  O2:{n:'Oxygen, O₂',a:[{e:'O',m:'x'},{e:'O',m:'d',p:0,a:0,o:2}]},
+  N2:{n:'Nitrogen, N₂',a:[{e:'N',m:'x'},{e:'N',m:'d',p:0,a:0,o:3}]},
+  CO2:{n:'Carbon dioxide, CO₂',a:[{e:'C',m:'x'},{e:'O',m:'d',p:0,a:0,o:2},{e:'O',m:'d',p:0,a:180,o:2}]},
+  C2H4:{n:'Ethene, C₂H₄',a:[{e:'C',m:'x'},{e:'C',m:'x',p:0,a:0,o:2},{e:'H',m:'d',p:0,a:135},{e:'H',m:'d',p:0,a:225},{e:'H',m:'d',p:1,a:45},{e:'H',m:'d',p:1,a:315}]},
+  F2:{n:'Fluorine, F₂',a:[{e:'F',m:'x'},{e:'F',m:'d',p:0,a:0}]},
+  C2H6:{n:'Ethane, C₂H₆',a:[{e:'C',m:'x'},{e:'C',m:'o',p:0,a:0},{e:'H',m:'d',p:0,a:90},{e:'H',m:'d',p:0,a:180},{e:'H',m:'d',p:0,a:270},{e:'H',m:'d',p:1,a:90},{e:'H',m:'d',p:1,a:0},{e:'H',m:'d',p:1,a:270}]},
+  CCl4:{n:'Tetrachloromethane, CCl₄',a:[{e:'C',m:'x'},{e:'Cl',m:'d',p:0,a:0},{e:'Cl',m:'d',p:0,a:90},{e:'Cl',m:'d',p:0,a:180},{e:'Cl',m:'d',p:0,a:270}]},
+  PCl3:{n:'Phosphorus trichloride, PCl₃',a:[{e:'P',m:'x'},{e:'Cl',m:'d',p:0,a:0},{e:'Cl',m:'d',p:0,a:90},{e:'Cl',m:'d',p:0,a:180}]},
+  SCl2:{n:'Sulfur dichloride, SCl₂',a:[{e:'S',m:'x'},{e:'Cl',m:'d',p:0,a:135},{e:'Cl',m:'d',p:0,a:45}]},
+  CH3OH:{n:'Methanol, CH₃OH',a:[{e:'C',m:'x'},{e:'H',m:'d',p:0,a:90},{e:'H',m:'d',p:0,a:180},{e:'H',m:'d',p:0,a:270},{e:'O',m:'o',p:0,a:0},{e:'H',m:'d',p:4,a:0}]}
+};
+const MARK={x:(x,y)=>cross(x,y),d:(x,y)=>dot(x,y),o:(x,y)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="#fff" stroke="${COLD}" stroke-width="3"/>`};
+function molData(key){
+  const at=MOL[key].a.map(o=>({...o,r:RAD[o.e],bonds:[]})),bonds=[],els=[];
+  at.forEach((A,i)=>{if(A.p===undefined){A.x=0;A.y=0;return}const P=at[A.p],d=P.r+A.r-OV,t=A.a*Math.PI/180;A.x=P.x+d*Math.cos(t);A.y=P.y+d*Math.sin(t);const o=A.o||1;bonds.push([A.p,i,o]);P.bonds.push([A.a,o]);A.bonds.push([(A.a+180)%360,o])});
+  bonds.forEach(([i,j,o],bi)=>{
+    const A=at[i],B=at[j],dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,vx=-uy,vy=ux,t=(d*d+A.r*A.r-B.r*B.r)/(2*d),cx=A.x+ux*t,cy=A.y+uy*t;
+    for(let k=0;k<o;k++){const off=(k-(o-1)/2)*19,px=cx+vx*off,py=cy+vy*off;
+      els.push({x:px-ux*8.5,y:py-uy*8.5,m:A.m,o:i,b:bi,ux,uy,vx,vy,off});els.push({x:px+ux*8.5,y:py+uy*8.5,m:B.m,o:j,b:bi,ux:-ux,uy:-uy,vx,vy,off})}
+  });
+  let lp=0;
+  at.forEach((A,ai)=>{
+    const used=A.bonds.reduce((s,b)=>s+b[1],0),pairs=(VAL[A.e]-used)/2;lp+=A.e==='H'?0:pairs;if(pairs<=0)return;
+    const occ=A.bonds.map(b=>b[0]),cand=[0,45,90,135,180,225,270,315].filter(c=>occ.every(o=>Math.abs(((c-o+540)%360)-180)>1));
+    let best=null,bs=-1,bv=1e9;
+    const sep=(a,b)=>{const d=Math.abs(a-b)%360;return Math.min(d,360-d)};
+    const combos=(arr,k,st=0,cur=[])=>k===0?[cur]:arr.slice(st).flatMap((x,i)=>combos(arr,k-1,st+i+1,[...cur,x]));
+    for(const c of combos(cand,pairs)){const all=[...occ,...c];let mn=999;for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)mn=Math.min(mn,sep(all[i],all[j]));
+      let sx=0,sy=0;all.forEach(a=>{sx+=Math.cos(a*Math.PI/180);sy+=Math.sin(a*Math.PI/180)});const v=Math.hypot(sx,sy);
+      if(mn>bs+0.1||(Math.abs(mn-bs)<0.1&&v<bv-1e-6)){bs=mn;bv=v;best=c}}
+    for(const a of best){const t=a*Math.PI/180,px=A.x+A.r*Math.cos(t),py=A.y+A.r*Math.sin(t),nx=-Math.sin(t),ny=Math.cos(t);
+      els.push({x:px+nx*9.5,y:py+ny*9.5,m:A.m,o:ai,b:null},{x:px-nx*9.5,y:py-ny*9.5,m:A.m,o:ai,b:null})}
+  });
+  const xs=at.flatMap(a=>[a.x-a.r,a.x+a.r]),ys=at.flatMap(a=>[a.y-a.r,a.y+a.r]),pad=30;
+  const x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad;
+  const tb=bonds.reduce((a,b)=>{a[b[2]]=(a[b[2]]||0)+1;return a},{});
+  return {at,bonds,els,lp,tb,x0,y0,w,h};
+}
+const atomSvg=(A)=>`<circle cx="${A.x}" cy="${A.y}" r="${A.r}" fill="#00214106" stroke="${NAVY}" stroke-width="2.5"/><text x="${A.x}" y="${A.y+2}" text-anchor="middle" dominant-baseline="middle" font-size="${A.e.length>1?28:32}" font-weight="800" fill="${NAVY}">${A.e}</text>`;
+function molecule(key){
+  const M=molData(key);let s='';
+  M.at.forEach(A=>s+=atomSvg(A));
+  M.els.forEach(e=>s+=MARK[e.m](e.x,e.y));
+  const leg={x:'×',d:'•',o:'○'},used=[...new Set(M.at.map(a=>a.m))];
+  return {s,vb:`${M.x0} ${M.y0} ${M.w} ${M.h}`,tb:M.tb,lp:M.lp,used,at:M.at};
+}
+const BN={1:'single',2:'double',3:'triple'};
+$('#dcPick').innerHTML=Object.keys(MOL).map(k=>`<button class="ctrl" data-m="${k}" style="font-size:17px;padding:6px 11px;min-height:40px">${MOL[k].n.split(', ')[1]}</button>`).join('');
+function showMol(k){const m=molecule(k),svg=$('#dcSvg');svg.setAttribute('viewBox',m.vb);svg.innerHTML=m.s;$('#dcName').textContent=MOL[k].n;
+  const own={};m.at.forEach(a=>{(own[a.m]=own[a.m]||[]).push(a.e)});const sym={x:cross(10,10),d:dot(10,10),o:MARK.o(10,10)};
+  $('#dcLeg').innerHTML=Object.entries(own).map(([mk,els])=>`<span style="display:inline-flex;align-items:center;gap:6px;margin-right:18px"><svg width="20" height="20" viewBox="0 0 20 20">${sym[mk]}</svg>electron from ${[...new Set(els)].join(', ')}</span>`).join('');
+  const sh=Object.entries(m.tb).reduce((a,[o,c])=>a+2*o*c,0);$('#dcInfo').innerHTML=Object.entries(m.tb).map(([o,c])=>`<b>${c}</b> ${BN[o]} bond${c>1?'s':''}`).join(' · ')+`<br><span class="mute">${m.lp} lone pair${m.lp===1?'':'s'} · <b>${sh}</b> shared electrons · <b>${2*m.lp}</b> non-bonding electrons</span>`;
+  $$('#dcPick button').forEach(b=>b.classList.toggle('sel',b.dataset.m===k))}
+$('#dcPick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showMol(b.dataset.m)});
+showMol('H2O');
+
+/* ---------- Cl + Cl ---------- */
+function clDraw(){
+  const M=molData('Cl2'),D=150,sh=[-D,D],mx=(M.at[0].x+M.at[1].x)/2,ease='transform 1.6s cubic-bezier(.5,0,.3,1)';
+  let s=`<g transform="translate(${-mx} 0)">`;
+  M.at.forEach((A,i)=>s+=`<g class="clMove" style="transform:translateX(${sh[i]}px);transition:${ease}">${atomSvg(A)}</g>`);
+  M.els.forEach(e=>{const A=M.at[e.o];let ix,iy;
+    if(e.b===null){ix=e.x+sh[e.o];iy=e.y}else{ix=A.x+sh[e.o]+e.ux*A.r;iy=A.y+e.uy*A.r+e.vy*e.off}
+    s+=`<g class="clMove" style="transform:translate(${(ix-e.x).toFixed(1)}px,${(iy-e.y).toFixed(1)}px);transition:${ease}">${MARK[e.m](e.x,e.y)}</g>`});
+  s+=`<ellipse id="clRing" cx="${mx}" cy="0" rx="30" ry="21" fill="none" stroke="${HOT}" stroke-width="3.5" opacity="0" style="transition:opacity .6s 1.6s"/></g>`;
+  s+=`<g id="clLab" opacity="0" style="transition:opacity .6s 1.9s"><path d="M0 -24 L0 -118" stroke="${HOT}" stroke-width="3"/><text x="0" y="-130" text-anchor="middle" font-size="24" font-weight="800" fill="${HOT}">shared pair = covalent bond</text><text x="0" y="125" text-anchor="middle" font-size="24" font-weight="700" fill="${NAVY}">Cl–Cl · each atom now has 8 outer electrons</text></g>`;
+  s+=`<g id="clLab0" style="transition:opacity .4s"><text x="${-D-mx+M.at[0].x}" y="110" text-anchor="middle" font-size="22" fill="#5d6779">Cl atom: 7 outer electrons (×)</text><text x="${D-mx+M.at[1].x}" y="110" text-anchor="middle" font-size="22" fill="#5d6779">Cl atom: 7 outer electrons (•)</text></g>`;
+  $('#clSvg').innerHTML=s;
+}
+function clGo(){$$('#clSvg .clMove').forEach(g=>g.style.transform='translate(0px,0px)');$('#clRing').setAttribute('opacity',1);$('#clLab').setAttribute('opacity',1);$('#clLab0').style.opacity=0}
+$('#clGo').onclick=clGo;$('#clReset').onclick=clDraw;clDraw();
+
+/* ---------- boil simple molecules ---------- */
+function boilDraw(){
+  const R=rng(42);let s='',mols=[];
+  for(let r=0;r<3;r++)for(let c=0;c<5;c++)mols.push([150+c*112,150+r*82]);
+  for(let i=0;i<mols.length;i++)for(let j=i+1;j<mols.length;j++){const [a,b]=[mols[i],mols[j]];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<120)s+=`<line class="imf" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${GOLD}" stroke-width="2.5" stroke-dasharray="5 7" style="transition:opacity .6s"/>`}
+  mols.forEach(([x,y],i)=>{const tx=(R()*600+80)-x,ty=(R()*330+50)-y,rot=R()*360;
+    s+=`<g class="ml" data-t="translate(${tx.toFixed(0)}px,${ty.toFixed(0)}px) rotate(${rot.toFixed(0)}deg)" style="transition:transform 1.8s cubic-bezier(.4,0,.2,1);transform-box:fill-box;transform-origin:center"><circle cx="${x-17}" cy="${y}" r="24" fill="${NAVY}"/><circle cx="${x+17}" cy="${y}" r="24" fill="${NAVY}"/><line x1="${x-17}" y1="${y}" x2="${x+17}" y2="${y}" stroke="${GOLD}" stroke-width="5"/></g>`});
+  s+=`<g id="boilLab" style="transition:opacity .5s"><path d="M150 150 L110 400" stroke="${NAVY}" stroke-width="2"/><text x="40" y="425" font-size="20" font-weight="800" fill="${NAVY}">strong covalent bond (inside a molecule)</text><path d="M318 191 L520 60" stroke="${GOLD}" stroke-width="2"/><text x="400" y="45" font-size="20" font-weight="800" fill="#946c2c">weak intermolecular force</text></g>`;
+  s+=`<text id="boilNote" x="380" y="420" text-anchor="middle" font-size="22" font-weight="800" fill="${HOT}" opacity="0" style="transition:opacity .6s 1.2s">Molecules move apart. The covalent bonds stay intact.</text>`;
+  $('#boilSvg').innerHTML=s;
+}
+$('#boilGo').onclick=()=>{$$('#boilSvg .ml').forEach(g=>g.style.transform=g.dataset.t);$$('#boilSvg .imf').forEach(l=>l.style.opacity=0);$('#boilLab').style.opacity=0;$('#boilNote').setAttribute('opacity',1)};
+$('#boilReset').onclick=boilDraw;boilDraw();
+
+/* ---------- 3D viewer ---------- */
+const hx=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,v|0)).toString(16).padStart(2,'0')).join('');
+function mixC(h,t,k){const a=parseInt(h.slice(1),16),b=parseInt(t.slice(1),16);return hx((a>>16)*(1-k)+(b>>16)*k,(a>>8&255)*(1-k)+(b>>8&255)*k,(a&255)*(1-k)+(b&255)*k)}
+function shade(h,k=.5){const n=parseInt(h.slice(1),16);return hx((n>>16)*k,(n>>8&255)*k,(n&255)*k)}
+class View3D{
+  constructor(cv,atoms,bonds,opt={}){
+    this.cv=cv;this.c=cv.getContext('2d');this.W=+cv.dataset.w;this.H=+cv.dataset.h;cv.width=this.W*2;cv.height=this.H*2;cv.style.width=this.W+'px';cv.style.height=this.H+'px';
+    let mx=0,my=0,mz=0;atoms.forEach(a=>{mx+=a.x;my+=a.y;mz+=a.z});mx/=atoms.length;my/=atoms.length;mz/=atoms.length;
+    atoms.forEach(a=>{a.x-=mx;a.y-=my;a.z-=mz});
+    const R=Math.max(...atoms.map(a=>Math.hypot(a.x,a.y,a.z)+a.r));this.sc=Math.min(this.W,this.H)*0.43/R;
+    Object.assign(this,{atoms,bonds,yaw:0.6,pitch:opt.pitch??-0.35,drag:null,planes:opt.planes||null,els:opt.els||null,bondCol:opt.bondCol||'#8f99ab'});
+    cv.addEventListener('pointerdown',e=>{this.drag=[e.clientX,e.clientY,this.yaw,this.pitch];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+    cv.addEventListener('pointermove',e=>{if(!this.drag)return;const k=1/(cv.getBoundingClientRect().width/this.W);this.yaw=this.drag[2]+(e.clientX-this.drag[0])*k*0.008;this.pitch=Math.max(-1.4,Math.min(1.4,this.drag[3]+(e.clientY-this.drag[1])*k*0.008))});
+    const up=()=>{this.drag=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  }
+  proj(x,y,z){const cy=Math.cos(this.yaw),sy=Math.sin(this.yaw),cp=Math.cos(this.pitch),sp=Math.sin(this.pitch),F=1000;
+    const x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp,z2=y*sp+z1*cp,X=x1*this.sc,Y=y2*this.sc,Z=z2*this.sc,k=F/(F+Z);return{X:this.W/2+X*k,Y:this.H/2+Y*k,Z,k}}
+  step(){
+    if(!this.drag)this.yaw+=0.004;
+    const c=this.c,W=this.W,H=this.H;
+    c.setTransform(2,0,0,2,0,0);
+    const bg=c.createRadialGradient(W*.5,H*.42,10,W*.5,H*.5,Math.max(W,H)*.75);bg.addColorStop(0,'#ffffff');bg.addColorStop(1,'#e9eef5');c.fillStyle=bg;c.fillRect(0,0,W,H);
+    const P=this.atoms.map(a=>({...this.proj(a.x,a.y,a.z),a}));
+    const zs=P.map(p=>p.Z),z0=Math.min(...zs),z1=Math.max(...zs)||1,fog=z=>Math.max(0,(z-z0)/(z1-z0+1e-6))*0.5;
+    /* floor shadow */
+    c.fillStyle='rgba(0,33,65,.07)';c.beginPath();c.ellipse(W/2,H*.9,W*.3,H*.04,0,0,6.283);c.fill();
+    if(this.planes)this.planes.forEach(pl=>{const pts=pl.map(i=>P[i]);const cx=pts.reduce((s,p)=>s+p.X,0)/pts.length,cy2=pts.reduce((s,p)=>s+p.Y,0)/pts.length;
+      const hull=pts.slice().sort((a,b)=>Math.atan2(a.Y-cy2,a.X-cx)-Math.atan2(b.Y-cy2,b.X-cx));c.fillStyle='rgba(193,149,75,.09)';c.strokeStyle='rgba(193,149,75,.25)';c.lineWidth=1;c.beginPath();hull.forEach((p,i)=>i?c.lineTo(p.X,p.Y):c.moveTo(p.X,p.Y));c.closePath();c.fill();c.stroke()});
+    const items=[];P.forEach(p=>items.push([p.Z,0,p]));this.bonds.forEach(b=>items.push([(P[b[0]].Z+P[b[1]].Z)/2+3,1,b]));
+    if(this.els){this.els.forEach(e=>{e.t+=0.018;if(e.t>=1){e.t=0;e.i=e.j;const nb=this.nbr[e.i];e.j=nb[Math.random()*nb.length|0]}const A=this.atoms[e.i],B=this.atoms[e.j];const q=this.proj(A.x+(B.x-A.x)*e.t,A.y+(B.y-A.y)*e.t+0.28,A.z+(B.z-A.z)*e.t);items.push([q.Z-2,2,q])})}
+    items.sort((a,b)=>b[0]-a[0]);
+    for(const [,t,o] of items){
+      if(t===1){const A=P[o[0]],B=P[o[1]],f=fog((A.Z+B.Z)/2),k=(A.k+B.k)/2;c.save();c.lineCap='round';
+        if(o[2]){c.strokeStyle=mixC('#c1954b','#e9eef5',f);c.lineWidth=2.2*k;c.setLineDash([5,7]);c.beginPath();c.moveTo(A.X,A.Y);c.lineTo(B.X,B.Y);c.stroke()}
+        else{const base=o[3]?'#c1954b':this.bondCol;c.strokeStyle=mixC(shade(base,.75),'#e9eef5',f);c.lineWidth=(o[3]?9:7.5)*k;c.beginPath();c.moveTo(A.X,A.Y);c.lineTo(B.X,B.Y);c.stroke();
+          c.strokeStyle=mixC(o[3]?'#f1dcb2':'#dfe4ec','#e9eef5',f);c.lineWidth=(o[3]?3.4:2.6)*k;c.beginPath();c.moveTo(A.X-.8,A.Y-1.2);c.lineTo(B.X-.8,B.Y-1.2);c.stroke()}
+        c.restore()}
+      else if(t===2){const r=.1*this.sc*o.k;c.fillStyle='rgba(31,127,208,.25)';c.beginPath();c.arc(o.X,o.Y,r*2.2,0,6.283);c.fill();c.fillStyle='#1f7fd0';c.beginPath();c.arc(o.X,o.Y,r,0,6.283);c.fill()}
+      else{const r=o.a.r*this.sc*o.k,f=fog(o.Z),col=o.a.c;
+        const g=c.createRadialGradient(o.X-r*.38,o.Y-r*.42,r*.05,o.X,o.Y,r*1.02);g.addColorStop(0,mixC('#ffffff','#e9eef5',f));g.addColorStop(.18,mixC(mixC(col,'#ffffff',.45),'#e9eef5',f));g.addColorStop(.55,mixC(col,'#e9eef5',f));g.addColorStop(1,mixC(shade(col,.45),'#e9eef5',f));
+        c.fillStyle=g;c.beginPath();c.arc(o.X,o.Y,r,0,6.283);c.fill();
+        if(o.a.h){c.strokeStyle='#c1954b';c.lineWidth=3;c.beginPath();c.arc(o.X,o.Y,r+3,0,6.283);c.stroke()}
+        if(o.a.l&&r>9){c.fillStyle='rgba(255,255,255,.95)';c.font=`800 ${Math.round(r*0.85)}px Plus Jakarta Sans, sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(o.a.l,o.X,o.Y+1)}}
+    }
+  }
+}
+const nearBonds=(A,d,tol=.03)=>{const B=[];for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const q=Math.hypot(A[i].x-A[j].x,A[i].y-A[j].y,A[i].z-A[j].z);if(Math.abs(q-d)<tol)B.push([i,j,0,0])}return B};
+const centreAtom=(A,B,want,test=()=>true)=>{let best=-1,bd=1e9;const cx=A.reduce((s,a)=>s+a.x,0)/A.length,cy=A.reduce((s,a)=>s+a.y,0)/A.length,cz=A.reduce((s,a)=>s+a.z,0)/A.length;A.forEach((a,i)=>{if(!test(a))return;const n=B.filter(b=>!b[2]&&(b[0]===i||b[1]===i)).length;const d=Math.hypot(a.x-cx,a.y-cy,a.z-cz);if(n===want&&d<bd){bd=d;best=i}});return best};
+const highlight=(A,B,i)=>{if(i<0)return;A[i].h=1;B.forEach(b=>{if(!b[2]&&(b[0]===i||b[1]===i)){b[3]=1;A[b[0]===i?b[1]:b[0]].h=1}})};
+/* NaCl */
+const naA=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){const na=(i+j+k+3)%2===0;naA.push({x:i,y:j,z:k,r:na?.2:.33,c:na?'#c1954b':'#1f7a8c',l:na?'+':'−'})}
+/* diamond */
+const FCC=[[0,0,0],[0,.5,.5],[.5,0,.5],[.5,.5,0]],dpos=[];
+for(const b of [...FCC,...FCC.map(p=>p.map(v=>v+.25))])for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++){const p=[b[0]+i,b[1]+j,b[2]+k];if(Math.hypot(p[0]-.5,p[1]-.5,p[2]-.5)<=.95)dpos.push(p)}
+for(let pass=0;pass<5;pass++){const keep=dpos.filter(p=>dpos.filter(q=>Math.abs(Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])-Math.sqrt(3)/4)<.02).length>=2);dpos.length=0;dpos.push(...keep)}
+const diaA=dpos.map(p=>({x:p[0],y:p[1],z:p[2],r:.085,c:'#3a4558'}));
+const diaB=nearBonds(diaA,Math.sqrt(3)/4);highlight(diaA,diaB,centreAtom(diaA,diaB,4));
+/* SiO2 */
+const siA=dpos.map(p=>({x:p[0],y:p[1],z:p[2],r:.08,c:'#2f6db5'}));
+const siSi=nearBonds(siA,Math.sqrt(3)/4),siB=[];
+siSi.forEach(([i,j])=>{const a=siA[i],b=siA[j];siA.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,z:(a.z+b.z)/2,r:.062,c:'#e4572e'});const o=siA.length-1;siB.push([i,o,0,0],[j,o,0,0])});
+{const ci=centreAtom(siA,siB,4,a=>a.c==='#2f6db5');if(ci>=0){siA[ci].h=1;siB.forEach(b=>{if(b[0]===ci||b[1]===ci)b[3]=1})}}
+/* graphite */
+const grA=[],s3=Math.sqrt(3),layers=[[],[],[]];
+[-2.35,0,2.35].forEach((h,L)=>{const sh=L===1?1:0;for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++)for(const b of [0,1]){const u=i*s3+j*s3/2,v=j*1.5+b+sh;if(Math.hypot(u,v-.5)<3.1){grA.push({x:u,y:h,z:v,r:.2,c:'#3a4558'});layers[L].push(grA.length-1)}}});
+const grB=nearBonds(grA,1,.02);
+for(let i=0;i<grA.length;i++)for(let j=i+1;j<grA.length;j++){const a=grA[i],b=grA[j];if(Math.abs(Math.abs(a.y-b.y)-2.35)<.01&&Math.hypot(a.x-b.x,a.z-b.z)<.01)grB.push([i,j,1,0])}
+const grNbr=grA.map((a,i)=>grB.filter(b=>!b[2]&&(b[0]===i||b[1]===i)).map(b=>b[0]===i?b[1]:b[0]));
+const grEls=[];layers.forEach(L=>{for(let k=0;k<5;k++){const i=L[(Math.random()*L.length)|0];if(grNbr[i].length)grEls.push({i,j:grNbr[i][0],t:Math.random()})}});
+const views={nacl3d:new View3D($('#v3nacl'),naA,nearBonds(naA,1),{bondCol:'#b7c0cd'}),dia3d:new View3D($('#v3dia'),diaA,diaB),si3d:new View3D($('#v3si'),siA,siB),gra3d:new View3D($('#v3gra'),grA,grB,{pitch:-0.25,els:grEls})};
+views.gra3d.nbr=grNbr;
+
+/* ---------- ionic conduction ---------- */
+const cond={cv:$('#condCv'),molten:false,ions:[]};
+{const cv=cond.cv;cond.W=+cv.dataset.w;cond.H=+cv.dataset.h;cv.width=cond.W*2;cv.height=cond.H*2;cv.style.width=cond.W+'px';cv.style.height=cond.H+'px';cond.c=cv.getContext('2d')}
+function condReset(){cond.ions=[];for(let r=0;r<4;r++)for(let c=0;c<7;c++){const pos=(r+c)%2===0,hx=210+c*50,hy=190+r*50;cond.ions.push({pos,hx,hy,x:hx,y:hy,vx:0,vy:0,ph:Math.random()*6})}}
+condReset();
+function condStep(t){
+  const c=cond.c,W=cond.W,H=cond.H;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,H);
+  /* circuit */
+  c.strokeStyle=NAVY;c.lineWidth=3;c.beginPath();c.moveTo(70,140);c.lineTo(70,50);c.lineTo(320,50);c.moveTo(400,50);c.lineTo(650,50);c.lineTo(650,140);c.stroke();
+  c.fillStyle=cond.molten?'#ffd34d':'#fff';c.beginPath();c.arc(360,50,26,0,6.283);c.fill();c.stroke();
+  if(cond.molten){c.fillStyle='#ffd34d55';c.beginPath();c.arc(360,50,44+Math.sin(t/120)*3,0,6.283);c.fill()}
+  c.fillStyle=NAVY;c.font='700 15px Plus Jakarta Sans,sans-serif';c.textAlign='center';c.fillText('bulb',360,98);
+  c.fillStyle='#5d6779';c.fillRect(55,140,30,250);c.fillStyle=HOT;c.fillRect(635,140,30,250);
+  c.fillStyle='#fff';c.font='800 26px Plus Jakarta Sans,sans-serif';c.fillText('−',70,270);c.fillText('+',650,270);
+  c.strokeStyle='#d6dbe5';c.lineWidth=2;c.strokeRect(100,140,520,250);
+  for(const p of cond.ions){
+    if(!cond.molten){p.x+=(p.hx+Math.sin(t/70+p.ph)*2.5-p.x)*.2;p.y+=(p.hy+Math.cos(t/60+p.ph)*2.5-p.y)*.2}
+    else{p.vx+=(Math.random()-.5)*.6+(p.pos?-.04:.04);p.vy+=(Math.random()-.5)*.6;p.vx*=.95;p.vy*=.95;p.x+=p.vx;p.y+=p.vy;
+      if(p.y<160){p.y=160;p.vy=Math.abs(p.vy)}if(p.y>370){p.y=370;p.vy=-Math.abs(p.vy)}
+      if(p.x<118||p.x>602){p.x=250+Math.random()*220;p.y=170+Math.random()*190}}
+    const r=p.pos?13:19;c.fillStyle=p.pos?'#c1954b':'#1f7a8c';c.beginPath();c.arc(p.x,p.y,r,0,6.283);c.fill();
+    c.fillStyle='#fff';c.font='800 18px Plus Jakarta Sans,sans-serif';c.fillText(p.pos?'+':'−',p.x,p.y+6);
+  }
+  c.fillStyle=NAVY;c.font='700 18px Plus Jakarta Sans,sans-serif';c.fillText(cond.molten?'ions move to the electrodes: current flows':'ions fixed in the lattice: no current',360,412);
+}
+$('#condSolid').onclick=()=>{cond.molten=false;$('#condSolid').classList.add('sel');$('#condMolten').classList.remove('sel')};
+$('#condMolten').onclick=()=>{cond.molten=true;$('#condMolten').classList.add('sel');$('#condSolid').classList.remove('sel')};
+
+/* ---------- metallic ---------- */
+const met={cv:$('#metCv'),volt:false,ham:false,off:0,el:[]};
+{const cv=met.cv;met.W=+cv.dataset.w;met.H=+cv.dataset.h;cv.width=met.W*2;cv.height=met.H*2;cv.style.width=met.W+'px';cv.style.height=met.H+'px';met.c=cv.getContext('2d')}
+function metReset(){met.volt=false;met.ham=false;met.off=0;met.el=[];for(let i=0;i<70;i++){const a=Math.random()*6.28;met.el.push({x:Math.random()*met.W,y:30+Math.random()*(met.H-60),vx:Math.cos(a)*1.5,vy:Math.sin(a)*1.5})};$('#metV').classList.remove('sel');$('#metH').classList.remove('sel')}
+metReset();
+function metStep(){
+  const c=met.c,W=met.W,H=met.H,sp=76;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,H);
+  met.off+=((met.ham?sp:0)-met.off)*.04;
+  for(let r=0;r<5;r++)for(let k=-1;k<12;k++){let x=38+k*sp+(r<2?met.off:0);x=((x+sp)%(sp*11))-sp+38;const y=60+r*76;
+    c.fillStyle='#e6ebf3';c.strokeStyle=NAVY;c.lineWidth=2;c.beginPath();c.arc(x,y,26,0,6.283);c.fill();c.stroke();c.fillStyle=NAVY;c.font='800 24px Plus Jakarta Sans,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('+',x,y+1)}
+  for(const e of met.el){
+    e.vx+=(Math.random()-.5)*.5;e.vy+=(Math.random()-.5)*.5;if(met.volt)e.vx+=.06;
+    const s=Math.hypot(e.vx,e.vy),m=met.volt?3:1.8;if(s>m){e.vx*=m/s;e.vy*=m/s}
+    e.x+=e.vx;e.y+=e.vy;if(e.x>W)e.x-=W;if(e.x<0)e.x+=W;if(e.y<14){e.y=14;e.vy=Math.abs(e.vy)}if(e.y>H-14){e.y=H-14;e.vy=-Math.abs(e.vy)}
+    c.fillStyle=COLD;c.beginPath();c.arc(e.x,e.y,6,0,6.283);c.fill();
+  }
+  if(met.volt){c.fillStyle=HOT;c.font='800 18px Plus Jakarta Sans,sans-serif';c.textAlign='left';c.fillText('electrons drift → current flows',16,H-12)}
+  if(met.ham){c.fillStyle=HOT;c.font='800 18px Plus Jakarta Sans,sans-serif';c.textAlign='right';c.fillText('top layers slide · bonding not broken',W-16,22)}
+}
+$('#metV').onclick=()=>{met.volt=!met.volt;$('#metV').classList.toggle('sel',met.volt)};
+$('#metH').onclick=()=>{met.ham=!met.ham;$('#metH').classList.toggle('sel',met.ham)};
+$('#metR').onclick=metReset;
+
+/* ---------- particle counter ---------- */
+const PC=[['56','26','Fe',''],['69','31','Ga','3+'],['79','34','Se','2−'],['64','29','Cu','2+'],['65','30','Zn','2+'],['45','21','Sc',''],['37','17','Cl','−'],['41','19','K',''],['59','27','Co','2+'],['32','16','S','2−'],['27','13','Al','3+'],['19','9','F','−']];
+$('#pcCards').innerHTML=PC.map(([A,Z,sy,q],i)=>`<button class="pcc ctrl" data-i="${i}"><div class="sy"><sup style="font-size:15px">${A}</sup>${sy}<sup style="font-size:17px;color:var(--hot)">${q}</sup></div><div class="pn">tap</div></button>`).join('');
+$('#pcCards').addEventListener('click',e=>{const b=e.target.closest('.pcc');if(!b)return;const [A,Z,,q]=PC[b.dataset.i];const z=+Z,c=q?(q.includes('+')?1:-1)*(parseInt(q)||1):0;b.classList.add('on');b.querySelector('.pn').textContent=`p ${z} · n ${A-z} · e ${z-c}`});
+
+/* ---------- isoelectronic ---------- */
+const isoRow=(list)=>list.map(([s,p,ng])=>`<div class="isoc${ng?' ng':''}"><b>${s}</b><span>${p} protons</span></div>`).join('');
+$('#iso1').innerHTML=isoRow([['N³⁻',7],['O²⁻',8],['F⁻',9],['Ne',10,1],['Na⁺',11],['Mg²⁺',12],['Al³⁺',13]]);
+$('#iso2').innerHTML=isoRow([['P³⁻',15],['S²⁻',16],['Cl⁻',17],['Ar',18,1],['K⁺',19],['Ca²⁺',20]]);
+
+/* ---------- boiling point bars ---------- */
+$('#bpBars').innerHTML=[['methane',-162],['ethane',-89],['propane',-42],['butane',-1]].map(([n,v])=>`<div class="bpr"><span>${n}</span><i style="width:${((v+180)/180*100).toFixed(1)}%"></i><span>${v} °C</span></div>`).join('');
+
+/* ---------- ionic builder ---------- */
+const MET={Li:[1,'lithium'],Na:[1,'sodium'],K:[1,'potassium'],Mg:[2,'magnesium'],Ca:[2,'calcium'],Al:[3,'aluminium']};
+const NON={F:[7,'fluoride'],Cl:[7,'chloride'],O:[6,'oxide'],S:[6,'sulfide'],N:[5,'nitride']};
+const ib={m:'Li',x:'N'};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+$('#ibM').innerHTML='<span class="mute" style="font-size:19px;width:110px">Metal</span>'+Object.keys(MET).map(k=>`<button class="ctrl" data-ibm="${k}" style="min-width:64px">${k}</button>`).join('');
+$('#ibX').innerHTML='<span class="mute" style="font-size:19px;width:110px">Non-metal</span>'+Object.keys(NON).map(k=>`<button class="ctrl" data-ibx="${k}" style="min-width:64px">${k}</button>`).join('');
+$('#ibM').addEventListener('click',e=>{const b=e.target.closest('[data-ibm]');if(b){ib.m=b.dataset.ibm;ibDraw()}});
+$('#ibX').addEventListener('click',e=>{const b=e.target.closest('[data-ibx]');if(b){ib.x=b.dataset.ibx;ibDraw()}});
+function ibDraw(){
+  const qm=MET[ib.m][0],v=NON[ib.x][0],qx=8-v,L=qm*qx/gcd(qm,qx),nm=L/qm,nx=L/qx;
+  const sup=(q,s)=>(q>1?q:'')+s;const supU=(q,s)=>(q>1?'⁰¹²³'[q]:'')+(s==='+'?'⁺':'⁻');
+  const mW=150,xW=270,gap=26,tot=nm*mW+nx*xW+(nm+nx-1)*gap;let x=(1440-tot)/2,o='';const cy=160,R=74;
+  for(let i=0;i<nm;i++){const cx=x+mW/2;o+=`<path d="M${cx-44} ${cy-62}h-14v124h14M${cx+44} ${cy-62}h14v124h-14" fill="none" stroke="${NAVY}" stroke-width="5"/><text x="${cx}" y="${cy+2}" text-anchor="middle" dominant-baseline="middle" font-size="44" font-weight="800" fill="${NAVY}">${ib.m}</text><text x="${cx+62}" y="${cy-66}" font-size="30" font-weight="800" fill="${HOT}">${sup(qm,'+')}</text>`;x+=mW+gap}
+  for(let i=0;i<nx;i++){const cx=x+xW/2;o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#00214108" stroke="${NAVY}" stroke-width="2.5"/><text x="${cx}" y="${cy+2}" text-anchor="middle" dominant-baseline="middle" font-size="40" font-weight="800" fill="${NAVY}">${ib.x}</text>`;
+    const slots=[];[270,0,90,180].forEach(a=>{const t=a*Math.PI/180,px=cx+R*Math.cos(t),py=cy+R*Math.sin(t),nx2=-Math.sin(t),ny2=Math.cos(t);slots.push([px+nx2*13,py+ny2*13],[px-nx2*13,py-ny2*13])});
+    slots.forEach(([a,b],j)=>o+=j<v?dot(a,b):cross(a,b));
+    o+=`<path d="M${cx-R-16} ${cy-R-14}h-14v${2*R+28}h14M${cx+R+16} ${cy-R-14}h14v${2*R+28}h-14" fill="none" stroke="${NAVY}" stroke-width="5"/><text x="${cx+R+36}" y="${cy-R-16}" font-size="30" font-weight="800" fill="${HOT}">${sup(qx,'−')}</text>`;x+=xW+gap}
+  o+=`<g font-size="20" fill="#5d6779"><circle cx="560" cy="306" r="7" fill="${NAVY}"/><text x="574" y="313">electron from ${ib.x}</text>${cross(770,306)}<text x="786" y="313">electron from ${ib.m}</text></g>`;
+  $('#ibSvg').innerHTML=o;
+  $('#ibF').innerHTML=`${ib.m}${nm>1?`<sub>${nm}</sub>`:''}${ib.x}${nx>1?`<sub>${nx}</sub>`:''}`;
+  $('#ibT').innerHTML=`<b>${MET[ib.m][1]} ${NON[ib.x][1]}</b> · ions ${ib.m}${supU(qm,'+')} and ${ib.x}${supU(qx,'−')}<br>${nm} × (+${qm}) + ${nx} × (−${qx}) = 0 · ratio ${nm} : ${nx}<br><span class="mute">Each ${ib.m} atom loses ${qm} electron${qm>1?'s':''}; each ${ib.x} atom gains ${qx}.</span>`;
+  $$('[data-ibm]').forEach(b=>b.classList.toggle('sel',b.dataset.ibm===ib.m));$$('[data-ibx]').forEach(b=>b.classList.toggle('sel',b.dataset.ibx===ib.x));
+}
+ibDraw();
+
+/* ---------- question bank ---------- */
+const T=(rows)=>`<table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
+const QB={
+'2.1':[[
+ {t:'m',lv:'MCQ · Easy',q:'Substances can be classified as elements, compounds and mixtures. Which statement is correct?',o:['Elements contain different atoms','Compounds consist of elements that are not chemically combined','Mixtures consist of elements that are chemically combined','A mixture can contain elements and compounds'],a:3,x:'A describes a compound or mixture, B describes a mixture, and C describes a compound.'},
+ {t:'t',lv:'Theory · Medium',q:'Air is a mixture of different gases. Describe two characteristics of a mixture.',mk:2,ans:'Any two: components are <b>not chemically combined</b>; can be <b>separated by physical methods</b>; composition can <b>vary</b>; each component keeps its own properties.'},
+ {t:'t',lv:'Theory · Easy',q:'Define each term: (i) element [2] (ii) compound [2] (iii) mixture [1]',mk:5,ans:'(i) a substance made of only <b>one type of atom</b>; it <b>cannot be broken down</b> into anything simpler. (ii) <b>two or more elements chemically combined</b> in a fixed ratio. (iii) two or more substances <b>not chemically combined</b>.'},
+ {t:'t',lv:'Theory · Easy',q:'Classify each as an element, compound or mixture: brass, carbon dioxide, copper.',mk:3,ans:'brass: <b>mixture</b> (an alloy) · carbon dioxide: <b>compound</b> · copper: <b>element</b>'},
+ {t:'t',lv:'Theory · Easy',q:'Which physical property is possessed by all metals but by only one non-metal?',mk:1,ans:'<b>Electrical conductivity</b>. The non-metal is graphite.'}
+]],
+'2.2':[[
+ {t:'m',lv:'MCQ · Medium',q:'Four particles are described. What are X, Y and Z?'+T([['','p','n','e'],['Li','3','X','3'],['Li⁺','3','4','2'],['F','Y','10','9'],['F⁻','9','10','Z']]),o:['X 4, Y 7, Z 9','X 3, Y 9, Z 9','X 4, Y 9, Z 10','X 3, Y 7, Z 10'],a:2,x:'Li and Li⁺ have the same nucleus (4 n). F has 9 protons. F⁻ has 9 + 1 = 10 electrons.'},
+ {t:'m',lv:'MCQ · Medium',q:'The ion Q²⁺ has three complete shells of electrons. What is Q?',o:['calcium','magnesium','oxygen','sulfur'],a:0,x:'Ca is 2,8,8,2. Losing 2 electrons gives 2,8,8: three complete shells. Mg²⁺ is only 2,8.'},
+ {t:'m',lv:'MCQ · Hard',q:'The X⁺ ion of element X has 16 electrons and a nucleon number of 37. Which group is X in?',o:['VII','VIII','III','I'],a:0,x:'The atom has 16 + 1 = 17 electrons: 2,8,7, so Group VII.'},
+ {t:'m',lv:'MCQ · Hard',q:'A selenide ion is ⁷⁹₃₄Se²⁻. How many protons, neutrons and electrons does it have?',o:['79, 34, 34','34, 45, 34','34, 45, 36','45, 34, 32'],a:2,x:'p = 34, n = 79 − 34 = 45, e = 34 + 2 = 36.'}
+],[
+ {t:'t',lv:'Theory · Medium',q:'The table shows six particles, which are atoms or ions.'+T([['','p','n','e'],['A','33','40','33'],['B','19','20','18'],['C','34','45','36'],['D','33','42','33'],['E','13','14','13'],['F','24','28','21']])+'(a) Which particles are atoms? Explain. [2] (b) Which is a negative ion and why? [2] (c) Which are positive ions? [1] (d) Why are A and D isotopes? [2]',mk:7,ans:'(a) <b>A, D and E</b>: protons = electrons. (b) <b>C</b>: it has more electrons (36) than protons (34). (c) <b>B and F</b>. (d) Same number of <b>protons</b> (33) but different numbers of <b>neutrons</b> (40 and 42).'},
+ {t:'t',lv:'Theory · Hard',q:'From Na⁺, Ca²⁺, Kr, P, Si, O²⁻: (i) which two ions have the same electronic structure? (ii) which ion has the same structure as an argon atom? (iii) which atom can form an ion X³⁻? (iv) which atom forms a hydride XH₄?',mk:4,ans:'(i) <b>Na⁺ and O²⁻</b> (both 2,8) (ii) <b>Ca²⁺</b> (iii) <b>P</b> (iv) <b>Si</b>'},
+ {t:'t',lv:'Theory · Easy',q:'Give the electronic configuration of a calcium atom. How is strontium’s configuration similar to calcium’s, and how is it different?',mk:3,ans:'Ca: <b>2,8,8,2</b>. Similar: both have <b>2 outer electrons</b>. Different: Sr has <b>more occupied shells</b>.'}
+]],
+'2.3':[[
+ {t:'m',lv:'MCQ · Easy',q:'Atoms (p, n, e): Q 6, 7, 6 · R 7, 7, 7 · S 6, 8, 6 · T 8, 8, 8. Which two atoms are isotopes?',o:['Q and S','Q and T','R and T','R and S'],a:0,x:'Q and S both have 6 protons, with 7 and 8 neutrons.'},
+ {t:'m',lv:'MCQ · Hard',q:'For isotopes of the same element, what is true of the number of outer-shell electrons and the chemical properties?',o:['same · same','same · different','different · same','different · different'],a:0,x:'Same electrons, so same outer shell, so same chemistry.'},
+ {t:'m',lv:'MCQ · Hard',q:'Iridium: ¹⁹¹Ir 62.7%, ¹⁹³Ir 37.3%. What is the relative atomic mass?',o:['191.2','191.6','191.7','192.5'],a:2,x:'(62.7 × 191 + 37.3 × 193) ÷ 100 = 191.7'},
+ {t:'m',lv:'MCQ · Medium',q:'Chlorine has isotopes ³⁵Cl and ³⁷Cl. How many different relative molecular masses are possible for C₂H₃Cl₃?',o:['2','3','4','5'],a:2,x:'The molecule can contain 0, 1, 2 or 3 atoms of ³⁷Cl: four different masses.'}
+],[
+ {t:'t',lv:'Theory · Easy',q:'Cobalt, ⁵⁹Co (proton number 27). Give p, n and e for Co and Co²⁺. Explain the term isotope, and why isotopes have identical chemical properties.',mk:5,ans:'Co: <b>27, 32, 27</b> · Co²⁺: <b>27, 32, 25</b>. Isotopes: atoms of the same element with the <b>same number of protons</b> but <b>different numbers of neutrons</b>. Same chemistry: <b>same number of outer electrons</b>.'},
+ {t:'t',lv:'Theory · Medium',q:'²²Na, ²³Na and ²⁴Na are isotopes of sodium. How are they the same and how are they different (protons, neutrons, electrons)? Why does each have an overall charge of zero?',mk:4,ans:'Same: <b>11 protons and 11 electrons</b>. Different: <b>11, 12 and 13 neutrons</b>. Zero charge: <b>equal numbers of protons and electrons</b>.'},
+ {t:'t',lv:'Theory · Medium',q:'Complete p, n, e for ⁷Li and ³⁴S²⁻, and identify the particle with 19 p, 22 n and 18 e.',mk:5,ans:'⁷Li: <b>3, 4, 3</b> · ³⁴S²⁻: <b>16, 18, 18</b> · 19 p, 22 n, 18 e: <b>⁴¹K⁺</b>'}
+]],
+'2.4':[[
+ {t:'m',lv:'MCQ · Easy',q:'Magnesium (Group II) reacts with chlorine (Group VII). Which row shows the electron change for Mg, the ion formed and the formula?',o:['gain · Mg²⁺ · Mg₂Cl','gain · Mg⁺ · MgCl₂','lost · Mg²⁺ · MgCl₂','lost · Mg⁺ · Mg₂Cl₂'],a:2,x:'Mg loses its 2 outer electrons to form Mg²⁺; two Cl⁻ balance it.'},
+ {t:'m',lv:'MCQ · Medium',q:'An ion has the electronic configuration 2.8.8. Could it be Ca²⁺? Could it be S²⁻?',o:['Ca²⁺ no · S²⁻ yes','Ca²⁺ yes · S²⁻ no','both yes','both no'],a:2,x:'Ca (20 e) − 2 = 18; S (16 e) + 2 = 18. Both are 2,8,8.'},
+ {t:'m',lv:'MCQ · Medium',q:'Which particle contains the most electrons?',o:['O³⁻','Ne','Na⁻','Mg³⁺'],a:2,x:'O³⁻ 11 · Ne 10 · Na⁻ 12 · Mg³⁺ 9'},
+ {t:'m',lv:'MCQ · Medium',q:'About sodium chloride: 1 low melting point because the forces between ions are weak; 2 conducts in aqueous solution because ions are free to move; 3 conducts when solid because ions carry current through the lattice. Which are correct?',o:['1 and 2','2 only','2 and 3','3 only'],a:1,x:'The forces are strong (1 wrong) and ions cannot move in the solid (3 wrong).'}
+],[
+ {t:'t',lv:'Theory · Medium',q:'Lithium nitride is Li₃N. Draw a diagram showing its formula, the charges on the ions and the valency electrons around the negative ion (x for Li electrons, o for N electrons).',mk:2,ans:'<b>3 × [Li]⁺</b> and <b>1 × [N]³⁻</b>; the N³⁻ ion has <b>8 outer electrons: 5 o + 3 x</b>. Show it on the builder slide (Li + N).'},
+ {t:'t',lv:'Theory · Medium',q:'Solid magnesium fluoride does not conduct electricity. What can be done to make it conduct? Explain why it then conducts.',mk:2,ans:'<b>Melt it</b> (or dissolve it in water). The <b>ions are then free to move</b> and carry charge.'},
+ {t:'t',lv:'Theory · Hard',q:'Calcium nitride is Ca₃N₂. (i) What is meant by a lattice? [2] (ii) Explain the 3 : 2 ratio of ions in terms of ionic charges. [2] (iii) Explain why calcium is the reducing agent. [3]',mk:7,ans:'(i) a <b>regular, repeating arrangement</b> of alternating positive and negative <b>ions</b>. (ii) Ca²⁺ and N³⁻: <b>3 × (+2) = +6</b> balances <b>2 × (−3) = −6</b>. (iii) each Ca atom <b>loses 2 electrons</b> to nitrogen; Ca is oxidised and <b>gives electrons</b> that reduce nitrogen.'},
+ {t:'t',lv:'Theory · Medium',q:'Calcium chloride has a high melting point. Explain why, using ideas about structure and bonding.',mk:2,ans:'Giant ionic lattice with <b>strong electrostatic attraction between oppositely charged ions</b>; <b>a lot of energy</b> is needed to overcome it.'}
+]],
+'2.5':[[
+ {t:'m',lv:'MCQ · Easy',q:'Which are formed by covalent bonding? 1 potassium fluoride · 2 propane · 3 carbon dioxide · 4 lithium bromide',o:['2 and 3','2 and 4','1, 2 and 3','1 and 4'],a:0,x:'Propane and CO₂ contain only non-metals. KF and LiBr are ionic.'},
+ {t:'m',lv:'MCQ · Medium',q:'CH₄, H₂O and HCl are covalent. Which atoms do not use all of their outer-shell electrons in bonding?',o:['C and O','C and H','Cl and O','Cl and C'],a:2,x:'O keeps 2 lone pairs and Cl keeps 3. C and H use all theirs.'},
+ {t:'m',lv:'MCQ · Hard',q:'A covalent molecule M contains a total of four shared electrons. What is M?',o:['carbon dioxide','oxygen','nitrogen','methane'],a:1,x:'O=O: 2 shared pairs = 4 electrons. CO₂ has 8, N₂ has 6, CH₄ has 8.'},
+ {t:'m',lv:'MCQ · Hard',q:'Ethanoic acid, CH₃COOH. Which row shows the total shared electrons and the total non-bonding electrons in one molecule?',o:['14 · 0','14 · 8','16 · 0','16 · 8'],a:3,x:'8 bonding pairs (3 C–H, C–C, C=O counts 2, C–O, O–H) = 16. Each O has 2 lone pairs = 8.'}
+],[
+ {t:'t',lv:'Theory · Medium',q:'The bond between the atoms in a nitrogen molecule is very strong, yet nitrogen has a very low boiling point. Suggest an explanation.',mk:2,ans:'Boiling separates the molecules: only the <b>weak intermolecular forces</b> are overcome. The <b>N≡N bond is not broken</b>.'},
+ {t:'t',lv:'Theory · Hard',q:'Predict whether methane, CH₄, or propane, C₃H₈, has the higher boiling point. Explain.',mk:4,ans:'<b>Propane</b>. Its molecules are <b>larger</b>, so the <b>intermolecular forces are stronger</b>, so <b>more energy</b> is needed to overcome them.'},
+ {t:'t',lv:'Theory · Hard',q:'How many covalent bonds can a hydrogen atom form? Explain why this is different from carbon.',mk:3,ans:'<b>One</b>. H has 1 electron and its <b>only shell is full with 2</b>, so it shares one pair. C has <b>4 outer electrons</b> and needs 4 more, so it forms 4 bonds.'},
+ {t:'t',lv:'Theory · Medium',q:'Iodine (Z = 53) exists as I₂ molecules, but xenon (Z = 54) exists as single atoms. Explain.',mk:4,ans:'Xe has a <b>full outer shell</b> (8), so it is stable and does not bond. I has <b>7 outer electrons</b>; two I atoms <b>share one pair</b> so each gains a full shell.'}
+]],
+'2.6':[[
+ {t:'m',lv:'MCQ · Easy',q:'Graphite conducts electricity, so it is used for electrodes. What other property makes it useful for this?',o:['It is unreactive and does not react with the electrolyte.','It is soft and easy to shape.','It has a low melting point.','It dissolves readily in water.'],a:0,x:'Electrodes must not react. Graphite’s melting point is high, not low.'},
+ {t:'m',lv:'MCQ · Medium',q:'Which statement about graphite and diamond is NOT correct?',o:['Graphite is a good lubricant due to the weak forces between the layers.','Diamond is used as a drill tip because it is extremely hard.','Graphite has a low melting point due to the weak forces between the layers.','Diamond is an allotrope of carbon.'],a:2,x:'Melting graphite breaks the strong covalent bonds, so its melting point is very high.'},
+ {t:'m',lv:'MCQ · Hard',q:'Which describes the arrangement of atoms in silicon dioxide?',o:['Each Si bonds to 2 O; each O bonds to 1 Si.','Each Si bonds to 4 O; each O bonds to 2 Si.','Each Si bonds to 4 O; each O bonds to 4 Si.','Each Si bonds to 2 O; each O bonds to 4 Si.'],a:1,x:'Si needs 4 bonds and O needs 2.'},
+ {t:'m',lv:'MCQ · Hard',q:'About SiO₂ and diamond: 1 SiO₂ is a giant ionic lattice · 2 both are compounds · 3 both have very high melting points · 4 SiO₂ has strong covalent bonds. Which are correct?',o:['1 and 3','1 and 2','1, 2 and 4','3 and 4'],a:3,x:'SiO₂ is covalent, not ionic, and diamond is an element.'}
+],[
+ {t:'t',lv:'Theory · Hard',q:'Describe the structure of silicon(IV) oxide (a diagram is not acceptable).',mk:3,ans:'<b>Giant covalent</b> (macromolecular) 3D lattice; each <b>Si is bonded to 4 O</b>; each <b>O is bonded to 2 Si</b>.'},
+ {t:'t',lv:'Theory · Hard',q:'Each silicon atom in SiO₂ is bonded to four oxygen atoms. Explain why the formula is SiO₂, not SiO₄.',mk:2,ans:'Each oxygen atom is <b>shared between two silicon atoms</b>, so overall there are <b>two O for every Si</b>.'},
+ {t:'t',lv:'Theory · Easy',q:'Explain in terms of structure: (a) graphite is soft and used as a lubricant [2] (b) diamond is hard and used for cutting [2] (c) graphite conducts but diamond does not [2]',mk:6,ans:'(a) <b>layers</b> held by <b>weak forces</b> slide over each other. (b) each C has <b>4 strong covalent bonds</b> in a rigid 3D lattice. (c) graphite has <b>delocalised electrons</b> that move; in diamond <b>all outer electrons are in bonds</b>.'},
+ {t:'t',lv:'Theory · Hard',q:'Carbon dioxide and silicon(IV) oxide have similar formulae. How are their structures different?',mk:2,ans:'CO₂: <b>simple molecules</b> with weak intermolecular forces. SiO₂: <b>giant covalent</b> lattice of strong bonds.'}
+]],
+'2.7':[[
+ {t:'m',lv:'MCQ · Easy',q:'Which statement correctly describes the bonding in metals?',o:['A lattice of negative ions in a “sea of electrons”.','A lattice of positive ions in a “sea of electrons”.','A lattice of neutral atoms with delocalised electrons.','A lattice of negative ions with delocalised electrons.'],a:1,x:'The atoms have lost their outer electrons, so they are positive ions.'},
+ {t:'m',lv:'MCQ · Easy',q:'Which row describes the properties of metals (melting point · boiling point · conducts)?',o:['high · low · no','low · high · yes','low · low · no','high · high · yes'],a:3,x:'Strong metallic bonds give high m.p. and b.p.; delocalised electrons conduct.'},
+ {t:'m',lv:'MCQ · Hard',q:'Which definition of a metallic bond is correct?',o:['Electrostatic attraction due to electron transfer between metal atoms.','Electrostatic attraction between the positive ions and the delocalised electrons.','Electrostatic attraction due to uneven sharing of electrons.','Intermolecular forces between positive ions and delocalised electrons.'],a:1,x:'There is no transfer or sharing between particular atoms, and no molecules.'},
+ {t:'m',lv:'MCQ · Hard',q:'Metals are malleable and ductile. Which statement explains this?',o:['Layers are rigid and cannot move.','Layers slide and break the attractive forces holding them together.','Layers slide and new attractions form between the ions and the delocalised electrons.','Layers cannot slide; the attractions are unbreakable.'],a:2,x:'The bonding is not lost when the layers slide.'}
+],[
+ {t:'t',lv:'Theory · Hard',q:'Zinc is a good conductor of electricity. Describe the metallic bonding in zinc and explain why it conducts.',mk:4,ans:'A lattice of <b>positive zinc ions</b> in a <b>sea of delocalised electrons</b>, held by <b>electrostatic attraction</b> between them. The delocalised electrons are <b>free to move</b> and carry charge.'},
+ {t:'t',lv:'Theory · Hard',q:'Lead has a lattice of lead ions surrounded by a sea of mobile electrons. (i) Explain why there are attractive forces in this structure. [2] (ii) Explain why lead is malleable. [2]',mk:4,ans:'(i) <b>positive ions</b> attract the <b>negative delocalised electrons</b> (opposite charges). (ii) <b>layers of ions slide</b> over each other; the <b>bonding is not broken</b> because the electrons move with them.'},
+ {t:'t',lv:'Theory · Easy',q:'Caesium is a metal. Describe two properties that are characteristic of most metals.',mk:2,ans:'Any two: <b>conduct electricity</b> (and heat), <b>malleable</b>, <b>ductile</b>, <b>shiny</b>, high melting point.'},
+ {t:'t',lv:'Theory · Medium',q:'Na, Mg and Al are metals. Describe the structure of a typical metal, and explain why they are good conductors.',mk:4,ans:'A <b>regular lattice of positive ions</b> in a <b>sea of delocalised electrons</b>. The delocalised electrons <b>move through the structure</b> and carry charge.'}
+]]};
+$$('section.qb').forEach(sec=>{
+  const k=sec.dataset.qb,i=+sec.dataset.qi,items=QB[k][i],nm=QB[k].length;let qn=QB[k].slice(0,i).reduce((a,pg)=>a+pg.length,0);
+  sec.dataset.sec='';
+  const body=items.map(it=>{
+    if(it.t==='m'){const short=it.o.every(o=>o.length<26);
+      return `<div class="qi mcq"><p class="q"><span class="lv">Q${++qn}</span>${it.q}</p><div class="opts" style="grid-template-columns:${short?'1fr 1fr':'1fr'}">${it.o.map((o,j)=>`<button class="ctrl"${j===it.a?' data-ok':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div><div class="ans f"><b>${'ABCD'[it.a]}.</b> ${it.x}</div></div>`}
+    return `<div class="qi"><p class="q"><span class="lv">Q${++qn}</span>${it.q} <span class="mk">[${it.mk}]</span></p><div class="ans f">${it.ans}</div></div>`}).join('');
+  sec.innerHTML=`<p class="tag">${k} Question bank practice${nm>1?` · ${i+1} of ${nm}`:''}</p><h2 style="margin-bottom:16px">${items.every(x=>x.t==='m')?'Multiple choice':items.every(x=>x.t==='t')?'Structured questions':'Practice questions'}</h2><div class="qbg${items.filter(x=>x.t==='m'&&!x.o.every(o=>o.length<26)).length>1?' tight':''}">${body}</div>`;
+});
+$$('section.qb .opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+/* ---------- slides, fragments, footer ---------- */
+let slides=[],cur=0,uid=0;
+const LOGO_S='<img src="logo-mark.png" alt="">';
+function refresh(){
+  slides=$$('#stage .slide');let sec='';
+  slides.forEach((s,i)=>{if(!s.dataset.id)s.dataset.id='k'+(uid++);if(s.dataset.sec)sec=s.dataset.sec;
+    if(i===0)return;
+    let f=s.querySelector('.foot');if(!f){f=document.createElement('div');f.className='foot';s.appendChild(f)}
+    f.innerHTML=LOGO_S+`<span class="wm">CATALYZE <i>ACADEMY</i></span><span>· O Level Chemistry 5070 · ${sec}</span><span class="num">${i+1} / ${slides.length}</span>`});
+  $('#cnt').textContent=(cur+1)+' / '+slides.length;
+}
+/* config grid reveals in rows of 5: treat each row as one fragment */
+function frags(s){const fs=[...s.querySelectorAll('.f')];return fs}
+function go(i,all){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
+  frags(s).forEach(f=>f.classList.toggle('on',!!all));
+  if(s.querySelector('#cfgGrid'))syncCfg();
+  refresh();renderInk();
+}
+function syncCfg(){const cards=$$('#cfgGrid .card');cards.forEach((c,i)=>{if(i%5){const lead=cards[i-i%5];c.style.opacity=lead.classList.contains('on')?1:0;c.style.transition='opacity .45s'}})}
+function next(){const f=slides[cur].querySelector('.f:not(.on)');if(f){f.classList.add('on');syncCfg()}else go(cur+1,false)}
+function prev(){const on=slides[cur].querySelectorAll('.f.on');if(on.length){on[on.length-1].classList.remove('on');syncCfg()}else go(cur-1,true)}
+refresh();slides[0].classList.add('active');
+const goId=id=>{const i=slides.findIndex(s=>s.id===id);if(i>=0)go(i,false)};
+$$('[data-go]').forEach(b=>b.onclick=()=>goId(b.dataset.go));
+
+/* ---------- ink ---------- */
+const ink=$('#ink'),ic=ink.getContext('2d'),las=$('#laser'),lc=las.getContext('2d');
+ic.setTransform(2,0,0,2,0,0);lc.setTransform(2,0,0,2,0,0);
+const COLORS=['#002141','#d6342c','#1f6feb','#16935a','#c1954b'],SIZES=[3,5,9];
+let tool='pen',color=COLORS[0],size=SIZES[1],drawing=null,erasing=false,laserPts=[];
+const inks={},undos={};
+const sid=()=>slides[cur].dataset.id;
+const strokes=()=>inks[sid()]||(inks[sid()]=[]);
+const snap=()=>(undos[sid()]||(undos[sid()]=[])).push(strokes().slice());
+function drawStroke(s){
+  const P=s.pts;ic.save();ic.lineCap=ic.lineJoin='round';ic.strokeStyle=ic.fillStyle=s.c;
+  if(s.t==='hl'){ic.globalAlpha=.35;ic.lineWidth=s.s*5;ic.beginPath();ic.moveTo(P[0][0],P[0][1]);for(const p of P)ic.lineTo(p[0],p[1]);ic.stroke()}
+  else if(P.length<2){ic.beginPath();ic.arc(P[0][0],P[0][1],s.s*(0.35+P[0][2]*1.3)/2,0,6.283);ic.fill()}
+  else for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];ic.lineWidth=s.s*(0.35+(a[2]+b[2])*0.65);ic.beginPath();ic.moveTo(a[0],a[1]);ic.lineTo(b[0],b[1]);ic.stroke()}
+  ic.restore();
+}
+function renderInk(){ic.clearRect(0,0,1600,900);for(const s of strokes())drawStroke(s)}
+const pt=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*900,e.pointerType==='pen'&&e.pressure>0?e.pressure:0.5]};
+function eraseAt(p){const S=strokes(),keep=S.filter(s=>!s.pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<18+s.s));if(keep.length!==S.length){inks[sid()]=keep;renderInk()}}
+stage.addEventListener('pointerdown',e=>{
+  if(tool==='cursor'||e.target.closest('.ctrl'))return;
+  e.preventDefault();stage.setPointerCapture(e.pointerId);const p=pt(e);
+  if(tool==='pen'||tool==='hl'){snap();drawing={t:tool,c:tool==='hl'?(color===COLORS[0]?'#ffd400':color):color,s:size,pts:[p]};strokes().push(drawing);renderInk()}
+  else if(tool==='eraser'){snap();erasing=true;eraseAt(p)}
+});
+stage.addEventListener('pointermove',e=>{
+  if(tool==='laser'){laserPts.push([...pt(e),performance.now()]);return}
+  if(drawing){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)drawing.pts.push(pt(ev));renderInk()}
+  else if(erasing)eraseAt(pt(e));
+});
+const end=()=>{drawing=null;erasing=false};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerleave',()=>{if(tool==='laser')laserPts=[]});
+function drawLaser(t){
+  lc.clearRect(0,0,1600,900);laserPts=laserPts.filter(p=>t-p[3]<350);if(!laserPts.length)return;
+  lc.lineCap='round';for(let i=1;i<laserPts.length;i++){const a=laserPts[i-1],b=laserPts[i],k=1-(t-b[3])/350;lc.strokeStyle=`rgba(230,40,40,${k*.7})`;lc.lineWidth=10*k;lc.beginPath();lc.moveTo(a[0],a[1]);lc.lineTo(b[0],b[1]);lc.stroke()}
+  const h=laserPts[laserPts.length-1];lc.fillStyle='rgba(230,40,40,.3)';lc.beginPath();lc.arc(h[0],h[1],18,0,6.283);lc.fill();lc.fillStyle='#e62828';lc.beginPath();lc.arc(h[0],h[1],8,0,6.283);lc.fill();
+}
+
+/* ---------- toolbar ---------- */
+$('#colors').innerHTML=COLORS.map((c,i)=>`<button data-c="${i}" title="Colour ${i+1}"><span class="sw" style="background:${c}"></span></button>`).join('');
+$('#sizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" title="Size"><span class="sz" style="width:${4+s*1.4}px;height:${4+s*1.4}px"></span></button>`).join('');
+function setTool(t){tool=t;stage.classList.toggle('pen',t!=='cursor');if(t!=='laser')laserPts=[];$$('#bar [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+function setColor(i){color=COLORS[i];$$('#bar [data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));if(tool!=='hl')setTool('pen')}
+function setSize(i){size=SIZES[i];$$('#bar [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===i))}
+function undo(){const u=undos[sid()];if(u&&u.length){inks[sid()]=u.pop();renderInk()}}
+function clearInk(){if(!strokes().length)return;snap();inks[sid()]=[];renderInk()}
+function addBlank(){const s=document.createElement('section');s.className='slide blank';s.innerHTML='<p class="tag">Whiteboard</p>';slides[cur].after(s);refresh();go(cur+1,false)}
+function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)setTool(b.dataset.t);else if(b.dataset.c)setColor(+b.dataset.c);else if(b.dataset.s)setSize(+b.dataset.s);
+  else ({undo,clear:clearInk,addBlank,prev,next,home:()=>go(0,false),fs:fullscreen,hideBar:()=>$('#bar').classList.add('hide'),helpBtn:()=>$('#help').classList.toggle('on')})[b.id]?.();
+  b.blur()});
+$('#help').onclick=()=>$('#help').classList.remove('on');
+setTool('pen');setColor(0);setSize(1);
+document.addEventListener('pointerup',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur()});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home'){e.preventDefault();go(0,false)}
+  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();undo()}
+  else if(e.ctrlKey||e.metaKey||e.altKey)return;
+  else if(k==='p'||k==='P')setTool('pen');else if(k==='m'||k==='M')setTool('hl');else if(k==='e'||k==='E')setTool('eraser');
+  else if(k==='l'||k==='L')setTool('laser');else if(k==='v'||k==='V')setTool('cursor');
+  else if(k>='1'&&k<='5')setColor(+k-1);
+  else if(k==='[')setSize(Math.max(0,SIZES.indexOf(size)-1));else if(k===']')setSize(Math.min(2,SIZES.indexOf(size)+1));
+  else if(k==='z'||k==='Z')undo();else if(k==='c'||k==='C')clearInk();else if(k==='b'||k==='B')addBlank();
+  else if(k==='f'||k==='F')fullscreen();else if(k==='h'||k==='H')$('#bar').classList.toggle('hide');
+  else if(k==='?'||k==='/')$('#help').classList.toggle('on');else if(k==='Escape')$('#help').classList.remove('on');
+});
+
+if(location.hash)goId(location.hash.slice(1));
+addEventListener('hashchange',()=>goId(location.hash.slice(1)));
+/* ---------- loop ---------- */
+function loop(t){
+  const k=slides[cur].dataset.k;
+  if(views[k])views[k].step();
+  if(k==='cond')condStep(t);
+  if(k==='metal')metStep();
+  drawLaser(t);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collision Theory Lab — Factors Affecting Rate</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1f;--panel:#121a33;--panel2:#1a2444;--line:#2a355c;--ink:#e8ecf8;--mute:#93a0c4;
+ --e1:#4fd1ff;--e2:#ffa94d;--ok:#4be38a;--bad:#ff8a3d;--orient:#a9b4d6;--gold:#ffd166;--red:#ff5d73;--blue:#4f8dff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 600px at 50% -10%,#1b2650 0%,var(--bg) 60%);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:16px 16px 34px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h1{margin:0;font-size:25px;letter-spacing:-.4px} h1 span{color:var(--gold)}
+.sub{color:var(--mute);font-size:13.5px;margin-top:3px}
+.lessons{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.lessons button{background:var(--panel);border:1px solid var(--line);color:var(--mute);font:inherit;font-size:14px;padding:9px 14px;border-radius:11px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.lessons button .ic{font-size:16px}
+.lessons button.on{background:var(--gold);color:#1b1606;border-color:var(--gold);font-weight:700}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px}
+@media (max-width:1150px){.top{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.sims{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.sims{grid-template-columns:1fr}}
+.sim{padding:10px;position:relative}
+.sim.e1{border-color:#235a72}.sim.e2{border-color:#7a5428}
+.simhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;gap:8px}
+.simhead b{font-size:15px}.e1 .simhead b{color:var(--e1)}.e2 .simhead b{color:var(--e2)}
+.tag{font:12px "JetBrains Mono";color:var(--mute);text-align:right}
+canvas.box{width:100%;aspect-ratio:560/400;display:block;border-radius:10px;background:#070b17}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.stats div{background:#0b1126;border:1px solid var(--line);border-radius:9px;padding:5px 4px;text-align:center}
+.stats small{display:block;color:var(--mute);font-size:10.5px}
+.stats b{font:600 16px "JetBrains Mono"}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--mute);margin:10px 0 2px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.ring{width:13px;height:13px;border-radius:50%;border:2.5px solid}
+.ball{width:13px;height:13px;border-radius:50%}
+/* controls */
+.controls{margin-top:12px;padding:12px 14px}
+.ctlhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;background:#0b1126;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;padding:6px 11px;border-radius:7px;cursor:pointer}
+.seg button.on{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button.on[data-t="1"]{color:var(--e1)}.seg button.on[data-t="2"]{color:var(--e2)}
+.ctlgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:900px){.ctlgrid{grid-template-columns:1fr 1fr}}
+.ctl{background:#0b1126;border:1px solid var(--line);border-radius:11px;padding:9px 11px;transition:.3s}
+.ctl.focus{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 18px #ffd16640}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;color:#cfd6ee}
+.ctl label span{font-family:"JetBrains Mono";color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);margin:6px 0 0}
+.ctl .seg{margin-top:6px;width:100%}.ctl .seg button{flex:1;padding:5px 2px;font-size:12px}
+.sw{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#cfd6ee;cursor:pointer;margin-top:2px}
+.sw input{display:none}.sw i{width:34px;height:19px;border-radius:12px;background:#2a355c;position:relative;flex:none;transition:.2s}
+.sw i:after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#cfd6ee;top:2px;left:2px;transition:.2s}
+.sw input:checked+i{background:var(--gold)}.sw input:checked+i:after{left:17px;background:#1a1606}
+.runbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13.5px;padding:7px 12px;border-radius:9px;cursor:pointer}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#1b1606;font-weight:700}
+.mini{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.mini input{width:90px}
+/* lesson */
+.lesson{padding:16px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.lesson h2{margin:0;font-size:21px}
+.lesson .kicker{font-size:11.5px;letter-spacing:1.3px;color:var(--gold);font-weight:700}
+.txt{font-size:14.2px;line-height:1.6;color:#d6dcf0}.txt b{color:#fff}
+.txt ol,.txt ul{margin:6px 0;padding-left:20px}.txt li{margin:3px 0}
+.q{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px}
+.q p{margin:0 0 8px;font-size:14px;font-weight:600}
+.q .opts{display:flex;flex-direction:column;gap:6px}
+.q button{text-align:left;background:#0b1126;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13.5px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.q button.right{border-color:var(--ok);background:#12321f}.q button.wrong{border-color:var(--red);background:#3a1620}
+.q .fb{font-size:13px;line-height:1.5;margin-top:8px;color:#cfe;display:none}
+.exam{background:#1d2a1f;border:1px solid #2f5a3a;border-left:4px solid var(--ok);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.exam b{color:var(--ok);display:block;font-size:11.5px;letter-spacing:1.2px;margin-bottom:3px}
+/* charts */
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media (max-width:1050px){.charts{grid-template-columns:1fr}}
+.chart{padding:12px}
+.chart h3{margin:0 0 3px;font-size:14.5px}.chart .cap{font-size:12px;color:var(--mute);margin-bottom:6px;min-height:30px}
+.chart canvas{width:100%;height:230px;display:block}
+footer{text-align:center;color:var(--mute);font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Collision <span>Theory</span> Lab</h1>
+  <div class="sub">Two experiments run side by side. Change one factor and compare collisions, the energy distribution, and the rate.</div></div>
+</header>
+<div class="lessons" id="lessons"></div>
+
+<div class="top">
+  <div>
+    <div class="sims">
+      <div class="card sim e1"><div class="simhead"><b>Experiment 1</b><div class="tag" id="tag1"></div></div><canvas class="box" id="c1" width="560" height="400"></canvas>
+        <div class="stats" id="st1"></div></div>
+      <div class="card sim e2"><div class="simhead"><b>Experiment 2</b><div class="tag" id="tag2"></div></div><canvas class="box" id="c2" width="560" height="400"></canvas>
+        <div class="stats" id="st2"></div></div>
+    </div>
+    <div class="legend">
+      <span class="lg"><span class="ball" style="background:radial-gradient(circle at 35% 35%,#9cc2ff,#2f6bf0)"></span>reactant X <span style="color:var(--gold)">(yellow = reactive end)</span></span>
+      <span class="lg"><span class="ball" style="background:radial-gradient(circle at 35% 35%,#ffb0bb,#e0344f)"></span>reactant Y</span>
+      <span class="lg"><span class="ball" style="background:linear-gradient(90deg,#2a62e6 50%,#d92a47 50%);box-shadow:0 0 0 3px #9b4be088"></span>product XY (joined, purple halo)</span>
+      <span class="lg"><span class="ring" style="border-color:var(--ok)"></span>successful collision</span>
+      <span class="lg"><span class="ring" style="border-color:var(--bad)"></span>not enough energy</span>
+      <span class="lg"><span class="ring" style="border-color:var(--orient)"></span>wrong orientation</span>
+      <span class="lg"><span class="ring" style="border-color:var(--gold);border-style:dotted"></span>particle with E ≥ Eₐ</span>
+    </div>
+
+    <div class="card controls">
+      <div class="ctlhead">
+        <div class="mini">Controls change: <div class="seg" id="target"><button data-t="1">Experiment 1</button><button data-t="2" class="on">Experiment 2</button><button data-t="b">Both</button></div></div>
+        <div class="runbar">
+          <button class="btn primary" id="play">❚❚ Pause</button>
+          <button class="btn" id="restart">↻ Restart both</button>
+          <span class="mini">Speed <input type="range" id="simspeed" min="0.1" max="2" step="0.05" value="1"><span id="spv">1×</span></span>
+        </div>
+      </div>
+      <div class="ctlgrid">
+        <div class="ctl" data-f="temp"><label>Temperature <span id="vT">300 K</span></label><input type="range" id="T" min="200" max="600" step="10" value="300"></div>
+        <div class="ctl" data-f="conc"><label>Concentration (particles of each reactant) <span id="vN">25</span></label><input type="range" id="N" min="6" max="50" step="1" value="25"></div>
+        <div class="ctl" data-f="pres"><label>Pressure (squeeze the gas) <span id="vP">100 kPa</span></label><input type="range" id="V" min="0.4" max="1" step="0.02" value="1" style="direction:rtl"></div>
+        <div class="ctl" data-f="surf"><label>Reactant Y as a solid <span id="vS">no</span></label>
+          <div class="seg" id="solid"><button data-s="0" class="on">Not solid</button><button data-s="1">1 lump</button><button data-s="4">4 pieces</button><button data-s="9">Powder</button></div></div>
+        <div class="ctl" data-f="cat"><label class="sw">Add a catalyst (lowers Eₐ)<input type="checkbox" id="cat"><i></i></label>
+          <label class="sw" data-f="orient" style="margin-top:8px">Orientation matters<input type="checkbox" id="orient" checked><i></i></label></div>
+        <div class="ctl"><label class="sw">Highlight particles with E ≥ Eₐ<input type="checkbox" id="glow" checked><i></i></label>
+          <label class="sw" style="margin-top:8px">Label each collision<input type="checkbox" id="labels"><i></i></label></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card lesson" id="lesson"></div>
+</div>
+
+<div class="charts">
+  <div class="card chart"><h3>Amount of product vs time</h3><div class="cap">A steeper line means a faster rate. The line flattens as reactants get used up.</div><canvas id="g1"></canvas></div>
+  <div class="card chart"><h3>Maxwell–Boltzmann distribution</h3><div class="cap" id="mbcap">Shaded area = fraction of particles with enough energy to react (E ≥ Eₐ).</div><canvas id="g2"></canvas></div>
+  <div class="card chart"><h3>Energy profile</h3><div class="cap">Eₐ is the energy barrier. A catalyst gives an alternative route with a lower Eₐ.</div><canvas id="g3"></canvas></div>
+</div>
+<footer>Model reaction X + Y → XY · 2D particle model · energies in arbitrary units (not to scale)</footer>
+</div>
+
+<script>
+/* ======================= MODEL ======================= */
+const W0=560,H0=400,R=10,RP=12.5,SPD=88,EA=2.5,EA_CAT=1.2,ORIENT_COS=Math.cos(80*Math.PI/180);
+const BASE={T:300,N:25,V:1,solid:0,cat:false,orient:true};
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+function mbSpeed(T,m){ const s=Math.sqrt((T/300)/m); return Math.hypot(gauss()*s,gauss()*s,gauss()*s)*SPD; } // 3D Maxwell speed (textbook curve)
+const eaOf=c=>c.cat?EA_CAT:EA;
+
+/* sprites */
+function sprite(c1,c2,r){ const c=document.createElement("canvas"),s=Math.ceil(r*2+4); c.width=c.height=s; const g=c.getContext("2d");
+  const gr=g.createRadialGradient(s/2-r*.35,s/2-r*.35,r*.1,s/2,s/2,r); gr.addColorStop(0,c1); gr.addColorStop(1,c2);
+  g.fillStyle=gr; g.beginPath(); g.arc(s/2,s/2,r,0,7); g.fill(); g.strokeStyle="rgba(255,255,255,.25)"; g.lineWidth=1; g.stroke(); return c; }
+const SX=sprite("#b5d0ff","#2a62e6",R), SY=sprite("#ffc2ca","#d92a47",R), SP1=sprite("#b5d0ff","#2a62e6",RP*.8), SP2=sprite("#ffc2ca","#d92a47",RP*.8);
+
+class Sim{
+  constructor(id,key){ this.cv=document.getElementById(id); this.g=this.cv.getContext("2d"); this.key=key; this.cfg={...BASE}; this.reset(); }
+  reset(){
+    const c=this.cfg; this.Wp=W0*c.V; this.t=0; this.parts=[]; this.fx=[]; this.coll=[]; this.succ=[]; this.products=0; this.series=[[0,0]]; this.nextRec=.5;
+    this.lattice=null;
+    if(c.solid){ // 36 Y particles in lumps (6x6, 4×3x3, 9×2x2)
+      const k=Math.round(Math.sqrt(c.solid)), side=6/k, d=2*R, lumpW=side*d, gap=(this.Wp-60-k*lumpW)/(k+1), gapY=(H0-k*lumpW)/(k+1);
+      for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let i=0;i<side;i++)for(let j=0;j<side;j++){
+        const x=30+gap*(a+1)+a*lumpW+i*d+R, y=gapY*(b+1)+b*lumpW+j*d+R;
+        this.parts.push({x,y,vx:0,vy:0,r:R,m:1,type:"Y",fixed:true,alive:true}); }
+    }
+    const add=(type)=>{ for(let t=0;t<400;t++){ const r=R,x=r+Math.random()*(this.Wp-2*r),y=r+Math.random()*(H0-2*r);
+        if(this.parts.every(p=>Math.hypot(p.x-x,p.y-y)>p.r+r+2)){ const v=mbSpeed(c.T,1),a=Math.random()*Math.PI*2;
+          this.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r,m:1,type,fixed:false,alive:true,ang:Math.random()*6.28,spin:(Math.random()-.5)*5}); return; } } };
+    for(let i=0;i<c.N;i++){ add("X"); if(!c.solid) add("Y"); }
+    this.totalPairs=c.solid?Math.min(c.N,36):c.N;
+  }
+  ke(p){ return .5*p.m*((p.vx*p.vx+p.vy*p.vy)/(SPD*SPD)); }
+  step(dt){
+    const c=this.cfg, P=this.parts, Ea=eaOf(c); this.t+=dt;
+    for(const p of P){ if(p.fixed||!p.alive) continue;
+      p.x+=p.vx*dt; p.y+=p.vy*dt; if(p.type==="X") p.ang+=p.spin*dt;
+      if(p.x<p.r){p.x=p.r;p.vx=Math.abs(p.vx);} if(p.x>this.Wp-p.r){p.x=this.Wp-p.r;p.vx=-Math.abs(p.vx);}
+      if(p.y<p.r){p.y=p.r;p.vy=Math.abs(p.vy);} if(p.y>H0-p.r){p.y=H0-p.r;p.vy=-Math.abs(p.vy);}
+      if(Math.random()<dt*.5){ const v=mbSpeed(c.T,p.m),s=Math.hypot(p.vx,p.vy)||1; p.vx*=v/s; p.vy*=v/s; } // heat bath keeps T constant
+    }
+    for(let i=0;i<P.length;i++){ const a=P[i]; if(!a.alive) continue;
+      for(let j=i+1;j<P.length;j++){ const b=P[j]; if(!b.alive||(a.fixed&&b.fixed)) continue;
+        const dx=b.x-a.x, dy=b.y-a.y, rr=a.r+b.r; if(Math.abs(dx)>rr||Math.abs(dy)>rr) continue;
+        const d=Math.hypot(dx,dy); if(d>=rr||d===0) continue;
+        const nx=dx/d, ny=dy/d, vn=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny; // >0 approaching
+        const ia=a.fixed?0:1/a.m, ib=b.fixed?0:1/b.m, ov=(rr-d)/(ia+ib);
+        a.x-=nx*ov*ia; a.y-=ny*ov*ia; b.x+=nx*ov*ib; b.y+=ny*ov*ib;
+        if(vn<=0) continue;
+        const pairXY=(a.type==="X"&&b.type==="Y")||(a.type==="Y"&&b.type==="X");
+        if(pairXY && vn>12){
+          const X=a.type==="X"?a:b, Y=X===a?b:a, sx=X===a?1:-1;   // normal from X to Y = sx*n
+          const mu=Y.fixed?X.m:(X.m*Y.m)/(X.m+Y.m), En=.5*mu*(vn/SPD)**2;
+          const eOK=En>=Ea, oOK=!c.orient || (Math.cos(X.ang)*nx*sx+Math.sin(X.ang)*ny*sx)>=ORIENT_COS;
+          const cx=(a.x+b.x)/2, cy=(a.y+b.y)/2; this.coll.push(this.t);
+          if(eOK&&oOK){
+            this.succ.push(this.t); this.products++; X.alive=false; Y.alive=false;
+            const mx=X.m*X.vx+(Y.fixed?0:Y.m*Y.vx), my=X.m*X.vy+(Y.fixed?0:Y.m*Y.vy);
+            this.parts.push({x:cx,y:cy,vx:mx/2,vy:my/2,r:RP,m:2,type:"P",fixed:false,alive:true,ang:Math.atan2(ny*sx,nx*sx),spin:(Math.random()-.5)*2});
+            this.fx.push({x:cx,y:cy,t:0,k:"ok"}); continue;
+          }
+          this.fx.push({x:cx,y:cy,t:0,k:eOK?"or":"en"});
+        }
+        const jimp=2*vn/(ia+ib); a.vx-=jimp*ia*nx; a.vy-=jimp*ia*ny; b.vx+=jimp*ib*nx; b.vy+=jimp*ib*ny;
+      }
+    }
+    if(this.parts.length>400||Math.random()<.02) this.parts=this.parts.filter(p=>p.alive);
+    for(const p of this.parts) if(p.type==="P") p.ang+=p.spin*dt;
+    this.fx.forEach(f=>f.t+=dt); this.fx=this.fx.filter(f=>f.t<(f.k==="ok"?1.1:.45));
+    const cut=this.t-4; while(this.coll.length&&this.coll[0]<cut) this.coll.shift(); while(this.succ.length&&this.succ[0]<cut) this.succ.shift();
+    this.allColl=(this.allColl||0);
+    while(this.t>=this.nextRec && this.nextRec<=90){ this.series.push([this.nextRec,this.products]); this.nextRec+=.5; }
+  }
+  draw(){
+    const g=this.g, c=this.cfg, Ea=eaOf(c);
+    g.clearRect(0,0,W0,H0);
+    // box
+    g.fillStyle="#0b1226"; g.fillRect(0,0,this.Wp,H0);
+    g.strokeStyle="#16203e"; g.lineWidth=1; for(let x=40;x<this.Wp;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H0);g.stroke();} for(let y=40;y<H0;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(this.Wp,y);g.stroke();}
+    if(c.V<1){ // piston
+      g.fillStyle="#1a2240"; g.fillRect(this.Wp,0,W0-this.Wp,H0);
+      const gr=g.createLinearGradient(this.Wp,0,this.Wp+16,0); gr.addColorStop(0,"#9aa6c8"); gr.addColorStop(1,"#4c5679");
+      g.fillStyle=gr; g.fillRect(this.Wp,0,14,H0); g.fillStyle="#4c5679"; g.fillRect(this.Wp+14,H0/2-8,W0-this.Wp-14,16);
+      g.fillStyle="#cfd6ee"; g.font="600 13px Space Grotesk"; g.textAlign="center"; g.fillText("piston",(this.Wp+14+W0)/2,H0/2-16);
+    }
+    if(c.cat){ g.fillStyle="rgba(75,227,138,.08)"; g.fillRect(0,0,this.Wp,H0); g.fillStyle="#4be38a"; g.font="600 12px Space Grotesk"; g.textAlign="right"; g.fillText("catalyst present",this.Wp-8,H0-8); }
+    const glow=document.getElementById("glow").checked;
+    for(const p of this.parts){ if(!p.alive) continue;
+      if(p.type==="X"){ g.drawImage(SX,p.x-SX.width/2,p.y-SX.height/2);
+        if(c.orient){ g.fillStyle="#ffd166"; g.beginPath(); g.arc(p.x,p.y,R,p.ang-1.05,p.ang+1.05); g.arc(p.x,p.y,R*.45,p.ang+1.05,p.ang-1.05,true); g.fill(); } }
+      else if(p.type==="Y"){ g.drawImage(SY,p.x-SY.width/2,p.y-SY.height/2); }
+      else { const ox=Math.cos(p.ang)*RP*.5, oy=Math.sin(p.ang)*RP*.5;
+        g.fillStyle="rgba(199,125,255,.38)"; g.beginPath(); g.arc(p.x,p.y,RP+5,0,7); g.fill(); g.strokeStyle="rgba(214,160,255,.9)"; g.lineWidth=1.5; g.stroke();
+        g.drawImage(SP1,p.x-ox-SP1.width/2,p.y-oy-SP1.height/2); g.drawImage(SP2,p.x+ox-SP2.width/2,p.y+oy-SP2.height/2); }
+      if(glow && !p.fixed && p.type!=="P" && this.ke(p)>=Ea){ g.strokeStyle="#ffd166"; g.setLineDash([2,3]); g.lineWidth=1.6; g.beginPath(); g.arc(p.x,p.y,p.r+4,0,7); g.stroke(); g.setLineDash([]); }
+    }
+    const lab=document.getElementById("labels").checked;
+    for(const f of this.fx){
+      const ok=f.k==="ok", life=ok?1.1:.45, a=1-f.t/life, col=ok?"75,227,138":f.k==="en"?"255,138,61":"169,180,214";
+      g.strokeStyle=`rgba(${col},${a})`; g.lineWidth=ok?3:2; g.beginPath(); g.arc(f.x,f.y,(ok?10:6)+f.t*(ok?45:30),0,7); g.stroke();
+      if(ok){ g.fillStyle=`rgba(75,227,138,${a})`; g.font="700 18px Space Grotesk"; g.textAlign="center"; g.fillText("✓",f.x,f.y-18-f.t*20); }
+      if(lab){ g.font="600 11px Space Grotesk"; g.textAlign="center"; g.fillStyle=`rgba(${col},${a})`;
+        g.fillText(ok?"reaction!":f.k==="en"?"too little energy":"wrong side",f.x,f.y+(ok?32:22)); }
+    }
+  }
+  remaining(){ return this.totalPairs-this.products; }
+}
+
+/* ======================= APP ======================= */
+const S1=new Sim("c1",1), S2=new Sim("c2",2), SIMS={1:S1,2:S2};
+const $=id=>document.getElementById(id);
+let target="2", running=true, simSpeed=1;
+
+const LESSONS={
+ intro:{icon:"💥",name:"Collision theory",kicker:"THE BIG IDEA",
+  setup:()=>({1:{...BASE},2:{...BASE}}),focus:[],speed:.45,labels:true,
+  body:`For a reaction to happen, particles must:<ol><li><b>Collide</b> with each other</li><li>Collide with energy <b>equal to or greater than the activation energy, Eₐ</b></li><li>Collide with the <b>correct orientation</b>. Here, Y must hit the <span style="color:var(--gold)">yellow reactive end</span> of X</li></ol>Watch the rings: <b style="color:var(--ok)">green</b> = successful, <b style="color:var(--bad)">orange</b> = not enough energy, <b style="color:var(--orient)">grey</b> = wrong orientation. <b>Most collisions do not lead to a reaction.</b>`,
+  qs:[{q:"Look at the stats. Out of every 100 collisions, about how many are successful?",o:["Nearly all of them","About half","Only a few"],a:2,fb:"Only a small percentage of collisions are successful. Most particles don't have enough energy, or they hit the wrong way round."}],
+  exam:"Rate depends on the frequency of successful collisions: collisions with energy ≥ Eₐ and the correct orientation."},
+ temp:{icon:"🌡️",name:"Temperature",kicker:"FACTOR 1",
+  setup:()=>({1:{...BASE},2:{...BASE,T:450}}),focus:["temp"],speed:1,
+  body:`Experiment 2 is hotter. Particles move <b>faster</b>, so they collide <b>more often</b>. The bigger effect: many more particles now have <b>energy ≥ Eₐ</b> (the dotted gold rings).<br>On the Maxwell–Boltzmann graph the hotter curve flattens and shifts right, so <b>the area beyond Eₐ grows a lot</b>. Eₐ itself does <b>not</b> change.`,
+  qs:[{q:"Predict: what happens to the rate in Experiment 2?",o:["Faster","Slower","No change"],a:0,fb:"Faster. Look at the gradient of the orange line on the product graph."},
+      {q:"What is the MAIN reason the rate increases?",o:["Particles collide more often","A greater proportion of particles have energy ≥ Eₐ","The activation energy gets smaller"],a:1,fb:"More frequent collisions help a little, but the main reason is that a much larger proportion of collisions now have energy ≥ Eₐ. Compare the % successful in the two boxes."}],
+  exam:"Increasing temperature increases the kinetic energy of particles, so a greater proportion of particles have energy ≥ Eₐ (and collisions are more frequent). So there are more frequent successful collisions and the rate increases."},
+ conc:{icon:"🧪",name:"Concentration",kicker:"FACTOR 2",
+  setup:()=>({1:{...BASE,N:14},2:{...BASE,N:40}}),focus:["conc"],speed:1,
+  body:`Experiment 2 has <b>more particles in the same volume</b>. The particles are closer together, so they collide <b>more frequently</b>.<br>The <b>proportion</b> of particles with energy ≥ Eₐ is <b>the same</b> (same temperature). Notice the <b>% successful</b> stays about the same, but the <b>number</b> of successful collisions per second goes up.`,
+  qs:[{q:"Predict: what happens to the rate in Experiment 2?",o:["Faster","Slower","No change"],a:0,fb:"Faster. There are more successful collisions per second."},
+      {q:"Does the PERCENTAGE of collisions that are successful change?",o:["Yes, it increases","No, it stays about the same","Yes, it decreases"],a:1,fb:"The percentage stays about the same because temperature and Eₐ haven't changed. Only the frequency of collisions increases."}],
+  exam:"Higher concentration means more particles per unit volume, so there are more frequent collisions and therefore more frequent successful collisions. The rate increases."},
+ pres:{icon:"🎈",name:"Pressure",kicker:"FACTOR 3 · GASES",
+  setup:()=>({1:{...BASE},2:{...BASE,V:.5}}),focus:["pres"],speed:1,
+  body:`Push the piston in. The <b>same number</b> of gas particles is squeezed into a <b>smaller volume</b>, so pressure rises.<br>This is the same as raising concentration: particles are closer together and collide <b>more frequently</b>. It only matters for reactions involving <b>gases</b>.`,
+  qs:[{q:"Increasing the pressure of a gas increases the rate because…",o:["particles gain more energy","there are more particles per unit volume, so collisions are more frequent","the activation energy decreases"],a:1,fb:"Correct reasoning: same particles, smaller volume → higher concentration → more frequent (successful) collisions."}],
+  exam:"Increasing pressure means more gas particles per unit volume, so there are more frequent collisions and more frequent successful collisions. The rate increases."},
+ surf:{icon:"🧱",name:"Surface area",kicker:"FACTOR 4 · SOLIDS",
+  setup:()=>({1:{...BASE,solid:1,N:30},2:{...BASE,solid:9,N:30}}),focus:["surf"],speed:1,
+  body:`Reactant Y is now a <b>solid</b>. X can only hit the Y particles on the <b>surface</b>. The particles inside a lump are hidden.<br>Both experiments have the <b>same mass</b> of Y (36 particles). In Experiment 2 it's broken into a <b>powder</b>, so many more particles are exposed and collisions are <b>more frequent</b>.`,
+  qs:[{q:"Predict: which reacts faster?",o:["One big lump","Powder","Same rate (same mass)"],a:1,fb:"Powder. Same mass, but a much larger surface area is exposed."},
+      {q:"Why does the lump eventually speed up a little?",o:["It gets hotter","As outer particles react, new particles are exposed","The catalyst is used up"],a:1,fb:"As surface particles react, the particles underneath become exposed. You can watch the lump being eaten away layer by layer."}],
+  exam:"Larger surface area (smaller pieces / powder) means more particles are exposed to collide, so there are more frequent collisions and more frequent successful collisions. The rate increases."},
+ cat:{icon:"⚗️",name:"Catalyst",kicker:"FACTOR 5",
+  setup:()=>({1:{...BASE},2:{...BASE,cat:true}}),focus:["cat"],speed:1,
+  body:`A catalyst provides an <b>alternative reaction pathway with a lower activation energy</b>.<br>The Maxwell–Boltzmann curve <b>does not change</b> (same temperature), but the Eₐ line moves left, so a <b>much larger area</b> is beyond it. More particles now count as "energetic enough" (more gold rings).<br>The catalyst is <b>not used up</b>.`,
+  qs:[{q:"How does a catalyst change the Maxwell–Boltzmann graph?",o:["The curve shifts to the right","The curve stays the same, but Eₐ moves to a lower energy","The peak gets higher"],a:1,fb:"Same temperature means the same curve. Only the Eₐ line moves left, so more of the area is beyond it."},
+      {q:"Does a catalyst change ΔH (enthalpy change)?",o:["Yes","No"],a:1,fb:"No. Look at the energy profile: reactant and product levels are unchanged. Only the peak is lower."}],
+  exam:"A catalyst provides an alternative pathway with a lower activation energy, so a greater proportion of particles have energy ≥ Eₐ. So there are more frequent successful collisions and the rate increases. The catalyst is chemically unchanged at the end."},
+ orient:{icon:"🧭",name:"Orientation",kicker:"GOING DEEPER",
+  setup:()=>({1:{...BASE},2:{...BASE,orient:false}}),focus:["orient"],speed:.5,labels:true,
+  body:`Many reactions only happen if particles meet the <b>right way round</b>. In Experiment 1, Y must hit X's <span style="color:var(--gold)">yellow reactive end</span>.<br>Experiment 2 is an <b>imaginary</b> world where X can react from any side. Compare the <b>% successful</b>. In real reactions (especially between big molecules) orientation can rule out most collisions, even energetic ones.`,
+  qs:[{q:"Why can a collision with enough energy still fail?",o:["The particles are moving too fast","The particles collided with the wrong orientation","The temperature is too high"],a:1,fb:"The reacting parts of the particles must meet. This is why only a fraction of energetic collisions succeed."}],
+  exam:"For a successful collision, particles must collide with energy ≥ Eₐ and with the correct orientation."},
+ free:{icon:"🔬",name:"Free lab",kicker:"YOUR EXPERIMENT",
+  setup:()=>({1:{...S1.cfg},2:{...S2.cfg}}),focus:[],speed:1,
+  body:`Design your own investigation. Choose which experiment the controls change, then change <b>one variable at a time</b> (a fair test!).<br>Ideas to try:<ul><li>Can a catalyst at 250 K beat no catalyst at 400 K?</li><li>Is doubling concentration the same as halving volume?</li><li>Powder at low temperature vs lump at high temperature?</li></ul>`,
+  qs:[],exam:"Always explain rate changes using the frequency of successful collisions."}
+};
+let lessonKey="intro";
+
+function buildLessonTabs(){
+  $("lessons").innerHTML=Object.entries(LESSONS).map(([k,L])=>`<button data-k="${k}"><span class="ic">${L.icon}</span>${L.name}</button>`).join("");
+  $("lessons").onclick=e=>{ const b=e.target.closest("button"); if(b) setLesson(b.dataset.k); };
+}
+function setLesson(k){
+  lessonKey=k; const L=LESSONS[k];
+  document.querySelectorAll("#lessons button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  const cfg=L.setup(); S1.cfg=cfg[1]; S2.cfg=cfg[2]; S1.reset(); S2.reset();
+  setTarget(k==="free"?"b":"2"); simSpeed=L.speed; $("simspeed").value=simSpeed; $("spv").textContent=simSpeed+"×";
+  $("labels").checked=!!L.labels;
+  document.querySelectorAll(".ctl").forEach(c=>c.classList.toggle("focus",L.focus.includes(c.dataset.f)));
+  document.querySelector('[data-f="orient"]').style.color=L.focus.includes("orient")?"var(--gold)":"";
+  if(L.focus.includes("orient")) document.querySelector('[data-f="cat"]').classList.add("focus");
+  $("lesson").innerHTML=`<div class="kicker">${L.kicker}</div><h2>${L.icon} ${L.name}</h2><div class="txt">${L.body}</div>
+    ${L.qs.map((q,i)=>`<div class="q" data-i="${i}"><p>${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div><div class="fb">${q.fb}</div></div>`).join("")}
+    <div class="exam"><b>WRITE THIS IN THE EXAM</b>${L.exam}</div>`;
+  $("lesson").querySelectorAll(".q").forEach(qe=>{ const q=L.qs[+qe.dataset.i];
+    qe.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const j=+b.dataset.j;
+      qe.querySelectorAll("button").forEach(x=>x.classList.remove("right","wrong"));
+      b.classList.add(j===q.a?"right":"wrong"); if(j!==q.a) qe.querySelectorAll("button")[q.a].classList.add("right");
+      const fb=qe.querySelector(".fb"); fb.style.display="block"; fb.innerHTML=(j===q.a?"✅ ":"❌ Not quite. ")+q.fb; }); });
+  syncControls(); updateTags();
+}
+
+/* controls */
+function curCfg(){ return target==="1"?S1.cfg:S2.cfg; }
+function setTarget(t){ target=t; document.querySelectorAll("#target button").forEach(b=>b.classList.toggle("on",b.dataset.t===t)); syncControls(); }
+function pressure(c){ const n=c.solid?c.N:2*c.N; return Math.round(100*(n/50)*(c.T/300)/c.V); }
+function syncControls(){
+  const c=curCfg();
+  $("T").value=c.T; $("vT").textContent=c.T+" K";
+  $("N").value=c.N; $("vN").textContent=c.N;
+  $("V").value=c.V; $("vP").textContent=pressure(c)+" kPa";
+  document.querySelectorAll("#solid button").forEach(b=>b.classList.toggle("on",+b.dataset.s===c.solid));
+  $("vS").textContent=c.solid?({1:"1 lump",4:"4 pieces",9:"powder"})[c.solid]:"no";
+  $("cat").checked=c.cat; $("orient").checked=c.orient;
+}
+function applyChange(fn){
+  const ts=target==="b"?[1,2]:[+target];
+  ts.forEach(i=>{ fn(SIMS[i].cfg); SIMS[i].reset(); });
+  syncControls(); updateTags();
+}
+$("target").onclick=e=>{ const b=e.target.closest("button"); if(b) setTarget(b.dataset.t); };
+$("T").oninput=e=>applyChange(c=>c.T=+e.target.value);
+$("N").oninput=e=>applyChange(c=>c.N=+e.target.value);
+$("V").oninput=e=>applyChange(c=>c.V=+e.target.value);
+$("solid").onclick=e=>{ const b=e.target.closest("button"); if(b) applyChange(c=>c.solid=+b.dataset.s); };
+$("cat").onchange=e=>applyChange(c=>c.cat=e.target.checked);
+$("orient").onchange=e=>applyChange(c=>c.orient=e.target.checked);
+$("simspeed").oninput=e=>{ simSpeed=+e.target.value; $("spv").textContent=simSpeed+"×"; };
+$("play").onclick=()=>{ running=!running; $("play").textContent=running?"❚❚ Pause":"▶ Play"; };
+$("restart").onclick=()=>{ S1.reset(); S2.reset(); };
+
+function tagText(c){ const p=[`${c.T} K`]; if(c.solid) p.push(({1:"1 lump",4:"4 pieces",9:"powder"})[c.solid]); else p.push(`${c.N}+${c.N} particles`);
+  if(c.V<1) p.push(pressure(c)+" kPa"); if(c.cat) p.push("catalyst"); if(!c.orient) p.push("any orientation"); return p.join(" · "); }
+function updateTags(){ $("tag1").textContent=tagText(S1.cfg); $("tag2").textContent=tagText(S2.cfg); }
+
+function exposed(sim){ const ys=sim.parts.filter(p=>p.fixed&&p.alive); let n=0;
+  ys.forEach(p=>{ let nb=0; ys.forEach(q=>{ if(q!==p && Math.hypot(q.x-p.x,q.y-p.y)<2*R+1) nb++; }); if(nb<4) n++; }); return n; }
+function renderStats(sim,el){
+  const span=Math.min(4,sim.t)||1, cr=sim.coll.length/span, sr=sim.succ.length/span, pct=sim.coll.length?100*sim.succ.length/sim.coll.length:0;
+  const extra = sim.cfg.solid ? `<div><small>Y on surface</small><b>${exposed(sim)}</b></div>` : `<div><small>Products</small><b>${sim.products}</b></div>`;
+  el.innerHTML=`<div><small>Collisions /s</small><b>${cr.toFixed(1)}</b></div><div><small>Successful /s</small><b style="color:var(--ok)">${sr.toFixed(2)}</b></div>
+    <div><small>% successful</small><b>${pct.toFixed(1)}%</b></div>${extra}`;
+}
+
+/* ======================= CHARTS ======================= */
+function setupCanvas(cv){ const d=Math.min(2,devicePixelRatio), w=cv.clientWidth, h=cv.clientHeight; if(cv.width!==w*d){cv.width=w*d;cv.height=h*d;} const g=cv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); return [g,w,h]; }
+function axes(g,w,h,L,B,xl,yl){ g.strokeStyle="#3a4675"; g.lineWidth=1.5; g.beginPath(); g.moveTo(L,8); g.lineTo(L,h-B); g.lineTo(w-8,h-B); g.stroke();
+  g.fillStyle="#93a0c4"; g.font="11.5px Space Grotesk"; g.textAlign="right"; g.fillText(xl,w-8,h-B+16);
+  g.save(); g.translate(13,(h-B)/2+8); g.rotate(-Math.PI/2); g.textAlign="center"; g.fillText(yl,0,0); g.restore(); }
+function drawProducts(){
+  const [g,w,h]=setupCanvas($("g1")), L=30,B=22, tmax=Math.max(30,Math.ceil(Math.max(S1.t,S2.t)/10)*10), ymax=Math.max(10,S1.totalPairs,S2.totalPairs);
+  axes(g,w,h,L,B,"time / s","products");
+  g.fillStyle="#6c7aa3"; g.font="10px JetBrains Mono"; g.textAlign="center";
+  for(let t=0;t<=Math.min(tmax,90);t+=10) g.fillText(t,L+(w-L-10)*t/tmax,h-B+12);
+  g.textAlign="right"; for(let y=0;y<=ymax;y+=10) g.fillText(y,L-4,h-B-(h-B-10)*y/ymax+3);
+  [[S1,"#4fd1ff"],[S2,"#ffa94d"]].forEach(([s,col])=>{ g.strokeStyle=col; g.lineWidth=2.4; g.beginPath();
+    s.series.forEach(([t,v],i)=>{ const x=L+(w-L-10)*t/tmax, y=h-B-(h-B-10)*v/ymax; i?g.lineTo(x,y):g.moveTo(x,y); }); g.stroke(); });
+  g.font="600 11.5px Space Grotesk"; g.textAlign="left"; g.fillStyle="#4fd1ff"; g.fillText("Exp 1",L+8,18); g.fillStyle="#ffa94d"; g.fillText("Exp 2",L+56,18);
+}
+function mbf(E,kT){ return 2/Math.sqrt(Math.PI)*Math.pow(kT,-1.5)*Math.sqrt(E)*Math.exp(-E/kT); }
+function fracAbove(Ea,kT){ let s=0; const dE=.01; for(let E=Ea;E<Ea+40*kT;E+=dE) s+=mbf(E+dE/2,kT)*dE; return s; }
+function drawMB(){
+  const [g,w,h]=setupCanvas($("g2")), L=30,B=22, Emax=8, X=E=>L+(w-L-10)*E/Emax;
+  const ymax=Math.max(mbf(.5*S1.cfg.T/300,S1.cfg.T/300),mbf(.5*S2.cfg.T/300,S2.cfg.T/300))*1.15, Y=v=>h-B-(h-B-10)*v/ymax;
+  axes(g,w,h,L,B,"energy","fraction of particles");
+  const exps=[[S1.cfg,"#4fd1ff",[]],[S2.cfg,"#ffa94d",[6,4]]], caps=[];
+  exps.forEach(([c,col,dash],k)=>{ const kT=c.T/300, Ea=eaOf(c);
+    g.fillStyle=col+(k?"30":"28"); g.beginPath(); g.moveTo(X(Ea),Y(0)); for(let E=Ea;E<=Emax;E+=.04) g.lineTo(X(E),Y(mbf(E,kT))); g.lineTo(X(Emax),Y(0)); g.fill();
+    g.strokeStyle=col; g.lineWidth=2.3; g.setLineDash(dash); g.beginPath(); for(let E=0;E<=Emax;E+=.03){ const v=mbf(E,kT); E?g.lineTo(X(E),Y(v)):g.moveTo(X(E),Y(v)); } g.stroke(); g.setLineDash([]);
+    caps.push(`<b style="color:${col}">Exp ${k+1}</b>: ${(100*fracAbove(Ea,kT)).toFixed(0)}% have E ≥ Eₐ`); });
+  const lines=[[EA,"#ff5d73","Eₐ"]]; if(S1.cfg.cat||S2.cfg.cat) lines.push([EA_CAT,"#4be38a","Eₐ (catalyst)"]);
+  lines.forEach(([E,col,t])=>{ g.strokeStyle=col; g.lineWidth=2; g.beginPath(); g.moveTo(X(E),12); g.lineTo(X(E),h-B); g.stroke();
+    g.fillStyle=col; g.font="600 11.5px Space Grotesk"; const left=E<EA; g.textAlign=left?"right":"left"; g.fillText(t,X(E)+(left?-4:4),left?38:22); });
+  $("mbcap").innerHTML="Shaded = particles with E ≥ Eₐ. "+caps.join(" · ");
+}
+let hist2=null;
+function drawProfile(){
+  const [g,w,h]=setupCanvas($("g3")), L=30,B=22; axes(g,w,h,L,B,"progress of reaction","energy");
+  const x0=L+10,x1=w-14, yR=h-B-95, yP=h-B-35, yT=24, yTc=yR-70+ (yR-70<yT+30?0:0);
+  const path=(peak,col,dash,lw)=>{ g.strokeStyle=col; g.setLineDash(dash); g.lineWidth=lw; g.beginPath(); g.moveTo(x0,yR); g.lineTo(x0+(x1-x0)*.22,yR);
+    g.bezierCurveTo(x0+(x1-x0)*.38,yR,x0+(x1-x0)*.4,peak,x0+(x1-x0)*.5,peak); g.bezierCurveTo(x0+(x1-x0)*.6,peak,x0+(x1-x0)*.62,yP,x0+(x1-x0)*.78,yP); g.lineTo(x1,yP); g.stroke(); g.setLineDash([]); };
+  const anyCat=S1.cfg.cat||S2.cfg.cat, yC=yR-(yR-yT)*EA_CAT/EA;
+  path(yT,"#e8ecf8",[],2.6); if(anyCat) path(yC,"#4be38a",[7,5],2.4);
+  g.font="600 12px Space Grotesk"; g.fillStyle="#cfd6ee"; g.textAlign="left"; g.fillText("X + Y",x0,yR-8); g.textAlign="right"; g.fillText("XY",x1,yP-8);
+  const arrow=(x,ya,yb,col,t)=>{ g.strokeStyle=col; g.fillStyle=col; g.lineWidth=1.8; g.beginPath(); g.moveTo(x,ya); g.lineTo(x,yb+6); g.stroke();
+    g.beginPath(); g.moveTo(x,yb); g.lineTo(x-5,yb+8); g.lineTo(x+5,yb+8); g.fill(); g.textAlign="left"; g.fillText(t,x+6,(ya+yb)/2+4); };
+  arrow(x0+(x1-x0)*.5-6,yR,yT,"#ff5d73","Eₐ"); if(anyCat) arrow(x0+(x1-x0)*.5+22,yR,yC,"#4be38a","Eₐ cat");
+  g.setLineDash([3,4]); g.strokeStyle="#56648f"; g.beginPath(); g.moveTo(x0+(x1-x0)*.22,yR); g.lineTo(x1-10,yR); g.stroke(); g.setLineDash([]);
+  g.strokeStyle="#93a0c4"; g.fillStyle="#93a0c4"; g.beginPath(); g.moveTo(x1-24,yR); g.lineTo(x1-24,yP-6); g.stroke(); g.beginPath(); g.moveTo(x1-24,yP); g.lineTo(x1-29,yP-8); g.lineTo(x1-19,yP-8); g.fill();
+  g.textAlign="right"; g.fillText("ΔH",x1-28,(yR+yP)/2+4);
+  if(!anyCat){ g.fillStyle="#56648f"; g.font="11px Space Grotesk"; g.textAlign="center"; g.fillText("(add a catalyst to see the alternative pathway)",(x0+x1)/2,h-B-8); }
+}
+
+/* ======================= LOOP ======================= */
+let last=performance.now(), acc=0, chartT=0;
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  if(running){ const sdt=dt*simSpeed, n=Math.max(1,Math.ceil(sdt/.008)); for(let i=0;i<n;i++){ S1.step(sdt/n); S2.step(sdt/n); } }
+  S1.draw(); S2.draw();
+  chartT+=dt; if(chartT>.25){ chartT=0; renderStats(S1,$("st1")); renderStats(S2,$("st2")); drawProducts(); drawMB(); drawProfile(); }
+  requestAnimationFrame(loop);
+}
+buildLessonTabs(); setLesson("intro"); requestAnimationFrame(loop);
+window.__sims={S1,S2,setLesson};
+</script>
+</body>
+</html>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Periodic Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Roboto+Slab:wght@600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching, premium and calm: a recorded O Level 5070 lecture board
+   IDEA a clean white lab notebook page carrying the Catalyze Academy mark
+   PICTURE working models: atom builder, electron transfer, dot-and-cross, rotating lattices, electron sea
+   COLOUR white ground, brand navy ink, brand gold accent, blue and coral only inside diagrams
+   TYPE Plus Jakarta Sans, 800 titles, 400/500 text
+   LAYOUT fixed 16:9 stage scaled to the window, logo mark in every footer, pen bar bottom centre (H hides) */
+:root{color-scheme:light;--bg:#fbfaf7;--soft:#f3f2ed;--line:#e3e7ef;--ink:#002141;--text:#1c2434;--mute:#5d6779;--gold:#c1954b;--goldt:#946c2c;--hot:#e4572e;--cold:#1f7fd0;--ok:#16935a;--bad:#d6342c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#dfe3ea;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.pen{cursor:crosshair}
+.slide{position:absolute;inset:0;padding:54px 80px 100px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.slide.active{opacity:1;visibility:visible}
+.slide.blank{background-image:linear-gradient(#0021410d 1px,transparent 1px),linear-gradient(90deg,#0021410d 1px,transparent 1px);background-size:50px 50px}
+.tag{color:var(--goldt);font-size:21px;font-weight:600;margin:0 0 6px}
+h2{font-size:50px;line-height:1.06;letter-spacing:-.02em;margin:0 0 28px;font-weight:800;color:var(--ink)}
+h3{font-size:30px;margin:0 0 10px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+p,li{font-size:26px;line-height:1.45;margin:0 0 14px}
+ul{margin:0;padding-left:28px}
+b,strong{color:var(--ink);font-weight:800}
+.mute{color:var(--mute)}.gold{color:var(--goldt)}.hot{color:var(--hot)}.cold{color:var(--cold)}.okc{color:var(--ok)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.f.on{opacity:1;transform:none}
+g.f{transform:none}
+.f path.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.f.on path.draw{stroke-dashoffset:0}
+.grid{display:grid;gap:32px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.tip{background:#fdf6e3;border:1px solid #f0dfb0;border-radius:16px;padding:16px 22px;font-size:22px;line-height:1.45}
+.tip b{color:var(--goldt)}
+.foot{position:absolute;left:80px;right:80px;bottom:30px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:17px;border-top:1px solid var(--line);padding-top:14px}
+.foot img{height:38px;width:auto;flex:none}
+.foot .wm{font-family:'Roboto Slab',serif;font-weight:600;color:var(--ink);letter-spacing:.06em;font-size:18px}
+.foot .wm i{font-family:Montserrat,sans-serif;font-weight:500;font-style:normal;color:var(--gold);letter-spacing:.28em;font-size:14px;margin-left:6px}
+.foot .num{margin-left:auto;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:800;background:var(--soft)}
+td:first-child{color:var(--mute);font-weight:600}
+button.ctrl{font:inherit;font-size:21px;font-weight:600;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:10px 20px;cursor:pointer;min-height:46px}
+button.ctrl:hover{background:var(--soft)}
+button.ctrl.pri{background:var(--ink);color:#fff}
+button.ctrl.sel{background:var(--ink);color:#fff}
+button.ctrl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range].ctrl{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;background:var(--line);cursor:pointer}
+input[type=range].ctrl::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 2px var(--goldt)}
+input[type=range].ctrl::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #fff}
+canvas.c3{display:block;border-radius:20px;background:var(--soft);cursor:grab}
+svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* covers */
+.cover{background:linear-gradient(120deg,var(--bg) 55%,#f5eedd)}
+.cover .big{font-size:230px;font-weight:800;line-height:.9;color:var(--gold);letter-spacing:-.04em;margin:70px 0 10px}
+.cover h2{font-size:68px;margin-bottom:34px}
+.cover .wmk{position:absolute;right:20px;top:120px;width:470px;opacity:.08}
+.cover .wmk img{width:100%}
+.cover li{font-size:27px}
+/* title */
+.title{display:grid;grid-template-columns:600px 1fr;gap:70px;align-items:center;padding-top:80px}
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center}
+.lock svg{width:330px;height:330px}
+.lock .w1{font-size:92px;font-weight:800;color:var(--ink);letter-spacing:.08em;line-height:1;margin-top:10px}
+.lock .w2{font-size:46px;font-weight:600;color:var(--gold);letter-spacing:.42em;margin:8px 0 0 .42em}
+.lock .tl{font-size:24px;color:var(--mute);margin-top:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:26px}
+.chips button{text-align:left;font-size:20px;border-color:var(--line);font-weight:500}
+.chips button b{color:var(--goldt);margin-right:8px}
+.bub{animation:bub 3.4s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+/* questions */
+.qk{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:4px 12px;margin-bottom:12px}
+.mk{color:var(--mute);font-weight:600;white-space:nowrap}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opts button{text-align:left;border-color:var(--line);font-weight:500;display:flex;gap:14px;align-items:center}
+.opts button b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);flex:none}
+.opts button.right,.mcq:has(.ans.on) .opts button[data-ok]{border-color:var(--ok);background:#e9f7ef}
+.opts button.wrong{border-color:var(--bad);background:#fdecea}
+.ans{background:#e9f7ef;border-radius:14px;padding:14px 20px;font-size:22px;margin-top:12px;line-height:1.45}
+.ans b{color:var(--ok)}
+/* atom builder */
+.pt{display:grid;grid-template-columns:repeat(8,62px);grid-template-rows:repeat(4,54px);gap:6px}
+.pt button{font:inherit;font-weight:800;font-size:20px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.pt button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.step{display:grid;grid-template-columns:150px 46px 64px 46px;align-items:center;gap:8px;font-size:22px}
+.step button{width:46px;padding:0}
+.step .v{text-align:center;font-weight:800;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nota{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:800}
+.nota .ms{display:flex;flex-direction:column;align-items:flex-end;font-size:30px;line-height:1.05}
+.nota .sym{font-size:84px;line-height:1}
+.nota .chg{font-size:34px;align-self:flex-start;color:var(--hot)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:23px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){font-weight:800;color:var(--ink)}
+.spin{transform-origin:0 0;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* classify */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles button{font:inherit;min-height:112px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:24px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tiles button span{font-size:18px;font-weight:600;color:var(--mute)}
+.tiles button.el{background:#eaf2fc;border-color:var(--cold)}
+.tiles button.co{background:#fdf3df;border-color:var(--gold)}
+.tiles button.mi{background:#fdeee9;border-color:var(--hot)}
+.tiles button.el span{color:var(--cold)}.tiles button.co span{color:var(--goldt)}.tiles button.mi span{color:var(--hot)}
+/* question bank */
+.qbg.tight .opts button{font-size:16px;min-height:30px;padding:3px 10px}
+.qbg.tight .opts{gap:4px}
+.qbg.tight .qi{padding:12px 16px;margin-bottom:12px}
+.qbg.tight .q{font-size:19px}
+.qbg{column-count:2;column-gap:22px}
+.qi{break-inside:avoid;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 16px}
+.qi .q{font-size:20px;line-height:1.4;margin:0 0 8px}
+.qi .lv{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;vertical-align:1px}
+.qi .lv.t{background:var(--goldt)}
+.qi .opts{gap:6px;margin-top:4px}
+.qi .opts button{font-size:18px;padding:5px 12px;min-height:36px;border-radius:10px}
+.qi .opts button b{width:28px;height:28px}
+.qi .ans{font-size:18px;padding:9px 14px;margin-top:8px}
+.qi table{font-size:16px;margin:4px 0 8px}.qi th,.qi td{padding:4px 8px}
+.pcc{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;color:var(--ink)}
+.pcc .sy{font-size:30px;font-weight:800}
+.pcc .pn{font-size:16px;color:var(--mute);min-height:22px}
+.pcc.on{border-color:var(--gold);background:#fbf6ec}
+.pcc.on .pn{color:var(--ink);font-weight:700}
+.isoc{border:1.5px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;background:#fff}
+.isoc b{display:block;font-size:30px}
+.isoc span{font-size:16px;color:var(--mute)}
+.isoc.ng{border-color:var(--gold);background:#fbf6ec}
+.bpr{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:12px;margin:0 0 12px;font-size:21px}
+.bpr i{display:block;height:30px;border-radius:8px;background:var(--cold)}
+.bpr span:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+/* toolbar */
+#bar{position:fixed;right:10px;bottom:10px;opacity:.55;width:max-content;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:7px 9px;background:#ffffffee;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #00214122;z-index:100;transition:opacity .3s,transform .3s}
+#bar:hover{opacity:1}
+#bar.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+#bar button{width:36px;height:36px;border-radius:10px;border:1.5px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#bar button:hover{background:var(--soft)}
+#bar button.on{border-color:var(--gold);background:#fdf6e3}
+#bar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .sw{width:22px;height:22px;border-radius:50%;display:block}
+#bar .sz{border-radius:50%;background:var(--ink);display:block}
+#bar .sep{width:1px;height:26px;background:var(--line);margin:0 3px}
+#bar .cnt{font-size:14px;color:var(--mute);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#help{position:fixed;inset:0;display:none;place-items:center;background:#00214155;z-index:120}
+#help.on{display:grid}
+#help div{background:#fff;border-radius:18px;padding:28px 34px;max-width:min(700px,92vw);font-size:16px;line-height:1.9;color:var(--text)}
+#help kbd{display:inline-block;min-width:28px;text-align:center;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin-right:6px;font-family:inherit}
+#help h3{font-size:22px}
+#ink,#laser{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#ink{z-index:50}#laser{z-index:51}
+@media (prefers-reduced-motion:reduce){.slide,.f{transition:none}.spin,.bub{animation:none}}
+.we{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:0 0 12px}
+.spec{transition:color .4s}
+.spec.x{color:#9aa4b5;text-decoration:line-through;text-decoration-color:#d6342c;text-decoration-thickness:4px}
+.bal{animation:floaty 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.rise{animation:rise 2.4s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.95}100%{transform:translateY(-110px);opacity:0}}
+.slide .we{font-size:22px}
+.def{background:#eef4fb;border:1px solid #cfe0f6;border-radius:16px;padding:14px 20px}
+select.ctrl{font:inherit;border:1.5px solid var(--ink);border-radius:10px;padding:4px 10px;background:#fff;color:var(--ink)}
+.fall{animation:fall 1.1s ease-in infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(70px);opacity:0}}
+.wisp{animation:wisp 2.2s ease-out infinite}
+@keyframes wisp{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-70px);opacity:0}}
+.drip{animation:drip .9s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(46px);opacity:.2}}
+.why{cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;min-height:150px;font-size:20px;line-height:1.35}
+.why .a{display:none;margin-top:8px;color:var(--ok);font-weight:600}
+.why.on{border-color:var(--ok);background:#f1faf4}.why.on .a{display:block}
+.tint{transition:fill .9s}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- ================= TITLE ================= -->
+<section class="slide" id="start">
+  <div class="title">
+    <div class="lock"><img src="logo-full.png" alt="Catalyze Academy" style="width:520px;height:auto"><div class="tl">Understand Deeper. Connect Faster.</div></div>
+    <div>
+      <p class="tag" style="font-size:24px">Cambridge O Level Chemistry 5070</p>
+      <h2 style="font-size:86px;margin-bottom:16px">The Periodic Table</h2>
+      <p style="font-size:30px;color:var(--goldt);font-weight:700;margin-top:6px">Chapter 8</p>
+      <p class="mute" style="font-size:24px;margin-top:30px;max-width:640px">Arrangement of elements · periodic trends · Group I · Group VII · transition elements · noble gases</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8.1 ================= -->
+<section class="slide cover" id="s8-1" data-sec="8.1 Arrangement of elements">
+  <div class="wmk"></div>
+  <div class="big">8.1</div>
+  <h2>Arrangement of Elements</h2>
+  <ul><li class="f">Groups, periods and electronic configuration</li><li class="f">Valency and the charges on ions</li><li class="f">Metallic character across a period and down a group</li><li class="f">Using trends to predict properties</li></ul>
+</section>
+
+<section class="slide" data-k="pt">
+  <p class="tag">8.1 The Periodic Table</p>
+  <h2 style="margin-bottom:8px">Explore the table: tap any element</h2>
+  <div class="row" id="ptMode" style="gap:8px;margin-bottom:8px"></div>
+  <div class="grid" style="grid-template-columns:1080px 1fr;gap:20px;align-items:start">
+    <svg id="ptSvg" viewBox="0 0 1080 560" style="width:1080px"></svg>
+    <div id="ptOut"></div>
+  </div>
+</section>
+
+<section class="slide" data-k="cfg">
+  <p class="tag">8.1 Electronic configuration and position</p>
+  <h2 style="margin-bottom:10px">Number of shells = period · outer electrons = group</h2>
+  <div class="grid" style="grid-template-columns:620px 1fr;gap:30px;align-items:start">
+    <div class="card" style="background:#fff;padding:12px"><svg id="cfSvg" viewBox="0 0 600 520" style="width:100%"></svg></div>
+    <div>
+      <p class="mute" style="font-size:19px;margin:0 0 4px">Proton number (atomic number): <b id="cfZl"></b></p>
+      <input type="range" class="ctrl" id="cfZ" min="1" max="20" value="17" style="margin-bottom:14px">
+      <div id="cfOut"></div>
+      <div class="tip f" style="margin-top:12px;font-size:20px">The table is arranged in order of increasing <b>atomic (proton) number</b>, not mass. That is why argon (Ar 40) comes before potassium (Ar 39).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">8.1 Across Period 3</p>
+  <h2 style="margin-bottom:12px">Valency, ions, oxides and chlorides</h2>
+  <table style="font-size:21px">
+    <tr><th>Group</th><th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th><th>VI</th><th>VII</th><th>0</th></tr>
+    <tr class="f"><td class="k">element</td><td><b>Na</b></td><td><b>Mg</b></td><td><b>Al</b></td><td><b>Si</b></td><td><b>P</b></td><td><b>S</b></td><td><b>Cl</b></td><td><b>Ar</b></td></tr>
+    <tr class="f"><td class="k">configuration</td><td>2,8,1</td><td>2,8,2</td><td>2,8,3</td><td>2,8,4</td><td>2,8,5</td><td>2,8,6</td><td>2,8,7</td><td>2,8,8</td></tr>
+    <tr class="f"><td class="k">outer electrons</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+    <tr class="f"><td class="k">valency</td><td>1</td><td>2</td><td>3</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+    <tr class="f"><td class="k">ion</td><td>Na⁺</td><td>Mg²⁺</td><td>Al³⁺</td><td>—</td><td>P³⁻</td><td>S²⁻</td><td>Cl⁻</td><td>—</td></tr>
+    <tr class="f"><td class="k">character</td><td colspan="3" style="color:var(--cold)"><b>metals</b> → lose electrons</td><td>metalloid</td><td colspan="3" style="color:var(--hot)"><b>non-metals</b> → gain electrons</td><td>inert</td></tr>
+    <tr class="f"><td class="k">oxide</td><td colspan="2" style="color:var(--cold)">basic</td><td style="color:#7b3fa0">amphoteric</td><td colspan="4" style="color:var(--hot)">acidic</td><td>—</td></tr>
+    <tr class="f"><td class="k">chloride bonding</td><td colspan="2">ionic</td><td colspan="5">covalent</td><td>—</td></tr>
+  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;margin-top:14px">
+    <div class="tip f" style="font-size:20px"><b>Valency</b> = the number of electrons an atom loses, gains or shares. Na–Al: valency = outer electrons. P–Cl: valency = 8 − outer electrons.</div>
+    <div class="tip f" style="font-size:20px"><b>Past paper:</b> element X forms X₂O₅. Valency 5 → <b>Group V</b>. Element Z forms Z²⁻ → <b>Group VI</b>.</div>
+  </div>
+</section>
+
+<section class="slide" data-k="metal">
+  <p class="tag">8.1 Periodic trends</p>
+  <h2 style="margin-bottom:10px">Metallic character: decreases across, increases down</h2>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:30px;align-items:start">
+    <svg id="mtSvg" viewBox="0 0 760 500" style="width:760px"></svg>
+    <div>
+      <table style="font-size:20px">
+        <tr><th>Property</th><th class="cold">Metals</th><th class="hot">Non-metals</th></tr>
+        <tr class="f"><td class="k">appearance</td><td>shiny</td><td>dull</td></tr>
+        <tr class="f"><td class="k">conduct electricity</td><td>good</td><td>poor (except graphite)</td></tr>
+        <tr class="f"><td class="k">malleable / ductile</td><td>yes</td><td>brittle when solid</td></tr>
+        <tr class="f"><td class="k">melting point</td><td>usually high</td><td>usually low</td></tr>
+        <tr class="f"><td class="k">ions formed</td><td>positive</td><td>negative</td></tr>
+        <tr class="f"><td class="k">oxides</td><td>basic</td><td>acidic</td></tr>
+      </table>
+      <div class="tip f" style="margin-top:12px;font-size:20px"><b>Why?</b> Across a period, atoms <b>gain</b> electrons more readily. Down a group, the outer electrons are <b>further from the nucleus</b>, so they are <b>lost more easily</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="pred">
+  <p class="tag">8.1 Predicting properties</p>
+  <h2 style="margin-bottom:10px">Use the trend to predict the missing value</h2>
+  <div class="row" id="prPick" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:900px 1fr;gap:28px;align-items:start">
+    <svg id="prSvg" viewBox="0 0 900 470" style="width:900px;background:#fff;border-radius:20px;border:1px solid var(--line)"></svg>
+    <div>
+      <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl pri" id="prGo">Reveal the prediction</button></div>
+      <div id="prOut"></div>
+      <div class="tip f" style="margin-top:12px;font-size:20px"><b>Exam method:</b> put the elements in group order first, then describe the general pattern. Watch for exceptions (K is less dense than Na).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="A" data-qi="0"></section>
+<section class="slide qb" data-qb="A" data-qi="1"></section>
+<section class="slide qb" data-qb="A" data-qi="2"></section>
+<section class="slide qb" data-qb="A" data-qi="3"></section>
+
+<!-- ================= 8.2 ================= -->
+<section class="slide cover" id="s8-2" data-sec="8.2 Group I">
+  <div class="wmk"></div>
+  <div class="big">8.2</div>
+  <h2>Group I: The Alkali Metals</h2>
+  <ul><li class="f">Soft, low-density metals with one outer electron</li><li class="f">Reactions with water: hydroxide + hydrogen</li><li class="f">Trends down the group and predictions</li></ul>
+</section>
+
+<section class="slide" data-k="g1">
+  <p class="tag">8.2 Group I properties</p>
+  <h2 style="margin-bottom:10px">One outer electron, further away each time</h2>
+  <div class="grid" style="grid-template-columns:900px 1fr;gap:28px;align-items:start">
+    <svg id="g1Svg" viewBox="0 0 900 470" style="width:900px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <div class="we f" style="font-size:21px"><b>Physical:</b> soft (cut with a knife), shiny when freshly cut, conduct heat and electricity, <b>low melting points</b> and <b>low densities</b> (Li, Na, K float on water).</div>
+      <div class="we f" style="font-size:21px"><b>Chemical:</b> react quickly with oxygen and water, so they are <b>stored under oil</b>. Form ions M⁺.</div>
+      <div class="tip f" style="font-size:20px"><b>Why more reactive down the group?</b> More shells → the outer electron is <b>further from the nucleus</b> and more shielded → weaker attraction → <b>lost more easily</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="water">
+  <p class="tag">8.2 Group I metals and water</p>
+  <h2 style="margin-bottom:10px">Drop a metal into water (with universal indicator)</h2>
+  <div class="row" id="wtPick" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:860px 1fr;gap:28px;align-items:start">
+    <canvas id="wtCv" width="1720" height="900" style="width:860px;height:450px;border-radius:20px;background:#f3f2ed"></canvas>
+    <div id="wtOut"></div>
+  </div>
+</section>
+
+<section class="slide" data-k="g1data">
+  <p class="tag">8.2 Trends down Group I</p>
+  <h2 style="margin-bottom:12px">Melting point falls, reactivity rises</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+    <table style="font-size:21px">
+      <tr><th>Metal</th><th>config</th><th>m.p. / °C</th><th>density g/cm³</th><th>with water</th></tr>
+      <tr class="f"><td class="k">lithium</td><td>2,1</td><td>181</td><td>0.53</td><td>fizzes steadily</td></tr>
+      <tr class="f"><td class="k">sodium</td><td>2,8,1</td><td>98</td><td>0.97</td><td>melts into a ball, darts about</td></tr>
+      <tr class="f"><td class="k">potassium</td><td>2,8,8,1</td><td>63</td><td>0.86</td><td>lilac flame</td></tr>
+      <tr class="f"><td class="k">rubidium</td><td>…,8,1</td><td>39</td><td>1.53</td><td>violent, may explode</td></tr>
+      <tr class="f"><td class="k">caesium</td><td>…,8,1</td><td>28</td><td>1.93</td><td>explosive</td></tr>
+    </table>
+    <svg id="gdSvg" viewBox="0 0 680 440" style="width:100%;background:#fff;border-radius:20px;border:1px solid var(--line)"></svg>
+  </div>
+  <div class="tip f" style="margin-top:14px;font-size:20px"><b>2M + 2H₂O → 2MOH + H₂</b> · e.g. 2K + 2H₂O → 2KOH + H₂. The solution is <b>alkaline</b> (pH ≈ 13–14): methyl orange goes yellow, universal indicator purple.</div>
+</section>
+
+<section class="slide qb" data-qb="B" data-qi="0"></section>
+<section class="slide qb" data-qb="B" data-qi="1"></section>
+<section class="slide qb" data-qb="B" data-qi="2"></section>
+
+<!-- ================= 8.3 ================= -->
+<section class="slide cover" id="s8-3" data-sec="8.3 Group VII">
+  <div class="wmk"></div>
+  <div class="big">8.3</div>
+  <h2>Group VII: The Halogens</h2>
+  <ul><li class="f">Diatomic non-metals with seven outer electrons</li><li class="f">Colours, states and trends down the group</li><li class="f">Displacement reactions</li></ul>
+</section>
+
+<section class="slide" data-k="hal">
+  <p class="tag">8.3 The halogens</p>
+  <h2 style="margin-bottom:10px">Darker and denser down the group</h2>
+  <div class="row" id="hlPick" style="gap:8px;margin-bottom:10px"><button class="ctrl sel" data-hl="0">at room temperature</button><button class="ctrl" data-hl="1">in aqueous solution</button></div>
+  <svg id="hlSvg" viewBox="0 0 1500 400" style="width:1500px;background:var(--soft);border-radius:20px"></svg>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:20px;margin-top:12px">
+    <div class="we f" style="font-size:20px"><b>Diatomic</b> molecules: F₂, Cl₂, Br₂, I₂, At₂</div>
+    <div class="we f" style="font-size:20px"><b>Melting / boiling points increase</b> down the group: gas → liquid → solid</div>
+    <div class="tip f" style="font-size:20px"><b>Iodine:</b> solid grey-black · vapour purple · aqueous brown</div>
+  </div>
+</section>
+
+<section class="slide" data-k="halr">
+  <p class="tag">8.3 Reactivity</p>
+  <h2 style="margin-bottom:10px">Less reactive down the group: harder to gain an electron</h2>
+  <div class="grid" style="grid-template-columns:1000px 1fr;gap:24px;align-items:start">
+    <svg id="hrSvg" viewBox="0 0 1000 470" style="width:1000px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <div class="we f" style="font-size:21px">Halogens <b>gain one electron</b> to form a halide ion X⁻ with a full outer shell.</div>
+      <div class="we f" style="font-size:21px">Down the group: <b>more shells</b> → outer shell <b>further from the nucleus</b> → <b>weaker attraction</b> for an extra electron.</div>
+      <div class="tip f" style="font-size:20px">Opposite to Group I: halogens are most reactive at the <b>top</b> (fluorine).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="disp">
+  <p class="tag">8.3 Displacement reactions</p>
+  <h2 style="margin-bottom:10px">Add a halogen to a halide solution</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:28px;align-items:start">
+    <div>
+      <svg id="dpGrid" viewBox="0 0 560 420" style="width:560px"></svg>
+      <p class="mute" style="font-size:18px;margin:6px 0 0">Tap a box: halogen (column) added to halide (row).</p>
+    </div>
+    <div>
+      <svg id="dpSvg" viewBox="80 14 470 290" style="width:100%;height:230px;background:var(--soft);border-radius:20px" ></svg>
+      <div id="dpOut" style="margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="C" data-qi="0"></section>
+<section class="slide qb" data-qb="C" data-qi="1"></section>
+<section class="slide qb" data-qb="C" data-qi="2"></section>
+
+<!-- ================= 8.4 ================= -->
+<section class="slide cover" id="s8-4" data-sec="8.4 Transition elements">
+  <div class="wmk"></div>
+  <div class="big">8.4</div>
+  <h2>Transition Elements</h2>
+  <ul><li class="f">Hard, dense metals with high melting points</li><li class="f">Coloured compounds and variable oxidation states</li><li class="f">Catalysts</li></ul>
+</section>
+
+<section class="slide" data-k="tm">
+  <p class="tag">8.4 Transition elements vs Group I</p>
+  <h2 style="margin-bottom:10px">Compare iron with sodium</h2>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:28px;align-items:start">
+    <svg id="tmSvg" viewBox="0 0 760 470" style="width:760px;background:#fff;border-radius:20px;border:1px solid var(--line)"></svg>
+    <table style="font-size:20px">
+      <tr><th>Property</th><th>Transition (Fe)</th><th>Group I (Na)</th></tr>
+      <tr class="f"><td class="k">melting point</td><td>high (1538 °C)</td><td>low (98 °C)</td></tr>
+      <tr class="f"><td class="k">density</td><td>high (7.9 g/cm³)</td><td>low (0.97 g/cm³)</td></tr>
+      <tr class="f"><td class="k">hardness</td><td>hard, strong</td><td>soft</td></tr>
+      <tr class="f"><td class="k">compounds</td><td><b>coloured</b></td><td>white</td></tr>
+      <tr class="f"><td class="k">oxidation states</td><td><b>variable</b>: Fe²⁺, Fe³⁺</td><td>one: Na⁺</td></tr>
+      <tr class="f"><td class="k">catalyst?</td><td><b>yes</b> (Haber process)</td><td>no</td></tr>
+      <tr class="f"><td class="k">with water</td><td>slow (rusts)</td><td>fast, fizzes</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" data-k="tmcol">
+  <p class="tag">8.4 Coloured compounds and catalysts</p>
+  <h2 style="margin-bottom:10px">Tap a solution to see its colour</h2>
+  <svg id="tcSvg" viewBox="0 0 1500 330" style="width:1500px;background:var(--soft);border-radius:20px"></svg>
+  <div id="tcOut" style="font-size:22px;margin:10px 0"></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:16px">
+    <div class="we f" style="font-size:19px"><b>Iron</b>: Haber process (ammonia)</div>
+    <div class="we f" style="font-size:19px"><b>Vanadium(V) oxide</b>: Contact process</div>
+    <div class="we f" style="font-size:19px"><b>Nickel</b>: hydrogenation of oils</div>
+    <div class="we f" style="font-size:19px"><b>Platinum / rhodium</b>: catalytic converters</div>
+  </div>
+  <div class="tip f" style="margin-top:10px;font-size:19px">Transition elements are good catalysts because they have <b>variable oxidation states</b>. Scandium and zinc are not typical: one oxidation state, white compounds.</div>
+</section>
+
+<section class="slide qb" data-qb="D" data-qi="0"></section>
+
+<!-- ================= 8.5 ================= -->
+<section class="slide cover" id="s8-5" data-sec="8.5 Noble gases">
+  <div class="wmk"></div>
+  <div class="big">8.5</div>
+  <h2>The Noble Gases</h2>
+  <ul><li class="f">Full outer shells: unreactive</li><li class="f">Monatomic, colourless gases</li><li class="f">Uses</li></ul>
+</section>
+
+<section class="slide" data-k="nob">
+  <p class="tag">8.5 Group 0</p>
+  <h2 style="margin-bottom:10px">A full outer shell: nothing to lose, gain or share</h2>
+  <svg id="nbSvg" viewBox="0 0 1500 360" style="width:1500px;background:var(--soft);border-radius:20px"></svg>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px">
+    <div class="we f" style="font-size:19px"><b>Helium</b>: balloons, airships (low density, unreactive)</div>
+    <div class="we f" style="font-size:19px"><b>Neon</b>: advertising signs</div>
+    <div class="we f" style="font-size:19px"><b>Argon</b>: light bulbs, welding (inert atmosphere); most abundant noble gas in air (about 1%)</div>
+    <div class="tip f" style="font-size:19px">Boiling points <b>increase</b> down the group. All are <b>monatomic</b> gases.</div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="D" data-qi="1"></section>
+<section class="slide qb" data-qb="E" data-qi="0"></section>
+<section class="slide qb" data-qb="E" data-qi="1"></section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="slide" id="sum" data-sec="Chapter 8 summary">
+  <p class="tag">Chapter 8 summary</p>
+  <h2 style="margin-bottom:10px">The Periodic Table on one page</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:16px">
+    <div class="card" style="border-color:var(--gold)"><h3>8.1 Arrangement</h3><p style="font-size:20px;margin:0">Order: atomic number.<br>Period = shells; group = outer electrons.<br>Metallic character: ↓ across, ↑ down.<br>Group I ion 1+, II 2+, VI 2−, VII 1−.</p></div>
+    <div class="card" style="border-color:var(--cold)"><h3 class="cold">8.2 Group I</h3><p style="font-size:20px;margin:0">Soft, low m.p., low density.<br>2M + 2H₂O → 2MOH + H₂.<br>Reactivity ↑ down: outer electron further away, lost more easily.<br>m.p. ↓ down.</p></div>
+    <div class="card" style="border-color:var(--hot)"><h3 class="hot">8.3 Group VII</h3><p style="font-size:20px;margin:0">Diatomic; Cl₂ pale green gas, Br₂ red-brown liquid, I₂ grey-black solid.<br>Reactivity ↓ down. More reactive halogen displaces less reactive one: Cl₂ + 2KBr → 2KCl + Br₂.</p></div>
+    <div class="card" style="border-color:var(--ok)"><h3 style="color:var(--ok)">8.4 / 8.5</h3><p style="font-size:20px;margin:0">Transition: high m.p. and density, coloured compounds, variable oxidation states, catalysts.<br>Noble gases: full outer shell, monatomic, unreactive.</p></div>
+  </div>
+</section>
+
+<section class="slide blank" data-sec="Notes">
+  <p class="tag">Worked examples and notes</p>
+</section>
+
+<canvas id="ink" width="3200" height="1800"></canvas>
+<canvas id="laser" width="3200" height="1800"></canvas>
+</div>
+
+<div id="bar">
+  <button data-t="cursor" title="Cursor (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
+  <button data-t="pen" title="Pen (P)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+  <button data-t="hl" title="Highlighter (M)"><svg viewBox="0 0 24 24"><path d="M9 15l-3 3h5l1-1"/><path d="M9 15l8-11 4 3-8 11z"/></svg></button>
+  <button data-t="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/></svg></button>
+  <button data-t="laser" title="Laser pointer (L)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <span class="sep"></span>
+  <span id="colors" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <span id="sizes" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <button id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button id="clear" title="Clear this slide (C)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  <button id="addBlank" title="New blank board after this slide (B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg></button>
+  <span class="sep"></span>
+  <button id="home" title="Contents (Home)"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <button id="prev" title="Back (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1</span>
+  <button id="next" title="Next step (→ or Space)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="fs" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="hideBar" title="Hide toolbar (H)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="helpBtn" title="Shortcuts (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+</div>
+
+<div id="help"><div>
+  <h3>Recording shortcuts</h3>
+  <kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next step or slide &nbsp; <kbd>←</kbd><kbd>PgUp</kbd> back &nbsp; <kbd>Home</kbd> contents<br>
+  <kbd>P</kbd> pen &nbsp; <kbd>M</kbd> highlighter &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>L</kbd> laser &nbsp; <kbd>V</kbd> cursor<br>
+  <kbd>1</kbd>–<kbd>5</kbd> pen colour &nbsp; <kbd>[</kbd> <kbd>]</kbd> thinner / thicker<br>
+  <kbd>Z</kbd> undo &nbsp; <kbd>C</kbd> clear slide &nbsp; <kbd>B</kbd> new blank board<br>
+  <kbd>F</kbd> full screen &nbsp; <kbd>H</kbd> hide or show toolbar &nbsp; <kbd>?</kbd> this help<br>
+  <span style="color:var(--mute)">Buttons, sliders and 3D models keep working while the pen is on. In a multiple-choice question, press → to reveal the answer, or tap an option. Writing stays on each slide until you reload.</span>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+const NAVY='#002141',GOLD='#c1954b',HOT='#e4572e',COLD='#1f7fd0';
+
+/* ---------- logo ---------- */
+const logo=(anim)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M155 45A78 78 0 1 0 155 155" fill="none" stroke="${NAVY}" stroke-width="24" stroke-linecap="round"/><path d="M90 60h20M93 62v30L70 133q-5 11 7 11h46q12 0 7-11L107 92V62" fill="#fff" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/><path d="M80 114h40l10 19q5 9-7 9H77q-12 0-7-9z" fill="${GOLD}"/><g fill="${GOLD}"><circle ${anim?'class="bub" style="transform-box:fill-box"':''} cx="96" cy="100" r="4"/><circle ${anim?'class="bub" style="animation-delay:1.1s;transform-box:fill-box"':''} cx="106" cy="88" r="3"/><circle ${anim?'class="bub" style="animation-delay:2.2s;transform-box:fill-box"':''} cx="99" cy="76" r="2.5"/><circle cx="112" cy="44" r="6"/><circle cx="126" cy="28" r="4"/><circle cx="108" cy="20" r="3"/></g></svg>`;
+$$('.wmk').forEach(w=>w.innerHTML='<img src="logo-mark.png" alt="">');
+
+/* ---------- fit ---------- */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- seeded random ---------- */
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+
+/* ================= Chapter 8 interactive parts ================= */
+const TICK=[];
+const fmt=str=>str.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+const live=el=>el&&el.closest('.slide').classList.contains('active');
+const N=NAVY;
+const MK=p=>`<defs>${[['R','#e4572e'],['B','#1f7fd0'],['G','#16935a'],['N','#002141'],['O','#c1954b']].map(c=>`<marker id="${p}${c[0]}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c[1]}"/></marker>`).join('')}</defs>`;
+const CL={R:'#e4572e',B:'#1f7fd0',G:'#16935a',N:'#002141',O:'#c1954b'};
+const AR=(p,c,x1,y1,x2,y2,w=3.5)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${CL[c]}" stroke-width="${w}" marker-end="url(#${p}${c})"/>`;
+const TX=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
+const sorter=(poolId,aId,bId,items,colA,colB)=>{const pool=$('#'+poolId);pool.innerHTML=items.map((s,i)=>`<button class="ctrl" data-st="${i}" style="font-size:19px;padding:8px 14px;font-weight:500">${s[1]}</button>`).join('');
+ pool.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const s=items[+b.dataset.st],a=s[0]==='a',d=document.createElement('div');d.className='we';d.style.cssText=`font-size:20px;margin:0 0 8px;padding:8px 14px;border-color:${a?colA:colB};background:${a?colA+'18':colB+'18'}`;d.textContent=s[1];$('#'+(a?aId:bId)).appendChild(d);b.remove()})};
+
+const UIC=['#b2182b','#d6342c','#e8582a','#f08a24','#f6b329','#f5d330','#d6dc3a','#5fb548','#2e9b6a','#2a8fa8','#2f6fc0','#3b4fb5','#4b3aa6','#5b2c91','#4a1f7a'];
+const UIN=['red','red','red','orange','orange','yellow','yellow','green','blue-green','blue-green','blue','blue','purple','purple','purple'];
+const bold=(x,y,t,o='')=>TX(x,y,t,`font-size="20" font-weight="800" fill="#002141" ${o}`);
+const grey=(x,y,t,o='')=>TX(x,y,t,`font-size="16" fill="#5d6779" ${o}`);
+const ion=(x,y,r,fill,stroke,lab,fs=15,tc='#002141')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`+TX(x,y+fs*.36,lab,`text-anchor="middle" font-size="${fs}" font-weight="800" fill="${tc}"`);
+/* lab glassware */
+const GL={
+ beaker:(x,y,w,h,liq,lev,extra='')=>`<path d="M${x} ${y+h-lev}h${w}v${lev-10}a10 10 0 0 1-10 10h${-w+20}a10 10 0 0 1-10-10z" fill="${liq}" class="tint"/>${extra}<path d="M${x-6} ${y}h6v${h-10}a10 10 0 0 0 10 10h${w-20}a10 10 0 0 0 10-10V${y}h6" fill="none" stroke="#002141" stroke-width="3"/>`,
+ wtube:(x,y,h,w,liq,lev,extra='')=>`<path d="M${x-w} ${y+h-lev}h${2*w}v${lev}a${w} ${w} 0 0 1-${2*w} 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-w} ${y}v${h}a${w} ${w} 0 0 0 ${2*w} 0V${y}" fill="none" stroke="#002141" stroke-width="3.5"/>`,
+ tube:(x,y,h,liq,lev,extra='')=>`<path d="M${x-22} ${y+h-lev}h44v${lev}a22 22 0 0 1-44 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-22} ${y}v${h}a22 22 0 0 0 44 0V${y}" fill="none" stroke="#002141" stroke-width="3"/>`,
+ flask:(x,y,liq,extra='')=>`<path d="M${x-50} ${y+100}h100l14 26a10 10 0 0 1-9 15h-110a10 10 0 0 1-9-15z" fill="${liq}" class="tint"/>${extra}<path d="M${x-12} ${y}v40l-60 92a10 10 0 0 0 9 15h126a10 10 0 0 0 9-15l-60-92v-40" fill="none" stroke="#002141" stroke-width="3"/>`,
+ bunsen:(x,y,on)=>`<rect x="${x-10}" y="${y}" width="20" height="60" fill="#7a8494"/><rect x="${x-34}" y="${y+60}" width="68" height="12" rx="4" fill="#5d6779"/>`+(on?`<path d="M${x} ${y-4}q-20-34 0-74q20 40 0 74z" fill="#5aa9e6" opacity=".85"/><path d="M${x} ${y-6}q-9-18 0-40q9 22 0 40z" fill="#f6c042"/>`:''),
+ tripod:(x,y,w)=>`<path d="M${x-w/2} ${y}h${w}" stroke="#5d6779" stroke-width="6"/><path d="M${x-w/2+10} ${y}l-14 92M${x+w/2-10} ${y}l14 92M${x} ${y}v92" stroke="#5d6779" stroke-width="4"/>`,
+ basin:(x,y,w,liq,extra='')=>`<path d="M${x-w/2+16} ${y+18}q${w/2-16} ${44} ${w-32} 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-w/2} ${y}q${w/2} ${80} ${w} 0" fill="none" stroke="#002141" stroke-width="3"/>`,
+ funnel:(x,y,paper=true,res='')=>`<path d="M${x-70} ${y}L${x-10} ${y+80}v60M${x+70} ${y}L${x+10} ${y+80}v60" fill="none" stroke="#002141" stroke-width="3"/>`+(paper?`<path d="M${x-62} ${y+6}L${x} ${y+86}L${x+62} ${y+6}" fill="#fff" stroke="#9aa4b5" stroke-width="2"/>`:'')+res,
+ crystals:(x,y,n,col='#2f7fd6',seed=3,sp=120)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++){const cx=x+(R()-.5)*sp,cy=y+(R()-.5)*16,k=8+R()*8;s+=`<path d="M${cx} ${cy-k}l${k*.8} ${k}l${-k*.8} ${k}l${-k*.8} ${-k}z" fill="${col}" stroke="#1b4f8f" stroke-width="1.2"/>`}return s},
+ bubbles:(x,y,w,n,seed=1,cls='rise')=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle class="${cls}" cx="${x+(R()-.5)*w}" cy="${y-R()*10}" r="${3+R()*4}" fill="#fff" stroke="#5d6779" stroke-width="1.2" style="animation-delay:${(R()*2.2).toFixed(2)}s"/>`;return s}
+};
+const stepper=(btnId,svgId,outId,steps,draw)=>{const host=$('#'+btnId);host.innerHTML=steps.map((s,i)=>`<button class="ctrl" data-sp="${i}" style="font-size:18px;padding:8px 14px">${i+1}. ${s[0]}</button>`).join('');
+ const show=i=>{$$('#'+btnId+' [data-sp]').forEach(b=>b.classList.toggle('sel',+b.dataset.sp===i));$('#'+svgId).innerHTML=draw(i);$('#'+outId).innerHTML=`<div class="card" style="background:#fff;font-size:22px;line-height:1.45"><h3 style="margin-bottom:6px">Step ${i+1}: ${steps[i][0]}</h3>${steps[i][1]}</div>`+(steps[i][2]?`<div class="tip" style="margin-top:12px;font-size:20px">${steps[i][2]}</div>`:'')};
+ host.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b)show(+b.dataset.sp)});show(0)};
+const TB=(x,y,w,n,t,seed,sp=60,h=110)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++){const ox=(R()-.5)*w,ph=R(),r=3+R()*3,k=((t/1000)*sp/h+ph)%1;s+=`<circle cx="${(x+ox+Math.sin(k*9+i)*3).toFixed(1)}" cy="${(y-k*h).toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" stroke="#5d6779" stroke-width="1.2" opacity="${(k<.1?k*10:1-k*.5).toFixed(2)}"/>`}return s};
+
+/* ---------- big lab kit for method slides ---------- */
+const LB=(px,py,tx,ty,t,a='start',c='#002141')=>`<circle cx="${px}" cy="${py}" r="4.5" fill="#c1954b"/><path d="M${px} ${py}L${tx} ${ty}" stroke="#c1954b" stroke-width="2.2"/>`+TX(tx+(a==='end'?-8:8),ty+7,t,`text-anchor="${a}" font-size="21" font-weight="800" fill="${c}"`);
+const LBs=(x,y,t,a='start')=>TX(x,y,t,`text-anchor="${a}" font-size="17" fill="#5d6779"`);
+const KIT={
+ rig:(cx,gy,flame)=>{let s=`<rect x="${cx-150}" y="${gy}" width="300" height="9" rx="2" fill="#9aa4b5"/>`;for(let i=0;i<14;i++)s+=`<path d="M${cx-140+i*20} ${gy+1}v7" stroke="#e6e9ee" stroke-width="2"/>`;
+  s+=`<path d="M${cx-128} ${gy+9}L${cx-150} 452M${cx+128} ${gy+9}L${cx+150} 452" stroke="#5d6779" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<rect x="${cx-12}" y="${gy+70}" width="24" height="${372-gy}" fill="#7a8494"/><rect x="${cx-48}" y="440" width="96" height="14" rx="5" fill="#5d6779"/><circle cx="${cx}" cy="420" r="6" fill="#3f4652"/>`;
+  if(flame)s+=`<path d="M${cx} ${gy+68}q-26-34 0-62q26 30 0 62z" fill="#5aa9e6" opacity=".85"/><path d="M${cx} ${gy+66}q-11-16 0-34q11 18 0 34z" fill="#f6c042"/>`;return s},
+ stand:(rx,top,clampY,toX)=>`<rect x="${rx-70}" y="440" width="200" height="14" rx="4" fill="#5d6779"/><rect x="${rx-5}" y="${top}" width="10" height="${440-top}" fill="#7a8494"/><path d="M${rx+5} ${clampY}H${toX}" stroke="#5d6779" stroke-width="8"/><rect x="${rx-9}" y="${clampY-9}" width="18" height="18" rx="3" fill="#3f4652"/>`,
+ tile:(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="14" rx="3" fill="#fff" stroke="#9aa4b5" stroke-width="2"/>`,
+ flask:(cx,top,liq,extra='')=>{const b=top+190;return `<path d="M${cx-78} ${b-46}h156l14 28a12 12 0 0 1-11 18h-162a12 12 0 0 1-11-18z" fill="${liq}" class="tint"/>${extra}<path d="M${cx-16} ${top}v60l-80 110a12 12 0 0 0 11 18h170a12 12 0 0 0 11-18l-80-110v-60" fill="none" stroke="#002141" stroke-width="3.5"/>`},
+ funnel:(cx,top,res='')=>`<path d="M${cx-90} ${top}L${cx-12} ${top+100}v70M${cx+90} ${top}L${cx+12} ${top+100}v70" fill="none" stroke="#002141" stroke-width="3.5"/><path d="M${cx-80} ${top+6}L${cx} ${top+104}L${cx+80} ${top+6}" fill="#fff" stroke="#9aa4b5" stroke-width="2.5"/>${res}`,
+ basin:(cx,rim,w,liq,extra='')=>`<path d="M${cx-w/2+22} ${rim+16}Q${cx} ${rim+66} ${cx+w/2-22} ${rim+16}z" fill="${liq}" class="tint"/>${extra}<path d="M${cx-w/2} ${rim}Q${cx} ${rim+84} ${cx+w/2} ${rim}" fill="none" stroke="#002141" stroke-width="3.5"/>`,
+ rod:(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#aab3c0" stroke-width="8" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#e7ebf0" stroke-width="3" stroke-linecap="round"/>`,
+ steam:(cx,y,n=3)=>Array.from({length:n},(_,k)=>`<path class="wisp" d="M${cx-30+k*30} ${y}q10-12 0-24q-10-12 0-24" fill="none" stroke="#9aa4b5" stroke-width="3" style="animation-delay:${k*.6}s"/>`).join(''),
+ burette:(cx,top,lev,liq='#eef4fb')=>{let s=`<rect x="${cx-18}" y="${top}" width="36" height="270" rx="4" fill="#fff" stroke="#002141" stroke-width="3"/><rect x="${cx-15}" y="${top+4+(1-lev)*260}" width="30" height="${lev*260}" fill="${liq}"/>`;for(let k=0;k<=12;k++)s+=`<path d="M${cx+18} ${top+10+k*20}h-${k%5?8:14}" stroke="#002141" stroke-width="1.5"/>`;
+  return s+`<path d="M${cx} ${top+270}v42" stroke="#002141" stroke-width="6"/><rect x="${cx-22}" y="${top+280}" width="44" height="10" rx="3" fill="#3f4652"/>`},
+ bottle:(x,y)=>`<path d="M${x} ${y+40}h90v110a10 10 0 0 1-10 10h-70a10 10 0 0 1-10-10z" fill="#eef4fb" stroke="#002141" stroke-width="3"/><rect x="${x+30}" y="${y}" width="30" height="40" fill="#fff" stroke="#002141" stroke-width="3"/><path d="M${x+60} ${y+12}q70-10 80 40" fill="none" stroke="#002141" stroke-width="4"/>`,
+ blackLayer:(cx,y,w,n,seed)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${cx+(R()-.5)*w}" cy="${y+R()*16}" r="${3+R()*3}" fill="#1d1d1d"/>`;return s},
+ whiteLayer:(cx,y,w,n,seed)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${cx+(R()-.5)*w}" cy="${y+R()*20}" r="${3+R()*3}" fill="#fff" stroke="#9aa4b5" stroke-width="1.2"/>`;return s}
+};
+
+/* ================= element data ================= */
+const SYM='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra'.split(' ');
+const NAM='hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon phosphorus sulfur chlorine argon potassium calcium scandium titanium vanadium chromium manganese iron cobalt nickel copper zinc gallium germanium arsenic selenium bromine krypton rubidium strontium yttrium zirconium niobium molybdenum technetium ruthenium rhodium palladium silver cadmium indium tin antimony tellurium iodine xenon caesium barium lanthanum cerium praseodymium neodymium promethium samarium europium gadolinium terbium dysprosium holmium erbium thulium ytterbium lutetium hafnium tantalum tungsten rhenium osmium iridium platinum gold mercury thallium lead bismuth polonium astatine radon francium radium'.split(' ');
+const POS=z=>{if(z===1)return[1,1];if(z===2)return[1,18];if(z<=10)return[2,z<=4?z-2:z+8];if(z<=18)return[3,z<=12?z-10:z];if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];if(z<=56)return[6,z-54];if(z>=72&&z<=86)return[6,z-68];if(z>=87)return[7,z-86];return null};
+const GRP=c=>c===1?'I':c===2?'II':c>=13&&c<=17?['III','IV','V','VI','VII'][c-13]:c===18?'0 (VIII)':null;
+const MLOID=['B','Si','Ge','As','Sb','Te'],NONM=['H','C','N','O','P','S','Se'],OTHM=['Al','Ga','In','Sn','Tl','Pb','Bi','Po'];
+const FAM=z=>{const s=SYM[z-1],[p,c]=POS(z);if(s==='H')return'nonmetal';if(c===1)return'alkali';if(c===2)return'alkaline';if(c>=3&&c<=12)return'transition';if(c===17)return'halogen';if(c===18)return'noble';if(MLOID.includes(s))return'metalloid';if(NONM.includes(s))return'nonmetal';return'othermetal'};
+const ISMETAL=f=>['alkali','alkaline','transition','othermetal'].includes(f);
+const CFG=z=>{const[p,c]=POS(z);if(z<=20){const s=[];let n=z;for(const cap of[2,8,8,2]){if(n<=0)break;s.push(Math.min(n,cap));n-=cap}return s}
+ if(c>=3&&c<=12)return null;const outer=c<=2?c:c-10;
+ if(p===4)return c<=2?[2,8,8,outer]:[2,8,18,outer];if(p===5)return c<=2?[2,8,18,8,outer]:[2,8,18,18,outer];if(p===6)return c<=2?[2,8,18,18,8,outer]:[2,8,18,32,18,outer];return[2,8,18,32,18,8,outer]};
+const ION=z=>{const[p,c]=POS(z);const s=SYM[z-1];if(s==='H')return'H⁺';return c===1?s+'⁺':c===2?s+'²⁺':c===13&&s!=='B'?s+'³⁺':c===15&&p<=3?s+'³⁻':c===16&&p<=4?s+'²⁻':c===17?s+'⁻':c===18?'none: full outer shell':c>=3&&c<=12?'more than one (variable)':'—'};
+
+/* ---------- periodic table explorer ---------- */
+{const MODES=[['fam','families'],['grp','groups'],['per','periods'],['met','metals / non-metals']];
+ const FC={alkali:['#fde3d8','#e4572e','alkali metals (Group I)'],alkaline:['#fdf0d8','#c1954b','Group II'],transition:['#e9edf3','#5d6779','transition elements'],othermetal:['#dbe9f9','#1f7fd0','other metals'],metalloid:['#f6efc4','#a98a00','metalloids'],nonmetal:['#d8f0dd','#16935a','non-metals'],halogen:['#ece0f5','#7b3fa0','halogens (Group VII)'],noble:['#fdeef3','#c2185b','noble gases (Group 0)']};
+ const PC=['#fde3d8','#fdf0d8','#f6efc4','#d8f0dd','#dbe9f9','#ece0f5','#fdeef3'];
+ let mode='fam',sel=17;$('#ptMode').innerHTML=MODES.map(m=>`<button class="ctrl" data-pm="${m[0]}">${m[1]}</button>`).join('');
+ const X=c=>12+(c-1)*59,Y=p=>40+(p-1)*72;
+ function col(z){const[p,c]=POS(z),f=FAM(z);if(mode==='fam')return FC[f];if(mode==='per')return[PC[p-1],'#002141'];
+  if(mode==='grp'){const g=GRP(c);return g?[['#fde3d8','#fdf0d8','#f6efc4','#d8f0dd','#dbe9f9','#ece0f5','#fdeef3','#eef0f3'][c<=2?c-1:c===18?6:c-11]||'#fff','#002141']:['#f6f6f4','#9aa4b5']}
+  return ISMETAL(f)?['#dbe9f9','#1f7fd0']:f==='metalloid'?['#f6efc4','#a98a00']:['#fde3d8','#e4572e']}
+ function draw(){$$('[data-pm]').forEach(b=>b.classList.toggle('sel',b.dataset.pm===mode));let s='';
+  [1,2,13,14,15,16,17,18].forEach(c=>s+=TX(X(c)+28,28,GRP(c).split(' ')[0],'text-anchor="middle" font-size="17" font-weight="800" fill="#946c2c"'));
+  for(let z=1;z<=88;z++){const ps=POS(z);if(!ps)continue;const[p,c]=ps,k=col(z),x=X(c),y=Y(p);
+   s+=`<g class="ctrl" data-z="${z}" style="cursor:pointer"><rect x="${x}" y="${y}" width="56" height="66" rx="8" fill="${k[0]}" stroke="${z===sel?'#002141':k[1]}" stroke-width="${z===sel?4:1.4}"/>`+TX(x+5,y+15,z,'font-size="12" fill="#5d6779"')+TX(x+28,y+46,SYM[z-1],`text-anchor="middle" font-size="24" font-weight="800" fill="${k[1]}"`)+`</g>`}
+  s+=`<rect x="${X(3)}" y="${Y(6)}" width="56" height="66" rx="8" fill="#f6f6f4" stroke="#c9cfd9"/>`+TX(X(3)+28,Y(6)+40,'57–71','text-anchor="middle" font-size="13" fill="#9aa4b5"');
+  if(mode==='met')s+=`<path d="M${X(13)} ${Y(2)}H${X(14)}V${Y(3)}H${X(15)}V${Y(4)}H${X(16)}V${Y(5)}H${X(17)}V${Y(6)}H${X(18)-4}" fill="none" stroke="#002141" stroke-width="5"/>`;
+  if(mode==='per')for(let p=1;p<=7;p++)s+=TX(X(1)-2,Y(p)+40,'','');
+  let lg='';if(mode==='fam')lg=Object.values(FC).map(v=>v);else if(mode==='met')lg=[['#dbe9f9','#1f7fd0','metals'],['#f6efc4','#a98a00','metalloids'],['#fde3d8','#e4572e','non-metals']];
+  if(lg)lg.forEach((v,i)=>s+=`<rect x="${X(3)+(i%2)*300}" y="${44+Math.floor(i/2)*34}" width="24" height="24" rx="5" fill="${v[0]}" stroke="${v[1]}" stroke-width="2"/>`+TX(X(3)+32+(i%2)*300,62+Math.floor(i/2)*34,v[2],`font-size="17" font-weight="800" fill="${v[1]}"`));
+  if(mode==='per')s+=TX(X(3),70,'Period = horizontal row = number of electron shells','font-size="18" font-weight="800" fill="#002141"');
+  if(mode==='grp')s+=TX(X(3),70,'Group = vertical column = number of outer electrons','font-size="18" font-weight="800" fill="#002141"');
+  $('#ptSvg').innerHTML=s;
+  const z=sel,[p,c]=POS(z),f=FAM(z),cf=CFG(z),k=FC[f];
+  $('#ptOut').innerHTML=`<div class="card" style="background:#fff;border-color:${k[1]}"><p style="margin:0;font-size:56px;font-weight:800;color:${k[1]};line-height:1">${SYM[z-1]}</p><p style="font-size:26px;font-weight:800;margin:4px 0 10px">${NAM[z-1]}</p>
+   <p style="font-size:20px;margin:0 0 6px">atomic number <b>${z}</b></p><p style="font-size:20px;margin:0 0 6px">period <b>${p}</b> · group <b>${GRP(c)||'transition block'}</b></p>
+   <p style="font-size:20px;margin:0 0 6px">configuration <b>${cf?cf.join(','):'not needed'}</b></p><p style="font-size:20px;margin:0 0 6px">${ISMETAL(f)?'<b class="cold">metal</b>':f==='metalloid'?'<b style="color:#a98a00">metalloid</b>':'<b class="hot">non-metal</b>'} · ${k[2]}</p>
+   <p style="font-size:20px;margin:0">ion: <b>${ION(z)}</b></p></div>`}
+ $('#ptMode').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(b){mode=b.dataset.pm;draw()}});
+ $('#ptSvg').addEventListener('click',e=>{const g=e.target.closest('[data-z]');if(g){sel=+g.dataset.z;draw()}});draw()}
+
+/* ---------- configuration decoder (Bohr diagram) ---------- */
+{let z=17,ang=0;const sv=$('#cfSvg');
+ function draw(){const cf=CFG(z),[p,c]=POS(z),cx=300,cy=250;let s='';
+  cf.forEach((n,i)=>{const r=62+i*48,outer=i===cf.length-1;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${outer?'#1f7fd0':'#c9cfd9'}" stroke-width="${outer?3:2}"/>`;
+   for(let k=0;k<n;k++){const a=ang*(1-i*.18)+k/n*6.283;s+=`<circle cx="${cx+Math.cos(a)*r}" cy="${cy+Math.sin(a)*r}" r="9" fill="${outer?'#1f7fd0':'#e4572e'}" stroke="#002141" stroke-width="1.5"/>`}});
+  s+=`<circle cx="${cx}" cy="${cy}" r="38" fill="#fdf3df" stroke="#c1954b" stroke-width="3"/>`+TX(cx,cy+8,SYM[z-1],'text-anchor="middle" font-size="26" font-weight="800" fill="#946c2c"');
+  s+=TX(300,40,NAM[z-1]+' · '+cf.join(','),'text-anchor="middle" font-size="26" font-weight="800" fill="#002141"');
+  s+=TX(300,500,`${cf.length} shells → period ${p}  ·  ${cf[cf.length-1]} outer → group ${GRP(c).split(' ')[0]}`,'text-anchor="middle" font-size="20" font-weight="800" fill="#946c2c"');
+  sv.innerHTML=s}
+ function info(){const cf=CFG(z),[p,c]=POS(z);$('#cfZl').textContent=z+' ('+SYM[z-1]+')';
+  $('#cfOut').innerHTML=`<div class="card" style="background:#fff;font-size:24px"><p style="font-size:50px;font-weight:800;margin:0;letter-spacing:.04em">${cf.map((n,i)=>`<span style="color:${i===cf.length-1?'#1f7fd0':'#002141'}">${n}</span>`).join('<span style="color:#9aa4b5">,</span>')}</p>
+   <p style="margin:8px 0 6px"><b style="color:#e4572e">${cf.length}</b> numbers = <b>${cf.length}</b> occupied shells → <b>Period ${p}</b></p>
+   <p style="margin:0 0 6px">last number <b style="color:#1f7fd0">${cf[cf.length-1]}</b> = outer electrons → <b>Group ${GRP(c).split(' ')[0]}</b></p>
+   <p style="margin:0;font-size:21px" class="mute">${c===18?'Full outer shell: unreactive noble gas.':c<=2||c===13?'Metal: loses '+cf[cf.length-1]+' electron'+(cf[cf.length-1]>1?'s':'')+' → '+ION(z):c>=15&&c<=17?'Non-metal: gains '+(18-c)+' electron'+(18-c>1?'s':'')+' → '+ION(z):'Shares electrons: forms covalent bonds.'}</p></div>`}
+ $('#cfZ').oninput=e=>{z=+e.target.value;info();draw()};info();draw();
+ TICK.push(t=>{if(live(sv)){ang=t/2400;draw()}})}
+
+/* ---------- metallic character map ---------- */
+{let s=MK('mt');const E=[['Li','Be','B','C','N','O','F'],['Na','Mg','Al','Si','P','S','Cl'],['K','Ca','Ga','Ge','As','Se','Br'],['Rb','Sr','In','Sn','Sb','Te','I'],['Cs','Ba','Tl','Pb','Bi','Po','At']];
+ const NMx=['N','O','F','P','S','Cl','Se','Br','I','C'],MDx=['B','Si','Ge','As','Sb','Te','At'];
+ E.forEach((row,r)=>row.forEach((e,c)=>{const x=150+c*82,y=90+r*72,m=Math.max(0,Math.min(1,(r*.9-c*.8+4)/7));
+  const col=NMx.includes(e)?['#fde3d8','#e4572e']:MDx.includes(e)?['#f6efc4','#a98a00']:[`rgb(${Math.round(219-(219-31)*m)},${Math.round(233-(233-127)*m)},${Math.round(249-(249-208)*m)})`,'#1f7fd0'];
+  s+=`<rect x="${x}" y="${y}" width="76" height="66" rx="8" fill="${col[0]}" stroke="${col[1]}" stroke-width="1.5"/>`+TX(x+38,y+43,e,`text-anchor="middle" font-size="24" font-weight="800" fill="${m>.6&&!NMx.includes(e)&&!MDx.includes(e)?'#fff':col[1]}"`)}));
+ [['#dbe9f9','#1f7fd0','metals'],['#f6efc4','#a98a00','metalloids'],['#fde3d8','#e4572e','non-metals']].forEach((v,i)=>s+=`<rect x="${300+i*150}" y="468" width="20" height="20" rx="4" fill="${v[0]}" stroke="${v[1]}" stroke-width="2"/>`+TX(326+i*150,484,v[2],`font-size="16" font-weight="800" fill="${v[1]}"`));
+ s+=`<path d="M${150+82*2} ${90+72}H${150+82*3}V${90+144}H${150+82*4}V${90+216}H${150+82*5}V${90+288}H${150+82*6}V${90+360}" fill="none" stroke="#002141" stroke-width="5"/>`;
+ s+=AR('mt','R',150,60,720,60,5)+TX(435,44,'metallic character DECREASES across →','text-anchor="middle" font-size="20" font-weight="800" fill="#e4572e"');
+ s+=AR('mt','B',120,90,120,450,5)+TX(100,270,'metallic character INCREASES down','text-anchor="middle" font-size="20" font-weight="800" fill="#1f7fd0" transform="rotate(-90 100 270)"');
+ 
+ $('#mtSvg').innerHTML=s}
+
+/* ---------- predicting properties ---------- */
+{const D=[['Group I melting point','°C',[['Li',181],['Na',98],['K',63],['Rb',39],['Cs',28]],3,'The melting point falls down the group, so Rb should be between 63 °C and 28 °C. Actual: 39 °C.'],
+ ['Group I density','g/cm³',[['Li',0.53],['Na',0.97],['K',0.86],['Rb',1.53],['Cs',1.93]],4,'Density generally increases down the group (K is an exception). Cs should be above 1.53 g/cm³. Actual: 1.93 g/cm³.'],
+ ['Group VII boiling point','°C',[['F',-188],['Cl',-34],['Br',59],['I',184],['At',337]],4,'Boiling point increases down the group, so astatine should be above 184 °C: a solid at room temperature. Estimated: about 337 °C.'],
+ ['Noble gas boiling point','°C',[['He',-269],['Ne',-246],['Ar',-186],['Kr',-153],['Xe',-108]],3,'Boiling point increases down the group: Kr is between −186 °C and −108 °C. Actual: −153 °C.']];
+ let k=0,shown=false;$('#prPick').innerHTML=D.map((d,i)=>`<button class="ctrl" data-pr="${i}">${d[0]}</button>`).join('');
+ function draw(){$$('[data-pr]').forEach(b=>b.classList.toggle('sel',+b.dataset.pr===k));const d=D[k],v=d[2].map(x=>x[1]),mn=Math.min(0,...v),mx=Math.max(0,...v),Y=y=>390-(y-mn)/(mx-mn)*320;let s='';
+  s+=`<path d="M90 ${Y(0)}H860" stroke="#002141" stroke-width="2"/><path d="M90 60V392" stroke="#002141" stroke-width="2"/>`+TX(30,230,d[1],'font-size="18" font-weight="800" fill="#002141" transform="rotate(-90 30 230)" text-anchor="middle"');
+  d[2].forEach((e,i)=>{const x=130+i*145,hid=i===d[3]&&!shown,y0=Y(0),y1=Y(e[1]);
+   s+=hid?`<rect x="${x}" y="${Math.min(y0,y1)}" width="90" height="${Math.abs(y1-y0)}" fill="none" stroke="#c1954b" stroke-width="3" stroke-dasharray="9 7"/>`+TX(x+45,(y0+y1)/2+14,'?','text-anchor="middle" font-size="44" font-weight="800" fill="#c1954b"'):`<rect x="${x}" y="${Math.min(y0,y1)}" width="90" height="${Math.abs(y1-y0)}" rx="6" fill="${i===d[3]?'#16935a':'#1f7fd0'}"/>`+TX(x+45,e[1]>=0?y1-10:y1+26,e[1],'text-anchor="middle" font-size="20" font-weight="800" fill="#002141"');
+   s+=TX(x+45,440,e[0],'text-anchor="middle" font-size="24" font-weight="800" fill="#002141"')});
+  s+=TX(450,36,d[0],'text-anchor="middle" font-size="24" font-weight="800" fill="#946c2c"');
+  $('#prSvg').innerHTML=s;$('#prOut').innerHTML=shown?`<div class="card" style="background:#fff;font-size:22px">${d[4]}</div>`:`<div class="card" style="background:#fff;font-size:22px" class="mute">Look at the pattern. Predict the missing value, then reveal.</div>`}
+ $('#prPick').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(b){k=+b.dataset.pr;shown=false;draw()}});$('#prGo').onclick=()=>{shown=true;draw()};draw()}
+
+/* shell-diagram helper */
+const ATOM=(cx,cy,sym,cf,R0,dR,hi,er=7)=>{let s='';cf.forEach((n,i)=>{const r=R0+i*dR,o=i===cf.length-1;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${o?hi:'#c9cfd9'}" stroke-width="${o?2.6:1.6}"/>`;
+  for(let k=0;k<n;k++){const a=-Math.PI/2+k/n*6.283;s+=`<circle cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r).toFixed(1)}" r="${er}" fill="${o?hi:'#9aa4b5'}" stroke="#002141" stroke-width="1"/>`}});
+ return s+`<circle cx="${cx}" cy="${cy}" r="${R0-12}" fill="#fdf3df" stroke="#c1954b" stroke-width="2.5"/>`+TX(cx,cy+8,sym,'text-anchor="middle" font-size="22" font-weight="800" fill="#946c2c"')};
+
+/* ---------- Group I atoms ---------- */
+{let s=MK('g1');const A3=[['Li','2,1',[2,1],150],['Na','2,8,1',[2,8,1],440],['K','2,8,8,1',[2,8,8,1],740]];
+ A3.forEach((a,i)=>{const R0=36,dR=i===2?28:i===1?36:48,rOut=R0+(a[2].length-1)*dR;s+=ATOM(a[3],220,a[0],a[2],R0,dR,'#e4572e',7);
+  s+=`<path d="M${a[3]} 220L${a[3]} ${220-rOut}" stroke="#e4572e" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  s+=TX(a[3],400,a[0]==='Li'?'lithium':a[0]==='Na'?'sodium':'potassium','text-anchor="middle" font-size="22" font-weight="800" fill="#002141"')+TX(a[3],428,a[1],'text-anchor="middle" font-size="20" fill="#5d6779"')});
+ s+=AR('g1','R',60,450,860,450,4)+TX(460,40,'distance of outer electron from nucleus increases →','text-anchor="middle" font-size="22" font-weight="800" fill="#e4572e"')+TX(460,70,'outer electron lost more easily → reactivity increases','text-anchor="middle" font-size="19" font-weight="800" fill="#002141"');
+ $('#g1Svg').innerHTML=s}
+
+/* ---------- Group I + water (canvas) ---------- */
+{const M=[['lithium','Li',.7,15,'#c9ced6',0,'fizzes steadily and slowly disappears; floats',1],['sodium','Na',1.8,8,'#d9dde3',1,'melts into a silvery ball, fizzes and darts about on the surface; floats',1],['potassium','K',2.8,6,'#d6dae0',2,'moves very fast, burns with a lilac flame, may spit; floats',1],['rubidium','Rb',4,3.5,'#cfd3da',3,'sinks; reacts violently and may explode',0],['caesium','Cs',5,2.4,'#c7ccd4',4,'sinks; reacts explosively',0]];
+ const cv=$('#wtCv'),g=cv.getContext('2d');g.setTransform(2,0,0,2,0,0);const W=860,H=450,SURF=150;let st=null,bub=[],stain=[];
+ $('#wtPick').innerHTML=M.map((m,i)=>`<button class="ctrl" data-wt="${i}">${m[0]}</button>`).join('')+'<button class="ctrl" id="wtReset">Reset</button>';
+ function start(i){st={i,t0:performance.now(),x:220,y:M[i][7]?SURF-6:SURF+40,vx:M[i][2],vy:0,size:22,last:0};bub=[];stain=[];
+  $$('[data-wt]').forEach(b=>b.classList.toggle('sel',+b.dataset.wt===i));const m=M[i];
+  $('#wtOut').innerHTML=`<div class="card" style="background:#fff;font-size:22px"><h3 style="margin-bottom:6px">${m[0]} + water</h3><p style="margin:0 0 8px">${m[6]}.</p><p style="margin:0 0 8px"><b>${m[0]} + water → ${m[0]} hydroxide + hydrogen</b></p><p style="font-size:28px;font-weight:800;color:var(--goldt);margin:0 0 8px">2${m[1]} + 2H₂O → 2${m[1]}OH + H₂</p><p class="mute" style="margin:0;font-size:20px">Universal indicator turns <b style="color:#5b2c91">purple</b>: ${m[1]}OH is a strong alkali.</p></div>`}
+ function draw(t){g.clearRect(0,0,W,H);g.fillStyle='#e8f1fa';g.fillRect(30,SURF,W-60,H-SURF-30);
+  for(const s of stain){const a=Math.min(1,(t-s[2])/2500),r=30+a*110;const gr=g.createRadialGradient(s[0],s[1],0,s[0],s[1],r);gr.addColorStop(0,'rgba(91,44,145,.35)');gr.addColorStop(1,'rgba(91,44,145,0)');g.fillStyle=gr;g.beginPath();g.arc(s[0],s[1],r,0,6.283);g.fill()}
+  if(!st||!stain.length){g.fillStyle='rgba(95,181,72,.18)';g.fillRect(30,SURF,W-60,H-SURF-30)}
+  g.strokeStyle='#002141';g.lineWidth=3;g.beginPath();g.moveTo(24,60);g.lineTo(24,H-24);g.lineTo(W-24,H-24);g.lineTo(W-24,60);g.stroke();
+  g.strokeStyle='#9cc7ee';g.lineWidth=2;g.beginPath();g.moveTo(30,SURF);g.lineTo(W-30,SURF);g.stroke();
+  if(st){const m=M[st.i],age=(t-st.t0)/1000,life=m[3],k=Math.max(0,1-age/life);
+   if(k>0){if(m[7]){st.x+=st.vx*(0.6+Math.random()*.8);st.y=SURF-6+Math.sin(t/120)*2;if(st.x>W-70||st.x<70)st.vx*=-1;if(Math.random()<.004*m[2])st.vx*=-1}else{st.y=Math.min(H-50,st.y+1.5);st.x+=Math.sin(t/90)*m[2]*.6}
+    if(t-st.last>120){st.last=t;stain.push([st.x,st.y+10,t])}
+    for(let i=0;i<m[2]*2;i++)bub.push([st.x+(Math.random()-.5)*20,st.y+8,2+Math.random()*3,m[7]?.8:2+Math.random()*2]);
+    const sz=14+18*k;g.fillStyle=m[4];g.strokeStyle='#5d6779';g.lineWidth=2;g.beginPath();if(m[5]>=1)g.arc(st.x,st.y,sz*.8,0,6.283);else g.rect(st.x-sz,st.y-sz*.6,sz*2,sz*1.2);g.fill();g.stroke();
+    if(m[5]===2||m[5]===3){g.fillStyle='rgba(200,140,255,.75)';g.beginPath();g.moveTo(st.x-12,st.y-6);g.quadraticCurveTo(st.x,st.y-60-Math.random()*20,st.x+12,st.y-6);g.fill()}
+    if(m[5]>=3&&Math.random()<.12){g.fillStyle='rgba(255,220,120,.7)';g.beginPath();g.arc(st.x,m[7]?st.y:SURF,30+Math.random()*50,0,6.283);g.fill()}}
+   bub=bub.filter(b=>b[1]>SURF-4);for(const b of bub){b[1]-=b[3];b[0]+=(Math.random()-.5)*.8;g.beginPath();g.arc(b[0],b[1],b[2],0,6.283);g.strokeStyle='#5d6779';g.lineWidth=1;g.fillStyle='#fff';g.fill();g.stroke()}
+   g.fillStyle='#002141';g.font='800 20px Inter, sans-serif';g.fillText(k>0?`${m[0]}: ${m[6].split(';')[0]}`:`${m[0]} has completely reacted`,40,40)}
+  else{g.fillStyle='#5d6779';g.font='600 22px Inter, sans-serif';g.fillText('Water + universal indicator (green). Choose a metal.',40,40)}}
+ $('#wtPick').addEventListener('click',e=>{const b=e.target.closest('[data-wt]');if(b)start(+b.dataset.wt);if(e.target.id==='wtReset'){st=null;bub=[];stain=[];$$('[data-wt]').forEach(x=>x.classList.remove('sel'));$('#wtOut').innerHTML=''}});
+ TICK.push(t=>{if(live(cv))draw(t)})}
+
+/* ---------- Group I trend chart ---------- */
+{let s=MK('gd');const D=[['Li',181],['Na',98],['K',63],['Rb',39],['Cs',28]];const Y=v=>360-v*1.6;
+ s+=`<path d="M70 50V360H650" fill="none" stroke="#002141" stroke-width="2.5"/>`;[0,50,100,150,200].forEach(v=>s+=TX(60,Y(v)+6,v,'text-anchor="end" font-size="15" fill="#5d6779"')+`<path d="M70 ${Y(v)}H650" stroke="#eceae3"/>`);
+ D.forEach((d,i)=>{const x=100+i*110;s+=`<rect x="${x}" y="${Y(d[1])}" width="70" height="${360-Y(d[1])}" rx="6" fill="#1f7fd0"/>`+TX(x+35,Y(d[1])-8,d[1],'text-anchor="middle" font-size="18" font-weight="800" fill="#002141"')+TX(x+35,388,d[0],'text-anchor="middle" font-size="22" font-weight="800" fill="#002141"')});
+ s+=TX(360,36,'melting point / °C','text-anchor="middle" font-size="20" font-weight="800" fill="#1f7fd0"')+AR('gd','R',100,420,620,420,4)+TX(360,412,'reactivity increases','text-anchor="middle" font-size="17" font-weight="800" fill="#e4572e"');
+ $('#gdSvg').innerHTML=s}
+
+/* ---------- halogens: states and colours ---------- */
+{const H=[['fluorine','F₂','pale yellow gas','#f4f0a0',0,'reacts with water','#f3f6fa'],['chlorine','Cl₂','pale green gas','#cfe89a',0,'very pale green (almost colourless)','#eef6d0'],['bromine','Br₂','red-brown liquid','#8b2d14',1,'orange (yellow when dilute)','#f0a030'],['iodine','I₂','grey-black solid','#2b2b36',2,'brown','#8a4a1a'],['astatine','At₂','black solid (predicted)','#141414',2,'—','#f3f6fa']];
+ let mode=0;const sv=$('#hlSvg');
+ function draw(){$$('[data-hl]').forEach(b=>b.classList.toggle('sel',+b.dataset.hl===mode));let s='';
+  H.forEach((h,i)=>{const x=150+i*300;
+   if(mode===0){if(h[4]===0)s+=`<rect x="${x-70}" y="60" width="140" height="220" rx="8" fill="${h[3]}" opacity=".75"/><rect x="${x-70}" y="60" width="140" height="220" rx="8" fill="none" stroke="#002141" stroke-width="3"/><rect x="${x-82}" y="46" width="164" height="14" rx="3" fill="#9aa4b5"/>`;
+    else if(h[4]===1)s+=`<path d="M${x-60} 120h120v150a12 12 0 0 1-12 12h-96a12 12 0 0 1-12-12z" fill="#f6d9c8" opacity=".6"/><path d="M${x-60} 210h120v60a12 12 0 0 1-12 12h-96a12 12 0 0 1-12-12z" fill="${h[3]}"/><path d="M${x-60} 120v150a12 12 0 0 0 12 12h96a12 12 0 0 0 12-12V120" fill="none" stroke="#002141" stroke-width="3"/><rect x="${x-30}" y="90" width="60" height="30" rx="4" fill="#9aa4b5"/>`+TX(x,170,'vapour','text-anchor="middle" font-size="15" fill="#8b2d14"');
+    else{s+=`<path d="M${x-80} 270h160" stroke="#9aa4b5" stroke-width="5"/>`;for(let k=0;k<7;k++){const cx=x-55+k*18,cy=250-(k%2)*12;s+=`<path d="M${cx} ${cy-14}l12 14l-12 14l-12-14z" fill="${h[3]}" stroke="#555" stroke-width="1"/>`}if(i===3)s+=`<path d="M${x-40} 210q10-30 0-60q20 25 10 60" fill="#9b59b6" opacity=".35"/>`+TX(x+48,170,'purple vapour','text-anchor="middle" font-size="14" fill="#7b3fa0"').replace('x="'+(x+48)+'"','x="'+(x+40)+'"')}}
+   else s+=GL.wtube(x,70,180,40,h[6],140);
+   s+=TX(x,320,h[0],'text-anchor="middle" font-size="24" font-weight="800" fill="#002141"')+TX(x,348,h[1],'text-anchor="middle" font-size="20" font-weight="800" fill="#946c2c"')+TX(x,376,mode===0?h[2]:h[5],'text-anchor="middle" font-size="18" fill="#1c2434"')});
+  s+=`<path d="M40 30H1460" stroke="#c1954b" stroke-width="3"/>`+TX(750,22,mode===0?'colour gets darker · density and melting point increase →':'aqueous solutions','text-anchor="middle" font-size="19" font-weight="800" fill="#946c2c"');
+  sv.innerHTML=s}
+ $$('[data-hl]').forEach(b=>b.onclick=()=>{mode=+b.dataset.hl;draw()});draw()}
+
+/* ---------- halogen reactivity atoms ---------- */
+{let s=MK('hr');const A3=[['F','2,7',[2,7],180,46],['Cl','2,8,7',[2,8,7],500,34],['Br','2,8,18,7',[2,8,18,7],820,26]];
+ A3.forEach((a,i)=>{const R0=34,rO=R0+(a[2].length-1)*a[4];s+=ATOM(a[3],230,a[0],a[2],R0,a[4],'#7b3fa0',a[2].length>3?5:6);
+  s+=`<circle cx="${a[3]+rO+60}" cy="${230-rO*0.2-40}" r="9" fill="#c1954b" stroke="#002141"/>`+`<path d="M${a[3]+rO+52} ${230-rO*0.2-34}L${a[3]+rO+10} ${232}" stroke="#c1954b" stroke-width="3" stroke-dasharray="${i===0?'0':i===1?'8 5':'4 6'}" marker-end="url(#hrO)"/>`;
+  s+=TX(a[3],410,a[0]==='F'?'fluorine':a[0]==='Cl'?'chlorine':'bromine','text-anchor="middle" font-size="22" font-weight="800" fill="#002141"')+TX(a[3],436,a[1],'text-anchor="middle" font-size="18" fill="#5d6779"')+TX(a[3],460,i===0?'strongest attraction':i===1?'weaker':'weakest attraction','text-anchor="middle" font-size="17" font-weight="800" fill="'+(i===0?'#16935a':i===1?'#946c2c':'#e4572e')+'"')});
+ s+=AR('hr','R',60,30,940,30,4)+TX(500,62,'reactivity DECREASES down the group: an extra electron is attracted less strongly','text-anchor="middle" font-size="19" font-weight="800" fill="#002141"');
+ $('#hrSvg').innerHTML=s}
+
+/* ---------- displacement grid ---------- */
+{const HAL=[['Cl₂(aq)','chlorine','#eef6d0'],['Br₂(aq)','bromine','#f0a030'],['I₂(aq)','iodine','#8a4a1a']],HID=[['KCl','chloride','Cl'],['KBr','bromide','Br'],['KI','iodide','I']];
+ const COL=['#f3f6fa','#f0a030','#8a4a1a'];let sel=[1,0];
+ function res(h,x){if(h===x)return null;return h<x}
+ function draw(){let s='';s+=TX(100,40,'','')+HAL.map((h,i)=>TX(220+i*120,40,h[0],'text-anchor="middle" font-size="20" font-weight="800" fill="#002141"')).join('')+HID.map((x,j)=>TX(70,120+j*120,x[0]+'(aq)','text-anchor="middle" font-size="20" font-weight="800" fill="#002141"')).join('');
+  for(let j=0;j<3;j++)for(let i=0;i<3;i++){const r=res(i,j),x=160+i*120,y=60+j*120,on=sel[0]===i&&sel[1]===j;
+   const fill=r===null?'#eceef2':r?COL[j]:'#fff';s+=`<g class="ctrl" data-dp="${i},${j}" style="cursor:pointer"><rect x="${x}" y="${y}" width="112" height="112" rx="12" fill="${fill}" stroke="${on?'#002141':'#c9cfd9'}" stroke-width="${on?4:2}"/>`+TX(x+56,y+62,r===null?'—':r?'✓':'✗',`text-anchor="middle" font-size="34" font-weight="800" fill="${r===null?'#9aa4b5':r?(j===2?'#fff':'#002141'):'#d6342c'}"`)+`</g>`}
+  $('#dpGrid').innerHTML=s;const[i,j]=sel,r=res(i,j);let v='';
+  v+=GL.wtube(160,40,180,38,'#f3f6fa',130)+TX(160,290,HID[j][0]+'(aq)','text-anchor="middle" font-size="18" font-weight="800" fill="#002141"')+TX(160,30,'','');
+  v+=MK('dp')+AR('dp','O',240,150,340,150,5)+TX(290,132,'+ '+HAL[i][0],'text-anchor="middle" font-size="18" font-weight="800" fill="#946c2c"');
+  const after=r===null?'#eceef2':r?COL[j]:HAL[i][2];v+=GL.wtube(440,40,180,38,after,130)+TX(440,290,r===null?'same halogen':r?(j===1?'orange: bromine formed':'brown: iodine formed'):'no change','text-anchor="middle" font-size="18" font-weight="800" fill="#002141"');
+  $('#dpSvg').innerHTML=v;
+  const H=HAL[i],X=HID[j];let o='';
+  if(r===null)o=`<div class="card" style="background:#fff;font-size:22px">A halogen does not react with its own halide.</div>`;
+  else if(!r)o=`<div class="card" style="background:#fff;font-size:22px"><h3 class="hot">No reaction</h3><p style="margin:0">${H[1]} is <b>less reactive</b> than ${X[2]==='Cl'?'chlorine':X[2]==='Br'?'bromine':'iodine'}, so it cannot displace it from the ${X[1]}. The colour is just that of the added ${H[1]} water.</p></div>`;
+  else{const prod=X[2]==='Br'?'Br₂':'I₂',pn=X[2]==='Br'?'bromine':'iodine',hs=H[0].replace('(aq)',''),hn=H[1];
+   o=`<div class="card" style="background:#fff;font-size:20px;padding:14px 20px"><h3 class="okc">Displacement</h3><p style="margin:0 0 6px">${hn} is <b>more reactive</b> than ${pn}, so it displaces it.</p>
+   <p style="margin:0 0 6px">potassium ${X[1]} + ${hn} → potassium ${hn==='chlorine'?'chloride':'bromide'} + ${pn}</p>
+   <p style="font-size:26px;font-weight:800;color:var(--goldt);margin:0 0 6px">${hs} + 2K${X[2]} → 2K${hs[0]==='C'?'Cl':'Br'} + ${prod}</p>
+   <p style="margin:0 0 6px">ionic: <b>${hs} + 2${X[2]}⁻ → 2${hs[0]==='C'?'Cl':'Br'}⁻ + ${prod}</b></p>
+   <p class="mute" style="margin:0;font-size:17px"><b>Redox:</b> ${X[2]}⁻ ions lose electrons (oxidised); ${hn} gains electrons (reduced). K⁺ is a spectator ion.</p></div>`}
+  $('#dpOut').innerHTML=o}
+ $('#dpGrid').addEventListener('click',e=>{const g=e.target.closest('[data-dp]');if(g){sel=g.dataset.dp.split(',').map(Number);draw()}});draw()}
+
+/* ---------- transition vs group I bars ---------- */
+{let s='';const D=[['Na',98,0.97,'#1f7fd0'],['K',63,0.86,'#1f7fd0'],['Ti',1668,4.5,'#7b3fa0'],['Fe',1538,7.87,'#7b3fa0'],['Cu',1085,8.96,'#7b3fa0']];
+ const chart=(x0,ttl,idx,max,unit)=>{let o=`<path d="M${x0} 70V400H${x0+330}" fill="none" stroke="#002141" stroke-width="2.5"/>`+TX(x0+165,46,ttl,'text-anchor="middle" font-size="20" font-weight="800" fill="#002141"');
+  D.forEach((d,i)=>{const h=d[idx]/max*310,x=x0+14+i*62;o+=`<rect x="${x}" y="${400-h}" width="48" height="${h}" rx="5" fill="${d[3]}"/>`+TX(x+24,400-h-8,d[idx],'text-anchor="middle" font-size="15" font-weight="800" fill="#002141"')+TX(x+24,426,d[0],'text-anchor="middle" font-size="19" font-weight="800" fill="#002141"')});return o+TX(x0+165,454,unit,'text-anchor="middle" font-size="16" fill="#5d6779"')};
+ s+=chart(30,'MELTING POINT',1,1700,'°C')+chart(400,'DENSITY',2,9,'g/cm³');
+ s+=`<rect x="250" y="6" width="18" height="18" fill="#1f7fd0"/>`+TX(274,21,'Group I metals','font-size="16" font-weight="800" fill="#1f7fd0"')+`<rect x="420" y="6" width="18" height="18" fill="#7b3fa0"/>`+TX(444,21,'transition elements','font-size="16" font-weight="800" fill="#7b3fa0"');
+ $('#tmSvg').innerHTML=s}
+
+/* ---------- coloured solutions ---------- */
+{const C=[['CuSO₄','Cu²⁺','copper(II)','+2','#2f7fd6','blue'],['FeSO₄','Fe²⁺','iron(II)','+2','#9cc98a','pale green'],['FeCl₃','Fe³⁺','iron(III)','+3','#c8761e','yellow-brown'],['NiSO₄','Ni²⁺','nickel(II)','+2','#4fae6a','green'],['CoCl₂','Co²⁺','cobalt(II)','+2','#e36f99','pink'],['KMnO₄','MnO₄⁻','manganese(VII)','+7','#7a1f7a','purple'],['K₂Cr₂O₇','Cr₂O₇²⁻','chromium(VI)','+6','#ef7d1a','orange'],['NaCl','Na⁺','sodium (Group I)','+1','#f6f8fb','colourless']];
+ let sel=1;const sv=$('#tcSvg');
+ function draw(){let s='';C.forEach((c,i)=>{const x=95+i*188;s+=`<g class="ctrl" data-tc="${i}" style="cursor:pointer">`+GL.wtube(x,40,170,40,c[4],130)+`<rect x="${x-80}" y="20" width="160" height="300" fill="transparent" stroke="${i===sel?'#002141':'transparent'}" stroke-width="3" rx="14"/>`+TX(x,282,c[0],'text-anchor="middle" font-size="22" font-weight="800" fill="#002141"')+TX(x,308,c[5],`text-anchor="middle" font-size="17" fill="#5d6779"`)+`</g>`});sv.innerHTML=s;
+  const c=C[sel];$('#tcOut').innerHTML=`<b>${c[0]}</b>: contains <b>${c[1]}</b>, ${c[2]} with oxidation state <b>${c[3]}</b> → <b style="color:${c[4]==='#f6f8fb'?'#5d6779':c[4]}">${c[5]}</b>. `+(sel===7?'Group I compounds are white / colourless.':sel===1||sel===2?'Iron has two common oxidation states, +2 and +3, with different colours.':'Transition element compounds are usually coloured.')}
+ sv.addEventListener('click',e=>{const g=e.target.closest('[data-tc]');if(g){sel=+g.dataset.tc;draw()}});draw()}
+
+/* ---------- noble gases ---------- */
+{let s='';const N=[['He','2',[2],150],['Ne','2,8',[2,8],450],['Ar','2,8,8',[2,8,8],790]];
+ N.forEach(a=>{s+=ATOM(a[3],170,a[0],a[2],34,36,'#16935a',7);const rO=34+(a[2].length-1)*36;s+=`<circle cx="${a[3]}" cy="170" r="${rO+10}" fill="none" stroke="#16935a" stroke-width="2" stroke-dasharray="5 5"/>`+TX(a[3],320,a[1],'text-anchor="middle" font-size="22" font-weight="800" fill="#002141"')+TX(a[3],346,'full outer shell','text-anchor="middle" font-size="17" font-weight="800" fill="#16935a"')});
+ const B=[['He',-269],['Ne',-246],['Ar',-186],['Kr',-153],['Xe',-108],['Rn',-62]];s+=TX(1250,40,'boiling point / °C','text-anchor="middle" font-size="20" font-weight="800" fill="#002141"');
+ B.forEach((b,i)=>{const w=(b[1]+290)*0.9;s+=`<rect x="1080" y="${60+i*46}" width="${w}" height="34" rx="5" fill="#16935a" opacity="${.45+i*.1}"/>`+TX(1070,84+i*46,b[0],'text-anchor="end" font-size="19" font-weight="800" fill="#002141"')+TX(1088+w,84+i*46,b[1],'font-size="17" font-weight="800" fill="#002141"')});
+ s+=TX(1250,346,'increases down the group','text-anchor="middle" font-size="17" font-weight="800" fill="#16935a"');
+ $('#nbSvg').innerHTML=s}
+
+/* ================= question bank ================= */
+const QBL={A:'8.1 Arrangement of elements',B:'8.2 Group I',C:'8.3 Group VII',D:'8.4–8.5 Transition elements and noble gases',E:'Mixed: using the Periodic Table'};
+const QB={A:[[
+ {t:'m',q:'Which name does <b>not</b> correspond to a group of elements on the Periodic Table?',o:['alkali metals','Group VI','alloys','halogens'],a:2,x:'Alloys are mixtures, not a group.'},
+ {t:'m',q:'Which row describes how elements are positioned on the Periodic Table?',o:['by atomic number · group = vertical column · period = horizontal row','by mass number · group = vertical column · period = horizontal row','by atomic number · group = horizontal row · period = vertical column','by mass number · group = horizontal row · period = vertical column'],a:0},
+ {t:'m',q:'Which property increases as you move across a period?',o:['the number of occupied shells','the number of outer-shell electrons','metallic character','the tendency to be oxidised'],a:1},
+ {t:'m',q:'Element Z forms an ion with a 2− charge. Which group is Z in?',o:['I','II','VI','VII'],a:2,x:'It gains 2 electrons, so it has 6 outer electrons.'}
+],[
+ {t:'m',q:'Potassium is more metallic than krypton (both Period 4). Why?',o:['It has fewer electrons.','It has fewer protons.','It has fewer electron shells.','It has fewer outer-shell electrons.'],a:3,x:'With one outer electron, K loses it easily.'},
+ {t:'m',q:'Which statements are correct? 1 Mg is more metallic than Si · 2 B is more metallic than Li · 3 C is less metallic than Be · 4 Na is less metallic than Al',o:['1 and 3','1 and 2','2, 3 and 4','1, 2 and 4'],a:0},
+ {t:'m',q:'An element has the configuration 2,8,6. Which group and period is it in?',o:['Group VI, Period 3','Group VI, Period 8','Group III, Period 6','Group VIII, Period 2'],a:0},
+ {t:'m',q:'Element X forms an oxide X₂O₅. Which group is X likely to be in?',o:['II','III','V','VIII'],a:2,x:'Valency of X = 5.'}
+],[
+ {t:'m',q:'Potassium has a lower relative atomic mass than argon but is placed after it. Why?',o:['Argon has fewer neutrons than potassium.','Argon has more protons than potassium.','Potassium has more protons than argon.','Potassium has more neutrons than argon.'],a:2,x:'The order is by proton (atomic) number: Ar 18, K 19.'},
+ {t:'m',q:'Down a group the elements become more metallic. Which statement explains this?',o:['Electrons are gained more easily as atoms get larger.','Electrons are lost more easily as atoms get larger.','Atomic number increases down a group.','Mass number increases down a group.'],a:1},
+ {t:'m',q:'X: shiny, malleable, conducts when solid. Y: dull yellow, brittle, poor conductor. Both in the same period. Which are correct? 1 Y has a higher m.p. than X · 2 Y forms negative ions · 3 X forms covalent compounds · 4 X forms a basic oxide',o:['1 and 2','2 and 4','2 and 3','3 and 4'],a:1,x:'X is a metal, Y a non-metal.'},
+ {t:'m',q:'Which are correct? 1 Group I metals have similar <i>physical</i> properties because they have the same number of outer electrons · 2 Reactivity increases down Group I because the outer electron is further from the nucleus · 3 Transition elements have higher melting points than Group I metals · 4 Group I metals form acidic oxides',o:['1 and 2','2 and 3','2 and 4','3 and 4'],a:1,x:'Outer electrons decide chemical properties; Group I oxides are basic.'}
+],[
+ {t:'t',q:'Element Y is in Group VII. (a) What is the Periodic Table arranged in order of? (b) Write the formula of the ion formed by Y. (c) Explain why reactivity decreases down Group VII.',mk:5,ans:'(a) <b>atomic (proton) number</b> [1] (b) <b>Y⁻</b> [1] (c) the outer shell is <b>further from the nucleus</b> [1]; <b>weaker attraction</b> [1] so it is harder to <b>gain an electron</b> [1]'},
+ {t:'t',q:'Configurations: A 2,8,7 · B 2,8,8 · C 2,6 · D 2,7 · E 2,8,2. Which: (a) two have similar chemical properties (b) is a good conductor (c) is a noble gas (d) is a metal with a high melting point?',mk:4,ans:'(a) <b>A and D</b> (both 7 outer electrons) (b) <b>E</b> (c) <b>B</b> (d) <b>E</b>'},
+ {t:'t',q:'Element M has electron distribution 2,8,8,3. (a) Which group is it in? (b) Is it a good or poor conductor? Why? (c) Predict the formula of its sulfate. (d) Its hydroxide is insoluble. How could you show it is amphoteric?',mk:6,ans:'(a) <b>Group III</b> [1] (b) <b>good</b>: it is a <b>metal</b> [1] (c) <b>M₂(SO₄)₃</b> [1] (d) add to <b>dilute acid</b> and to <b>aqueous sodium hydroxide</b> [1]; it <b>dissolves / reacts in both</b> [2]'},
+ {t:'t',q:'For Period 3 (Na to Cl): (a) state the relationship between group number and valency electrons (b) explain why the valency of P, S and Cl is 3, 2 and 1 (c) describe how the oxides change across the period.',mk:5,ans:'(a) group number = <b>number of valency (outer) electrons</b> [1] (b) they <b>gain (or share)</b> electrons to fill the outer shell: valency = <b>8 − outer electrons</b> [2] (c) <b>basic</b> (Na, Mg) → <b>amphoteric</b> (Al) → <b>acidic</b> (Si to Cl) [2]'}
+]],
+B:[[
+ {t:'m',q:'Which observation does <b>not</b> apply to Group I elements?',o:['They are relatively soft metals.','They corrode quickly in air.','They react quickly with water releasing hydrogen.','They produce acidic solutions with water.'],a:3,x:'They form alkaline hydroxides.'},
+ {t:'m',q:'Which statement about the alkali metals is correct?',o:['Potassium is more dense than lithium.','Lithium has a higher density than sodium.','Potassium is less reactive than sodium.','Sodium has a higher melting point than lithium.'],a:0,x:'K 0.86 g/cm³ > Li 0.53 g/cm³.'},
+ {t:'m',q:'Rubidium is in Group I. Which statement about rubidium is correct?',o:['It has a higher melting point than potassium.','It reacts with water to produce an acidic solution.','It reacts with water to produce oxygen.','It is more reactive than potassium.'],a:3},
+ {t:'m',q:'Which explains why reactivity increases down Group I?',o:['Decreasing distance to the outer shell makes it easier to lose the outer electron.','Increasing distance makes it harder to lose the outer electron.','Increasing distance makes it easier to lose the outer electron.','Decreasing distance makes it harder to lose the outer electron.'],a:2},
+ {t:'m',q:'Four alkali metals: m.p. / density: A 39 / 1.50 · B 28.5 / 1.93 · C 98 / 0.98 · D 63.5 / 0.86. Which is lowest in the group?',o:['A','B','C','D'],a:1,x:'Lowest melting point, highest density: caesium.'},
+ {t:'m',q:'Rubidium reacts with bromine. What are the formula and colour of rubidium bromide?',o:['RbBr · dark grey','RbBr₂ · dark grey','RbBr · white','RbBr₂ · white'],a:2,x:'Rb⁺ and Br⁻: Group I compounds are white.'}
+],[
+ {t:'t',q:'Rubidium is added to cold water. (i) Give two observations. (ii) What colour is methyl orange in the solution formed? (iii) Write the equation. (iv) Put Cs, Li, K, Rb, Na in order of reactivity, most reactive first. (v) Suggest one safety measure.',mk:7,ans:'(i) e.g. <b>violent fizzing</b>, metal <b>disappears / may explode</b>, sinks [2] (ii) <b>yellow</b> [1] (iii) <b>2Rb + 2H₂O → 2RbOH + H₂</b> [2] (iv) <b>Cs > Rb > K > Na > Li</b> [1] (v) <b>safety screen</b> / tiny piece / goggles [1]'},
+ {t:'t',q:'Li: density 0.53, m.p. 181, b.p. 1342 · Na: 0.97, 98, 883 · K: 0.86, 63, 760 · Rb: ?, 39, 686. (a) Describe the trend in boiling points. (b) Why is the density of Rb hard to predict? (c) Deduce the state of Rb at 45 °C.',mk:4,ans:'(a) boiling point <b>decreases</b> down the group [1] (b) density <b>does not follow a regular trend</b> (K is less dense than Na) [1] (c) <b>liquid</b> [1]: 45 °C is above its m.p. (39 °C) and below its b.p. (686 °C) [1]'},
+ {t:'t',q:'Why are Li, Na and K stored in paraffin oil? Give a similarity and a difference between the reactions of K and Cs with water, and the equation for Cs.',mk:5,ans:'they <b>react with oxygen and water vapour</b> in air [1]; similarity: both <b>fizz / form hydrogen and an alkaline hydroxide</b> [1]; difference: <b>Cs reacts more violently</b> [1]; <b>2Cs + 2H₂O → 2CsOH + H₂</b> [2]'},
+ {t:'t',q:'Rubidium and strontium form Rb⁺ and Sr²⁺. Explain why these metals form ions with different charges.',mk:2,ans:'Rb (Group I) has <b>1 outer electron</b> and loses it; Sr (Group II) has <b>2 outer electrons</b> and loses both [2]'}
+]],
+C:[[
+ {t:'m',q:'Element X is in Group VII. Which properties are typical? 1 poor conductor · 2 malleable · 3 high melting point · 4 forms acidic oxides',o:['1 and 2','1 and 4','2 and 3','3 and 4'],a:1},
+ {t:'m',q:'Astatine is below iodine in Group VII. What is its formula and state at room temperature?',o:['At · gas','At · solid','At₂ · liquid','At₂ · solid'],a:3},
+ {t:'m',q:'Which row describes fluorine?',o:['yellow · gas · more reactive than chlorine','green · gas · less reactive than chlorine','brown · liquid · less reactive than chlorine','brown · gas · more reactive than chlorine'],a:0},
+ {t:'m',q:'Which explains why halogen reactivity decreases down the group?',o:['Decreasing distance from the nucleus makes it easier to attract electrons.','Increasing distance makes it easier to attract electrons.','Decreasing distance makes it harder to attract electrons.','Increasing distance makes it harder to attract electrons.'],a:3}
+],[
+ {t:'m',q:'Which row most likely describes astatine? (state · colour · reaction with KI(aq))',o:['liquid · yellow · brown colour','solid · green · no reaction','gas · dark brown · brown colour','solid · black · no reaction'],a:3,x:'At is less reactive than iodine, so it cannot displace it.'},
+ {t:'m',q:'X, Y, Z are Cl, Br, I in some order. Y added to Z⁻ ions gives a brown solution. X added to Z⁻ ions: no reaction. Identify X, Y, Z.',o:['X Br · Y Cl · Z I','X I · Y Cl · Z Br','X I · Y Br · Z Cl','X Cl · Y I · Z Br'],a:1,x:'Y displaces Z, X cannot: Y more reactive than Z, X less reactive than Z.'},
+ {t:'m',q:'Q₂ + 2KBr → 2KQ + Br₂. Is Q more reactive than bromine, and does it have a greater Aᵣ?',o:['yes · yes','yes · no','no · yes','no · no'],a:1,x:'Q is above bromine (Cl or F), so smaller Aᵣ.'},
+ {t:'m',q:'A lithium halide solution and a halogen are mixed. The mixture darkens. What is the mixture?',o:['bromine + lithium chloride','bromine + lithium fluoride','chlorine + lithium iodide','chlorine + lithium fluoride'],a:2,x:'Chlorine displaces brown iodine.'}
+],[
+ {t:'t',q:'(a) Complete: ……… + ……… → iodine + potassium bromide. (b) Explain why aqueous iodine does not react with aqueous potassium chloride.',mk:3,ans:'(a) <b>bromine + potassium iodide</b> [1] (b) iodine is <b>less reactive than chlorine</b> [1], so it <b>cannot displace</b> chlorine from its compound [1]'},
+ {t:'t',q:'(i) How does the colour of Cl₂, Br₂, I₂ change down the group? (ii) How do their m.p. and b.p. change? (iii) Predict the colour and state of astatine. (iv) Predict the colour and state of fluorine.',mk:5,ans:'(i) <b>darker</b> [1] (ii) <b>increase</b> [1] (iii) <b>black solid</b> [2 for both] (iv) <b>pale yellow gas</b> [1]'},
+ {t:'t',q:'Describe how you could distinguish between aqueous potassium bromide and aqueous potassium iodide using chlorine water (or bromine water).',mk:3,ans:'add <b>chlorine water</b> to each [1]: KBr turns <b>orange / yellow</b> (bromine) [1]; KI turns <b>brown</b> (iodine) [1] (or: add bromine water: only KI turns brown)'},
+ {t:'t',q:'Bromine reacts with sodium iodide: Br₂ + 2I⁻ → I₂ + 2Br⁻. (a) Explain why this is a redox reaction. (b) Why does the student not need to add bromine to sodium bromide?',mk:3,ans:'(a) I⁻ <b>loses electrons (oxidised)</b> [1]; Br₂ <b>gains electrons (reduced)</b> [1] (b) a halogen <b>cannot displace itself</b> / no change would be seen [1]'}
+]],
+D:[[
+ {t:'m',q:'Why are transition elements good catalysts?',o:['Their oxidation state does not change.','They have a large surface area.','They can have variable oxidation states.','They form coloured compounds.'],a:2},
+ {t:'m',q:'Which row matches the transition elements? (density · melting point · coloured compounds)',o:['high · low · no','high · high · yes','low · low · no','low · high · yes'],a:1},
+ {t:'t',q:'Iron is a transition element. Describe three properties of iron that show it is a transition element and not a Group I element.',mk:3,ans:'any three: <b>high melting point</b> · <b>high density</b> · <b>forms coloured compounds</b> · <b>variable oxidation states</b> (Fe²⁺, Fe³⁺) · <b>acts as a catalyst</b> · hard / strong'},
+ {t:'t',q:'Scandium is not a typical transition element: low density, one oxidation state, white compounds. How would the properties of titanium differ?',mk:3,ans:'titanium: <b>higher density</b> [1], <b>more than one oxidation state</b> [1], <b>coloured compounds</b> (or catalytic activity) [1]'}
+],[
+ {t:'m',q:'Element X is an unreactive non-metal. Where is it on the Periodic Table?',o:['far left','far right','top of Group VI','bottom of Group VII'],a:1},
+ {t:'m',q:'Which row describes a typical noble gas? (outer electrons · atom or molecule · boiling point)',o:['full · atom · very low','6 · molecule · low','8 · atom · very high','6 · molecule · high'],a:0},
+ {t:'t',q:'(a) Name the noble gas with the greatest percentage in air. (b) Give one use of helium. (c) Use the electronic structure of radon to explain why it is unreactive.',mk:4,ans:'(a) <b>argon</b> [1] (b) <b>balloons / airships</b> (low density, unreactive) [1] (c) it has a <b>full outer shell</b> of electrons [1], so it does not <b>lose, gain or share</b> electrons [1]'},
+ {t:'t',q:'Explain why neon is unreactive. Include its electronic configuration.',mk:2,ans:'<b>2,8</b> [1]: a <b>full outer shell</b>, so it does not need to lose, gain or share electrons [1]'}
+]],
+E:[[
+ {t:'t',q:'Choose an element from Period 4 (K to Kr): (a) a brown liquid at room temperature (b) forms a hydride XH₄ (c) reacts violently with cold water (d) has a complete outer shell (e) forms ions X⁻ (f) one of its oxides is the catalyst in the Contact process.',mk:6,ans:'(a) <b>Br</b> (b) <b>Ge</b> (c) <b>K</b> (d) <b>Kr</b> (e) <b>Br</b> (f) <b>V</b>'},
+ {t:'t',q:'Choose an element from Period 3 (Na to Ar): (a) a gas at r.t.p. (b) added to water to kill bacteria (c) forms a basic oxide XO (d) forms an amphoteric oxide (e) reacts vigorously with cold water to give hydrogen.',mk:5,ans:'(a) <b>Cl</b> or <b>Ar</b> (b) <b>Cl</b> (c) <b>Mg</b> (d) <b>Al</b> (e) <b>Na</b>'},
+ {t:'t',q:'Deduce the formulae of: (i) the selenide ion (ii) the gallium ion (iii) chromium(III) sulfate (iv) barium hydroxide.',mk:4,ans:'(i) <b>Se²⁻</b> (ii) <b>Ga³⁺</b> (iii) <b>Cr₂(SO₄)₃</b> (iv) <b>Ba(OH)₂</b>'}
+],[
+ {t:'t',q:'Electron distributions: A 2+7 · B 2+8+4 · C 2+8+8+1 · D 2+8+18+3 · E 2+8+18+7 · F 2+8+18+18+8. Choose: (a) two in the same group (b) forms XF₃ (c) reacts violently with cold water (d) macromolecular like diamond (e) only oxidation state 0 (f) bromine.',mk:6,ans:'(a) <b>A and E</b> (b) <b>D</b> (c) <b>C</b> (d) <b>B</b> (e) <b>F</b> (f) <b>E</b>'},
+ {t:'t',q:'A xenon compound contains Xe, O and F only: 22.1% O and 17.5% F by mass. Calculate its empirical formula. (Xe 131, O 16, F 19)',mk:3,ans:'Xe = 100 − 22.1 − 17.5 = 60.4% [1]; mol: Xe 0.461, O 1.381, F 0.921 [1]; ratio 1 : 3 : 2 → <b>XeO₃F₂</b> [1]'},
+ {t:'t',q:'Calculate the mass of neon in 21 dm³ at r.t.p. (1 mol of gas = 24 dm³; Aᵣ Ne = 20). Give your answer to 2 s.f.',mk:2,ans:'21 ÷ 24 = <b>0.875 mol</b> [1]; × 20 = 17.5 → <b>18 g</b> [1]'}
+]]};
+Object.values(QB).forEach(pg=>pg.flat().forEach(it=>{if(it.t==='m'&&it.x===undefined)it.x=''}));
+const regroup=(k,sz)=>{const all=QB[k].flat();if(sz.reduce((a,b)=>a+b,0)!==all.length)console.error('regroup',k,all.length);QB[k]=sz.map(n=>all.splice(0,n))};
+regroup('B',[3,3,4]);
+
+/* ---------- MCQ ---------- */
+$$('.opts button').forEach(b=>{const sp=document.createElement('span');[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='B')).forEach(n=>sp.appendChild(n));b.appendChild(sp)});
+$$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+$$('section.qb').forEach(sec=>{
+  const k=sec.dataset.qb,i=+sec.dataset.qi,items=QB[k][i],nm=QB[k].length;let qn=QB[k].slice(0,i).reduce((a,pg)=>a+pg.length,0);
+  sec.dataset.sec='';
+  const body=items.map(it=>{
+    if(it.t==='m'){const short=it.o.every(o=>o.length<26);
+      return `<div class="qi mcq"><p class="q"><span class="lv">Q${++qn}</span>${it.q}</p><div class="opts" style="grid-template-columns:${short?'1fr 1fr':'1fr'}">${it.o.map((o,j)=>`<button class="ctrl"${j===it.a?' data-ok':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div><div class="ans f"><b>${'ABCD'[it.a]}.</b> ${it.x}</div></div>`}
+    return `<div class="qi"><p class="q"><span class="lv">Q${++qn}</span>${it.q} <span class="mk">[${it.mk}]</span></p><div class="ans f">${it.ans}</div></div>`}).join('');
+  sec.innerHTML=`<p class="tag">${QBL[k]||k} · Past paper practice${nm>1?` · ${i+1} of ${nm}`:''}</p><h2 style="margin-bottom:16px">${items.every(x=>x.t==='m')?'Multiple choice':items.every(x=>x.t==='t')?'Structured questions':'Practice questions'}</h2><div class="qbg${items.filter(x=>x.t==='m'&&!x.o.every(o=>o.length<26)).length>1?' tight':''}">${body}</div>`;
+});
+$$('section.qb .opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+
+/* ---------- slides, fragments, footer ---------- */
+let slides=[],cur=0,uid=0;
+const LOGO_S='<img src="logo-mark.png" alt="">';
+function refresh(){
+  slides=$$('#stage .slide');let sec='';
+  slides.forEach((s,i)=>{if(!s.dataset.id)s.dataset.id='k'+(uid++);if(s.dataset.sec)sec=s.dataset.sec;
+    if(i===0)return;
+    let f=s.querySelector('.foot');if(!f){f=document.createElement('div');f.className='foot';s.appendChild(f)}
+    f.innerHTML=LOGO_S+`<span class="wm">CATALYZE <i>ACADEMY</i></span><span>· O Level Chemistry 5070 · ${sec}</span><span class="num">${i+1} / ${slides.length}</span>`});
+  $('#cnt').textContent=(cur+1)+' / '+slides.length;
+}
+/* config grid reveals in rows of 5: treat each row as one fragment */
+function frags(s){const fs=[...s.querySelectorAll('.f')];return fs}
+function go(i,all){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
+  frags(s).forEach(f=>f.classList.toggle('on',!!all));
+  if(s.querySelector('#cfgGrid'))syncCfg();
+  refresh();renderInk();
+}
+function syncCfg(){const cards=$$('#cfgGrid .card');cards.forEach((c,i)=>{if(i%5){const lead=cards[i-i%5];c.style.opacity=lead.classList.contains('on')?1:0;c.style.transition='opacity .45s'}})}
+function next(){const f=slides[cur].querySelector('.f:not(.on)');if(f){f.classList.add('on');syncCfg()}else go(cur+1,false)}
+function prev(){const on=slides[cur].querySelectorAll('.f.on');if(on.length){on[on.length-1].classList.remove('on');syncCfg()}else go(cur-1,true)}
+refresh();slides[0].classList.add('active');
+const goId=id=>{const i=slides.findIndex(s=>s.id===id);if(i>=0)go(i,false)};
+$$('[data-go]').forEach(b=>b.onclick=()=>goId(b.dataset.go));
+
+/* ---------- ink ---------- */
+const ink=$('#ink'),ic=ink.getContext('2d'),las=$('#laser'),lc=las.getContext('2d');
+ic.setTransform(2,0,0,2,0,0);lc.setTransform(2,0,0,2,0,0);
+const COLORS=['#002141','#d6342c','#1f6feb','#16935a','#c1954b'],SIZES=[3,5,9];
+let tool='pen',color=COLORS[0],size=SIZES[1],drawing=null,erasing=false,laserPts=[];
+const inks={},undos={};
+const sid=()=>slides[cur].dataset.id;
+const strokes=()=>inks[sid()]||(inks[sid()]=[]);
+const snap=()=>(undos[sid()]||(undos[sid()]=[])).push(strokes().slice());
+function drawStroke(s){
+  const P=s.pts;ic.save();ic.lineCap=ic.lineJoin='round';ic.strokeStyle=ic.fillStyle=s.c;
+  if(s.t==='hl'){ic.globalAlpha=.35;ic.lineWidth=s.s*5;ic.beginPath();ic.moveTo(P[0][0],P[0][1]);for(const p of P)ic.lineTo(p[0],p[1]);ic.stroke()}
+  else if(P.length<2){ic.beginPath();ic.arc(P[0][0],P[0][1],s.s*(0.35+P[0][2]*1.3)/2,0,6.283);ic.fill()}
+  else for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];ic.lineWidth=s.s*(0.35+(a[2]+b[2])*0.65);ic.beginPath();ic.moveTo(a[0],a[1]);ic.lineTo(b[0],b[1]);ic.stroke()}
+  ic.restore();
+}
+function renderInk(){ic.clearRect(0,0,1600,900);for(const s of strokes())drawStroke(s)}
+const pt=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*900,e.pointerType==='pen'&&e.pressure>0?e.pressure:0.5]};
+function eraseAt(p){const S=strokes(),keep=S.filter(s=>!s.pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<18+s.s));if(keep.length!==S.length){inks[sid()]=keep;renderInk()}}
+stage.addEventListener('pointerdown',e=>{
+  if(tool==='cursor'||e.target.closest('.ctrl'))return;
+  e.preventDefault();stage.setPointerCapture(e.pointerId);const p=pt(e);
+  if(tool==='pen'||tool==='hl'){snap();drawing={t:tool,c:tool==='hl'?(color===COLORS[0]?'#ffd400':color):color,s:size,pts:[p]};strokes().push(drawing);renderInk()}
+  else if(tool==='eraser'){snap();erasing=true;eraseAt(p)}
+});
+stage.addEventListener('pointermove',e=>{
+  if(tool==='laser'){laserPts.push([...pt(e),performance.now()]);return}
+  if(drawing){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)drawing.pts.push(pt(ev));renderInk()}
+  else if(erasing)eraseAt(pt(e));
+});
+const end=()=>{drawing=null;erasing=false};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerleave',()=>{if(tool==='laser')laserPts=[]});
+function drawLaser(t){
+  lc.clearRect(0,0,1600,900);laserPts=laserPts.filter(p=>t-p[3]<350);if(!laserPts.length)return;
+  lc.lineCap='round';for(let i=1;i<laserPts.length;i++){const a=laserPts[i-1],b=laserPts[i],k=1-(t-b[3])/350;lc.strokeStyle=`rgba(230,40,40,${k*.7})`;lc.lineWidth=10*k;lc.beginPath();lc.moveTo(a[0],a[1]);lc.lineTo(b[0],b[1]);lc.stroke()}
+  const h=laserPts[laserPts.length-1];lc.fillStyle='rgba(230,40,40,.3)';lc.beginPath();lc.arc(h[0],h[1],18,0,6.283);lc.fill();lc.fillStyle='#e62828';lc.beginPath();lc.arc(h[0],h[1],8,0,6.283);lc.fill();
+}
+
+/* ---------- toolbar ---------- */
+$('#colors').innerHTML=COLORS.map((c,i)=>`<button data-c="${i}" title="Colour ${i+1}"><span class="sw" style="background:${c}"></span></button>`).join('');
+$('#sizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" title="Size"><span class="sz" style="width:${4+s*1.4}px;height:${4+s*1.4}px"></span></button>`).join('');
+function setTool(t){tool=t;stage.classList.toggle('pen',t!=='cursor');if(t!=='laser')laserPts=[];$$('#bar [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+function setColor(i){color=COLORS[i];$$('#bar [data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));if(tool!=='hl')setTool('pen')}
+function setSize(i){size=SIZES[i];$$('#bar [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===i))}
+function undo(){const u=undos[sid()];if(u&&u.length){inks[sid()]=u.pop();renderInk()}}
+function clearInk(){if(!strokes().length)return;snap();inks[sid()]=[];renderInk()}
+function addBlank(){const s=document.createElement('section');s.className='slide blank';s.innerHTML='<p class="tag">Whiteboard</p>';slides[cur].after(s);refresh();go(cur+1,false)}
+function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)setTool(b.dataset.t);else if(b.dataset.c)setColor(+b.dataset.c);else if(b.dataset.s)setSize(+b.dataset.s);
+  else ({undo,clear:clearInk,addBlank,prev,next,home:()=>go(0,false),fs:fullscreen,hideBar:()=>$('#bar').classList.add('hide'),helpBtn:()=>$('#help').classList.toggle('on')})[b.id]?.();
+  b.blur()});
+$('#help').onclick=()=>$('#help').classList.remove('on');
+setTool('pen');setColor(0);setSize(1);
+document.addEventListener('pointerup',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur()});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home'){e.preventDefault();go(0,false)}
+  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();undo()}
+  else if(e.ctrlKey||e.metaKey||e.altKey)return;
+  else if(k==='p'||k==='P')setTool('pen');else if(k==='m'||k==='M')setTool('hl');else if(k==='e'||k==='E')setTool('eraser');
+  else if(k==='l'||k==='L')setTool('laser');else if(k==='v'||k==='V')setTool('cursor');
+  else if(k>='1'&&k<='5')setColor(+k-1);
+  else if(k==='[')setSize(Math.max(0,SIZES.indexOf(size)-1));else if(k===']')setSize(Math.min(2,SIZES.indexOf(size)+1));
+  else if(k==='z'||k==='Z')undo();else if(k==='c'||k==='C')clearInk();else if(k==='b'||k==='B')addBlank();
+  else if(k==='f'||k==='F')fullscreen();else if(k==='h'||k==='H')$('#bar').classList.toggle('hide');
+  else if(k==='?'||k==='/')$('#help').classList.toggle('on');else if(k==='Escape')$('#help').classList.remove('on');
+});
+
+if(location.hash)goId(location.hash.slice(1));
+addEventListener('hashchange',()=>goId(location.hash.slice(1)));
+/* ---------- loop ---------- */
+function loop(t){drawLaser(t);TICK.forEach(f=>f(t));requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

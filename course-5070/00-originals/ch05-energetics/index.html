@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energetics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Roboto+Slab:wght@600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching, premium and calm: a recorded O Level 5070 lecture board
+   IDEA a clean white lab notebook page carrying the Catalyze Academy mark
+   PICTURE working models: atom builder, electron transfer, dot-and-cross, rotating lattices, electron sea
+   COLOUR white ground, brand navy ink, brand gold accent, blue and coral only inside diagrams
+   TYPE Plus Jakarta Sans, 800 titles, 400/500 text
+   LAYOUT fixed 16:9 stage scaled to the window, logo mark in every footer, pen bar bottom centre (H hides) */
+:root{color-scheme:light;--bg:#fbfaf7;--soft:#f3f2ed;--line:#e3e7ef;--ink:#002141;--text:#1c2434;--mute:#5d6779;--gold:#c1954b;--goldt:#946c2c;--hot:#e4572e;--cold:#1f7fd0;--ok:#16935a;--bad:#d6342c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#dfe3ea;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.pen{cursor:crosshair}
+.slide{position:absolute;inset:0;padding:54px 80px 100px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.slide.active{opacity:1;visibility:visible}
+.slide.blank{background-image:linear-gradient(#0021410d 1px,transparent 1px),linear-gradient(90deg,#0021410d 1px,transparent 1px);background-size:50px 50px}
+.tag{color:var(--goldt);font-size:21px;font-weight:600;margin:0 0 6px}
+h2{font-size:50px;line-height:1.06;letter-spacing:-.02em;margin:0 0 28px;font-weight:800;color:var(--ink)}
+h3{font-size:30px;margin:0 0 10px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+p,li{font-size:26px;line-height:1.45;margin:0 0 14px}
+ul{margin:0;padding-left:28px}
+b,strong{color:var(--ink);font-weight:800}
+.mute{color:var(--mute)}.gold{color:var(--goldt)}.hot{color:var(--hot)}.cold{color:var(--cold)}.okc{color:var(--ok)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.f.on{opacity:1;transform:none}
+g.f{transform:none}
+.f path.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.f.on path.draw{stroke-dashoffset:0}
+.grid{display:grid;gap:32px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.tip{background:#fdf6e3;border:1px solid #f0dfb0;border-radius:16px;padding:16px 22px;font-size:22px;line-height:1.45}
+.tip b{color:var(--goldt)}
+.foot{position:absolute;left:80px;right:80px;bottom:30px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:17px;border-top:1px solid var(--line);padding-top:14px}
+.foot img{height:38px;width:auto;flex:none}
+.foot .wm{font-family:'Roboto Slab',serif;font-weight:600;color:var(--ink);letter-spacing:.06em;font-size:18px}
+.foot .wm i{font-family:Montserrat,sans-serif;font-weight:500;font-style:normal;color:var(--gold);letter-spacing:.28em;font-size:14px;margin-left:6px}
+.foot .num{margin-left:auto;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:800;background:var(--soft)}
+td:first-child{color:var(--mute);font-weight:600}
+button.ctrl{font:inherit;font-size:21px;font-weight:600;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:10px 20px;cursor:pointer;min-height:46px}
+button.ctrl:hover{background:var(--soft)}
+button.ctrl.pri{background:var(--ink);color:#fff}
+button.ctrl.sel{background:var(--ink);color:#fff}
+button.ctrl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range].ctrl{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;background:var(--line);cursor:pointer}
+input[type=range].ctrl::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 2px var(--goldt)}
+input[type=range].ctrl::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #fff}
+canvas.c3{display:block;border-radius:20px;background:var(--soft);cursor:grab}
+svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* covers */
+.cover{background:linear-gradient(120deg,var(--bg) 55%,#f5eedd)}
+.cover .big{font-size:230px;font-weight:800;line-height:.9;color:var(--gold);letter-spacing:-.04em;margin:70px 0 10px}
+.cover h2{font-size:68px;margin-bottom:34px}
+.cover .wmk{position:absolute;right:20px;top:120px;width:470px;opacity:.08}
+.cover .wmk img{width:100%}
+.cover li{font-size:27px}
+/* title */
+.title{display:grid;grid-template-columns:600px 1fr;gap:70px;align-items:center;padding-top:80px}
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center}
+.lock svg{width:330px;height:330px}
+.lock .w1{font-size:92px;font-weight:800;color:var(--ink);letter-spacing:.08em;line-height:1;margin-top:10px}
+.lock .w2{font-size:46px;font-weight:600;color:var(--gold);letter-spacing:.42em;margin:8px 0 0 .42em}
+.lock .tl{font-size:24px;color:var(--mute);margin-top:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:26px}
+.chips button{text-align:left;font-size:20px;border-color:var(--line);font-weight:500}
+.chips button b{color:var(--goldt);margin-right:8px}
+.bub{animation:bub 3.4s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+/* questions */
+.qk{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:4px 12px;margin-bottom:12px}
+.mk{color:var(--mute);font-weight:600;white-space:nowrap}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opts button{text-align:left;border-color:var(--line);font-weight:500;display:flex;gap:14px;align-items:center}
+.opts button b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);flex:none}
+.opts button.right,.mcq:has(.ans.on) .opts button[data-ok]{border-color:var(--ok);background:#e9f7ef}
+.opts button.wrong{border-color:var(--bad);background:#fdecea}
+.ans{background:#e9f7ef;border-radius:14px;padding:14px 20px;font-size:22px;margin-top:12px;line-height:1.45}
+.ans b{color:var(--ok)}
+/* atom builder */
+.pt{display:grid;grid-template-columns:repeat(8,62px);grid-template-rows:repeat(4,54px);gap:6px}
+.pt button{font:inherit;font-weight:800;font-size:20px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.pt button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.step{display:grid;grid-template-columns:150px 46px 64px 46px;align-items:center;gap:8px;font-size:22px}
+.step button{width:46px;padding:0}
+.step .v{text-align:center;font-weight:800;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nota{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:800}
+.nota .ms{display:flex;flex-direction:column;align-items:flex-end;font-size:30px;line-height:1.05}
+.nota .sym{font-size:84px;line-height:1}
+.nota .chg{font-size:34px;align-self:flex-start;color:var(--hot)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:23px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){font-weight:800;color:var(--ink)}
+.spin{transform-origin:0 0;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* classify */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles button{font:inherit;min-height:112px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:24px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tiles button span{font-size:18px;font-weight:600;color:var(--mute)}
+.tiles button.el{background:#eaf2fc;border-color:var(--cold)}
+.tiles button.co{background:#fdf3df;border-color:var(--gold)}
+.tiles button.mi{background:#fdeee9;border-color:var(--hot)}
+.tiles button.el span{color:var(--cold)}.tiles button.co span{color:var(--goldt)}.tiles button.mi span{color:var(--hot)}
+/* question bank */
+.qbg.tight .opts button{font-size:16px;min-height:30px;padding:3px 10px}
+.qbg.tight .opts{gap:4px}
+.qbg.tight .qi{padding:12px 16px;margin-bottom:12px}
+.qbg.tight .q{font-size:19px}
+.qbg{column-count:2;column-gap:22px}
+.qi{break-inside:avoid;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 16px}
+.qi .q{font-size:20px;line-height:1.4;margin:0 0 8px}
+.qi .lv{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;vertical-align:1px}
+.qi .lv.t{background:var(--goldt)}
+.qi .opts{gap:6px;margin-top:4px}
+.qi .opts button{font-size:18px;padding:5px 12px;min-height:36px;border-radius:10px}
+.qi .opts button b{width:28px;height:28px}
+.qi .ans{font-size:18px;padding:9px 14px;margin-top:8px}
+.qi table{font-size:16px;margin:4px 0 8px}.qi th,.qi td{padding:4px 8px}
+.pcc{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;color:var(--ink)}
+.pcc .sy{font-size:30px;font-weight:800}
+.pcc .pn{font-size:16px;color:var(--mute);min-height:22px}
+.pcc.on{border-color:var(--gold);background:#fbf6ec}
+.pcc.on .pn{color:var(--ink);font-weight:700}
+.isoc{border:1.5px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;background:#fff}
+.isoc b{display:block;font-size:30px}
+.isoc span{font-size:16px;color:var(--mute)}
+.isoc.ng{border-color:var(--gold);background:#fbf6ec}
+.bpr{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:12px;margin:0 0 12px;font-size:21px}
+.bpr i{display:block;height:30px;border-radius:8px;background:var(--cold)}
+.bpr span:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+/* toolbar */
+#bar{position:fixed;right:10px;bottom:10px;opacity:.55;width:max-content;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:7px 9px;background:#ffffffee;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #00214122;z-index:100;transition:opacity .3s,transform .3s}
+#bar:hover{opacity:1}
+#bar.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+#bar button{width:36px;height:36px;border-radius:10px;border:1.5px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#bar button:hover{background:var(--soft)}
+#bar button.on{border-color:var(--gold);background:#fdf6e3}
+#bar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .sw{width:22px;height:22px;border-radius:50%;display:block}
+#bar .sz{border-radius:50%;background:var(--ink);display:block}
+#bar .sep{width:1px;height:26px;background:var(--line);margin:0 3px}
+#bar .cnt{font-size:14px;color:var(--mute);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#help{position:fixed;inset:0;display:none;place-items:center;background:#00214155;z-index:120}
+#help.on{display:grid}
+#help div{background:#fff;border-radius:18px;padding:28px 34px;max-width:min(700px,92vw);font-size:16px;line-height:1.9;color:var(--text)}
+#help kbd{display:inline-block;min-width:28px;text-align:center;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin-right:6px;font-family:inherit}
+#help h3{font-size:22px}
+#ink,#laser{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#ink{z-index:50}#laser{z-index:51}
+@media (prefers-reduced-motion:reduce){.slide,.f{transition:none}.spin,.bub{animation:none}}
+.we{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:0 0 12px}
+.spec{transition:color .4s}
+.spec.x{color:#9aa4b5;text-decoration:line-through;text-decoration-color:#d6342c;text-decoration-thickness:4px}
+.bal{animation:floaty 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.rise{animation:rise 2.4s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.95}100%{transform:translateY(-110px);opacity:0}}
+.isoc b{line-height:1.1}
+.slide .we{font-size:22px}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- ================= TITLE ================= -->
+<section class="slide" id="start">
+  <div class="title">
+    <div class="lock"><img src="logo-full.png" alt="Catalyze Academy" style="width:520px;height:auto"><div class="tl">Understand Deeper. Connect Faster.</div></div>
+    <div>
+      <p class="tag" style="font-size:24px">Cambridge O Level Chemistry 5070</p>
+      <h2 style="font-size:92px;margin-bottom:16px">Energetics</h2>
+      <p style="font-size:30px;color:var(--goldt);font-weight:700;margin-top:6px">Chapter 5</p>
+      <p class="mute" style="font-size:24px;margin-top:30px;max-width:620px">Exothermic and endothermic reactions · reaction pathway diagrams · bond energies · measuring temperature changes</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide cover" id="s5-1" data-sec="5.1 Exothermic and endothermic">
+  <div class="wmk"></div>
+  <div class="big">5.1</div>
+  <h2>Exothermic and Endothermic Reactions</h2>
+  <ul><li class="f">Heat flowing out of or into a reaction</li><li class="f">Reaction pathway diagrams: ΔH and activation energy</li><li class="f">Bond breaking, bond making and bond energy calculations</li><li class="f">Measuring temperature changes in the lab</li></ul>
+</section>
+
+<section class="slide" data-k="heat">
+  <p class="tag">5.1 System and surroundings</p>
+  <h2 style="margin-bottom:12px">Where does the heat go?</h2>
+  <div class="grid" style="grid-template-columns:720px 1fr;gap:40px;align-items:start">
+    <div style="position:relative"><svg id="htSvg" viewBox="0 0 720 560" style="width:720px;background:var(--soft);border-radius:20px"></svg></div>
+    <div>
+      <div class="row" style="margin-bottom:16px"><button class="ctrl" data-ht="exo">Exothermic</button><button class="ctrl" data-ht="endo">Endothermic</button></div>
+      <div id="htMsg" class="card" style="background:#fff;font-size:23px;min-height:230px"></div>
+      <div class="tip f" style="margin-top:16px"><b>System</b> = the reacting chemicals. <b>Surroundings</b> = everything else: the water, the beaker, the thermometer, the air, your hand.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">5.1 Two kinds of energy change</p>
+  <h2 style="margin-bottom:18px">Exothermic or endothermic?</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:32px">
+    <div class="card" style="border-color:var(--hot);background:#fff8f5">
+      <h3 class="hot">Exothermic</h3>
+      <p class="f" style="font-size:24px">Thermal energy is <b>given out</b> to the surroundings</p>
+      <p class="f" style="font-size:24px">Surroundings get <b>hotter</b>: temperature rises</p>
+      <p class="f" style="font-size:24px">Products have <b>less</b> energy than reactants</p>
+      <p class="f" style="font-size:28px;margin:0"><b>ΔH is negative</b> (−)</p>
+    </div>
+    <div class="card" style="border-color:var(--cold);background:#f4f8fd">
+      <h3 class="cold">Endothermic</h3>
+      <p class="f" style="font-size:24px">Thermal energy is <b>taken in</b> from the surroundings</p>
+      <p class="f" style="font-size:24px">Surroundings get <b>colder</b>: temperature falls</p>
+      <p class="f" style="font-size:24px">Products have <b>more</b> energy than reactants</p>
+      <p class="f" style="font-size:28px;margin:0"><b>ΔH is positive</b> (+)</p>
+    </div>
+  </div>
+  <div class="tip f" style="margin-top:24px;font-size:26px"><b>Memory aid:</b> in <b>EX</b>othermic reactions heat <b>EX</b>its; in <b>EN</b>dothermic reactions heat <b>EN</b>ters. ΔH ("delta H") is the <b>enthalpy change</b>: the heat energy transferred.</div>
+</section>
+
+<section class="slide" data-k="sort">
+  <p class="tag">5.1 Examples you must know</p>
+  <h2 style="margin-bottom:12px">Tap each change to sort it</h2>
+  <div id="soPool" class="row" style="gap:10px;margin-bottom:18px;min-height:60px"></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div class="card" style="border-color:var(--hot);min-height:400px"><h3 class="hot">Exothermic (heat out)</h3><div id="soExo"></div></div>
+    <div class="card" style="border-color:var(--cold);min-height:400px"><h3 class="cold">Endothermic (heat in)</h3><div id="soEndo"></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">5.1 Energy changes in everyday life</p>
+  <h2 style="margin-bottom:18px">Hot packs, cold packs and physical changes</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:24px">
+    <div class="card f"><svg viewBox="0 0 300 150" style="width:100%;height:150px"><rect x="70" y="20" width="160" height="110" rx="24" fill="#f6c3b0" stroke="#e4572e" stroke-width="3"/><path d="M110 60q10-14 0-28M150 60q10-14 0-28M190 60q10-14 0-28" stroke="#e4572e" stroke-width="4" fill="none" transform="translate(0 50)"/></svg><h3 class="hot">Hand warmers</h3><p style="font-size:21px;margin:0">Exothermic: iron powder slowly oxidises in air and releases heat. Self-heating cans work the same way.</p></div>
+    <div class="card f"><svg viewBox="0 0 300 150" style="width:100%;height:150px"><rect x="60" y="20" width="180" height="110" rx="24" fill="#cfe0f6" stroke="#1f7fd0" stroke-width="3"/><path d="M150 30v100M60 75h180" stroke="#1f7fd0" stroke-width="3" stroke-dasharray="7 6"/><text x="105" y="62" font-size="18" text-anchor="middle" fill="#002141">NH₄NO₃</text><text x="195" y="110" font-size="18" text-anchor="middle" fill="#002141">water</text></svg><h3 class="cold">Sports cold packs</h3><p style="font-size:21px;margin:0">Endothermic: ammonium nitrate and water are kept in <b>separate compartments</b>. Squeezing mixes them; dissolving takes in heat.</p></div>
+    <div class="card f"><h3 style="margin-top:8px">Physical changes too</h3><table style="font-size:20px"><tr><td>melting, boiling, evaporating</td><td class="cold" style="color:var(--cold)"><b>endo</b></td></tr><tr><td>condensing, freezing</td><td style="color:var(--hot)"><b>exo</b></td></tr><tr><td>distilling crude oil (boiling)</td><td style="color:var(--cold)"><b>endo</b></td></tr><tr><td>dissolving: depends on the solid</td><td><b>either</b></td></tr></table></div>
+  </div>
+  <div class="tip f" style="margin-top:22px"><b>Past paper:</b> "Which is endothermic: sodium with water, petrol in an engine, distilling crude oil, burning fossil fuels?" → <b>distilling crude oil</b>, because it needs heat to boil the oil.</div>
+</section>
+
+<section class="slide qb" data-qb="A" data-qi="0"></section>
+<section class="slide qb" data-qb="A" data-qi="1"></section>
+<section class="slide qb" data-qb="A" data-qi="2"></section>
+
+<section class="slide" data-sec="5.1 Activation energy and pathway diagrams" data-k="coll">
+  <p class="tag">5.1 Activation energy</p>
+  <h2 style="margin-bottom:12px">Particles must collide with enough energy</h2>
+  <div class="grid" style="grid-template-columns:820px 1fr;gap:36px;align-items:start">
+    <svg id="coSvg" viewBox="0 0 820 440" style="width:820px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <div class="row" style="margin-bottom:14px"><button class="ctrl" id="coLow">Slow collision</button><button class="ctrl pri" id="coHigh">Fast collision</button></div>
+      <div id="coMsg" class="card" style="background:#fff;font-size:22px;min-height:120px"></div>
+      <div class="card f" style="margin-top:14px;border-color:var(--gold)"><p style="font-size:23px;margin:0"><b>Activation energy, Eₐ:</b> the <b>minimum energy</b> colliding particles must have in order to react.</p></div>
+      <p class="f" style="font-size:21px;margin-top:12px">A high Eₐ means more energy (more heating) is needed to get the reaction started.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="path">
+  <p class="tag">5.1 Reaction pathway diagrams</p>
+  <h2 style="margin-bottom:12px">Build a reaction pathway diagram</h2>
+  <div class="grid" style="grid-template-columns:860px 1fr;gap:32px;align-items:start">
+    <svg id="pwSvg" viewBox="0 0 860 560" style="width:860px;background:#fff;border-radius:20px;border:1px solid var(--line)"></svg>
+    <div>
+      <div class="row" style="margin-bottom:12px"><button class="ctrl" data-pw="exo">Exothermic</button><button class="ctrl" data-pw="endo">Endothermic</button></div>
+      <p class="mute" style="font-size:19px;margin:0 0 4px">Size of ΔH</p><input type="range" class="ctrl" id="pwDH" min="40" max="220" value="140" style="margin-bottom:12px">
+      <p class="mute" style="font-size:19px;margin:0 0 4px">Activation energy</p><input type="range" class="ctrl" id="pwEa" min="60" max="260" value="160" style="margin-bottom:14px">
+      <div class="row" style="margin-bottom:14px"><button class="ctrl" id="pwCat">Add a catalyst</button></div>
+      <div id="pwMsg" class="card" style="background:#fff;font-size:21px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">5.1 Drawing pathway diagrams in the exam</p>
+  <h2 style="margin-bottom:14px">The marks are in the labels</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:34px">
+    <div>
+      <h3>Checklist</h3>
+      <ul>
+        <li class="f">Axes: <b>energy</b> (vertical) and <b>progress of reaction</b> (horizontal)</li>
+        <li class="f"><b>Reactants</b> and <b>products</b> as horizontal lines, labelled with names or formulae</li>
+        <li class="f">A curve rising to a peak between them</li>
+        <li class="f"><b>Eₐ</b>: arrow from the <b>reactant line up to the peak</b></li>
+        <li class="f"><b>ΔH</b>: arrow from the <b>reactant line to the product line</b>, pointing <b>down</b> (exo) or <b>up</b> (endo)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Common mistakes</h3>
+      <div class="we f" style="font-size:22px"><b>✗</b> Eₐ drawn from the products to the peak, or from the axis</div>
+      <div class="we f" style="font-size:22px"><b>✗</b> ΔH arrow with no arrowhead, or pointing the wrong way</div>
+      <div class="we f" style="font-size:22px"><b>✗</b> Products drawn higher for an exothermic reaction</div>
+      <div class="tip f"><b>Reading values:</b> Eₐ = peak − reactants. ΔH = products − reactants (negative if the products are lower).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">5.1 Reading a pathway diagram</p>
+  <h2 style="margin-bottom:14px">Worked example: forming nitrogen monoxide</h2>
+  <div class="grid" style="grid-template-columns:720px 1fr;gap:40px;align-items:start">
+    <svg viewBox="0 0 720 500" style="width:720px">
+      <defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+      <marker id="awR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e4572e"/></marker>
+      <marker id="awB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f7fd0"/></marker></defs>
+      <path d="M90 30v420h600" fill="none" stroke="#002141" stroke-width="3"/>
+      <text x="40" y="240" font-size="22" fill="#5d6779" transform="rotate(-90 40 240)" text-anchor="middle">energy / kJ</text><text x="390" y="485" font-size="22" fill="#5d6779" text-anchor="middle">progress of reaction</text>
+      <g font-size="18" fill="#5d6779" text-anchor="end"><text x="82" y="396">0</text><text x="82" y="226">+180</text><text x="82" y="106">+320</text></g>
+      <path d="M86 390h8M86 220h8M86 100h8" stroke="#002141" stroke-width="2"/>
+      <path d="M110 390H240C310 390 300 100 370 100C440 100 420 220 490 220H630" fill="none" stroke="#c1954b" stroke-width="5"/>
+      <path d="M110 390h130" stroke="#002141" stroke-width="5"/><path d="M490 220h140" stroke="#002141" stroke-width="5"/>
+      <path d="M120 100H560" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="6 6"/><path d="M240 220H490" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="130" y="430" font-size="22" font-weight="800" fill="#002141">N₂ + O₂</text><text x="520" y="208" font-size="22" font-weight="800" fill="#002141">2NO</text>
+      <g class="f"><path d="M130 388V106" stroke="#e4572e" stroke-width="3.5" marker-end="url(#awR)"/><text x="142" y="250" font-size="22" font-weight="800" fill="#e4572e">Eₐ</text><text x="142" y="278" font-size="22" font-weight="800" fill="#e4572e">+320 kJ</text></g>
+      <g class="f"><path d="M600 388V226" stroke="#1f7fd0" stroke-width="3.5" marker-end="url(#awB)"/><text x="612" y="310" font-size="22" font-weight="800" fill="#1f7fd0">ΔH</text><text x="612" y="336" font-size="22" font-weight="800" fill="#1f7fd0">+180</text></g>
+    </svg>
+    <div>
+      <p style="font-size:23px">Reactants at 0, peak at +320 kJ, products at +180 kJ.</p>
+      <div class="we f"><b>Eₐ</b> = 320 − 0 = <b>+320 kJ</b></div>
+      <div class="we f"><b>ΔH</b> = 180 − 0 = <b>+180 kJ</b>: products are higher, so <b>endothermic</b></div>
+      <div class="we f"><b>Trap:</b> 320 − 180 = 140 kJ is the activation energy of the <b>reverse</b> reaction, not this one.</div>
+      <div class="tip f">Nitrogen and oxygen only combine at very high temperatures (lightning, car engines) because Eₐ is so large.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="B" data-qi="0"></section>
+<section class="slide qb" data-qb="B" data-qi="1"></section>
+
+<section class="slide" data-sec="5.1 Bond energies" data-k="bond">
+  <p class="tag">5.1 Bond breaking and bond making</p>
+  <h2 style="margin-bottom:12px">Why is a reaction exothermic or endothermic?</h2>
+  <div class="grid" style="grid-template-columns:860px 1fr;gap:32px;align-items:start">
+    <svg id="bdSvg" viewBox="0 0 860 520" style="width:860px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <div class="row" style="margin-bottom:14px"><button class="ctrl pri" id="bdNext">Next step</button><button class="ctrl" id="bdReset">Reset</button></div>
+      <div id="bdMsg" class="card" style="background:#fff;font-size:22px;min-height:180px"></div>
+      <div class="tip f" style="margin-top:14px"><b>Always:</b> breaking bonds is <b>endothermic</b> (energy in). Making bonds is <b>exothermic</b> (energy out).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">5.1 Energy in versus energy out</p>
+  <h2 style="margin-bottom:16px">Which is bigger decides the sign of ΔH</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:32px">
+    <div class="card" style="border-color:var(--hot)">
+      <h3 class="hot">Exothermic overall</h3>
+      <svg viewBox="0 0 560 200" style="width:100%"><rect x="20" y="30" width="300" height="56" rx="8" fill="#cfe0f6" stroke="#1f7fd0" stroke-width="2"/><text x="34" y="66" font-size="22" fill="#002141">energy in: break bonds</text><rect x="20" y="110" width="480" height="56" rx="8" fill="#f6c3b0" stroke="#e4572e" stroke-width="2"/><text x="34" y="146" font-size="22" fill="#002141">energy out: make bonds</text></svg>
+      <p style="font-size:23px;margin:0">More energy released making bonds than needed to break them → <b>ΔH negative</b></p>
+    </div>
+    <div class="card" style="border-color:var(--cold)">
+      <h3 class="cold">Endothermic overall</h3>
+      <svg viewBox="0 0 560 200" style="width:100%"><rect x="20" y="30" width="480" height="56" rx="8" fill="#cfe0f6" stroke="#1f7fd0" stroke-width="2"/><text x="34" y="66" font-size="22" fill="#002141">energy in: break bonds</text><rect x="20" y="110" width="300" height="56" rx="8" fill="#f6c3b0" stroke="#e4572e" stroke-width="2"/><text x="34" y="146" font-size="22" fill="#002141">energy out: make bonds</text></svg>
+      <p style="font-size:23px;margin:0">More energy needed to break bonds than released making them → <b>ΔH positive</b></p>
+    </div>
+  </div>
+  <div class="card f" style="margin-top:24px;text-align:center;background:#fff"><p style="font-size:40px;font-weight:800;color:var(--ink);margin:0">ΔH = energy in (bonds broken) − energy out (bonds made)</p></div>
+</section>
+
+<section class="slide">
+  <p class="tag">5.1 Bond energy calculations</p>
+  <h2 style="margin-bottom:14px">Method, then worked example</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:34px">
+    <div>
+      <div class="we f"><b>1.</b> Write the balanced equation.</div>
+      <div class="we f"><b>2.</b> Draw <b>displayed formulae</b> so you can count every bond.</div>
+      <div class="we f"><b>3.</b> Energy in = total of all bonds in the <b>reactants</b>.</div>
+      <div class="we f"><b>4.</b> Energy out = total of all bonds in the <b>products</b>.</div>
+      <div class="we f"><b>5.</b> ΔH = in − out. Give the sign and units (kJ/mol), and say exo or endo.</div>
+      <div class="tip f"><b>Bond energy:</b> the energy needed to break one mole of a bond (the same amount is released when it forms).</div>
+    </div>
+    <div class="card" style="background:#fff">
+      <h3>H₂ + Cl₂ → 2HCl</h3>
+      <p style="font-size:24px;margin:0 0 10px">H–H + Cl–Cl → H–Cl + H–Cl</p>
+      <table style="font-size:20px;margin-bottom:12px"><tr><th>bond</th><th>H–H</th><th>Cl–Cl</th><th>H–Cl</th></tr><tr><td>kJ/mol</td><td>436</td><td>243</td><td>432</td></tr></table>
+      <p class="f" style="font-size:23px">In: 436 + 243 = <b>679 kJ</b></p>
+      <p class="f" style="font-size:23px">Out: 2 × 432 = <b>864 kJ</b></p>
+      <p class="f" style="font-size:26px;margin:0">ΔH = 679 − 864 = <b class="hot">−185 kJ/mol</b> → exothermic</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="calc">
+  <p class="tag">5.1 Bond energy calculator</p>
+  <h2 style="margin-bottom:12px">Work it through, one step at a time</h2>
+  <div class="row" id="bcPick" style="margin-bottom:14px;gap:8px"></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+    <div>
+      <div id="bcEq" class="card" style="background:#fff;font-size:28px;font-weight:800;color:var(--ink);text-align:center;margin-bottom:14px"></div>
+      <div id="bcIn"></div>
+    </div>
+    <div>
+      <div id="bcOut"></div>
+      <div class="row" style="margin:6px 0 12px"><button class="ctrl pri" id="bcStep">Next step</button><button class="ctrl" id="bcAll">Show all</button></div>
+      <div id="bcRes"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">5.1 Harder: working backwards</p>
+  <h2 style="margin-bottom:14px">Finding an unknown bond energy</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:34px">
+    <div class="card" style="background:#fff">
+      <h3>Cl–Cl, given ΔH = −184 kJ/mol</h3>
+      <p style="font-size:22px">H₂ + Cl₂ → 2HCl &nbsp; H–H 436, H–Cl 430</p>
+      <p class="f" style="font-size:23px">ΔH = in − out</p>
+      <p class="f" style="font-size:23px">−184 = (436 + x) − (2 × 430)</p>
+      <p class="f" style="font-size:23px">−184 = x − 424</p>
+      <p class="f" style="font-size:26px;margin:0">x = <b>+240 kJ/mol</b></p>
+    </div>
+    <div class="card" style="background:#fff">
+      <h3>S–F in SF₄, given 780 kJ/mol released</h3>
+      <p style="font-size:22px">S(g) + 2F₂ → SF₄ &nbsp; F–F 160</p>
+      <p class="f" style="font-size:23px">in = 2 × 160 = 320; out = 4x</p>
+      <p class="f" style="font-size:23px">−780 = 320 − 4x</p>
+      <p class="f" style="font-size:23px">4x = 1100</p>
+      <p class="f" style="font-size:26px;margin:0">x = <b>275 kJ/mol</b></p>
+    </div>
+  </div>
+  <div class="tip f" style="margin-top:22px"><b>Watch the sign:</b> "energy given out is 780 kJ" means ΔH = <b>−780</b>. Bond energies themselves are always <b>positive</b>, so a negative answer for a bond energy means a slip.</div>
+</section>
+
+<section class="slide">
+  <p class="tag">5.1 Bigger molecules</p>
+  <h2 style="margin-bottom:14px">Count every bond, or only the ones that change</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:32px">
+    <div class="card" style="background:#fff">
+      <h3>CH₄ + Cl₂ → CH₃Cl + HCl</h3>
+      <p style="font-size:21px" class="mute">C–H 412 · Cl–Cl 242 · C–Cl 338 · H–Cl 431</p>
+      <p class="f" style="font-size:22px"><b>Full count</b><br>in: 4(412) + 242 = 1890<br>out: 3(412) + 338 + 431 = 2005<br>ΔH = 1890 − 2005 = <b>−115 kJ/mol</b></p>
+      <p class="f" style="font-size:22px;margin:0"><b>Shortcut</b>: three C–H bonds are unchanged, so cancel them<br>in: 412 + 242 = 654 · out: 338 + 431 = 769 → <b>−115</b></p>
+    </div>
+    <div class="card" style="background:#fff">
+      <h3>Propene + Cl₂ → 1,2-dichloropropane</h3>
+      <p style="font-size:21px" class="mute">C=C 612 · C–C 347 · Cl–Cl 242 · C–Cl 339</p>
+      <p class="f" style="font-size:22px">The C=C becomes C–C and two C–Cl bonds form. The C–H bonds and the other C–C bond do not change.</p>
+      <p class="f" style="font-size:22px">in: 612 + 242 = 854</p>
+      <p class="f" style="font-size:22px">out: 347 + 2(339) = 1025</p>
+      <p class="f" style="font-size:24px;margin:0">ΔH = <b>−171 kJ/mol</b></p>
+    </div>
+  </div>
+  <div class="tip f" style="margin-top:20px"><b>Double bonds count once</b> with their own value: O=O, C=O and C=C are not "two single bonds". In CO₂ there are <b>two</b> C=O bonds; in H₂O there are <b>two</b> O–H bonds.</div>
+</section>
+
+<section class="slide qb" data-qb="C" data-qi="0"></section>
+<section class="slide qb" data-qb="C" data-qi="1"></section>
+<section class="slide qb" data-qb="C" data-qi="2"></section>
+
+<section class="slide" data-sec="5.1 Measuring energy changes">
+  <p class="tag">5.1 Practical: measuring a temperature change</p>
+  <h2 style="margin-bottom:12px">The polystyrene cup experiment</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:40px;align-items:start">
+    <svg viewBox="0 0 560 520" style="width:560px">
+      <path d="M120 170h260l-26 300H146z" fill="#fff" stroke="#002141" stroke-width="4"/><path d="M110 150h280v26H110z" fill="#e9ecf2" stroke="#002141" stroke-width="3"/>
+      <path d="M128 260h244l-18 206H146z" fill="#dbe9f7"/>
+      <rect x="230" y="20" width="22" height="380" rx="11" fill="#fff" stroke="#002141" stroke-width="3"/><rect x="236" y="190" width="10" height="200" fill="#e4572e"/><circle cx="241" cy="400" r="18" fill="#e4572e" stroke="#002141" stroke-width="3"/>
+
+      <g font-size="20" fill="#002141"><text x="290" y="40">thermometer</text><text x="290" y="64" font-size="18" fill="#5d6779">(also used to stir)</text>
+      <text x="400" y="168">lid</text><path d="M396 162h-12" stroke="#c1954b" stroke-width="2"/>
+      <text x="390" y="330">polystyrene</text><text x="390" y="354">cup</text><path d="M386 330l-24 0" stroke="#c1954b" stroke-width="2"/>
+      <text x="10" y="380">solution</text><path d="M96 374h50" stroke="#c1954b" stroke-width="2"/></g>
+      <rect x="100" y="470" width="300" height="18" rx="4" fill="#e9ecf2" stroke="#9aa4b5"/><text x="250" y="514" font-size="18" fill="#5d6779" text-anchor="middle">cup can stand in a beaker for stability</text>
+    </svg>
+    <div>
+      <div class="we f"><b>1.</b> Measure a known volume of water (or solution) into a polystyrene cup with a measuring cylinder.</div>
+      <div class="we f"><b>2.</b> Record the <b>starting temperature</b>.</div>
+      <div class="we f"><b>3.</b> Add the solid (or second solution), stir, and record the <b>highest</b> (or lowest) temperature.</div>
+      <div class="we f"><b>4.</b> Temperature change = final − initial: <b>positive → exothermic</b>, <b>negative → endothermic</b>.</div>
+      <div class="tip f"><b>Why polystyrene?</b> It is a good insulator, so less heat is lost to (or gained from) the surroundings than with a glass beaker. A lid helps too.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="thermo">
+  <p class="tag">5.1 Practical skill</p>
+  <h2 style="margin-bottom:12px">Reading a thermometer</h2>
+  <div class="grid" style="grid-template-columns:520px 1fr;gap:40px;align-items:start">
+    <svg id="thSvg" viewBox="0 0 520 560" style="width:520px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <div class="row" style="margin-bottom:16px"><button class="ctrl pri" id="thNew">New reading</button><button class="ctrl" id="thShow">Reveal answer</button></div>
+      <div id="thMsg" class="card" style="background:#fff;font-size:26px;min-height:110px"></div>
+      <div class="tip f" style="margin-top:16px"><b>How to read it:</b> find the value of one small division first (count the gaps between two numbers). Read at eye level, at the top of the liquid. Give the reading to the <b>nearest half division</b>, e.g. 28.5 °C.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="pred">
+  <p class="tag">5.1 Predicting results</p>
+  <h2 style="margin-bottom:12px">What if we change the mass or the volume?</h2>
+  <div class="grid" style="grid-template-columns:1fr 600px;gap:40px;align-items:start">
+    <div>
+      <div class="row" style="margin-bottom:14px"><button class="ctrl" data-pd="exo">Solid that warms the water</button><button class="ctrl" data-pd="endo">Solid that cools the water</button></div>
+      <p class="mute" style="font-size:20px;margin:0 0 4px">Mass of solid: <b id="pdM"></b></p><input type="range" class="ctrl" id="pdMass" min="1" max="8" step="1" value="4" style="margin-bottom:14px">
+      <p class="mute" style="font-size:20px;margin:0 0 4px">Volume of water: <b id="pdV"></b></p><input type="range" class="ctrl" id="pdVol" min="10" max="60" step="10" value="30" style="margin-bottom:16px">
+      <div id="pdMsg" class="card" style="background:#fff;font-size:22px"></div>
+    </div>
+    <svg id="pdSvg" viewBox="0 0 600 500" style="width:600px;background:var(--soft);border-radius:20px"></svg>
+  </div>
+  <div class="tip f" style="margin-top:16px"><b>Exam rules:</b> double the mass → double the temperature change. Double the volume of water → half the change (the same energy spreads through twice as much water). After an hour, the mixture returns to <b>room temperature</b>.</div>
+</section>
+
+<section class="slide" data-k="titr">
+  <p class="tag">5.1 Alternative to practical</p>
+  <h2 style="margin-bottom:12px">Thermometric titration: acid into alkali</h2>
+  <div class="grid" style="grid-template-columns:800px 1fr;gap:34px;align-items:start">
+    <svg id="ttSvg" viewBox="0 0 800 540" style="width:800px;background:#fff;border-radius:20px;border:1px solid var(--line)"></svg>
+    <div>
+      <p style="font-size:21px;margin-bottom:10px">Acid is added in 5 cm³ portions to 25.0 cm³ of sodium hydroxide in a polystyrene cup. The highest temperature is recorded each time.</p>
+      <div class="row" style="margin-bottom:14px"><button class="ctrl pri" id="ttNext">Plot next point</button><button class="ctrl" id="ttLines">Draw lines</button></div>
+      <div id="ttMsg" class="card" style="background:#fff;font-size:21px;min-height:150px"></div>
+      <div class="tip f" style="margin-top:12px"><b>Why does it rise then fall?</b> Neutralisation is exothermic. After the end-point no more reaction happens, and the cold acid added just cools the mixture.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">5.1 Practical questions</p>
+  <h2 style="margin-bottom:16px">Short answers that score</h2>
+  <table style="font-size:21px">
+    <thead><tr><th style="width:44%">Question</th><th>Answer</th></tr></thead>
+    <tr class="f"><td>Why leave the solutions to stand for 30 minutes first?</td><td>So they all start at the same (room) temperature</td></tr>
+    <tr class="f"><td>Why use a polystyrene cup, not a glass beaker?</td><td>Polystyrene is an insulator, so less heat is lost</td></tr>
+    <tr class="f"><td>Why powder the solid?</td><td>Larger surface area, so it dissolves faster and the highest (or lowest) temperature is reached quickly</td></tr>
+    <tr class="f"><td>Why rinse the burette before the second acid?</td><td>To remove the first acid, which would contaminate the second</td></tr>
+    <tr class="f"><td>Temperature after 1 hour?</td><td>Back to room temperature: heat is exchanged with the surroundings</td></tr>
+    <tr class="f"><td>Which acid gives the bigger temperature rise?</td><td>The more concentrated (or stronger) acid: more reaction in the same volume</td></tr>
+    <tr class="f"><td>One improvement for accuracy?</td><td>Use a lid, or a thermometer with smaller divisions (or a data logger)</td></tr>
+    <tr class="f"><td>Water added to heated limestone hisses and gives steam</td><td>Exothermic: calcium oxide reacts with water</td></tr>
+  </table>
+</section>
+
+<section class="slide qb" data-qb="D" data-qi="0"></section>
+<section class="slide qb" data-qb="D" data-qi="1"></section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="slide" id="sum" data-sec="Chapter 5 summary">
+  <p class="tag">Chapter 5 summary</p>
+  <h2 style="margin-bottom:10px">Energetics on one page</h2>
+  <svg viewBox="0 0 1440 640" style="width:100%" id="sumSvg"></svg>
+</section>
+
+<section class="slide blank" data-sec="Notes">
+  <p class="tag">Worked examples and notes</p>
+</section>
+
+<canvas id="ink" width="3200" height="1800"></canvas>
+<canvas id="laser" width="3200" height="1800"></canvas>
+</div>
+
+<div id="bar">
+  <button data-t="cursor" title="Cursor (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
+  <button data-t="pen" title="Pen (P)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+  <button data-t="hl" title="Highlighter (M)"><svg viewBox="0 0 24 24"><path d="M9 15l-3 3h5l1-1"/><path d="M9 15l8-11 4 3-8 11z"/></svg></button>
+  <button data-t="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/></svg></button>
+  <button data-t="laser" title="Laser pointer (L)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <span class="sep"></span>
+  <span id="colors" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <span id="sizes" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <button id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button id="clear" title="Clear this slide (C)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  <button id="addBlank" title="New blank board after this slide (B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg></button>
+  <span class="sep"></span>
+  <button id="home" title="Contents (Home)"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <button id="prev" title="Back (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1</span>
+  <button id="next" title="Next step (→ or Space)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="fs" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="hideBar" title="Hide toolbar (H)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="helpBtn" title="Shortcuts (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+</div>
+
+<div id="help"><div>
+  <h3>Recording shortcuts</h3>
+  <kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next step or slide &nbsp; <kbd>←</kbd><kbd>PgUp</kbd> back &nbsp; <kbd>Home</kbd> contents<br>
+  <kbd>P</kbd> pen &nbsp; <kbd>M</kbd> highlighter &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>L</kbd> laser &nbsp; <kbd>V</kbd> cursor<br>
+  <kbd>1</kbd>–<kbd>5</kbd> pen colour &nbsp; <kbd>[</kbd> <kbd>]</kbd> thinner / thicker<br>
+  <kbd>Z</kbd> undo &nbsp; <kbd>C</kbd> clear slide &nbsp; <kbd>B</kbd> new blank board<br>
+  <kbd>F</kbd> full screen &nbsp; <kbd>H</kbd> hide or show toolbar &nbsp; <kbd>?</kbd> this help<br>
+  <span style="color:var(--mute)">Buttons, sliders and 3D models keep working while the pen is on. In a multiple-choice question, press → to reveal the answer, or tap an option. Writing stays on each slide until you reload.</span>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+const NAVY='#002141',GOLD='#c1954b',HOT='#e4572e',COLD='#1f7fd0';
+
+/* ---------- logo ---------- */
+const logo=(anim)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M155 45A78 78 0 1 0 155 155" fill="none" stroke="${NAVY}" stroke-width="24" stroke-linecap="round"/><path d="M90 60h20M93 62v30L70 133q-5 11 7 11h46q12 0 7-11L107 92V62" fill="#fff" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/><path d="M80 114h40l10 19q5 9-7 9H77q-12 0-7-9z" fill="${GOLD}"/><g fill="${GOLD}"><circle ${anim?'class="bub" style="transform-box:fill-box"':''} cx="96" cy="100" r="4"/><circle ${anim?'class="bub" style="animation-delay:1.1s;transform-box:fill-box"':''} cx="106" cy="88" r="3"/><circle ${anim?'class="bub" style="animation-delay:2.2s;transform-box:fill-box"':''} cx="99" cy="76" r="2.5"/><circle cx="112" cy="44" r="6"/><circle cx="126" cy="28" r="4"/><circle cx="108" cy="20" r="3"/></g></svg>`;
+$$('.wmk').forEach(w=>w.innerHTML='<img src="logo-mark.png" alt="">');
+
+/* ---------- fit ---------- */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- seeded random ---------- */
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+
+/* ================= Chapter 5 interactive parts ================= */
+const TICK=[];
+const fmt=str=>str.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+const live=el=>el&&el.closest('.slide').classList.contains('active');
+const DEFS=p=>`<defs>${[['R','#e4572e'],['B','#1f7fd0'],['G','#16935a'],['N','#002141'],['O','#c1954b']].map(c=>`<marker id="${p}${c[0]}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c[1]}"/></marker>`).join('')}</defs>`;
+const ARW=(p,c,x1,y1,x2,y2,w=3.5,dash='')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${({R:'#e4572e',B:'#1f7fd0',G:'#16935a',N:'#002141',O:'#c1954b'})[c]}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} marker-end="url(#${p}${c})"/>`;
+/* reaction pathway curve */
+const curve=(x0,xa,xp,xb,x1,yR,yP,yQ)=>`M${x0} ${yR}H${xa}C${xa+70} ${yR} ${xp-70} ${yP} ${xp} ${yP}C${xp+70} ${yP} ${xb-70} ${yQ} ${xb} ${yQ}H${x1}`;
+
+/* ---------- heat flow: system and surroundings ---------- */
+{const sv=$('#htSvg');let mode='exo',T=21,last=0;
+ const MSG={exo:'<b class="hot">Exothermic:</b> the reaction <b>gives out</b> thermal energy. Heat flows from the system <b>into the surroundings</b>, so the thermometer reading <b>rises</b>.<br><span class="mute" style="font-size:20px">e.g. magnesium + hydrochloric acid, neutralisation, combustion</span>',
+  endo:'<b class="cold">Endothermic:</b> the reaction <b>takes in</b> thermal energy. Heat flows from the surroundings <b>into the system</b>, so the thermometer reading <b>falls</b>.<br><span class="mute" style="font-size:20px">e.g. dissolving ammonium nitrate, thermal decomposition</span>'};
+ function draw(t){const exo=mode==='exo',col=exo?'#e4572e':'#1f7fd0',ph=(t/18)%40;
+  let arr='';for(let k=0;k<8;k++){const a=k/8*6.283+.2,r1=exo?190+ph:230-ph,r2=r1+(exo?40:-40);const cx=300,cy=330;
+   arr+=`<path d="M${cx+Math.cos(a)*r1} ${cy+Math.sin(a)*r1*.8}L${cx+Math.cos(a)*r2} ${cy+Math.sin(a)*r2*.8}" stroke="${col}" stroke-width="5" stroke-linecap="round" marker-end="url(#ht${exo?'R':'B'})" opacity="${(1-ph/40)*.9+.1}"/>`}
+  const top=470-(T-0)*9;
+  sv.innerHTML=DEFS('ht')+`<rect x="20" y="20" width="680" height="520" rx="18" fill="none" stroke="#c1954b" stroke-width="2" stroke-dasharray="8 8"/><text x="40" y="54" font-size="22" font-weight="800" fill="#946c2c">surroundings</text>
+  ${arr}
+  <path d="M190 220v220a20 20 0 0 0 20 20h180a20 20 0 0 0 20-20V220" fill="#fff" stroke="#002141" stroke-width="5"/>
+  <path d="M194 280h212v160a16 16 0 0 1-16 16H210a16 16 0 0 1-16-16z" fill="${exo?'#fde3d8':'#dceaf8'}"/>
+  <text x="300" y="380" text-anchor="middle" font-size="24" font-weight="800" fill="#002141">system</text><text x="300" y="408" text-anchor="middle" font-size="18" fill="#5d6779">reacting chemicals</text>
+  <rect x="560" y="120" width="26" height="360" rx="13" fill="#fff" stroke="#002141" stroke-width="3"/><rect x="567" y="${top}" width="12" height="${480-top}" fill="#e4572e"/><circle cx="573" cy="486" r="20" fill="#e4572e" stroke="#002141" stroke-width="3"/>
+  ${[10,15,20,25,30,35].map(v=>`<path d="M586 ${470-v*9}h12" stroke="#002141" stroke-width="2"/><text x="604" y="${476-v*9}" font-size="16" fill="#5d6779">${v}</text>`).join('')}
+  <text x="573" y="100" text-anchor="middle" font-size="26" font-weight="800" fill="${col}">${T.toFixed(1)} °C</text>`}
+ function set(m){mode=m;T=21;$$('[data-ht]').forEach(b=>b.classList.toggle('sel',b.dataset.ht===m));$('#htMsg').innerHTML=MSG[m]}
+ $$('[data-ht]').forEach(b=>b.onclick=()=>set(b.dataset.ht));set('exo');
+ TICK.push(t=>{const dt=Math.min(50,t-last);last=t;if(!live(sv))return;const tgt=mode==='exo'?31:12;T+=(tgt-T)*dt*.0012;draw(t)});draw(0)}
+
+/* ---------- exo / endo sorter ---------- */
+{const ST=[['x','burning methane (combustion)'],['n','thermal decomposition of CaCO₃'],['x','neutralisation: acid + alkali'],['n','electrolysis of molten NaCl'],['x','magnesium + hydrochloric acid'],['n','photosynthesis'],['x','respiration'],['n','dissolving ammonium nitrate'],['x','sodium + water'],['n','cracking long-chain alkanes'],['x','water added to calcium oxide'],['n','boiling water / distilling'],['x','steam condensing'],['n','melting ice']];
+ const pool=$('#soPool');pool.innerHTML=ST.map((s,i)=>`<button class="ctrl" data-so="${i}" style="font-size:19px;padding:8px 14px;font-weight:500">${s[1]}</button>`).join('');
+ pool.addEventListener('click',e=>{const b=e.target.closest('[data-so]');if(!b)return;const s=ST[+b.dataset.so],d=document.createElement('div');d.className='we';const x=s[0]==='x';d.style.cssText=`font-size:20px;margin:0 0 8px;padding:8px 14px;border-color:${x?'#e4572e':'#1f7fd0'};background:${x?'#fdeee9':'#eaf2fc'}`;d.textContent=s[1];$(x?'#soExo':'#soEndo').appendChild(d);b.remove()})}
+
+/* ---------- collisions and activation energy ---------- */
+{const sv=$('#coSvg');let mode='high',t0=null;const EA=260;
+ const pair=(x,y,c1,c2,ang=0)=>{const dx=Math.cos(ang)*19,dy=Math.sin(ang)*19;return`<circle cx="${x-dx}" cy="${y-dy}" r="22" fill="${c1}" stroke="#002141" stroke-width="2.5"/><circle cx="${x+dx}" cy="${y+dy}" r="22" fill="${c2}" stroke="#002141" stroke-width="2.5"/>`};
+ const MSG={low:'<b>Slow collision:</b> the particles have <b>less energy than Eₐ</b>. They bounce apart unchanged: no reaction.',high:'<b>Fast collision:</b> the particles have <b>at least Eₐ</b>. Bonds break, new bonds form: a <b>successful collision</b>.'};
+ function draw(t){if(t0===null)t0=t;let p=((t-t0)/1600)%2.4;const hi=mode==='high',E=hi?320:150;
+  const meter=Math.min(1,p<1?p:1)*E;
+  let s=DEFS('co')+`<rect x="30" y="40" width="60" height="360" rx="10" fill="#fff" stroke="#002141" stroke-width="2.5"/><rect x="36" y="${394-meter}" width="48" height="${meter}" rx="6" fill="${hi?'#e4572e':'#f0b49d'}"/>
+  <path d="M24 ${394-EA}h72" stroke="#002141" stroke-width="3" stroke-dasharray="7 5"/><text x="104" y="${400-EA}" font-size="20" font-weight="800" fill="#002141">Eₐ</text><text x="60" y="428" text-anchor="middle" font-size="16" fill="#5d6779">collision energy</text>`;
+  if(p<1){const x=p*240;s+=pair(230+x,220,'#cfe0f6','#cfe0f6')+pair(690-x,220,'#f6c3b0','#f6c3b0')}
+  else if(p<2.4){const q=Math.min(1,p-1);
+   if(hi){s+=`<circle cx="460" cy="220" r="${30+q*60}" fill="#ffd63c" opacity="${.5*(1-q)}"/>`+pair(450-q*190,220-q*120,'#cfe0f6','#f6c3b0',-.5)+pair(470+q*190,220+q*120,'#cfe0f6','#f6c3b0',-.5)+`<text x="460" y="420" text-anchor="middle" font-size="22" font-weight="800" fill="#16935a">reaction! new products formed</text>`}
+   else{s+=pair(470-q*240,220,'#cfe0f6','#cfe0f6')+pair(450+q*240,220,'#f6c3b0','#f6c3b0')+`<text x="460" y="420" text-anchor="middle" font-size="22" font-weight="800" fill="#d6342c">bounce: no reaction</text>`}}
+  s+=`<text x="230" y="140" font-size="20" fill="#5d6779" text-anchor="middle">A₂</text><text x="690" y="140" font-size="20" fill="#5d6779" text-anchor="middle">B₂</text>`;
+  sv.innerHTML=s}
+ function set(m){mode=m;t0=null;$('#coLow').classList.toggle('sel',m==='low');$('#coHigh').classList.toggle('sel',m==='high');$('#coMsg').innerHTML=MSG[m]}
+ $('#coLow').onclick=()=>set('low');$('#coHigh').onclick=()=>set('high');set('high');
+ TICK.push(t=>{if(live(sv))draw(t)});draw(0)}
+
+/* ---------- pathway diagram builder ---------- */
+{const sv=$('#pwSvg');let type='exo',cat=false;
+ function draw(){let dH=+$('#pwDH').value,Ea=+$('#pwEa').value;if(type==='endo'&&Ea<dH+40){Ea=dH+40;$('#pwEa').value=Ea}
+  const exo=type==='exo',yR=exo?240:440,yQ=exo?yR+dH:yR-dH,yP=yR-Ea,yC=yR-Ea*.5;
+  let s=DEFS('pw')+`<path d="M90 40V510H820" fill="none" stroke="#002141" stroke-width="3" marker-end="url(#pwN)"/><path d="M90 510V30" stroke="#002141" stroke-width="3" marker-end="url(#pwN)"/>
+  <text x="44" y="280" font-size="22" fill="#5d6779" transform="rotate(-90 44 280)" text-anchor="middle">energy</text><text x="450" y="545" font-size="22" fill="#5d6779" text-anchor="middle">progress of reaction</text>`;
+  if(cat)s+=`<path d="${curve(110,230,400,560,700,yR,Math.min(yC,Math.min(yR,yQ)-20),yQ)}" fill="none" stroke="#16935a" stroke-width="4" stroke-dasharray="10 7"/>`;
+  s+=`<path d="${curve(110,230,400,560,700,yR,yP,yQ)}" fill="none" stroke="#c1954b" stroke-width="5"/><path d="M110 ${yR}H230M560 ${yQ}H700" stroke="#002141" stroke-width="6"/>
+  <text x="120" y="${yR+34}" font-size="22" font-weight="800" fill="#002141">reactants</text><text x="570" y="${yQ+34}" font-size="22" font-weight="800" fill="#002141">products</text>
+  <path d="M230 ${yP}H420" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="6 6"/>`+ARW('pw','R',250,yR-4,250,yP+8)+`<text x="262" y="${(yR+yP)/2+8}" font-size="24" font-weight="800" fill="#e4572e">Eₐ</text>`;
+  if(cat){const yc=Math.min(yC,Math.min(yR,yQ)-20);s+=ARW('pw','G',330,yR-4,330,yc+8)+`<text x="342" y="${(yR+yc)/2+30}" font-size="20" font-weight="800" fill="#16935a">Eₐ with catalyst</text>`}
+  s+=`<path d="M230 ${yR}H780" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="6 6"/>`+ARW('pw','B',760,yR,760,exo?yQ-8:yQ+8)+`<text x="740" y="${(yR+yQ)/2+8}" font-size="24" font-weight="800" fill="#1f7fd0" text-anchor="end">ΔH</text>`;
+  sv.innerHTML=s;
+  $$('[data-pw]').forEach(b=>b.classList.toggle('sel',b.dataset.pw===type));$('#pwCat').textContent=cat?'Remove catalyst':'Add a catalyst';
+  $('#pwMsg').innerHTML=(exo?'<b class="hot">Exothermic:</b> products are <b>lower</b> than reactants. ΔH arrow points <b>down</b>, ΔH is <b>negative</b>.':'<b class="cold">Endothermic:</b> products are <b>higher</b> than reactants. ΔH arrow points <b>up</b>, ΔH is <b>positive</b>.')+(cat?'<br><span style="color:var(--ok)"><b>Catalyst:</b> lowers Eₐ (new pathway). ΔH does <b>not</b> change.</span>':'')}
+ $$('[data-pw]').forEach(b=>b.onclick=()=>{type=b.dataset.pw;draw()});$('#pwCat').onclick=()=>{cat=!cat;draw()};
+ $('#pwDH').oninput=draw;$('#pwEa').oninput=draw;draw()}
+
+/* ---------- bond breaking and making: H2 + Cl2 ---------- */
+{const sv=$('#bdSvg');let st=0;
+ const at=(x,y,e)=>e==='H'?`<circle cx="${x}" cy="${y}" r="24" fill="#fff" stroke="#002141" stroke-width="2.5"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#002141">H</text>`:`<circle cx="${x}" cy="${y}" r="32" fill="#9fd39a" stroke="#002141" stroke-width="2.5"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#002141">Cl</text>`;
+ const bd=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#002141" stroke-width="6"/>`;
+ const MSG=['<b>Start:</b> one H₂ molecule and one Cl₂ molecule. Press <b>Next step</b>.','<b>Step 1 · break bonds:</b> H–H (436) + Cl–Cl (243) = <b>679 kJ taken in</b>. Breaking bonds is <b>endothermic</b>.','<b>Step 2 · make bonds:</b> 2 × H–Cl (432) = <b>864 kJ given out</b>. Making bonds is <b>exothermic</b>.','<b>Overall:</b> more energy out than in. ΔH = 679 − 864 = <b class="hot">−185 kJ/mol</b>: <b>exothermic</b>.'];
+ function draw(){const S=0.28,y0=360,yA=y0-679*S,yP=yA+864*S;let s=DEFS('bd');
+  /* left: particles */
+  if(st===0)s+=bd(110,160,160,160)+at(110,160,'H')+at(160,160,'H')+bd(110,330,180,330)+at(110,330,'Cl')+at(180,330,'Cl');
+  if(st===1)s+=at(70,150,'H')+at(230,150,'H')+at(70,340,'Cl')+at(250,340,'Cl')+`<g fill="#1f7fd0" font-size="20" font-weight="800"><text x="150" y="250" text-anchor="middle">+ energy in</text></g>`+ARW('bd','B',150,215,150,180)+ARW('bd','B',150,270,150,305);
+  if(st>=2)s+=bd(90,160,150,160)+at(90,160,'H')+at(150,160,'Cl')+bd(90,330,150,330)+at(90,330,'H')+at(150,330,'Cl')+(st===2?ARW('bd','R',200,160,280,120)+ARW('bd','R',200,330,280,370)+`<text x="230" y="250" font-size="20" font-weight="800" fill="#e4572e">energy out</text>`:'');
+  /* right: energy levels */
+  s+=`<path d="M420 40V480H840" fill="none" stroke="#002141" stroke-width="2.5"/><text x="396" y="260" font-size="18" fill="#5d6779" transform="rotate(-90 396 260)" text-anchor="middle">energy</text>`;
+  s+=`<path d="M440 ${y0}H560" stroke="#002141" stroke-width="5"/><text x="446" y="${y0+30}" font-size="19" font-weight="800" fill="#002141">H₂ + Cl₂</text>`;
+  if(st>=1)s+=`<path d="M560 ${yA}H700" stroke="#002141" stroke-width="5"/><text x="580" y="${yA-12}" font-size="19" font-weight="800" fill="#002141">2H + 2Cl (atoms)</text>`+ARW('bd','B',540,y0-4,540,yA+8)+`<text x="440" y="${(y0+yA)/2}" font-size="19" font-weight="800" fill="#1f7fd0">+679</text>`;
+  if(st>=2)s+=`<path d="M700 ${yP}H820" stroke="#002141" stroke-width="5"/><text x="712" y="${yP+30}" font-size="19" font-weight="800" fill="#002141">2HCl</text>`+ARW('bd','R',720,yA+4,720,yP-8)+`<text x="730" y="${(yA+yP)/2}" font-size="19" font-weight="800" fill="#e4572e">−864</text>`;
+  if(st>=3)s+=`<path d="M560 ${y0}H800" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="6 6"/>`+ARW('bd','G',790,y0+2,790,yP-6)+`<text x="800" y="${(y0+yP)/2+40}" font-size="17" font-weight="800" fill="#16935a" text-anchor="end">ΔH −185</text>`;
+  sv.innerHTML=s;$('#bdMsg').innerHTML=MSG[st];$('#bdNext').disabled=st===3}
+ $('#bdNext').onclick=()=>{st=Math.min(3,st+1);draw()};$('#bdReset').onclick=()=>{st=0;draw()};draw()}
+
+/* ---------- bond energy calculator ---------- */
+{const R=[
+ {n:'H₂ + Cl₂',eq:'H–H + Cl–Cl → 2 H–Cl',E:{'H–H':436,'Cl–Cl':243,'H–Cl':432},i:[['H–H',1],['Cl–Cl',1]],o:[['H–Cl',2]]},
+ {n:'2HBr',eq:'2 H–Br → H–H + Br–Br',E:{'H–Br':366,'H–H':436,'Br–Br':193},i:[['H–Br',2]],o:[['H–H',1],['Br–Br',1]]},
+ {n:'N₂ + 3H₂',eq:'N≡N + 3 H–H → 2 NH₃',E:{'N≡N':945,'H–H':436,'N–H':390},i:[['N≡N',1],['H–H',3]],o:[['N–H',6]]},
+ {n:'2H₂ + O₂',eq:'2 H–H + O=O → 2 H–O–H',E:{'H–H':436,'O=O':498,'O–H':464},i:[['H–H',2],['O=O',1]],o:[['O–H',4]]},
+ {n:'CH₄ + 2O₂',eq:'CH₄ + 2 O=O → O=C=O + 2 H–O–H',E:{'C–H':413,'O=O':498,'C=O':805,'O–H':464},i:[['C–H',4],['O=O',2]],o:[['C=O',2],['O–H',4]]},
+ {n:'C₂H₄ + 3O₂',eq:'C₂H₄ + 3 O=O → 2 CO₂ + 2 H₂O',E:{'C=C':614,'C–H':414,'O=O':498,'C=O':804,'O–H':463},i:[['C=C',1],['C–H',4],['O=O',3]],o:[['C=O',4],['O–H',4]]},
+ {n:'I₂ + Cl₂',eq:'I–I + Cl–Cl → 2 I–Cl',E:{'I–I':151,'Cl–Cl':242,'I–Cl':208},i:[['I–I',1],['Cl–Cl',1]],o:[['I–Cl',2]]}];
+ let cur=0,st=0;
+ $('#bcPick').innerHTML=R.map((r,i)=>`<button class="ctrl" data-bc="${i}" style="font-size:20px;padding:8px 14px">${r.n}</button>`).join('');
+ const sum=l=>l.reduce((a,b)=>a+R[cur].E[b[0]]*b[1],0);
+ const tab=(h,c,l,show)=>`<div class="card" style="border-color:${c};background:#fff;padding:14px 20px;margin-bottom:12px"><h3 style="color:${c};font-size:24px">${h}</h3><table style="font-size:21px;margin:0"><tr><th>bond</th><th>number</th><th>energy</th><th>total</th></tr>${l.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${R[cur].E[b[0]]}</td><td>${b[1]*R[cur].E[b[0]]}</td></tr>`).join('')}<tr><td><b>total</b></td><td></td><td></td><td><b>${show?sum(l)+' kJ':'?'}</b></td></tr></table></div>`;
+ function draw(){const r=R[cur],a=sum(r.i),b=sum(r.o),d=a-b;$$('[data-bc]').forEach(x=>x.classList.toggle('sel',+x.dataset.bc===cur));
+  $('#bcEq').innerHTML=r.eq;$('#bcIn').innerHTML=tab('Bonds broken · energy in',COLD,r.i,st>=1);$('#bcOut').innerHTML=tab('Bonds made · energy out',HOT,r.o,st>=2);
+  const mx=Math.max(a,b);
+  $('#bcRes').innerHTML=st>=3?`<div class="card" style="background:#fff;padding:14px 20px"><p style="font-size:26px;margin:0 0 8px">ΔH = ${a} − ${b} = <b style="color:${d<0?'#e4572e':'#1f7fd0'}">${d>0?'+':''}${d} kJ/mol</b></p>${st>=4?`<svg viewBox="0 0 600 110" style="width:100%"><rect x="0" y="10" width="${a/mx*560}" height="36" rx="6" fill="#cfe0f6" stroke="#1f7fd0"/><text x="10" y="35" font-size="18" fill="#002141">in ${a}</text><rect x="0" y="60" width="${b/mx*560}" height="36" rx="6" fill="#f6c3b0" stroke="#e4572e"/><text x="10" y="85" font-size="18" fill="#002141">out ${b}</text></svg><p style="font-size:22px;margin:0">${d<0?'More energy given out than taken in → <b class="hot">exothermic</b>':'More energy taken in than given out → <b class="cold">endothermic</b>'}</p>`:''}</div>`:'<p class="mute" style="font-size:21px">Press Next step to total each side.</p>'}
+ $('#bcPick').addEventListener('click',e=>{const b=e.target.closest('[data-bc]');if(b){cur=+b.dataset.bc;st=0;draw()}});
+ $('#bcStep').onclick=()=>{st=Math.min(4,st+1);draw()};$('#bcAll').onclick=()=>{st=4;draw()};draw()}
+
+/* ---------- thermometer reader ---------- */
+{const sv=$('#thSvg');let lo=20,val=28.5,show=false;
+ function draw(){const hi=lo+15,Y=v=>470-(v-lo)*28;let s=`<rect x="200" y="${Y(hi)-30}" width="44" height="${Y(lo)-Y(hi)+60}" rx="22" fill="#fff" stroke="#002141" stroke-width="3"/><rect x="214" y="${Y(val)}" width="16" height="${Y(lo)+30-Y(val)}" fill="#e4572e"/><circle cx="222" cy="${Y(lo)+44}" r="24" fill="#e4572e" stroke="#002141" stroke-width="3"/>`;
+  for(let v=lo;v<=hi;v++){const y=Y(v),big=v%5===0;s+=`<path d="M244 ${y}h${big?34:20}" stroke="#002141" stroke-width="${big?2.5:1.6}"/>`+(big?`<text x="290" y="${y+7}" font-size="22" font-weight="800" fill="#002141">${v}</text>`:'')}
+  s+=`<path d="M150 ${Y(val)}h44" stroke="#c1954b" stroke-width="3" stroke-dasharray="5 4"/><text x="130" y="${Y(val)+7}" font-size="20" fill="#946c2c" text-anchor="end">read here</text><text x="360" y="60" font-size="20" fill="#5d6779">°C</text>`;
+  sv.innerHTML=s;$('#thMsg').innerHTML=show?`Reading = <b style="font-size:34px">${val.toFixed(1)} °C</b><br><span class="mute" style="font-size:20px">each small division = 1 °C; the liquid is ${val%1?'halfway between two marks':'exactly on a mark'}</span>`:'<span class="mute">What is the reading? Decide, then reveal.</span>'}
+ $('#thNew').onclick=()=>{lo=[15,20,25][Math.floor(Math.random()*3)];val=lo+1+Math.floor(Math.random()*26)/2;show=false;draw()};
+ $('#thShow').onclick=()=>{show=true;draw()};draw()}
+
+/* ---------- temperature change predictor ---------- */
+{const sv=$('#pdSvg');let kind='exo';
+ function th(x,T,lab,col){const Y=v=>420-(v-0)*9;return `<rect x="${x-13}" y="60" width="26" height="370" rx="13" fill="#fff" stroke="#002141" stroke-width="3"/><rect x="${x-6}" y="${Y(T)}" width="12" height="${430-Y(T)}" fill="${col}"/><circle cx="${x}" cy="436" r="20" fill="${col}" stroke="#002141" stroke-width="3"/>${[0,10,20,30,40].map(v=>`<path d="M${x+13} ${Y(v)}h12" stroke="#002141" stroke-width="2"/><text x="${x+30}" y="${Y(v)+6}" font-size="15" fill="#5d6779">${v}</text>`).join('')}<text x="${x}" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#002141">${T.toFixed(1)} °C</text><text x="${x}" y="488" text-anchor="middle" font-size="18" fill="#5d6779">${lab}</text>`}
+ function draw(){const m=+$('#pdMass').value,v=+$('#pdVol').value,k=kind==='exo'?60:-45,dT=k*m/v,T1=21+dT;
+  $('#pdM').textContent=m+' g';$('#pdV').textContent=v+' cm³';$$('[data-pd]').forEach(b=>b.classList.toggle('sel',b.dataset.pd===kind));
+  sv.innerHTML=th(150,21,'start',`#e4572e`)+th(420,T1,'after dissolving',kind==='exo'?'#e4572e':'#1f7fd0')+`<text x="285" y="260" text-anchor="middle" font-size="40" fill="#c1954b">→</text>`;
+  $('#pdMsg').innerHTML=`Temperature change = <b style="color:${dT>0?'#e4572e':'#1f7fd0'}">${dT>0?'+':''}${dT.toFixed(1)} °C</b> → <b>${dT>0?'exothermic':'endothermic'}</b><br><span class="mute" style="font-size:19px">Change ∝ mass of solid ÷ volume of water. Reference: 4 g in 30 cm³ gives ${kind==='exo'?'+8.0':'−6.0'} °C.</span>`}
+ $$('[data-pd]').forEach(b=>b.onclick=()=>{kind=b.dataset.pd;draw()});$('#pdMass').oninput=draw;$('#pdVol').oninput=draw;draw()}
+
+/* ---------- thermometric titration ---------- */
+{const V=[0,5,10,15,20,25,30,35,40],T=[21.0,23.6,25.0,28.8,31.4,30.6,29.8,29.0,28.2];const sv=$('#ttSvg');let n=0,lines=false;
+ const X=v=>90+v*16.5,Y=t=>470-(t-20)*31.5;let ax='';
+ for(let v=0;v<=40;v+=5)ax+=`<path d="M${X(v)} 60V470" stroke="#e3e7ef"/><text x="${X(v)}" y="496" text-anchor="middle" font-size="17" fill="#5d6779">${v}</text>`;
+ for(let t=20;t<=33;t++)ax+=`<path d="M90 ${Y(t)}H${X(40)}" stroke="#e3e7ef"/>`+(t%2===0?`<text x="78" y="${Y(t)+6}" text-anchor="end" font-size="17" fill="#5d6779">${t}</text>`:'');
+ ax+=`<path d="M90 50V470H${X(40)+10}" fill="none" stroke="#002141" stroke-width="3"/><text x="${X(20)}" y="528" text-anchor="middle" font-size="19" fill="#002141" font-weight="700">volume of acid added / cm³</text><text x="26" y="260" font-size="19" fill="#002141" font-weight="700" transform="rotate(-90 26 260)" text-anchor="middle">temperature / °C</text>`;
+ function draw(){let s=ax;
+  if(lines)s+=`<path d="M${X(0)} ${Y(21)}L${X(20)} ${Y(31.4)}L${X(40)} ${Y(28.2)}" fill="none" stroke="#1f7fd0" stroke-width="3.5"/><path d="M${X(20)} ${Y(31.4)}V470" stroke="#c1954b" stroke-width="2.5" stroke-dasharray="7 6"/><circle cx="${X(20)}" cy="${Y(31.4)}" r="8" fill="#c1954b"/><text x="${X(20)+12}" y="${Y(31.4)-14}" font-size="18" font-weight="800" fill="#946c2c">end-point</text>`;
+  for(let i=0;i<n;i++){const an=i===2&&lines;s+=`<path d="M${X(V[i])-7} ${Y(T[i])-7}l14 14M${X(V[i])+7} ${Y(T[i])-7}l-14 14" stroke="${an?'#d6342c':'#e4572e'}" stroke-width="3"/>`+(an?`<circle cx="${X(V[i])}" cy="${Y(T[i])}" r="16" fill="none" stroke="#d6342c" stroke-width="2.5"/><text x="${X(V[i])+20}" y="${Y(T[i])+28}" font-size="17" fill="#d6342c">anomalous</text>`:'')}
+  sv.innerHTML=s;
+  $('#ttMsg').innerHTML=lines?'<b>Two straight lines</b> meet at <b>20.0 cm³</b>, the volume of acid that exactly neutralises the alkali. Highest temperature ≈ <b>31.4 °C</b>, rise = 10.4 °C. The point at 10 cm³ is <b class="hot">anomalous</b>: ignore it when drawing the line.':`<table style="font-size:18px;margin:0"><tr><th>V / cm³</th>${V.map(v=>`<th style="padding:4px 6px">${v}</th>`).join('')}</tr><tr><td>T / °C</td>${T.map((t,i)=>`<td style="padding:4px 6px">${i<n?t.toFixed(1):'?'}</td>`).join('')}</tr></table>`}
+ $('#ttNext').onclick=()=>{n=Math.min(9,n+1);draw()};$('#ttLines').onclick=()=>{n=9;lines=true;draw()};draw()}
+
+/* ---------- summary ---------- */
+{let s=DEFS('su');const box=(x,y,w,h,c,bg)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${bg}" stroke="${c}" stroke-width="3"/>`;
+ const mini=(x0,exo)=>{const yR=exo?170:330,yQ=exo?330:170,yP=100;return `<path d="M${x0} 60V400H${x0+580}" fill="none" stroke="#002141" stroke-width="2.5"/><path d="${curve(x0+20,x0+150,x0+280,x0+410,x0+500,yR,yP,yQ)}" fill="none" stroke="#c1954b" stroke-width="4.5"/><path d="M${x0+90} ${yP}H${x0+280}" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="6 6"/>`+ARW('su','R',x0+100,yR-4,x0+100,yP+8)+`<text x="${x0+112}" y="${(yR+yP)/2+10}" font-size="22" font-weight="800" fill="#e4572e">Eₐ</text>`+`<path d="M${x0+150} ${yR}H${x0+560}" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="6 6"/>`+ARW('su','B',x0+545,yR,x0+545,exo?yQ-8:yQ+8)+`<text x="${x0+535}" y="${(yR+yQ)/2+8}" text-anchor="end" font-size="22" font-weight="800" fill="#1f7fd0">ΔH ${exo?'−':'+'}</text><text x="${x0+24}" y="${yR+30}" font-size="19" fill="#002141">reactants</text><text x="${x0+420}" y="${yQ+30}" font-size="19" fill="#002141">products</text><text x="${x0+290}" y="40" text-anchor="middle" font-size="26" font-weight="800" fill="${exo?'#e4572e':'#1f7fd0'}">${exo?'Exothermic · heat out · temperature rises':'Endothermic · heat in · temperature falls'}</text>`};
+ s+=mini(60,true)+mini(780,false);
+ s+=box(60,440,1320,180,'#ecdcb8','#fbf5e8')+`<text x="720" y="490" text-anchor="middle" font-size="30" font-weight="800" fill="#002141">ΔH = energy in (bonds broken) − energy out (bonds made)</text>
+ <text x="720" y="534" text-anchor="middle" font-size="22" fill="#946c2c">breaking bonds: endothermic · making bonds: exothermic · a catalyst lowers Eₐ but not ΔH</text>
+ <text x="720" y="574" text-anchor="middle" font-size="21" fill="#5d6779">Eₐ = minimum energy colliding particles need to react · polystyrene cup + thermometer measures temperature change</text>
+ <text x="720" y="606" text-anchor="middle" font-size="20" fill="#5d6779">combustion, neutralisation, respiration are exothermic · thermal decomposition, electrolysis, photosynthesis are endothermic</text>`;
+ $('#sumSvg').innerHTML=s}
+
+/* ================= question bank ================= */
+const QBL={A:'5.1 Exothermic and endothermic',B:'5.1 Reaction pathway diagrams',C:'5.1 Bond energies',D:'5.1 Practical skills'};
+const QB={A:[[
+ {t:'m',q:'A student adds ammonium chloride to water. The temperature falls from 21 °C to 17 °C. Which type of reaction has occurred, and why?',o:['exothermic · heat is released','exothermic · heat is absorbed','endothermic · heat is released','endothermic · heat is absorbed'],a:3,x:'The temperature fell, so heat was taken in from the water.'},
+ {t:'m',q:'Which of these processes is endothermic?',o:['Reacting sodium with water','Using petrol in an engine','Distilling crude oil','Burning fossil fuels'],a:2,x:'Distillation needs heat to boil the oil. The others give out heat.'},
+ {t:'m',q:'Which row is correct about chemical energy changes?',o:['exothermic · energy flows to the surroundings · surroundings get hotter','exothermic · energy flows from the surroundings · surroundings get colder','endothermic · energy flows to the surroundings · surroundings get colder','endothermic · energy flows from the surroundings · surroundings get hotter'],a:0,x:'Exothermic: energy leaves the system, so the surroundings warm up.'},
+ {t:'m',q:'Endothermic reactions are used in emergency sports injury packs. What is true about these packs?',o:['They absorb energy from the surroundings and pass it to the injury','They can be re-used','They usually contain ammonium nitrate and water in separate compartments','They make the temperature of the surroundings increase'],a:2,x:'Mixing the two takes in heat, cooling the injury. They are single-use.'},
+ {t:'m',q:'Calcium reacts with hydrochloric acid. On the energy level diagram the products are below the reactants. Which statement is <b>not</b> correct?',o:['The temperature of the surroundings increases.','The reaction is endothermic.','The products have less energy than the reactants.','Energy is released during the reaction.'],a:1,x:'Products lower than reactants means exothermic.'},
+ {t:'m',q:'Water forms in three stages. 1: 2H₂(g) + O₂(g) → 4H(g) + 2O(g) &nbsp;2: 4H(g) + 2O(g) → 2H₂O(g) &nbsp;3: 2H₂O(g) → 2H₂O(l). Which stages are endothermic?',o:['1, 2 and 3','1 only','1 and 3','2 only'],a:1,x:'Only stage 1 breaks bonds. Making bonds (2) and condensing (3) release energy.'}
+],[
+ {t:'t',q:'(i) What is meant by the term <i>exothermic</i>? (ii) Bond forming is exothermic and bond breaking is endothermic. Explain the difference between an exothermic and an endothermic reaction in terms of bonds.',mk:3,ans:'(i) a reaction that <b>gives out heat</b> (thermal energy) to the surroundings (ii) exothermic: <b>more energy released making bonds</b> than taken in breaking bonds; endothermic: <b>more energy taken in breaking bonds</b> than released making bonds'},
+ {t:'t',q:'Aluminium is extracted by electrolysing molten aluminium oxide. Is this reaction exothermic or endothermic? Explain.',mk:1,ans:'<b>endothermic</b>: electrical energy must be <b>taken in</b> to decompose the aluminium oxide'},
+ {t:'t',q:'Photosynthesis is an unusual endothermic reaction. (i) Where does the energy come from? (ii) Give the word equation for photosynthesis.',mk:2,ans:'(i) <b>sunlight</b> (light energy) (ii) <b>carbon dioxide + water → glucose + oxygen</b>'},
+ {t:'t',q:'In a cell, magnesium and copper electrodes produce a voltage. Is the cell reaction exothermic or endothermic? Explain.',mk:1,ans:'<b>exothermic</b>: the reaction <b>gives out energy</b> (as electrical energy)'},
+ {t:'t',q:'Limestone is heated strongly and left to cool. When a few drops of cold water are added, the solid expands and gives off steam. What type of reaction takes place when the water is added?',mk:1,ans:'<b>exothermic</b> (calcium oxide reacts with water, releasing heat that boils some water)'}
+]],
+B:[[
+ {t:'m',q:'On a reaction profile for methane burning in oxygen, label X is the vertical distance from the reactants up to the top of the curve. What does X represent?',o:['Activation energy','Overall energy change','Reactants','Progress of the reaction'],a:0,x:'From the reactants up to the peak is Eₐ.'},
+ {t:'m',q:'On an energy level diagram, the products are at a higher energy than the reactants. Which row is correct?',o:['endothermic · heat is released','endothermic · heat is absorbed','exothermic · heat is released','exothermic · heat is absorbed'],a:1,x:'Products higher means energy was taken in.'},
+ {t:'m',q:'In all reactions, bonds in the reactants break and new bonds form in the products. Which statement is correct?',o:['Bond breaking requires energy, so it is exothermic.','Bond breaking requires energy, so it is endothermic.','Bond breaking releases energy, so it is exothermic.','Bond breaking releases energy, so it is endothermic.'],a:1,x:'Energy is needed to pull atoms apart.'},
+ {t:'m',q:'For the formation of nitrogen monoxide, the reactants are at 0 kJ, the top of the curve is at +320 kJ and the products are at +180 kJ. What is the activation energy?',o:['+140 kJ','+180 kJ','+320 kJ','−330 kJ'],a:2,x:'Eₐ = peak − reactants = 320 − 0. (+180 is ΔH.)'}
+],[
+ {t:'t',q:'An energy level diagram for a reaction shows the products at a lower level than the reactants. Explain how this shows that the reaction is exothermic.',mk:1,ans:'the products have <b>less energy</b> than the reactants, so energy has been <b>given out</b> to the surroundings'},
+ {t:'t',q:'The reaction between ethanoic acid and ethanol is exothermic. Draw an energy level diagram, labelling the reactants, the products and ΔH.',mk:3,ans:'reactants line <b>higher</b>, products line <b>lower</b> (labelled) [2]; <b>downward arrow</b> from reactants to products labelled <b>ΔH</b> [1]'},
+ {t:'t',q:'Nitrogen and oxygen combine at very high temperatures to form nitrogen monoxide, and a lot of heat is absorbed. Complete a reaction pathway diagram with labelled axes, reactants and products, ΔH and Eₐ.',mk:4,ans:'axes: <b>energy</b> and <b>progress of reaction</b>; products (2NO) <b>above</b> reactants (N₂ + O₂); <b>upward</b> ΔH arrow from reactants to products; <b>Eₐ</b> from reactants up to the peak'},
+ {t:'t',q:'I₂ + Cl₂ → 2ICl has ΔH = −23 kJ/mol. (i) Draw a labelled energy level diagram for this reaction. (ii) Explain, using bond breaking and making, why the reaction is exothermic.',mk:4,ans:'(i) products (2ICl) <b>23 kJ below</b> reactants (I₂ + Cl₂), downward ΔH arrow [2] (ii) <b>more energy is released making</b> the two I–Cl bonds than is <b>taken in breaking</b> the I–I and Cl–Cl bonds [2]'}
+]],
+C:[[
+ {t:'m',q:'C₂H₆ + Cl₂ → C₂H₅Cl + HCl. Bond energies (kJ/mol): C–Cl 340, C–C 350, C–H 410, Cl–Cl 240, H–Cl 430. What is the energy change?',o:['−120 kJ/mol','−1020 kJ/mol','+120 kJ/mol','+1020 kJ/mol'],a:0,x:'Changed bonds only: in = 410 + 240 = 650; out = 340 + 430 = 770; 650 − 770 = −120.'},
+ {t:'m',q:'N₂ + 3H₂ → 2NH₃. Bond energies (kJ/mol): N–H 390, H–H 436, N≡N 945. What is the energy change?',o:['−230 kJ/mol','−1025 kJ/mol','−87 kJ/mol','+87 kJ/mol'],a:2,x:'In = 945 + 3(436) = 2253; out = 6(390) = 2340; ΔH = −87.'},
+ {t:'m',q:'Cl₂ + H₂ → 2HCl, ΔH = −184 kJ/mol. H–Cl = 430 and H–H = 436 kJ/mol. What is the Cl–Cl bond energy?',o:['−170 kJ/mol','+240 kJ/mol','+170 kJ/mol','−240 kJ/mol'],a:1,x:'−184 = (436 + x) − 860, so x = +240.'},
+ {t:'m',q:'CH₄ + 2O₂ → CO₂ + 2H₂O, ΔH = −890 kJ/mol. O–H 460, O=O 496, C–H 410 kJ/mol. What is the C=O bond energy?',o:['−155 kJ/mol','+333 kJ/mol','−840 kJ/mol','+841 kJ/mol'],a:3,x:'In = 1640 + 992 = 2632. −890 = 2632 − (2x + 1840), so 2x = 1682, x = 841.'}
+],[
+ {t:'t',q:'H₂ + Cl₂ → 2HCl. H–H 436, Cl–Cl 243, H–Cl 432 kJ/mol. Calculate (i) the energy needed to break the bonds (ii) the energy released when bonds form (iii) the energy change.',mk:3,ans:'(i) 436 + 243 = <b>679 kJ</b> (ii) 2 × 432 = <b>864 kJ</b> (iii) 679 − 864 = <b>−185 kJ/mol</b>'},
+ {t:'t',q:'Use bond energies to show that CH₄ + Cl₂ → CH₃Cl + HCl is exothermic. Cl–Cl 242, C–Cl 338, C–H 412, H–Cl 431 kJ/mol.',mk:4,ans:'broken: C–H 412 + Cl–Cl 242 = <b>654</b>; formed: C–Cl 338 + H–Cl 431 = <b>769</b>; ΔH = <b>−115 kJ/mol</b>: more energy released than taken in, so <b>exothermic</b>'},
+ {t:'t',q:'2H₂ + O₂ → 2H₂O in a fuel cell. (i) Give an example of bond breaking. (ii) Give an example of bond forming. (iii) Is the change in (i) exothermic or endothermic?',mk:3,ans:'(i) <b>H–H</b> (or O=O) breaks (ii) <b>O–H</b> forms (iii) <b>endothermic</b>'},
+ {t:'t',q:'I₂ + Cl₂ → 2ICl. I–I 151, Cl–Cl 242, I–Cl 208 kJ/mol. Calculate the overall energy change. Show your working.',mk:3,ans:'in = 151 + 242 = <b>393</b>; out = 2 × 208 = <b>416</b>; ΔH = <b>−23 kJ/mol</b>'}
+],[
+ {t:'t',q:'Propene reacts with chlorine: CH₃CH=CH₂ + Cl₂ → CH₃CHClCH₂Cl. C–C 347, C=C 612, C–H 413, C–Cl 339, Cl–Cl 242 kJ/mol. Calculate the energy change.',mk:3,ans:'broken: C=C 612 + Cl–Cl 242 = <b>854</b>; formed: C–C 347 + 2 × C–Cl 678 = <b>1025</b>; ΔH = <b>−171 kJ/mol</b> (the C–H bonds and the other C–C cancel)'},
+ {t:'t',q:'C₂H₄ + 3O₂ → 2CO₂ + 2H₂O. C=C 614, C–H 414, O–H 463, C=O 804, O=O 498 kJ/mol. Calculate (i) energy to break bonds (ii) energy released making bonds (iii) the energy change.',mk:3,ans:'(i) 614 + 4(414) + 3(498) = <b>3764 kJ</b> (ii) 4(804) + 4(463) = <b>5068 kJ</b> (iii) <b>−1304 kJ/mol</b>'},
+ {t:'t',q:'S(g) + 2F₂(g) → SF₄(g) gives out 780 kJ/mol. The F–F bond energy is 160 kJ/mol. Determine the energy of one S–F bond.',mk:3,ans:'in = 2 × 160 = 320; −780 = 320 − 4x; 4x = 1100; <b>S–F = 275 kJ/mol</b>'},
+ {t:'t',q:'N₂H₄ + 2H₂O₂ → N₂ + 4H₂O, ΔH = −789 kJ/mol. N–N 158, N≡N 945, O–H 463, O–O 144 kJ/mol. Hydrazine is H₂N–NH₂ and hydrogen peroxide is H–O–O–H. Calculate the N–H bond energy.',mk:4,ans:'in = 158 + 4x + 2(144 + 2 × 463) = 2298 + 4x; out = 945 + 8(463) = 4649; −789 = 2298 + 4x − 4649 → 4x = 1562 → <b>N–H ≈ 391 kJ/mol</b>'}
+]],
+D:[[
+ {t:'t',q:'25 cm³ of sodium hydroxide is put in a polystyrene beaker, its temperature is measured, then hydrochloric acid is added and the highest temperature recorded. (i) Why were both solutions left to stand for 30 minutes first? (ii) Why was a polystyrene beaker used instead of a glass one? (iii) What type of reaction is this neutralisation?',mk:3,ans:'(i) so both are at the <b>same (room) temperature</b> (ii) polystyrene is an <b>insulator</b>: less heat lost (iii) <b>exothermic</b>'},
+ {t:'t',q:'The temperature is plotted against the volume of acid added. The points rise in a straight line, then fall in a straight line. How do you find the volume of acid needed to neutralise the alkali?',mk:2,ans:'draw <b>two straight lines</b> of best fit and extend them; the volume where they <b>cross</b> is the neutralisation volume'},
+ {t:'t',q:'Sodium thiosulfate is dissolved in 20 cm³ of water and the temperature falls. (i) What type of change is this? (ii) How would the temperature changes differ with 40 cm³ of water? (iii) Why was the solid powdered? (iv) Predict the temperature after 1 hour. Explain.',mk:7,ans:'(i) <b>endothermic</b> (ii) changes would be <b>half as big</b>: same energy, more water [2] (iii) larger surface area, <b>dissolves faster</b> [2] (iv) <b>room temperature</b>: heat is gained from the surroundings [2]'}
+],[
+ {t:'t',q:'4 g of solid B in 30 cm³ of water gives a temperature change. Predict the change if (i) 8 g of solid B were used (ii) 60 cm³ of water were used with 4 g. (iii) Explain your answer to (ii).',mk:4,ans:'(i) <b>double</b> the change (ii) <b>half</b> the change (iii) the same amount of energy is <b>spread through twice the mass of water</b> [2]'},
+ {t:'t',q:'Acids C and D are each added in 5 cm³ portions to 20 cm³ of sodium hydroxide. Acid C gives the larger temperature change. (i) Suggest why. (ii) Why was the burette rinsed with water before acid D? (iii) Predict the temperature after 1 hour.',mk:4,ans:'(i) acid C is <b>more concentrated</b> (or stronger), so more reaction and more heat in the same volume [2] (ii) to <b>remove acid C</b> (iii) <b>room temperature</b>'},
+ {t:'t',q:'Suggest one change to the apparatus for a polystyrene-cup experiment that would give more accurate results.',mk:1,ans:'use a <b>lid</b> (or a thermometer with smaller divisions, or a data logger)'}
+]]};
+
+const regroup=(k,sz)=>{const all=QB[k].flat();QB[k]=sz.map(n=>all.splice(0,n))};regroup('A',[3,3,5]);
+
+/* ---------- MCQ ---------- */
+$$('.opts button').forEach(b=>{const sp=document.createElement('span');[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='B')).forEach(n=>sp.appendChild(n));b.appendChild(sp)});
+$$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+$$('section.qb').forEach(sec=>{
+  const k=sec.dataset.qb,i=+sec.dataset.qi,items=QB[k][i],nm=QB[k].length;let qn=QB[k].slice(0,i).reduce((a,pg)=>a+pg.length,0);
+  sec.dataset.sec='';
+  const body=items.map(it=>{
+    if(it.t==='m'){const short=it.o.every(o=>o.length<26);
+      return `<div class="qi mcq"><p class="q"><span class="lv">Q${++qn}</span>${it.q}</p><div class="opts" style="grid-template-columns:${short?'1fr 1fr':'1fr'}">${it.o.map((o,j)=>`<button class="ctrl"${j===it.a?' data-ok':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div><div class="ans f"><b>${'ABCD'[it.a]}.</b> ${it.x}</div></div>`}
+    return `<div class="qi"><p class="q"><span class="lv">Q${++qn}</span>${it.q} <span class="mk">[${it.mk}]</span></p><div class="ans f">${it.ans}</div></div>`}).join('');
+  sec.innerHTML=`<p class="tag">${QBL[k]||k} · Past paper practice${nm>1?` · ${i+1} of ${nm}`:''}</p><h2 style="margin-bottom:16px">${items.every(x=>x.t==='m')?'Multiple choice':items.every(x=>x.t==='t')?'Structured questions':'Practice questions'}</h2><div class="qbg${items.filter(x=>x.t==='m'&&!x.o.every(o=>o.length<26)).length>1?' tight':''}">${body}</div>`;
+});
+$$('section.qb .opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+
+/* ---------- slides, fragments, footer ---------- */
+let slides=[],cur=0,uid=0;
+const LOGO_S='<img src="logo-mark.png" alt="">';
+function refresh(){
+  slides=$$('#stage .slide');let sec='';
+  slides.forEach((s,i)=>{if(!s.dataset.id)s.dataset.id='k'+(uid++);if(s.dataset.sec)sec=s.dataset.sec;
+    if(i===0)return;
+    let f=s.querySelector('.foot');if(!f){f=document.createElement('div');f.className='foot';s.appendChild(f)}
+    f.innerHTML=LOGO_S+`<span class="wm">CATALYZE <i>ACADEMY</i></span><span>· O Level Chemistry 5070 · ${sec}</span><span class="num">${i+1} / ${slides.length}</span>`});
+  $('#cnt').textContent=(cur+1)+' / '+slides.length;
+}
+/* config grid reveals in rows of 5: treat each row as one fragment */
+function frags(s){const fs=[...s.querySelectorAll('.f')];return fs}
+function go(i,all){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
+  frags(s).forEach(f=>f.classList.toggle('on',!!all));
+  if(s.querySelector('#cfgGrid'))syncCfg();
+  refresh();renderInk();
+}
+function syncCfg(){const cards=$$('#cfgGrid .card');cards.forEach((c,i)=>{if(i%5){const lead=cards[i-i%5];c.style.opacity=lead.classList.contains('on')?1:0;c.style.transition='opacity .45s'}})}
+function next(){const f=slides[cur].querySelector('.f:not(.on)');if(f){f.classList.add('on');syncCfg()}else go(cur+1,false)}
+function prev(){const on=slides[cur].querySelectorAll('.f.on');if(on.length){on[on.length-1].classList.remove('on');syncCfg()}else go(cur-1,true)}
+refresh();slides[0].classList.add('active');
+const goId=id=>{const i=slides.findIndex(s=>s.id===id);if(i>=0)go(i,false)};
+$$('[data-go]').forEach(b=>b.onclick=()=>goId(b.dataset.go));
+
+/* ---------- ink ---------- */
+const ink=$('#ink'),ic=ink.getContext('2d'),las=$('#laser'),lc=las.getContext('2d');
+ic.setTransform(2,0,0,2,0,0);lc.setTransform(2,0,0,2,0,0);
+const COLORS=['#002141','#d6342c','#1f6feb','#16935a','#c1954b'],SIZES=[3,5,9];
+let tool='pen',color=COLORS[0],size=SIZES[1],drawing=null,erasing=false,laserPts=[];
+const inks={},undos={};
+const sid=()=>slides[cur].dataset.id;
+const strokes=()=>inks[sid()]||(inks[sid()]=[]);
+const snap=()=>(undos[sid()]||(undos[sid()]=[])).push(strokes().slice());
+function drawStroke(s){
+  const P=s.pts;ic.save();ic.lineCap=ic.lineJoin='round';ic.strokeStyle=ic.fillStyle=s.c;
+  if(s.t==='hl'){ic.globalAlpha=.35;ic.lineWidth=s.s*5;ic.beginPath();ic.moveTo(P[0][0],P[0][1]);for(const p of P)ic.lineTo(p[0],p[1]);ic.stroke()}
+  else if(P.length<2){ic.beginPath();ic.arc(P[0][0],P[0][1],s.s*(0.35+P[0][2]*1.3)/2,0,6.283);ic.fill()}
+  else for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];ic.lineWidth=s.s*(0.35+(a[2]+b[2])*0.65);ic.beginPath();ic.moveTo(a[0],a[1]);ic.lineTo(b[0],b[1]);ic.stroke()}
+  ic.restore();
+}
+function renderInk(){ic.clearRect(0,0,1600,900);for(const s of strokes())drawStroke(s)}
+const pt=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*900,e.pointerType==='pen'&&e.pressure>0?e.pressure:0.5]};
+function eraseAt(p){const S=strokes(),keep=S.filter(s=>!s.pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<18+s.s));if(keep.length!==S.length){inks[sid()]=keep;renderInk()}}
+stage.addEventListener('pointerdown',e=>{
+  if(tool==='cursor'||e.target.closest('.ctrl'))return;
+  e.preventDefault();stage.setPointerCapture(e.pointerId);const p=pt(e);
+  if(tool==='pen'||tool==='hl'){snap();drawing={t:tool,c:tool==='hl'?(color===COLORS[0]?'#ffd400':color):color,s:size,pts:[p]};strokes().push(drawing);renderInk()}
+  else if(tool==='eraser'){snap();erasing=true;eraseAt(p)}
+});
+stage.addEventListener('pointermove',e=>{
+  if(tool==='laser'){laserPts.push([...pt(e),performance.now()]);return}
+  if(drawing){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)drawing.pts.push(pt(ev));renderInk()}
+  else if(erasing)eraseAt(pt(e));
+});
+const end=()=>{drawing=null;erasing=false};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerleave',()=>{if(tool==='laser')laserPts=[]});
+function drawLaser(t){
+  lc.clearRect(0,0,1600,900);laserPts=laserPts.filter(p=>t-p[3]<350);if(!laserPts.length)return;
+  lc.lineCap='round';for(let i=1;i<laserPts.length;i++){const a=laserPts[i-1],b=laserPts[i],k=1-(t-b[3])/350;lc.strokeStyle=`rgba(230,40,40,${k*.7})`;lc.lineWidth=10*k;lc.beginPath();lc.moveTo(a[0],a[1]);lc.lineTo(b[0],b[1]);lc.stroke()}
+  const h=laserPts[laserPts.length-1];lc.fillStyle='rgba(230,40,40,.3)';lc.beginPath();lc.arc(h[0],h[1],18,0,6.283);lc.fill();lc.fillStyle='#e62828';lc.beginPath();lc.arc(h[0],h[1],8,0,6.283);lc.fill();
+}
+
+/* ---------- toolbar ---------- */
+$('#colors').innerHTML=COLORS.map((c,i)=>`<button data-c="${i}" title="Colour ${i+1}"><span class="sw" style="background:${c}"></span></button>`).join('');
+$('#sizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" title="Size"><span class="sz" style="width:${4+s*1.4}px;height:${4+s*1.4}px"></span></button>`).join('');
+function setTool(t){tool=t;stage.classList.toggle('pen',t!=='cursor');if(t!=='laser')laserPts=[];$$('#bar [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+function setColor(i){color=COLORS[i];$$('#bar [data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));if(tool!=='hl')setTool('pen')}
+function setSize(i){size=SIZES[i];$$('#bar [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===i))}
+function undo(){const u=undos[sid()];if(u&&u.length){inks[sid()]=u.pop();renderInk()}}
+function clearInk(){if(!strokes().length)return;snap();inks[sid()]=[];renderInk()}
+function addBlank(){const s=document.createElement('section');s.className='slide blank';s.innerHTML='<p class="tag">Whiteboard</p>';slides[cur].after(s);refresh();go(cur+1,false)}
+function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)setTool(b.dataset.t);else if(b.dataset.c)setColor(+b.dataset.c);else if(b.dataset.s)setSize(+b.dataset.s);
+  else ({undo,clear:clearInk,addBlank,prev,next,home:()=>go(0,false),fs:fullscreen,hideBar:()=>$('#bar').classList.add('hide'),helpBtn:()=>$('#help').classList.toggle('on')})[b.id]?.();
+  b.blur()});
+$('#help').onclick=()=>$('#help').classList.remove('on');
+setTool('pen');setColor(0);setSize(1);
+document.addEventListener('pointerup',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur()});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home'){e.preventDefault();go(0,false)}
+  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();undo()}
+  else if(e.ctrlKey||e.metaKey||e.altKey)return;
+  else if(k==='p'||k==='P')setTool('pen');else if(k==='m'||k==='M')setTool('hl');else if(k==='e'||k==='E')setTool('eraser');
+  else if(k==='l'||k==='L')setTool('laser');else if(k==='v'||k==='V')setTool('cursor');
+  else if(k>='1'&&k<='5')setColor(+k-1);
+  else if(k==='[')setSize(Math.max(0,SIZES.indexOf(size)-1));else if(k===']')setSize(Math.min(2,SIZES.indexOf(size)+1));
+  else if(k==='z'||k==='Z')undo();else if(k==='c'||k==='C')clearInk();else if(k==='b'||k==='B')addBlank();
+  else if(k==='f'||k==='F')fullscreen();else if(k==='h'||k==='H')$('#bar').classList.toggle('hide');
+  else if(k==='?'||k==='/')$('#help').classList.toggle('on');else if(k==='Escape')$('#help').classList.remove('on');
+});
+
+if(location.hash)goId(location.hash.slice(1));
+addEventListener('hashchange',()=>goId(location.hash.slice(1)));
+/* ---------- loop ---------- */
+function loop(t){drawLaser(t);TICK.forEach(f=>f(t));requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

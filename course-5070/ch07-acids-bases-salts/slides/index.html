@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acids, Bases and Salts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Roboto+Slab:wght@600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching, premium and calm: a recorded O Level 5070 lecture board
+   IDEA a clean white lab notebook page carrying the Catalyze Academy mark
+   PICTURE working models: atom builder, electron transfer, dot-and-cross, rotating lattices, electron sea
+   COLOUR white ground, brand navy ink, brand gold accent, blue and coral only inside diagrams
+   TYPE Plus Jakarta Sans, 800 titles, 400/500 text
+   LAYOUT fixed 16:9 stage scaled to the window, logo mark in every footer, pen bar bottom centre (H hides) */
+:root{color-scheme:light;--bg:#fbfaf7;--soft:#f3f2ed;--line:#e3e7ef;--ink:#002141;--text:#1c2434;--mute:#5d6779;--gold:#c1954b;--goldt:#946c2c;--hot:#e4572e;--cold:#1f7fd0;--ok:#16935a;--bad:#d6342c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#dfe3ea;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.pen{cursor:crosshair}
+.slide{position:absolute;inset:0;padding:54px 80px 100px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.slide.active{opacity:1;visibility:visible}
+.slide.blank{background-image:linear-gradient(#0021410d 1px,transparent 1px),linear-gradient(90deg,#0021410d 1px,transparent 1px);background-size:50px 50px}
+.tag{color:var(--goldt);font-size:21px;font-weight:600;margin:0 0 6px}
+h2{font-size:50px;line-height:1.06;letter-spacing:-.02em;margin:0 0 28px;font-weight:800;color:var(--ink)}
+h3{font-size:30px;margin:0 0 10px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+p,li{font-size:26px;line-height:1.45;margin:0 0 14px}
+ul{margin:0;padding-left:28px}
+b,strong{color:var(--ink);font-weight:800}
+.mute{color:var(--mute)}.gold{color:var(--goldt)}.hot{color:var(--hot)}.cold{color:var(--cold)}.okc{color:var(--ok)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.f.on{opacity:1;transform:none}
+g.f{transform:none}
+.f path.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.f.on path.draw{stroke-dashoffset:0}
+.grid{display:grid;gap:32px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.tip{background:#fdf6e3;border:1px solid #f0dfb0;border-radius:16px;padding:16px 22px;font-size:22px;line-height:1.45}
+.tip b{color:var(--goldt)}
+.foot{position:absolute;left:80px;right:80px;bottom:30px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:17px;border-top:1px solid var(--line);padding-top:14px}
+.foot img{height:38px;width:auto;flex:none}
+.foot .wm{font-family:'Roboto Slab',serif;font-weight:600;color:var(--ink);letter-spacing:.06em;font-size:18px}
+.foot .wm i{font-family:Montserrat,sans-serif;font-weight:500;font-style:normal;color:var(--gold);letter-spacing:.28em;font-size:14px;margin-left:6px}
+.foot .num{margin-left:auto;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:800;background:var(--soft)}
+td:first-child{color:var(--mute);font-weight:600}
+button.ctrl{font:inherit;font-size:21px;font-weight:600;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:10px 20px;cursor:pointer;min-height:46px}
+button.ctrl:hover{background:var(--soft)}
+button.ctrl.pri{background:var(--ink);color:#fff}
+button.ctrl.sel{background:var(--ink);color:#fff}
+button.ctrl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range].ctrl{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;background:var(--line);cursor:pointer}
+input[type=range].ctrl::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 2px var(--goldt)}
+input[type=range].ctrl::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #fff}
+canvas.c3{display:block;border-radius:20px;background:var(--soft);cursor:grab}
+svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* covers */
+.cover{background:linear-gradient(120deg,var(--bg) 55%,#f5eedd)}
+.cover .big{font-size:230px;font-weight:800;line-height:.9;color:var(--gold);letter-spacing:-.04em;margin:70px 0 10px}
+.cover h2{font-size:68px;margin-bottom:34px}
+.cover .wmk{position:absolute;right:20px;top:120px;width:470px;opacity:.08}
+.cover .wmk img{width:100%}
+.cover li{font-size:27px}
+/* title */
+.title{display:grid;grid-template-columns:600px 1fr;gap:70px;align-items:center;padding-top:80px}
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center}
+.lock svg{width:330px;height:330px}
+.lock .w1{font-size:92px;font-weight:800;color:var(--ink);letter-spacing:.08em;line-height:1;margin-top:10px}
+.lock .w2{font-size:46px;font-weight:600;color:var(--gold);letter-spacing:.42em;margin:8px 0 0 .42em}
+.lock .tl{font-size:24px;color:var(--mute);margin-top:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:26px}
+.chips button{text-align:left;font-size:20px;border-color:var(--line);font-weight:500}
+.chips button b{color:var(--goldt);margin-right:8px}
+.bub{animation:bub 3.4s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+/* questions */
+.qk{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:4px 12px;margin-bottom:12px}
+.mk{color:var(--mute);font-weight:600;white-space:nowrap}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opts button{text-align:left;border-color:var(--line);font-weight:500;display:flex;gap:14px;align-items:center}
+.opts button b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);flex:none}
+.opts button.right,.mcq:has(.ans.on) .opts button[data-ok]{border-color:var(--ok);background:#e9f7ef}
+.opts button.wrong{border-color:var(--bad);background:#fdecea}
+.ans{background:#e9f7ef;border-radius:14px;padding:14px 20px;font-size:22px;margin-top:12px;line-height:1.45}
+.ans b{color:var(--ok)}
+/* atom builder */
+.pt{display:grid;grid-template-columns:repeat(8,62px);grid-template-rows:repeat(4,54px);gap:6px}
+.pt button{font:inherit;font-weight:800;font-size:20px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.pt button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.step{display:grid;grid-template-columns:150px 46px 64px 46px;align-items:center;gap:8px;font-size:22px}
+.step button{width:46px;padding:0}
+.step .v{text-align:center;font-weight:800;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nota{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:800}
+.nota .ms{display:flex;flex-direction:column;align-items:flex-end;font-size:30px;line-height:1.05}
+.nota .sym{font-size:84px;line-height:1}
+.nota .chg{font-size:34px;align-self:flex-start;color:var(--hot)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:23px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){font-weight:800;color:var(--ink)}
+.spin{transform-origin:0 0;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* classify */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles button{font:inherit;min-height:112px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:24px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tiles button span{font-size:18px;font-weight:600;color:var(--mute)}
+.tiles button.el{background:#eaf2fc;border-color:var(--cold)}
+.tiles button.co{background:#fdf3df;border-color:var(--gold)}
+.tiles button.mi{background:#fdeee9;border-color:var(--hot)}
+.tiles button.el span{color:var(--cold)}.tiles button.co span{color:var(--goldt)}.tiles button.mi span{color:var(--hot)}
+/* question bank */
+.qbg.tight .opts button{font-size:16px;min-height:30px;padding:3px 10px}
+.qbg.tight .opts{gap:4px}
+.qbg.tight .qi{padding:12px 16px;margin-bottom:12px}
+.qbg.tight .q{font-size:19px}
+.qbg{column-count:2;column-gap:22px}
+.qi{break-inside:avoid;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 16px}
+.qi .q{font-size:20px;line-height:1.4;margin:0 0 8px}
+.qi .lv{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;vertical-align:1px}
+.qi .lv.t{background:var(--goldt)}
+.qi .opts{gap:6px;margin-top:4px}
+.qi .opts button{font-size:18px;padding:5px 12px;min-height:36px;border-radius:10px}
+.qi .opts button b{width:28px;height:28px}
+.qi .ans{font-size:18px;padding:9px 14px;margin-top:8px}
+.qi table{font-size:16px;margin:4px 0 8px}.qi th,.qi td{padding:4px 8px}
+.pcc{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;color:var(--ink)}
+.pcc .sy{font-size:30px;font-weight:800}
+.pcc .pn{font-size:16px;color:var(--mute);min-height:22px}
+.pcc.on{border-color:var(--gold);background:#fbf6ec}
+.pcc.on .pn{color:var(--ink);font-weight:700}
+.isoc{border:1.5px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;background:#fff}
+.isoc b{display:block;font-size:30px}
+.isoc span{font-size:16px;color:var(--mute)}
+.isoc.ng{border-color:var(--gold);background:#fbf6ec}
+.bpr{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:12px;margin:0 0 12px;font-size:21px}
+.bpr i{display:block;height:30px;border-radius:8px;background:var(--cold)}
+.bpr span:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+/* toolbar */
+#bar{position:fixed;right:10px;bottom:10px;opacity:.55;width:max-content;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:7px 9px;background:#ffffffee;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #00214122;z-index:100;transition:opacity .3s,transform .3s}
+#bar:hover{opacity:1}
+#bar.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+#bar button{width:36px;height:36px;border-radius:10px;border:1.5px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#bar button:hover{background:var(--soft)}
+#bar button.on{border-color:var(--gold);background:#fdf6e3}
+#bar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .sw{width:22px;height:22px;border-radius:50%;display:block}
+#bar .sz{border-radius:50%;background:var(--ink);display:block}
+#bar .sep{width:1px;height:26px;background:var(--line);margin:0 3px}
+#bar .cnt{font-size:14px;color:var(--mute);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#help{position:fixed;inset:0;display:none;place-items:center;background:#00214155;z-index:120}
+#help.on{display:grid}
+#help div{background:#fff;border-radius:18px;padding:28px 34px;max-width:min(700px,92vw);font-size:16px;line-height:1.9;color:var(--text)}
+#help kbd{display:inline-block;min-width:28px;text-align:center;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin-right:6px;font-family:inherit}
+#help h3{font-size:22px}
+#ink,#laser{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#ink{z-index:50}#laser{z-index:51}
+@media (prefers-reduced-motion:reduce){.slide,.f{transition:none}.spin,.bub{animation:none}}
+.we{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:0 0 12px}
+.spec{transition:color .4s}
+.spec.x{color:#9aa4b5;text-decoration:line-through;text-decoration-color:#d6342c;text-decoration-thickness:4px}
+.bal{animation:floaty 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.rise{animation:rise 2.4s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.95}100%{transform:translateY(-110px);opacity:0}}
+.slide .we{font-size:22px}
+.def{background:#eef4fb;border:1px solid #cfe0f6;border-radius:16px;padding:14px 20px}
+select.ctrl{font:inherit;border:1.5px solid var(--ink);border-radius:10px;padding:4px 10px;background:#fff;color:var(--ink)}
+.fall{animation:fall 1.1s ease-in infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(70px);opacity:0}}
+.wisp{animation:wisp 2.2s ease-out infinite}
+@keyframes wisp{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-70px);opacity:0}}
+.drip{animation:drip .9s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(46px);opacity:.2}}
+.why{cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;min-height:150px;font-size:20px;line-height:1.35}
+.why .a{display:none;margin-top:8px;color:var(--ok);font-weight:600}
+.why.on{border-color:var(--ok);background:#f1faf4}.why.on .a{display:block}
+.tint{transition:fill .9s}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- ================= TITLE ================= -->
+<section class="slide" id="start">
+  <div class="title">
+    <div class="lock"><img src="logo-full.png" alt="Catalyze Academy" style="width:520px;height:auto"><div class="tl">Understand Deeper. Connect Faster.</div></div>
+    <div>
+      <p class="tag" style="font-size:24px">Cambridge O Level Chemistry 5070</p>
+      <h2 style="font-size:80px;margin-bottom:16px">Acids, Bases and Salts</h2>
+      <p style="font-size:30px;color:var(--goldt);font-weight:700;margin-top:6px">Chapter 7</p>
+      <p class="mute" style="font-size:24px;margin-top:30px;max-width:640px">Properties of acids and bases · pH and indicators · proton transfer · strong and weak acids · oxides · preparing salts</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7.1 ================= -->
+<section class="slide cover" id="s7-1" data-sec="7.1 Acids and bases">
+  <div class="wmk"></div>
+  <div class="big">7.1</div>
+  <h2>The Characteristic Properties of Acids and Bases</h2>
+  <ul><li class="f">H⁺ ions, OH⁻ ions and the pH scale</li><li class="f">Indicators: litmus, methyl orange, thymolphthalein, universal</li><li class="f">Reactions of acids and of bases</li><li class="f">Proton transfer, strong and weak acids</li></ul>
+</section>
+
+<section class="slide">
+  <p class="tag">7.1 Acids and alkalis</p>
+  <h2 style="margin-bottom:16px">What makes a solution acidic or alkaline?</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:32px">
+    <div class="card" style="border-color:var(--hot);background:#fff8f5">
+      <h3 class="hot">Acids</h3>
+      <svg id="ionAcid" viewBox="0 0 600 230" style="width:100%" class="f"></svg>
+      <p class="f" style="font-size:23px;margin:6px 0">Form <b>hydrogen ions, H⁺(aq)</b> in water: HCl(aq) → H⁺(aq) + Cl⁻(aq)</p>
+      <p class="f" style="font-size:23px;margin:6px 0"><b>pH below 7</b> · sour taste · turn blue litmus <b>red</b></p>
+      <p class="f" style="font-size:23px;margin:6px 0">Common acids: HCl, H₂SO₄, HNO₃, CH₃COOH (ethanoic)</p>
+    </div>
+    <div class="card" style="border-color:var(--cold);background:#f4f8fd">
+      <h3 class="cold">Alkalis (soluble bases)</h3>
+      <svg id="ionAlk" viewBox="0 0 600 230" style="width:100%" class="f"></svg>
+      <p class="f" style="font-size:23px;margin:6px 0">Form <b>hydroxide ions, OH⁻(aq)</b> in water: NaOH(s) → Na⁺(aq) + OH⁻(aq)</p>
+      <p class="f" style="font-size:23px;margin:6px 0"><b>pH above 7</b> · soapy feel · turn red litmus <b>blue</b></p>
+      <p class="f" style="font-size:23px;margin:6px 0">Common alkalis: NaOH, KOH, Ca(OH)₂, aqueous NH₃</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="ph">
+  <p class="tag">7.1 The pH scale</p>
+  <h2 style="margin-bottom:10px">Slide along the pH scale</h2>
+  <svg id="phSvg" viewBox="0 0 1500 330" style="width:1500px"></svg>
+  <input type="range" class="ctrl" id="phR" min="0" max="14" value="3" style="width:1400px;margin:4px 50px 12px">
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div id="phOut" class="card" style="background:#fff;font-size:23px"></div>
+    <div class="card" style="background:#fff">
+      <h3 style="margin-bottom:6px">Compare two acids: how many times more H⁺?</h3>
+      <div class="row" style="gap:10px;font-size:22px">pH <select id="phA" class="ctrl" style="font-size:22px"></select> vs pH <select id="phB" class="ctrl" style="font-size:22px"></select></div>
+      <div id="phCmp" style="font-size:24px;margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="ind">
+  <p class="tag">7.1 Indicators</p>
+  <h2 style="margin-bottom:10px">Test a solution with four indicators</h2>
+  <div class="row" id="indPick" style="gap:8px;margin-bottom:10px"></div>
+  <svg id="indSvg" viewBox="0 0 1500 380" style="width:1500px;background:var(--soft);border-radius:20px"></svg>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:24px;margin-top:12px">
+    <table style="font-size:20px">
+      <tr><th>Indicator</th><th>in acid</th><th>in alkali</th></tr>
+      <tr><td class="k">litmus</td><td>red</td><td>blue</td></tr>
+      <tr><td class="k">methyl orange</td><td>red</td><td>yellow</td></tr>
+      <tr><td class="k">thymolphthalein</td><td>colourless</td><td>blue</td></tr>
+    </table>
+    <div class="tip f" style="font-size:20px"><b>Titrations</b> use methyl orange or thymolphthalein (a sharp colour change). Litmus is not used: its change is gradual through purple. <b>Universal indicator</b> is a mixture that gives the <b>pH number</b>.</div>
+  </div>
+</section>
+
+<section class="slide" data-k="acr">
+  <p class="tag">7.1 Typical reactions of acids</p>
+  <h2 style="margin-bottom:10px">Build the reaction: choose an acid and a reactant</h2>
+  <div class="row" style="gap:8px;margin-bottom:8px" id="acAcid"></div>
+  <div class="row" style="gap:8px;margin-bottom:12px" id="acRea"></div>
+  <div class="grid" style="grid-template-columns:600px 1fr;gap:30px;align-items:start">
+    <svg id="acSvg" viewBox="0 0 600 470" style="width:600px;background:var(--soft);border-radius:20px"></svg>
+    <div id="acOut"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">7.1 Three patterns to learn</p>
+  <h2 style="margin-bottom:16px">Every acid reaction makes a salt</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:22px">
+    <div class="card f" style="border-color:var(--gold)"><h3>acid + metal</h3><p style="font-size:26px;font-weight:800;margin:4px 0">→ salt + hydrogen</p><p style="font-size:21px">Mg + 2HCl → MgCl₂ + H₂</p><p class="mute" style="font-size:19px">Only metals above hydrogen in the reactivity series. Fizzing; gas gives a squeaky pop with a lighted splint. <b>Not</b> a neutralisation (no water).</p></div>
+    <div class="card f" style="border-color:var(--hot)"><h3 class="hot">acid + base</h3><p style="font-size:26px;font-weight:800;margin:4px 0">→ salt + water</p><p style="font-size:21px">CuO + H₂SO₄ → CuSO₄ + H₂O<br>NaOH + HCl → NaCl + H₂O</p><p class="mute" style="font-size:19px">Bases: metal oxides and hydroxides. This is <b>neutralisation</b>.</p></div>
+    <div class="card f" style="border-color:var(--cold)"><h3 class="cold">acid + carbonate</h3><p style="font-size:26px;font-weight:800;margin:4px 0">→ salt + water + CO₂</p><p style="font-size:21px">CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂</p><p class="mute" style="font-size:19px">Fizzing; gas turns limewater milky.</p></div>
+  </div>
+  <table class="f" style="font-size:21px;margin-top:18px">
+    <tr><th>Acid</th><th>Salts are called…</th><th>Example</th></tr>
+    <tr><td class="k">hydrochloric acid, HCl</td><td>chlorides</td><td>sodium chloride, NaCl</td></tr>
+    <tr><td class="k">sulfuric acid, H₂SO₄</td><td>sulfates</td><td>zinc sulfate, ZnSO₄</td></tr>
+    <tr><td class="k">nitric acid, HNO₃</td><td>nitrates</td><td>calcium nitrate, Ca(NO₃)₂</td></tr>
+    <tr><td class="k">ethanoic acid, CH₃COOH</td><td>ethanoates</td><td>sodium ethanoate, CH₃COONa</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-k="neu">
+  <p class="tag">7.1 Neutralisation</p>
+  <h2 style="margin-bottom:10px">H⁺ + OH⁻ → H₂O: add alkali drop by drop</h2>
+  <div class="grid" style="grid-template-columns:700px 1fr;gap:30px;align-items:start">
+    <svg id="nuSvg" viewBox="0 0 700 520" style="width:700px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl pri" id="nuAdd">Add 1 cm³ of NaOH</button><button class="ctrl" id="nuAdd5">Add 5 cm³</button><button class="ctrl" id="nuReset">Reset</button></div>
+      <svg id="nuGraph" viewBox="0 0 700 330" style="width:100%;background:#fff;border-radius:16px;border:1px solid var(--line)"></svg>
+      <div id="nuOut" style="font-size:21px;margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="nh4">
+  <p class="tag">7.1 Bases and alkalis</p>
+  <h2 style="margin-bottom:12px">All alkalis are bases, but not all bases are alkalis</h2>
+  <div class="grid" style="grid-template-columns:600px 1fr;gap:30px;align-items:start">
+    <div>
+      <svg id="venn" viewBox="0 0 600 330" style="width:600px"></svg>
+      <div class="we f" style="font-size:21px"><b>Base:</b> a metal oxide or hydroxide that neutralises an acid to form a salt and water.</div>
+      <div class="we f" style="font-size:21px"><b>Alkali:</b> a base that dissolves in water, giving OH⁻ ions.</div>
+    </div>
+    <div class="card" style="background:#fff;padding:16px 20px">
+      <h3 style="margin-bottom:4px">Alkali + ammonium salt → salt + water + ammonia</h3>
+      <p style="font-size:20px;margin:0 0 6px">NH₄Cl + NaOH → NaCl + H₂O + NH₃ &nbsp;<span class="mute">(warm gently)</span></p>
+      <svg id="nhSvg" viewBox="0 0 760 330" style="width:100%"></svg>
+      <div class="row" style="gap:8px;margin:6px 0"><button class="ctrl pri" id="nhGo">Warm with NaOH(aq)</button><button class="ctrl" id="nhReset">Reset</button></div>
+      <div id="nhMsg" style="font-size:20px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="A" data-qi="0"></section>
+<section class="slide qb" data-qb="A" data-qi="1"></section>
+<section class="slide qb" data-qb="A" data-qi="2"></section>
+<section class="slide qb" data-qb="A" data-qi="3"></section>
+
+<section class="slide" data-k="prot" data-sec="7.1 Proton transfer">
+  <p class="tag">7.1 Proton transfer</p>
+  <h2 style="margin-bottom:10px">Acids donate H⁺, bases accept H⁺</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl sel" data-pt="0">HCl + H₂O</button><button class="ctrl" data-pt="1">NH₃ + H₂O</button><button class="ctrl" data-pt="2">HCl + NH₃</button><button class="ctrl pri" id="ptGo">Transfer the proton</button></div>
+  <svg id="ptSvg" viewBox="0 0 1500 400" style="width:1500px;background:var(--soft);border-radius:20px"></svg>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;margin-top:12px">
+    <div class="we f" style="font-size:22px"><b>Acid</b> = proton (H⁺) <b>donor</b> · <b>Base</b> = proton (H⁺) <b>acceptor</b></div>
+    <div class="tip f" style="font-size:20px">A hydrogen ion H⁺ is just a <b>proton</b>: a hydrogen atom that has lost its one electron.</div>
+  </div>
+</section>
+
+<section class="slide" data-k="sw">
+  <p class="tag">7.1 Strong and weak acids</p>
+  <h2 style="margin-bottom:10px">How much does the acid ionise?</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div class="card" style="background:#fff;padding:14px 18px"><h3 class="hot" style="margin-bottom:2px">Strong acid: HCl</h3><svg id="swS" viewBox="0 0 680 330" style="width:100%"></svg>
+      <p style="font-size:21px;margin:4px 0"><b>Completely</b> ionised: HCl → H⁺ + Cl⁻ &nbsp; pH ≈ 1</p></div>
+    <div class="card" style="background:#fff;padding:14px 18px"><h3 class="cold" style="margin-bottom:2px">Weak acid: CH₃COOH</h3><svg id="swW" viewBox="0 0 680 330" style="width:100%"></svg>
+      <p style="font-size:21px;margin:4px 0"><b>Partially</b> ionised: CH₃COOH ⇌ CH₃COO⁻ + H⁺ &nbsp; pH ≈ 3</p></div>
+  </div>
+  <div class="row" style="gap:20px;margin-top:10px;font-size:20px"><span>Legend:</span><span id="swLeg"></span><span class="mute">Both beakers: same concentration (0.1 mol/dm³).</span></div>
+  <div class="tip f" style="margin-top:8px;font-size:20px"><b>Strong / weak</b> is about how much it <b>ionises</b>. <b>Concentrated / dilute</b> is about how much acid is in each dm³. A dilute strong acid can have a lower pH than a concentrated weak acid.</div>
+</section>
+
+<section class="slide" data-k="swt">
+  <p class="tag">7.1 Strong or weak?</p>
+  <h2 style="margin-bottom:10px">Three tests on acids of the same concentration</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl pri" id="stGo">Run the tests</button><button class="ctrl" id="stReset">Reset</button></div>
+  <svg id="stSvg" viewBox="0 0 1500 470" style="width:1500px;background:var(--soft);border-radius:20px"></svg>
+  <div class="tip f" style="margin-top:12px;font-size:20px"><b>Fair test:</b> same concentration, same volume, same temperature, same mass and size of metal or carbonate. Both acids give the <b>same total volume of gas</b> in the end: the weak acid is only <b>slower</b>.</div>
+</section>
+
+<section class="slide qb" data-qb="B" data-qi="0"></section>
+<section class="slide qb" data-qb="B" data-qi="1"></section>
+
+<!-- ================= 7.2 ================= -->
+<section class="slide cover" id="s7-2" data-sec="7.2 Oxides">
+  <div class="wmk"></div>
+  <div class="big">7.2</div>
+  <h2>Oxides</h2>
+  <ul><li class="f">Metal oxides are basic, non-metal oxides are acidic</li><li class="f">Amphoteric oxides react with acids and with bases</li><li class="f">Neutral oxides react with neither</li></ul>
+</section>
+
+<section class="slide" data-k="ptab">
+  <p class="tag">7.2 Classifying oxides</p>
+  <h2 style="margin-bottom:10px">Tap an element to see its oxide</h2>
+  <div class="grid" style="grid-template-columns:900px 1fr;gap:28px;align-items:start">
+    <svg id="oxPT" viewBox="0 0 900 470" style="width:900px"></svg>
+    <div id="oxOut"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">7.2 Four types of oxide</p>
+  <h2 style="margin-bottom:14px">Test with an acid and with an alkali</h2>
+  <table style="font-size:21px">
+    <tr><th style="width:15%">Type</th><th style="width:20%">Element</th><th style="width:13%">+ HCl(aq)</th><th style="width:13%">+ NaOH(aq)</th><th>Examples</th></tr>
+    <tr class="f"><td class="k" style="color:var(--cold)"><b>basic</b></td><td>metal</td><td>reacts ✓</td><td>no ✗</td><td>CaO, MgO, CuO, Na₂O (Na₂O dissolves → NaOH, pH 13)</td></tr>
+    <tr class="f"><td class="k" style="color:var(--hot)"><b>acidic</b></td><td>non-metal</td><td>no ✗</td><td>reacts ✓</td><td>CO₂, SO₂, NO₂, SiO₂, P₄O₁₀ (SO₂ dissolves → acidic solution)</td></tr>
+    <tr class="f"><td class="k" style="color:#7b3fa0"><b>amphoteric</b></td><td>Al, Zn (Pb)</td><td>reacts ✓</td><td>reacts ✓</td><td>Al₂O₃, ZnO</td></tr>
+    <tr class="f"><td class="k" style="color:var(--mute)"><b>neutral</b></td><td>some non-metals</td><td>no ✗</td><td>no ✗</td><td>CO, NO, H₂O</td></tr>
+  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;margin-top:16px">
+    <div class="we f" style="font-size:21px"><b>Al₂O₃ as a base:</b> Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O<br><b>Al₂O₃ as an acid:</b> Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O</div>
+    <div class="we f" style="font-size:21px"><b>ZnO as a base:</b> ZnO + 2HCl → ZnCl₂ + H₂O<br><b>ZnO as an acid:</b> ZnO + 2NaOH → Na₂ZnO₂ + H₂O</div>
+  </div>
+</section>
+
+<section class="slide" data-k="oxlab">
+  <p class="tag">7.2 Identify the oxide</p>
+  <h2 style="margin-bottom:10px">Add acid, add alkali: which type is it?</h2>
+  <div class="row" id="olPick" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:900px 1fr;gap:28px;align-items:start">
+    <svg id="olSvg" viewBox="0 0 900 470" style="width:900px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl pri" id="olGo">Add HCl and NaOH</button></div>
+      <div id="olOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="oxsort">
+  <p class="tag">7.2 Practice</p>
+  <h2 style="margin-bottom:12px">Tap each oxide, then choose its type</h2>
+  <div id="osPool" class="row" style="gap:10px;margin-bottom:10px;min-height:56px"></div>
+  <div class="row" id="osBtns" style="gap:10px;margin-bottom:14px"></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:18px">
+    <div class="card" style="border-color:var(--cold);min-height:300px"><h3 class="cold">Basic</h3><div id="osB"></div></div>
+    <div class="card" style="border-color:var(--hot);min-height:300px"><h3 class="hot">Acidic</h3><div id="osA"></div></div>
+    <div class="card" style="border-color:#7b3fa0;min-height:300px"><h3 style="color:#7b3fa0">Amphoteric</h3><div id="osM"></div></div>
+    <div class="card" style="border-color:var(--mute);min-height:300px"><h3 class="mute">Neutral</h3><div id="osN"></div></div>
+  </div>
+  <div id="osMsg" style="font-size:21px;margin-top:10px"></div>
+</section>
+
+<section class="slide qb" data-qb="C" data-qi="0"></section>
+<section class="slide qb" data-qb="C" data-qi="1"></section>
+
+<!-- ================= 7.3 ================= -->
+<section class="slide cover" id="s7-3" data-sec="7.3 Preparation of salts">
+  <div class="wmk"></div>
+  <div class="big">7.3</div>
+  <h2>Preparation of Salts</h2>
+  <ul><li class="f">Naming salts and the solubility rules</li><li class="f">Choosing the right method</li><li class="f">Excess solid, titration and precipitation</li><li class="f">Hydrated salts and water of crystallisation</li></ul>
+</section>
+
+<section class="slide" data-k="name">
+  <p class="tag">7.3 Naming salts</p>
+  <h2 style="margin-bottom:10px">A salt = metal (or ammonium) part + acid part</h2>
+  <div class="def f" style="font-size:22px;margin-bottom:12px"><b>Salt:</b> the compound formed when the hydrogen of an acid is replaced by a metal (or by ammonium). HCl → KCl.</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px">
+    <div class="card" style="background:#fff"><h3 style="margin-bottom:8px">1 · metal part (from the metal, base or carbonate)</h3><div class="row" id="nmM" style="gap:8px"></div></div>
+    <div class="card" style="background:#fff"><h3 style="margin-bottom:8px">2 · acid part</h3><div class="row" id="nmA" style="gap:8px"></div></div>
+  </div>
+  <div id="nmOut" class="card" style="margin-top:16px;background:#fdf6e3;border-color:#f0dfb0;font-size:26px;text-align:center"></div>
+</section>
+
+<section class="slide" data-k="sol">
+  <p class="tag">7.3 Solubility rules</p>
+  <h2 style="margin-bottom:12px">Soluble or insoluble in water?</h2>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:28px;align-items:start">
+    <table style="font-size:21px">
+      <tr><th style="width:32%">Compounds</th><th style="width:30%">Soluble</th><th>Insoluble (exceptions)</th></tr>
+      <tr class="f"><td class="k">sodium, potassium, ammonium</td><td><b>all</b> soluble</td><td>—</td></tr>
+      <tr class="f"><td class="k">nitrates</td><td><b>all</b> soluble</td><td>—</td></tr>
+      <tr class="f"><td class="k">chlorides, bromides, iodides</td><td>most</td><td>silver, lead(II)</td></tr>
+      <tr class="f"><td class="k">sulfates</td><td>most</td><td>barium, lead(II), calcium</td></tr>
+      <tr class="f"><td class="k">carbonates</td><td>Na, K, NH₄ only</td><td>most others</td></tr>
+      <tr class="f"><td class="k">hydroxides</td><td>Na, K, NH₄ (Ca slightly)</td><td>most others</td></tr>
+    </table>
+    <div class="card" style="background:#fff">
+      <h3 style="margin-bottom:6px">Quick check</h3>
+      <div id="slQ" style="font-size:30px;font-weight:800;margin:10px 0 14px;color:var(--ink)"></div>
+      <div class="row" style="gap:10px"><button class="ctrl" id="slYes">Soluble</button><button class="ctrl" id="slNo">Insoluble</button><button class="ctrl" id="slNext">Next salt</button></div>
+      <div id="slMsg" style="font-size:21px;margin-top:12px;min-height:60px"></div>
+      <div id="slScore" class="mute" style="font-size:18px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="meth">
+  <p class="tag">7.3 Choosing a method</p>
+  <h2 style="margin-bottom:10px">Pick a salt: follow the flowchart</h2>
+  <div class="row" id="mfPick" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:1000px 1fr;gap:24px;align-items:start">
+    <svg id="mfSvg" viewBox="0 0 1000 500" style="width:1000px"></svg>
+    <div id="mfOut"></div>
+  </div>
+</section>
+
+<section class="slide" data-k="mA">
+  <p class="tag">7.3 Method A · excess insoluble solid</p>
+  <h2 style="margin-bottom:10px">Copper(II) sulfate crystals from copper(II) oxide</h2>
+  <div class="row" id="maSteps" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:860px 1fr;gap:28px;align-items:start">
+    <svg id="maSvg" viewBox="0 0 860 470" style="width:860px;background:var(--soft);border-radius:20px"></svg>
+    <div id="maOut"></div>
+  </div>
+</section>
+
+<section class="slide" data-k="mB">
+  <p class="tag">7.3 Method B · titration</p>
+  <h2 style="margin-bottom:10px">Sodium chloride from NaOH(aq) and HCl(aq)</h2>
+  <div class="row" id="mbSteps" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:860px 1fr;gap:28px;align-items:start">
+    <svg id="mbSvg" viewBox="0 0 860 470" style="width:860px;background:var(--soft);border-radius:20px"></svg>
+    <div id="mbOut"></div>
+  </div>
+</section>
+
+<section class="slide" data-k="mC">
+  <p class="tag">7.3 Method C · precipitation</p>
+  <h2 style="margin-bottom:10px">Lead(II) sulfate from two solutions</h2>
+  <div class="row" id="mcSteps" style="gap:8px;margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:860px 1fr;gap:28px;align-items:start">
+    <svg id="mcSvg" viewBox="0 0 860 470" style="width:860px;background:var(--soft);border-radius:20px"></svg>
+    <div id="mcOut"></div>
+  </div>
+</section>
+
+<section class="slide" data-k="why">
+  <p class="tag">7.3 Exam reasons</p>
+  <h2 style="margin-bottom:12px">"Why…?" Tap a card to reveal the mark-scheme answer</h2>
+  <div class="grid" id="whyGrid" style="grid-template-columns:repeat(4,1fr);gap:16px"></div>
+</section>
+
+<section class="slide qb" data-qb="D" data-qi="0"></section>
+<section class="slide qb" data-qb="D" data-qi="1"></section>
+<section class="slide qb" data-qb="D" data-qi="2"></section>
+<section class="slide qb" data-qb="D" data-qi="3"></section>
+<section class="slide qb" data-qb="D" data-qi="4"></section>
+
+<section class="slide" data-k="hyd" data-sec="7.3 Hydrated salts">
+  <p class="tag">7.3 Hydrated and anhydrous salts</p>
+  <h2 style="margin-bottom:10px">Water of crystallisation</h2>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:28px;align-items:start">
+    <div class="card" style="background:#fff;padding:14px 18px">
+      <svg id="hySvg" viewBox="0 0 720 330" style="width:100%"></svg>
+      <div class="row" style="gap:8px;margin-top:6px"><button class="ctrl pri" id="hyHeat">Heat the blue crystals</button><button class="ctrl" id="hyWater">Add water back</button></div>
+      <div id="hyMsg" style="font-size:20px;margin-top:6px"></div>
+    </div>
+    <div>
+      <div class="we f" style="font-size:21px"><b>Hydrated salt:</b> contains water of crystallisation, e.g. CuSO₄·5H₂O (blue), CoCl₂·6H₂O (pink)</div>
+      <div class="we f" style="font-size:21px"><b>Anhydrous salt:</b> no water of crystallisation, e.g. CuSO₄ (white), CoCl₂ (blue)</div>
+      <div class="we f" style="font-size:21px">The dot formula shows moles of water per mole of salt: 1 mol CuSO₄·5H₂O contains 5 mol H₂O.</div>
+      <div class="tip f" style="font-size:20px">Wash the crystals with a little cold distilled water, then <b>dry them between filter papers</b>. Never heat to dryness or “heat in an oven”: heating drives off the water of crystallisation. (A <i>warm</i> oven is allowed only after washing, but filter paper is the safe answer.)</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="xcalc">
+  <p class="tag">7.3 Calculations</p>
+  <h2 style="margin-bottom:10px">Finding x in MgSO₄·xH₂O (past paper)</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+    <div class="card" style="background:#fff">
+      <p style="font-size:21px;margin:0 0 8px">1.476 g of hydrated MgSO₄·xH₂O was dissolved. Excess BaCl₂(aq) precipitated 1.398 g of BaSO₄. (M: BaSO₄ = 233, MgSO₄ = 120, H₂O = 18)</p>
+      <div class="we f" style="font-size:21px"><b>1</b> mol BaSO₄ = 1.398 ÷ 233 = <b>0.00600 mol</b> = mol MgSO₄</div>
+      <div class="we f" style="font-size:21px"><b>2</b> mass MgSO₄ = 0.00600 × 120 = <b>0.720 g</b></div>
+      <div class="we f" style="font-size:21px"><b>3</b> mass water = 1.476 − 0.720 = <b>0.756 g</b> → 0.756 ÷ 18 = <b>0.0420 mol</b></div>
+      <div class="we f" style="font-size:21px"><b>4</b> x = 0.0420 ÷ 0.00600 = <b>7</b> → MgSO₄·7H₂O</div>
+    </div>
+    <div class="card" style="background:#fff">
+      <h3 style="margin-bottom:6px">% water in a hydrate</h3>
+      <div class="row" id="pwPick" style="gap:8px;margin-bottom:10px"></div>
+      <svg id="pwSvg" viewBox="0 0 640 120" style="width:100%"></svg>
+      <div id="pwOut" style="font-size:22px;margin-top:8px"></div>
+      <div class="tip f" style="font-size:19px;margin-top:10px"><b>Past paper:</b> which lithium chloride hydrate contains 45.9% water? Try each one above.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="E" data-qi="0"></section>
+<section class="slide qb" data-qb="E" data-qi="1"></section>
+<section class="slide qb" data-qb="E" data-qi="2"></section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="slide" id="sum" data-sec="Chapter 7 summary">
+  <p class="tag">Chapter 7 summary</p>
+  <h2 style="margin-bottom:10px">Acids, bases and salts on one page</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:18px">
+    <div class="card" style="border-color:var(--hot)"><h3 class="hot">7.1 Acids and bases</h3><p style="font-size:21px;margin:0">Acid: H⁺ (proton donor), pH &lt; 7. Alkali: OH⁻, pH &gt; 7. Base: proton acceptor.<br>acid + metal → salt + H₂<br>acid + base → salt + H₂O<br>acid + carbonate → salt + H₂O + CO₂<br>H⁺ + OH⁻ → H₂O · NH₄⁺ + OH⁻ → NH₃ (warm)<br>Strong: fully ionised. Weak: partly ionised.<br>1 pH unit = 10 × [H⁺]</p></div>
+    <div class="card" style="border-color:#7b3fa0"><h3 style="color:#7b3fa0">7.2 Oxides</h3><p style="font-size:21px;margin:0">Metal oxides: basic (react with acids).<br>Non-metal oxides: acidic (react with alkalis).<br>Amphoteric: Al₂O₃, ZnO react with both.<br>Neutral: CO, NO, H₂O react with neither.</p>
+      <h3 style="margin-top:12px">Indicators</h3><p style="font-size:21px;margin:0">litmus red / blue · methyl orange red / yellow · thymolphthalein colourless / blue</p></div>
+    <div class="card" style="border-color:var(--gold)"><h3>7.3 Salts</h3><p style="font-size:21px;margin:0">Soluble salt, insoluble base / metal / carbonate: <b>excess solid</b>, filter, evaporate to saturation, crystallise, dry.<br>Na, K, NH₄ salt: <b>titration</b>, repeat without indicator, crystallise.<br>Insoluble salt: <b>precipitation</b>, filter, wash with distilled water, dry.<br>Hydrated: CuSO₄·5H₂O blue → CuSO₄ white.</p></div>
+  </div>
+</section>
+
+<section class="slide blank" data-sec="Notes">
+  <p class="tag">Worked examples and notes</p>
+</section>
+
+<canvas id="ink" width="3200" height="1800"></canvas>
+<canvas id="laser" width="3200" height="1800"></canvas>
+</div>
+
+<div id="bar">
+  <button data-t="cursor" title="Cursor (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
+  <button data-t="pen" title="Pen (P)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+  <button data-t="hl" title="Highlighter (M)"><svg viewBox="0 0 24 24"><path d="M9 15l-3 3h5l1-1"/><path d="M9 15l8-11 4 3-8 11z"/></svg></button>
+  <button data-t="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/></svg></button>
+  <button data-t="laser" title="Laser pointer (L)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <span class="sep"></span>
+  <span id="colors" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <span id="sizes" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <button id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button id="clear" title="Clear this slide (C)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  <button id="addBlank" title="New blank board after this slide (B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg></button>
+  <span class="sep"></span>
+  <button id="home" title="Contents (Home)"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <button id="prev" title="Back (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1</span>
+  <button id="next" title="Next step (→ or Space)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="fs" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="hideBar" title="Hide toolbar (H)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="helpBtn" title="Shortcuts (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+</div>
+
+<div id="help"><div>
+  <h3>Recording shortcuts</h3>
+  <kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next step or slide &nbsp; <kbd>←</kbd><kbd>PgUp</kbd> back &nbsp; <kbd>Home</kbd> contents<br>
+  <kbd>P</kbd> pen &nbsp; <kbd>M</kbd> highlighter &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>L</kbd> laser &nbsp; <kbd>V</kbd> cursor<br>
+  <kbd>1</kbd>–<kbd>5</kbd> pen colour &nbsp; <kbd>[</kbd> <kbd>]</kbd> thinner / thicker<br>
+  <kbd>Z</kbd> undo &nbsp; <kbd>C</kbd> clear slide &nbsp; <kbd>B</kbd> new blank board<br>
+  <kbd>F</kbd> full screen &nbsp; <kbd>H</kbd> hide or show toolbar &nbsp; <kbd>?</kbd> this help<br>
+  <span style="color:var(--mute)">Buttons, sliders and 3D models keep working while the pen is on. In a multiple-choice question, press → to reveal the answer, or tap an option. Writing stays on each slide until you reload.</span>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+const NAVY='#002141',GOLD='#c1954b',HOT='#e4572e',COLD='#1f7fd0';
+
+/* ---------- logo ---------- */
+const logo=(anim)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M155 45A78 78 0 1 0 155 155" fill="none" stroke="${NAVY}" stroke-width="24" stroke-linecap="round"/><path d="M90 60h20M93 62v30L70 133q-5 11 7 11h46q12 0 7-11L107 92V62" fill="#fff" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/><path d="M80 114h40l10 19q5 9-7 9H77q-12 0-7-9z" fill="${GOLD}"/><g fill="${GOLD}"><circle ${anim?'class="bub" style="transform-box:fill-box"':''} cx="96" cy="100" r="4"/><circle ${anim?'class="bub" style="animation-delay:1.1s;transform-box:fill-box"':''} cx="106" cy="88" r="3"/><circle ${anim?'class="bub" style="animation-delay:2.2s;transform-box:fill-box"':''} cx="99" cy="76" r="2.5"/><circle cx="112" cy="44" r="6"/><circle cx="126" cy="28" r="4"/><circle cx="108" cy="20" r="3"/></g></svg>`;
+$$('.wmk').forEach(w=>w.innerHTML='<img src="logo-mark.png" alt="">');
+
+/* ---------- fit ---------- */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- seeded random ---------- */
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+
+/* ================= Chapter 7 interactive parts ================= */
+const TICK=[];
+const fmt=str=>str.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+const live=el=>el&&el.closest('.slide').classList.contains('active');
+const N=NAVY;
+const MK=p=>`<defs>${[['R','#e4572e'],['B','#1f7fd0'],['G','#16935a'],['N','#002141'],['O','#c1954b']].map(c=>`<marker id="${p}${c[0]}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c[1]}"/></marker>`).join('')}</defs>`;
+const CL={R:'#e4572e',B:'#1f7fd0',G:'#16935a',N:'#002141',O:'#c1954b'};
+const AR=(p,c,x1,y1,x2,y2,w=3.5)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${CL[c]}" stroke-width="${w}" marker-end="url(#${p}${c})"/>`;
+const TX=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
+const sorter=(poolId,aId,bId,items,colA,colB)=>{const pool=$('#'+poolId);pool.innerHTML=items.map((s,i)=>`<button class="ctrl" data-st="${i}" style="font-size:19px;padding:8px 14px;font-weight:500">${s[1]}</button>`).join('');
+ pool.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const s=items[+b.dataset.st],a=s[0]==='a',d=document.createElement('div');d.className='we';d.style.cssText=`font-size:20px;margin:0 0 8px;padding:8px 14px;border-color:${a?colA:colB};background:${a?colA+'18':colB+'18'}`;d.textContent=s[1];$('#'+(a?aId:bId)).appendChild(d);b.remove()})};
+
+const UIC=['#b2182b','#d6342c','#e8582a','#f08a24','#f6b329','#f5d330','#d6dc3a','#5fb548','#2e9b6a','#2a8fa8','#2f6fc0','#3b4fb5','#4b3aa6','#5b2c91','#4a1f7a'];
+const UIN=['red','red','red','orange','orange','yellow','yellow','green','blue-green','blue-green','blue','blue','purple','purple','purple'];
+const bold=(x,y,t,o='')=>TX(x,y,t,`font-size="20" font-weight="800" fill="#002141" ${o}`);
+const grey=(x,y,t,o='')=>TX(x,y,t,`font-size="16" fill="#5d6779" ${o}`);
+const ion=(x,y,r,fill,stroke,lab,fs=15,tc='#002141')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`+TX(x,y+fs*.36,lab,`text-anchor="middle" font-size="${fs}" font-weight="800" fill="${tc}"`);
+/* lab glassware */
+const GL={
+ beaker:(x,y,w,h,liq,lev,extra='')=>`<path d="M${x} ${y+h-lev}h${w}v${lev-10}a10 10 0 0 1-10 10h${-w+20}a10 10 0 0 1-10-10z" fill="${liq}" class="tint"/>${extra}<path d="M${x-6} ${y}h6v${h-10}a10 10 0 0 0 10 10h${w-20}a10 10 0 0 0 10-10V${y}h6" fill="none" stroke="#002141" stroke-width="3"/>`,
+ wtube:(x,y,h,w,liq,lev,extra='')=>`<path d="M${x-w} ${y+h-lev}h${2*w}v${lev}a${w} ${w} 0 0 1-${2*w} 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-w} ${y}v${h}a${w} ${w} 0 0 0 ${2*w} 0V${y}" fill="none" stroke="#002141" stroke-width="3.5"/>`,
+ tube:(x,y,h,liq,lev,extra='')=>`<path d="M${x-22} ${y+h-lev}h44v${lev}a22 22 0 0 1-44 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-22} ${y}v${h}a22 22 0 0 0 44 0V${y}" fill="none" stroke="#002141" stroke-width="3"/>`,
+ flask:(x,y,liq,extra='')=>`<path d="M${x-50} ${y+100}h100l14 26a10 10 0 0 1-9 15h-110a10 10 0 0 1-9-15z" fill="${liq}" class="tint"/>${extra}<path d="M${x-12} ${y}v40l-60 92a10 10 0 0 0 9 15h126a10 10 0 0 0 9-15l-60-92v-40" fill="none" stroke="#002141" stroke-width="3"/>`,
+ bunsen:(x,y,on)=>`<rect x="${x-10}" y="${y}" width="20" height="60" fill="#7a8494"/><rect x="${x-34}" y="${y+60}" width="68" height="12" rx="4" fill="#5d6779"/>`+(on?`<path d="M${x} ${y-4}q-20-34 0-74q20 40 0 74z" fill="#5aa9e6" opacity=".85"/><path d="M${x} ${y-6}q-9-18 0-40q9 22 0 40z" fill="#f6c042"/>`:''),
+ tripod:(x,y,w)=>`<path d="M${x-w/2} ${y}h${w}" stroke="#5d6779" stroke-width="6"/><path d="M${x-w/2+10} ${y}l-14 92M${x+w/2-10} ${y}l14 92M${x} ${y}v92" stroke="#5d6779" stroke-width="4"/>`,
+ basin:(x,y,w,liq,extra='')=>`<path d="M${x-w/2+16} ${y+18}q${w/2-16} ${44} ${w-32} 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-w/2} ${y}q${w/2} ${80} ${w} 0" fill="none" stroke="#002141" stroke-width="3"/>`,
+ funnel:(x,y,paper=true,res='')=>`<path d="M${x-70} ${y}L${x-10} ${y+80}v60M${x+70} ${y}L${x+10} ${y+80}v60" fill="none" stroke="#002141" stroke-width="3"/>`+(paper?`<path d="M${x-62} ${y+6}L${x} ${y+86}L${x+62} ${y+6}" fill="#fff" stroke="#9aa4b5" stroke-width="2"/>`:'')+res,
+ crystals:(x,y,n,col='#2f7fd6',seed=3,sp=120)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++){const cx=x+(R()-.5)*sp,cy=y+(R()-.5)*16,k=8+R()*8;s+=`<path d="M${cx} ${cy-k}l${k*.8} ${k}l${-k*.8} ${k}l${-k*.8} ${-k}z" fill="${col}" stroke="#1b4f8f" stroke-width="1.2"/>`}return s},
+ bubbles:(x,y,w,n,seed=1,cls='rise')=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle class="${cls}" cx="${x+(R()-.5)*w}" cy="${y-R()*10}" r="${3+R()*4}" fill="#fff" stroke="#5d6779" stroke-width="1.2" style="animation-delay:${(R()*2.2).toFixed(2)}s"/>`;return s}
+};
+const stepper=(btnId,svgId,outId,steps,draw)=>{const host=$('#'+btnId);host.innerHTML=steps.map((s,i)=>`<button class="ctrl" data-sp="${i}" style="font-size:18px;padding:8px 14px">${i+1}. ${s[0]}</button>`).join('');
+ const show=i=>{$$('#'+btnId+' [data-sp]').forEach(b=>b.classList.toggle('sel',+b.dataset.sp===i));$('#'+svgId).innerHTML=draw(i);$('#'+outId).innerHTML=`<div class="card" style="background:#fff;font-size:22px;line-height:1.45"><h3 style="margin-bottom:6px">Step ${i+1}: ${steps[i][0]}</h3>${steps[i][1]}</div>`+(steps[i][2]?`<div class="tip" style="margin-top:12px;font-size:20px">${steps[i][2]}</div>`:'')};
+ host.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b)show(+b.dataset.sp)});show(0)};
+const TB=(x,y,w,n,t,seed,sp=60,h=110)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++){const ox=(R()-.5)*w,ph=R(),r=3+R()*3,k=((t/1000)*sp/h+ph)%1;s+=`<circle cx="${(x+ox+Math.sin(k*9+i)*3).toFixed(1)}" cy="${(y-k*h).toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" stroke="#5d6779" stroke-width="1.2" opacity="${(k<.1?k*10:1-k*.5).toFixed(2)}"/>`}return s};
+
+/* ---------- big lab kit for method slides ---------- */
+const LB=(px,py,tx,ty,t,a='start',c='#002141')=>`<circle cx="${px}" cy="${py}" r="4.5" fill="#c1954b"/><path d="M${px} ${py}L${tx} ${ty}" stroke="#c1954b" stroke-width="2.2"/>`+TX(tx+(a==='end'?-8:8),ty+7,t,`text-anchor="${a}" font-size="21" font-weight="800" fill="${c}"`);
+const LBs=(x,y,t,a='start')=>TX(x,y,t,`text-anchor="${a}" font-size="17" fill="#5d6779"`);
+const KIT={
+ rig:(cx,gy,flame)=>{let s=`<rect x="${cx-150}" y="${gy}" width="300" height="9" rx="2" fill="#9aa4b5"/>`;for(let i=0;i<14;i++)s+=`<path d="M${cx-140+i*20} ${gy+1}v7" stroke="#e6e9ee" stroke-width="2"/>`;
+  s+=`<path d="M${cx-128} ${gy+9}L${cx-150} 452M${cx+128} ${gy+9}L${cx+150} 452" stroke="#5d6779" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<rect x="${cx-12}" y="${gy+70}" width="24" height="${372-gy}" fill="#7a8494"/><rect x="${cx-48}" y="440" width="96" height="14" rx="5" fill="#5d6779"/><circle cx="${cx}" cy="420" r="6" fill="#3f4652"/>`;
+  if(flame)s+=`<path d="M${cx} ${gy+68}q-26-34 0-62q26 30 0 62z" fill="#5aa9e6" opacity=".85"/><path d="M${cx} ${gy+66}q-11-16 0-34q11 18 0 34z" fill="#f6c042"/>`;return s},
+ stand:(rx,top,clampY,toX)=>`<rect x="${rx-70}" y="440" width="200" height="14" rx="4" fill="#5d6779"/><rect x="${rx-5}" y="${top}" width="10" height="${440-top}" fill="#7a8494"/><path d="M${rx+5} ${clampY}H${toX}" stroke="#5d6779" stroke-width="8"/><rect x="${rx-9}" y="${clampY-9}" width="18" height="18" rx="3" fill="#3f4652"/>`,
+ tile:(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="14" rx="3" fill="#fff" stroke="#9aa4b5" stroke-width="2"/>`,
+ flask:(cx,top,liq,extra='')=>{const b=top+190;return `<path d="M${cx-78} ${b-46}h156l14 28a12 12 0 0 1-11 18h-162a12 12 0 0 1-11-18z" fill="${liq}" class="tint"/>${extra}<path d="M${cx-16} ${top}v60l-80 110a12 12 0 0 0 11 18h170a12 12 0 0 0 11-18l-80-110v-60" fill="none" stroke="#002141" stroke-width="3.5"/>`},
+ funnel:(cx,top,res='')=>`<path d="M${cx-90} ${top}L${cx-12} ${top+100}v70M${cx+90} ${top}L${cx+12} ${top+100}v70" fill="none" stroke="#002141" stroke-width="3.5"/><path d="M${cx-80} ${top+6}L${cx} ${top+104}L${cx+80} ${top+6}" fill="#fff" stroke="#9aa4b5" stroke-width="2.5"/>${res}`,
+ basin:(cx,rim,w,liq,extra='')=>`<path d="M${cx-w/2+22} ${rim+16}Q${cx} ${rim+66} ${cx+w/2-22} ${rim+16}z" fill="${liq}" class="tint"/>${extra}<path d="M${cx-w/2} ${rim}Q${cx} ${rim+84} ${cx+w/2} ${rim}" fill="none" stroke="#002141" stroke-width="3.5"/>`,
+ rod:(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#aab3c0" stroke-width="8" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#e7ebf0" stroke-width="3" stroke-linecap="round"/>`,
+ steam:(cx,y,n=3)=>Array.from({length:n},(_,k)=>`<path class="wisp" d="M${cx-30+k*30} ${y}q10-12 0-24q-10-12 0-24" fill="none" stroke="#9aa4b5" stroke-width="3" style="animation-delay:${k*.6}s"/>`).join(''),
+ burette:(cx,top,lev,liq='#eef4fb')=>{let s=`<rect x="${cx-18}" y="${top}" width="36" height="270" rx="4" fill="#fff" stroke="#002141" stroke-width="3"/><rect x="${cx-15}" y="${top+4+(1-lev)*260}" width="30" height="${lev*260}" fill="${liq}"/>`;for(let k=0;k<=12;k++)s+=`<path d="M${cx+18} ${top+10+k*20}h-${k%5?8:14}" stroke="#002141" stroke-width="1.5"/>`;
+  return s+`<path d="M${cx} ${top+270}v42" stroke="#002141" stroke-width="6"/><rect x="${cx-22}" y="${top+280}" width="44" height="10" rx="3" fill="#3f4652"/>`},
+ bottle:(x,y)=>`<path d="M${x} ${y+40}h90v110a10 10 0 0 1-10 10h-70a10 10 0 0 1-10-10z" fill="#eef4fb" stroke="#002141" stroke-width="3"/><rect x="${x+30}" y="${y}" width="30" height="40" fill="#fff" stroke="#002141" stroke-width="3"/><path d="M${x+60} ${y+12}q70-10 80 40" fill="none" stroke="#002141" stroke-width="4"/>`,
+ blackLayer:(cx,y,w,n,seed)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${cx+(R()-.5)*w}" cy="${y+R()*16}" r="${3+R()*3}" fill="#1d1d1d"/>`;return s},
+ whiteLayer:(cx,y,w,n,seed)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${cx+(R()-.5)*w}" cy="${y+R()*20}" r="${3+R()*3}" fill="#fff" stroke="#9aa4b5" stroke-width="1.2"/>`;return s}
+};
+
+/* ---------- ions in acids and alkalis ---------- */
+{const scene=(id,cat,an,catL,anL,catC,anC,eq)=>{const R=rng(id.length*7);let s=GL.beaker(40,20,250,190,'#eaf2fc',150);
+  const pts=[];while(pts.length<10){const x=72+R()*186,y=90+R()*100;if(pts.every(q=>Math.hypot(q[0]-x,q[1]-y)>42))pts.push([x,y])}
+  pts.forEach((q,i)=>s+=i%2?ion(q[0],q[1],19,anC[0],anC[1],anL,16):ion(q[0],q[1],19,catC[0],catC[1],catL,16));
+  s+=bold(320,70,eq,'font-size="21"')+ion(340,120,19,catC[0],catC[1],catL,16)+TX(368,127,cat,'font-size="19" fill="#002141"')+ion(340,175,19,anC[0],anC[1],anL,16)+TX(368,182,an,'font-size="19" fill="#002141"');
+  $('#'+id).innerHTML=s};
+ scene('ionAcid','H⁺: makes it acidic','chloride ion','H⁺','Cl⁻',['#fde3d8','#e4572e'],['#d8f0dd','#16935a'],'hydrochloric acid');
+ scene('ionAlk','OH⁻: makes it alkaline','sodium ion','OH⁻','Na⁺',['#dbe9f9','#1f7fd0'],['#eceef2','#7a8494'],'sodium hydroxide')}
+
+/* ---------- pH slider ---------- */
+{const EX=['battery acid','stomach acid, dilute HCl','lemon juice','vinegar (ethanoic acid)','acid rain','black coffee','rain water, milk','pure water, NaCl(aq)','sea water, toothpaste','baking soda','milk of magnesia','aqueous ammonia','limewater','dilute NaOH','drain cleaner'];
+ const sv=$('#phSvg'),cw=100,x0=0;
+ function draw(p){let s='';for(let i=0;i<15;i++){const x=x0+i*cw;s+=`<rect x="${x+2}" y="70" width="${cw-4}" height="90" rx="10" fill="${UIC[i]}" ${i===p?'stroke="#002141" stroke-width="5"':''}/>`+TX(x+cw/2,128,i,`text-anchor="middle" font-size="34" font-weight="800" fill="${i>=10||i<=1?'#fff':'#002141'}"`)}
+  s+=`<path d="M${x0+p*cw+cw/2} 62l-14-22h28z" fill="#002141"/>`+TX(x0+p*cw+cw/2,30,EX[p],`text-anchor="${p<2?'start':p>12?'end':'middle'}" font-size="22" font-weight="800" fill="#002141"`);
+  s+=`<path d="M690 200H24" stroke="#e4572e" stroke-width="6" marker-end="url(#phmR)"/><path d="M810 200H1476" stroke="#1f7fd0" stroke-width="6" marker-end="url(#phmB)"/>`;s=MK('phm')+s;
+  s+=bold(10,240,'MORE ACIDIC · more H⁺ ions','fill="#e4572e"')+bold(1490,240,'MORE ALKALINE · more OH⁻ ions','text-anchor="end" fill="#1f7fd0"')+bold(750,250,'NEUTRAL (7)','text-anchor="middle" fill="#16935a"')+`<path d="M750 186v34" stroke="#16935a" stroke-width="4"/>`;
+  s+=grey(750,290,'Each step of 1 pH unit = 10 times the H⁺ concentration','text-anchor="middle" font-size="22"');
+  sv.innerHTML=s;
+  const kind=p<7?(p<=2?'strongly acidic':p<=4?'acidic':'weakly acidic'):p===7?'neutral':(p>=12?'strongly alkaline':p>=10?'alkaline':'weakly alkaline');
+  $('#phOut').innerHTML=`<p style="margin:0 0 8px;font-size:30px"><b>pH ${p}</b>: ${kind}</p><p style="margin:0 0 6px">Example: <b>${EX[p]}</b></p><p style="margin:0 0 6px">Universal indicator: <b style="color:${UIC[p]}">${UIN[p]}</b></p><p class="mute" style="margin:0;font-size:20px">${p<7?'Contains more H⁺ ions than OH⁻ ions.':p===7?'Equal H⁺ and OH⁻ ions.':'Contains more OH⁻ ions than H⁺ ions.'}</p>`}
+ $('#phR').oninput=e=>draw(+e.target.value);draw(3);
+ const oa=[1,2,3,4,5,6,7].map(v=>`<option>${v}</option>`).join('');$('#phA').innerHTML=oa;$('#phB').innerHTML=oa;$('#phA').value=3;$('#phB').value=6;
+ const cmp=()=>{const a=+$('#phA').value,b=+$('#phB').value,lo=Math.min(a,b),hi=Math.max(a,b),f=10**(hi-lo);
+  $('#phCmp').innerHTML=a===b?'Same pH: same H⁺ concentration.':`pH <b>${lo}</b> has <b style="color:var(--hot);font-size:32px">${f.toLocaleString()}×</b> the H⁺ concentration of pH ${hi}<br><span class="mute" style="font-size:19px">${hi-lo} step${hi-lo>1?'s':''} of 10: ${Array(hi-lo).fill('10').join(' × ')}</span>`};
+ $('#phA').onchange=cmp;$('#phB').onchange=cmp;cmp()}
+
+/* ---------- indicators ---------- */
+{const SOL=[['dilute HCl',1],['ethanoic acid',3],['pure water',7],['NaCl(aq)',7],['aqueous ammonia',10],['NaOH(aq)',13]];
+ const lit=p=>p<6?['#d6342c','red']:p>8?['#2f6fc0','blue']:['#8a4fb0','purple'];
+ const mo=p=>p<3.1?['#d6342c','red']:p<4.4?['#f08a24','orange']:['#f2cf2a','yellow'];
+ const th=p=>p>=10?['#2f6fc0','blue']:['#eef2f7','colourless'];
+ const ui=p=>[UIC[p],UIN[p]];
+ const IND=[['litmus',lit],['methyl orange',mo],['thymolphthalein',th],['universal indicator',ui]];
+ $('#indPick').innerHTML=SOL.map((s,i)=>`<button class="ctrl" data-in="${i}">${s[0]}</button>`).join('');
+ let cur=-1;
+ function draw(i){cur=i;$$('[data-in]').forEach(b=>b.classList.toggle('sel',+b.dataset.in===i));const p=i<0?null:SOL[i][1];let s='';
+  IND.forEach((d,k)=>{const x=190+k*370,c=p===null?['#eef2f7','—']:d[1](p);
+   s+=GL.wtube(x,20,200,48,c[0],150)+bold(x,300,d[0].toUpperCase(),'text-anchor="middle"')+TX(x,330,p===null?'choose a solution':c[1],`text-anchor="middle" font-size="24" font-weight="800" fill="${p===null?'#5d6779':(c[1]==='colourless'?'#5d6779':c[1]==='yellow'?'#a98a00':c[0])}"`);
+   if(p!==null)s+=`<circle class="fall" cx="${x}" cy="6" r="7" fill="${c[0]==='#eef2f7'?'#9aa4b5':c[0]}" style="animation-iteration-count:1"/>`});
+  if(p!==null)s+=TX(750,368,`${SOL[i][0]} · pH ${p}`,'text-anchor="middle" font-size="22" font-weight="800" fill="#946c2c"');
+  $('#indSvg').innerHTML=s}
+ $('#indPick').addEventListener('click',e=>{const b=e.target.closest('[data-in]');if(b)draw(+b.dataset.in)});draw(-1)}
+
+/* ---------- reactions of acids builder ---------- */
+{const AC=[['hydrochloric acid','HCl','chloride'],['sulfuric acid','H2SO4','sulfate'],['nitric acid','HNO3','nitrate']];
+ const RE=[['magnesium','Mg','metal'],['zinc','Zn','metal'],['copper','Cu','none'],['copper(II) oxide','CuO','base'],['sodium hydroxide','NaOH','alkali'],['calcium carbonate','CaCO3','carb'],['sodium carbonate','Na2CO3','carb']];
+ const EQ={
+  Mg:['Mg + 2HCl → MgCl2 + H2','Mg + H2SO4 → MgSO4 + H2','Mg + 2HNO3 → Mg(NO3)2 + H2'],
+  Zn:['Zn + 2HCl → ZnCl2 + H2','Zn + H2SO4 → ZnSO4 + H2','Zn + 2HNO3 → Zn(NO3)2 + H2'],
+  CuO:['CuO + 2HCl → CuCl2 + H2O','CuO + H2SO4 → CuSO4 + H2O','CuO + 2HNO3 → Cu(NO3)2 + H2O'],
+  NaOH:['NaOH + HCl → NaCl + H2O','2NaOH + H2SO4 → Na2SO4 + 2H2O','NaOH + HNO3 → NaNO3 + H2O'],
+  CaCO3:['CaCO3 + 2HCl → CaCl2 + H2O + CO2','CaCO3 + H2SO4 → CaSO4 + H2O + CO2','CaCO3 + 2HNO3 → Ca(NO3)2 + H2O + CO2'],
+  Na2CO3:['Na2CO3 + 2HCl → 2NaCl + H2O + CO2','Na2CO3 + H2SO4 → Na2SO4 + H2O + CO2','Na2CO3 + 2HNO3 → 2NaNO3 + H2O + CO2']};
+ const MET={Mg:'magnesium',Zn:'zinc',CuO:'copper(II)',NaOH:'sodium',CaCO3:'calcium',Na2CO3:'sodium'};
+ let a=0,r=0;
+ $('#acAcid').innerHTML=AC.map((x,i)=>`<button class="ctrl" data-aa="${i}">${x[0]}</button>`).join('');
+ $('#acRea').innerHTML=RE.map((x,i)=>`<button class="ctrl" data-ar="${i}" style="font-size:19px">${x[0]}</button>`).join('');
+ function draw(){$$('[data-aa]').forEach(b=>b.classList.toggle('sel',+b.dataset.aa===a));$$('[data-ar]').forEach(b=>b.classList.toggle('sel',+b.dataset.ar===r));
+  const A=AC[a],X=RE[r],k=X[2],blue=X[1]==='CuO';let s='';
+  let solid='';if(k==='metal')solid=`<rect x="180" y="318" width="80" height="14" rx="3" fill="#a9b0bb" stroke="#5d6779"/>`;
+  else if(k==='base')solid=`<ellipse cx="220" cy="356" rx="36" ry="9" fill="#222"/>`;
+  else if(k==='carb')solid=[0,1,2,3].map(i=>`<rect x="${192+i*15}" y="${346-(i%2)*8}" width="16" height="13" rx="2" fill="#f4efe4" stroke="#946c2c"/>`).join('');
+  else if(k==='none')solid=`<path d="M184 330h72v14h-72z" fill="#c87533" stroke="#8a4b1c"/>`;
+  const gas=k==='metal'||k==='carb';
+  s+=GL.wtube(220,80,260,46,blue?'#7fb7e8':'#eaf2fc',170,solid+(gas?GL.bubbles(220,330,60,14,r+1):'')+(k==='base'?`<path d="M200 220q20 -10 40 0" stroke="#fff" stroke-width="0"/>`:''));
+  s+=bold(220,410,A[0],'text-anchor="middle" font-size="18"')+bold(220,444,'+ '+X[0],'text-anchor="middle" font-size="18"');
+  if(k==='metal')s+=`<path d="M320 60h120" stroke="#946c2c" stroke-width="8" stroke-linecap="round"/><path d="M440 60q14-16 6-32q16 10 10 30z" fill="#f6c042"/>`+bold(400,110,'"squeaky pop"','text-anchor="middle" fill="#946c2c"')+grey(400,134,'lighted splint: hydrogen','text-anchor="middle"');
+  if(k==='carb')s+=GL.tube(440,180,160,'#f2f2ee',110,`<rect x="420" y="250" width="40" height="80" fill="#fff" opacity=".7"/>`)+`<path d="M220 60V30H440V230" fill="none" stroke="#002141" stroke-width="5"/>`+bold(440,410,'limewater turns milky','text-anchor="middle" font-size="18" fill="#946c2c"')+grey(440,436,'gas: carbon dioxide','text-anchor="middle"');
+  if(k==='base')s+=''+bold(430,200,'warm gently','text-anchor="middle"')+grey(430,226,'black solid dissolves','text-anchor="middle"')+grey(430,250,'blue solution forms','text-anchor="middle"');
+  if(k==='alkali')s+=bold(430,200,'no visible change','text-anchor="middle"')+grey(430,226,'mixture gets warm','text-anchor="middle"')+grey(430,250,'use an indicator','text-anchor="middle"');
+  $('#acSvg').innerHTML=s;
+  if(k==='none'){$('#acOut').innerHTML=`<div class="card" style="background:#fff;font-size:24px"><h3 class="hot">No reaction</h3><p style="margin:0">Copper is <b>below hydrogen</b> in the reactivity series, so it does not react with dilute acids.</p><p class="mute" style="font-size:20px">To make a copper salt, use copper(II) oxide or copper(II) carbonate instead.</p></div>`;return}
+  const salt=MET[X[1]]+' '+A[2],prod=k==='metal'?'hydrogen':k==='carb'?'water + carbon dioxide':'water';
+  const type=k==='metal'?'acid + metal → salt + hydrogen (redox, <b>not</b> neutralisation)':k==='carb'?'acid + carbonate → salt + water + carbon dioxide':'acid + base → salt + water (<b>neutralisation</b>)';
+  $('#acOut').innerHTML=`<div class="card" style="background:#fff"><p class="mute" style="font-size:19px;margin:0 0 6px">${type}</p>
+   <p style="font-size:24px;margin:0 0 10px">${X[0]} + ${A[0]} → <b style="color:var(--goldt)">${salt}</b> + ${prod}</p>
+   <p style="font-size:30px;font-weight:800;margin:0 0 10px;color:var(--ink)">${fmt(EQ[X[1]][a])}</p>
+   <p style="font-size:21px;margin:0">Salt: <b>${salt}</b>, a <b>${A[2]}</b> because the acid is ${A[0]}.</p></div>`+
+   (X[1]==='CaCO3'&&a===1?`<div class="tip" style="margin-top:12px;font-size:20px"><b>Watch out:</b> calcium sulfate is insoluble. It coats the lumps and the fizzing soon stops.</div>`:'')+
+   (a===2&&k==='metal'?`<div class="tip" style="margin-top:12px;font-size:20px">Nitric acid often gives oxides of nitrogen with metals; in exams use HCl or H₂SO₄ for metal + acid.</div>`:'')}
+ $('#acAcid').addEventListener('click',e=>{const b=e.target.closest('[data-aa]');if(b){a=+b.dataset.aa;draw()}});
+ $('#acRea').addEventListener('click',e=>{const b=e.target.closest('[data-ar]');if(b){r=+b.dataset.ar;draw()}});draw()}
+
+/* ---------- neutralisation simulator ---------- */
+{let v=0;const pts=[];
+ const pH=v=>{const h=2.5e-3-v*1e-4,V=(25+v)/1000;if(Math.abs(h)<1e-9)return 7;return h>0?-Math.log10(h/V):14+Math.log10(-h/V)};
+ const R=rng(9),slots=[];while(slots.length<40){const x=95+R()*330,y=290+R()*170;if(slots.every(q=>Math.hypot(q[0]-x,q[1]-y)>30))slots.push([x,y])}
+ function draw(){const p=pH(v),ci=Math.max(0,Math.min(14,Math.round(p)));
+  const nH=v<25?Math.round(10*(25-v)/25):0,nOH=v>25?Math.min(10,Math.round(10*(v-25)/25)):0,nNa=Math.min(16,Math.round(10*v/25)),nW=Math.round(Math.min(v,25)/2.5);
+  let s=GL.beaker(70,240,380,250,UIC[ci],230);const list=[];
+  for(let i=0;i<nH;i++)list.push(['H⁺','#fde3d8','#e4572e']);for(let i=0;i<10;i++)list.push(['Cl⁻','#d8f0dd','#16935a']);for(let i=0;i<nNa;i++)list.push(['Na⁺','#eceef2','#7a8494']);for(let i=0;i<nOH;i++)list.push(['OH⁻','#dbe9f9','#1f7fd0']);
+  list.slice(0,slots.length-nW).forEach((d,i)=>s+=ion(slots[i][0],slots[i][1],14,d[1],d[2],d[0],12));
+  for(let i=0;i<nW;i++){const q=slots[39-i];s+=`<g transform="translate(${q[0]},${q[1]})"><circle r="11" fill="#f6c3b0" stroke="#e4572e" stroke-width="1.5"/><circle cx="-10" cy="-9" r="6" fill="#fff" stroke="#5d6779"/><circle cx="10" cy="-9" r="6" fill="#fff" stroke="#5d6779"/></g>`}
+  const lev=Math.max(10,190-v*3.4);
+  s+=`<rect x="236" y="10" width="48" height="200" rx="4" fill="#fff" stroke="#002141" stroke-width="3"/><rect x="239" y="${210-lev}" width="42" height="${lev-2}" fill="#dbe9f9"/><path d="M260 210v24" stroke="#002141" stroke-width="5"/>`;
+  for(let i=0;i<9;i++)s+=`<path d="M284 ${30+i*20}h-10" stroke="#002141" stroke-width="1.5"/>`;
+  s+=bold(300,40,'NaOH(aq)','font-size="18"')+grey(300,62,'0.10 mol/dm³')+bold(470,300,'25.0 cm³ HCl(aq)','font-size="17"')+grey(470,322,'0.10 mol/dm³')+grey(470,344,'+ universal indicator');
+  s+=TX(470,420,'pH '+p.toFixed(1),`font-size="40" font-weight="800" fill="${UIC[ci]}"`);
+  s+=`<g transform="translate(470 460)">`+ion(0,0,11,'#fde3d8','#e4572e','H⁺',10)+grey(16,5,'H⁺')+ion(70,0,11,'#dbe9f9','#1f7fd0','OH⁻',9)+grey(86,5,'OH⁻')+`<circle cx="152" cy="0" r="9" fill="#f6c3b0" stroke="#e4572e"/>`+grey(166,5,'H₂O')+`</g>`;
+  $('#nuSvg').innerHTML=s;
+  const X=x=>60+x*12.4,Y=y=>290-y*19;let g=`<path d="M60 20V290H690" fill="none" stroke="#002141" stroke-width="2.5"/>`;
+  for(let k=0;k<=14;k+=7)g+=grey(50,Y(k)+5,k,'text-anchor="end"')+`<path d="M60 ${Y(k)}H690" stroke="#eceae3"/>`;
+  for(let k=0;k<=50;k+=10)g+=grey(X(k),312,k,'text-anchor="middle"');
+  g+=grey(375,328,'volume of NaOH added / cm³','text-anchor="middle" font-size="15"')+`<path d="M${X(25)} 20V290" stroke="#16935a" stroke-width="2" stroke-dasharray="6 5"/>`+TX(X(25)+6,36,'neutral point: 25.0 cm³','font-size="15" font-weight="800" fill="#16935a"');
+  g+=`<path d="M${X(0)} ${Y(7)}H690" stroke="#16935a" stroke-width="1" stroke-dasharray="3 5"/>`;
+  pts.forEach(q=>g+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="5" fill="${UIC[Math.round(q[1])]}" stroke="#002141"/>`);
+  $('#nuGraph').innerHTML=g;
+  $('#nuOut').innerHTML=`Added <b>${v} cm³</b> · pH <b>${p.toFixed(1)}</b> · ${v<25?'acid in excess: H⁺ ions left over':v===25?'<b style="color:var(--ok)">exactly neutralised: all H⁺ + OH⁻ → H₂O</b>':'alkali in excess: OH⁻ ions left over'}<br><span class="mute" style="font-size:19px">Na⁺ and Cl⁻ are <b>spectator ions</b>: they stay in solution as sodium chloride.</span>`}
+ const add=n=>{for(let i=0;i<n&&v<50;i++){v++;pts.push([v,pH(v)])}draw()};
+ $('#nuAdd').onclick=()=>add(1);$('#nuAdd5').onclick=()=>add(5);$('#nuReset').onclick=()=>{v=0;pts.length=0;pts.push([0,pH(0)]);draw()};pts.push([0,pH(0)]);draw()}
+
+/* ---------- bases venn + ammonium test ---------- */
+{const big=(x,y,t)=>TX(x,y,t,'font-size="24" font-weight="800" fill="#002141"');
+ $('#venn').innerHTML=`<ellipse cx="300" cy="165" rx="290" ry="155" fill="#f4f8fd" stroke="#1f7fd0" stroke-width="3"/><ellipse cx="395" cy="190" rx="180" ry="108" fill="#dbe9f9" stroke="#1f7fd0" stroke-width="3"/>`+
+  TX(150,92,'BASES','text-anchor="middle" font-size="26" font-weight="800" fill="#1f7fd0"')+TX(140,118,'insoluble metal oxides','text-anchor="middle" font-size="16" fill="#5d6779"')+TX(140,138,'and hydroxides','text-anchor="middle" font-size="17" fill="#5d6779"')+big(84,184,'CuO')+big(84,220,'MgO')+big(74,256,'Fe(OH)₃')+
+  TX(400,138,'ALKALIS','text-anchor="middle" font-size="26" font-weight="800" fill="#1f7fd0"')+TX(400,164,'soluble bases → OH⁻(aq)','text-anchor="middle" font-size="17" fill="#1c2434"')+TX(400,210,'NaOH · KOH','text-anchor="middle" font-size="24" font-weight="800" fill="#002141"')+TX(400,248,'Ca(OH)₂ · NH₃(aq)','text-anchor="middle" font-size="24" font-weight="800" fill="#002141"');
+ let t0=0;const sv=$('#nhSvg');
+ function draw(t){const on=t0>0,k=on?Math.min(1,(t-t0)/3500):0;let s='';
+  s+=`<path d="M80 20h40v14h40" stroke="#5d6779" stroke-width="7" fill="none"/>`;
+  s+=GL.wtube(200,40,180,32,'#eef4fb',80,`<rect x="178" y="232" width="44" height="18" rx="4" fill="#fff" stroke="#9aa4b5"/>`)+`<rect x="164" y="80" width="72" height="18" rx="4" fill="#7d6a58"/>`.replace('fill="#7d6a58"','fill="#c9b79a" opacity=".8"');
+  s+=`<rect x="190" y="282" width="20" height="36" fill="#7a8494"/><rect x="160" y="318" width="80" height="10" rx="4" fill="#5d6779"/>`+(on?`<path d="M200 282q-18-24 0-46q18 22 0 46z" fill="#5aa9e6" opacity=".85"/><path d="M200 280q-8-11 0-22q8 11 0 22z" fill="#f6c042"/>`:'');
+  if(on)for(let i=0;i<5;i++){const q=((t-t0)/1600+i/5)%1;s+=`<path d="M${186+i*7} ${190-q*150}q8-10 0-20q-8-10 0-20" fill="none" stroke="#9aa4b5" stroke-width="2.5" opacity="${(1-q).toFixed(2)}"/>`}
+  const c=k<.5?'#e57373':`rgb(${Math.round(229-(229-63)*(k-.5)*2)},${Math.round(115+(127-115)*(k-.5)*2)},${Math.round(115+(200-115)*(k-.5)*2)})`;
+  s+=`<rect x="166" y="6" width="68" height="30" rx="4" fill="${c}" stroke="#002141" stroke-width="2"/>`;
+  s+=LB(236,20,330,22,k>.6?'damp litmus: red → BLUE':'damp red litmus paper')+(k>.6?LBs(338,50,'ammonia is alkaline'):'');
+  s+=LB(232,150,330,120,on?'ammonia gas, NH₃ (pungent)':'test tube')+LB(232,232,330,210,'NH₄Cl(s) + NaOH(aq)')+LB(212,282,330,290,on?'warm gently':'Bunsen burner');
+  sv.innerHTML=s;
+  $('#nhMsg').innerHTML=k>.6?'<b style="color:var(--ok)">Ammonia gas, NH₃, is given off.</b> This is the test for the ammonium ion, NH₄⁺.':'';}
+ $('#nhGo').onclick=()=>{t0=performance.now()};$('#nhReset').onclick=()=>{t0=0;draw(0)};draw(0);
+ TICK.push(t=>{if(t0&&live(sv))draw(t)})}
+
+/* ---------- proton transfer ---------- */
+{const H='#ffffff';const C={Cl:['#bfe6c6','#16935a'],O:['#f6c3b0','#e4572e'],N:['#cfe0f6','#1f7fd0']};
+ const CASES=[
+  {d:{el:'Cl',hs:[]},a:{el:'O',hs:[55,-55]},dn:'HCl',an:'H₂O',pd:'Cl⁻',pa:'H₃O⁺',eq:'HCl + H₂O → Cl⁻ + H₃O⁺',note:'Water accepts the proton, so here water acts as a <b>base</b>. H₃O⁺ is how H⁺(aq) really exists in water.'},
+  {d:{el:'O',hs:[235]},a:{el:'N',hs:[60,-60,0]},dn:'H₂O',an:'NH₃',pd:'OH⁻',pa:'NH₄⁺',eq:'H₂O + NH₃ ⇌ OH⁻ + NH₄⁺',note:'Ammonia accepts a proton from water, so NH₃ is a <b>base</b>. The OH⁻ formed makes the solution alkaline (pH about 10–11).'},
+  {d:{el:'Cl',hs:[]},a:{el:'N',hs:[60,-60,0]},dn:'HCl',an:'NH₃',pd:'Cl⁻',pa:'NH₄⁺',eq:'HCl + NH₃ → NH₄⁺Cl⁻',note:'No water needed: the proton passes straight from HCl to NH₃. White smoke of ammonium chloride forms.'}];
+ let ci=0,t0=0;const sv=$('#ptSvg');
+ const atom=(x,y,el,ang,tag)=>{let s='';ang.forEach(a=>{const r=a*Math.PI/180;s+=`<circle cx="${x+Math.cos(r)*62}" cy="${y-Math.sin(r)*62}" r="24" fill="${H}" stroke="#5d6779" stroke-width="2"/>`+TX(x+Math.cos(r)*62,y-Math.sin(r)*62+7,'H','text-anchor="middle" font-size="20" font-weight="800" fill="#5d6779"')});
+  return s+`<circle cx="${x}" cy="${y}" r="48" fill="${C[el][0]}" stroke="${C[el][1]}" stroke-width="3"/>`+TX(x,y+10,el,`text-anchor="middle" font-size="30" font-weight="800" fill="${C[el][1]}"`)};
+ function draw(t){const c=CASES[ci],k=t0?Math.min(1,(t-t0)/1400):0,e=k<.5?2*k*k:1-2*(1-k)*(1-k);
+  const dx=420,ax=1080,y=190,sx=dx+62,ex=ax-62,px=sx+(ex-sx)*e,py=y-Math.sin(e*Math.PI)*90;let s=MK('pt');
+  s+=atom(dx,y,c.d.el,c.d.hs)+atom(ax,y,c.a.el,c.a.hs);
+  s+=`<circle cx="${px}" cy="${py}" r="26" fill="#fff4d6" stroke="#c1954b" stroke-width="4"/>`+TX(px,py+8,'H⁺','text-anchor="middle" font-size="20" font-weight="800" fill="#946c2c"');
+  if(!t0)s+=`<path d="M${sx+40} ${y-70}Q750 ${y-170} ${ex-40} ${y-70}" fill="none" stroke="#c1954b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#ptO)"/>`+bold(750,y-140,'proton, H⁺','text-anchor="middle" fill="#946c2c"');
+  const done=k>=1;
+  s+=TX(dx,y+100,done?c.pd:c.dn,'text-anchor="middle" font-size="30" font-weight="800" fill="#002141"')+TX(ax,y+100,done?c.pa:c.an,'text-anchor="middle" font-size="30" font-weight="800" fill="#002141"');
+  s+=TX(dx,y+136,'ACID: proton donor','text-anchor="middle" font-size="21" font-weight="800" fill="#e4572e"')+TX(ax,y+136,'BASE: proton acceptor','text-anchor="middle" font-size="21" font-weight="800" fill="#1f7fd0"');
+  if(done)s+=TX(dx+70,y-40,'−','font-size="44" font-weight="800" fill="#e4572e"')+TX(ax+70,y-40,'+','font-size="40" font-weight="800" fill="#1f7fd0"');
+  s+=TX(750,380,c.eq,'text-anchor="middle" font-size="28" font-weight="800" fill="#946c2c"');
+  sv.innerHTML=s+(done?`<foreignObject x="1180" y="10" width="310" height="140"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:17px;line-height:1.35;color:#1c2434">${c.note}</div></foreignObject>`:'')}
+ $$('[data-pt]').forEach(b=>b.onclick=()=>{ci=+b.dataset.pt;t0=0;$$('[data-pt]').forEach(x=>x.classList.toggle('sel',x===b));draw(0)});
+ $('#ptGo').onclick=()=>{t0=performance.now()};draw(0);
+ TICK.push(t=>{if(t0&&live(sv)&&t-t0<1600)draw(t)})}
+
+/* ---------- strong vs weak beakers ---------- */
+{const mk=(n,seed)=>{const R=rng(seed);return Array.from({length:n},()=>({x:80+R()*520,y:120+R()*170,a:R()*6.28,s:.5+R()*.6}))};
+ const S={H:mk(9,3),A:mk(9,5)},W={M:mk(8,7),H:mk(1,11),A:mk(1,13)};let flip=0,last=0;
+ const hI=(x,y)=>ion(x,y,15,'#fde3d8','#e4572e','H⁺',13),cl=(x,y)=>ion(x,y,17,'#d8f0dd','#16935a','Cl⁻',13),ac=(x,y)=>ion(x,y,17,'#dbe9f9','#1f7fd0','A⁻',13);
+ const mol=(x,y)=>`<g transform="translate(${x},${y})"><ellipse rx="30" ry="18" fill="#e9e0f3" stroke="#7b3fa0" stroke-width="2"/><circle cx="26" cy="-12" r="9" fill="#fff" stroke="#5d6779"/>`+TX(-6,6,'HA','text-anchor="middle" font-size="14" font-weight="800" fill="#7b3fa0"')+`</g>`;
+ const box=()=>GL.beaker(40,60,600,260,'#eef4fb',230);
+ const mv=L=>L.forEach(p=>{p.x+=Math.cos(p.a)*p.s;p.y+=Math.sin(p.a)*p.s;if(p.x<75||p.x>605)p.a=Math.PI-p.a;if(p.y<115||p.y>300)p.a=-p.a});
+ $('#swLeg').innerHTML=`<svg viewBox="0 0 640 40" style="width:640px;height:40px;vertical-align:middle">${ion(20,20,14,'#fde3d8','#e4572e','H⁺',12)}${TX(40,26,'H⁺ ion','font-size="17"')}${ion(140,20,15,'#d8f0dd','#16935a','Cl⁻',12)}${TX(160,26,'Cl⁻ ion','font-size="17"')}${ion(260,20,15,'#dbe9f9','#1f7fd0','A⁻',12)}${TX(280,26,'ethanoate ion','font-size="17"')}${mol(430,20)}${TX(470,26,'un-ionised CH₃COOH','font-size="17"')}</svg>`;
+ function draw(t){[S.H,S.A,W.M,W.H,W.A].forEach(mv);
+  if(t-last>2600){last=t;flip++;const m=W.M[flip%W.M.length],h=W.H[0],a=W.A[0];[m.x,h.x]=[h.x,m.x];[m.y,h.y]=[h.y,m.y]}
+  $('#swS').innerHTML=box()+S.H.map(p=>hI(p.x,p.y)).join('')+S.A.map(p=>cl(p.x,p.y)).join('')+bold(340,40,'9 of 9 molecules ionised','text-anchor="middle" fill="#e4572e"');
+  $('#swW').innerHTML=box()+W.M.map(p=>mol(p.x,p.y)).join('')+W.H.map(p=>hI(p.x,p.y)).join('')+W.A.map(p=>ac(p.x,p.y)).join('')+bold(340,40,'only 1 of 9 ionised at any moment','text-anchor="middle" fill="#1f7fd0"')}
+ TICK.push(t=>{if(live($('#swS')))draw(t)});draw(0)}
+
+/* ---------- strong vs weak tests ---------- */
+{let t0=0;const sv=$('#stSvg');
+ function draw(t){const s0=t0?(t-t0)/1000:0;let s=MK('st');
+  const panel=(x,ttl)=>`<rect x="${x}" y="10" width="480" height="450" rx="16" fill="#fff" stroke="#e3e2dc" stroke-width="2"/>`+bold(x+240,44,ttl,'text-anchor="middle" font-size="22"');
+  s+=panel(10,'1 · pH (universal indicator)')+panel(510,'2 · rate with magnesium')+panel(1010,'3 · electrical conductivity');
+  const on=t0>0;
+  [[130,'HCl','strong',1],[370,'CH₃COOH','weak',3]].forEach((d,i)=>{s+=GL.beaker(d[0]-70,110,140,190,on?UIC[d[3]]:'#eef4fb',150)+bold(d[0],340,d[1],'text-anchor="middle"')+grey(d[0],364,d[2]+' acid','text-anchor="middle"')+(on?TX(d[0],410,'pH '+d[3],`text-anchor="middle" font-size="34" font-weight="800" fill="${UIC[d[3]]}"`):'')});
+  const V=[50*(1-Math.exp(-s0/2.2)),50*(1-Math.exp(-s0/9))];
+  [[640,'HCl',0],[880,'CH₃COOH',1]].forEach((d,i)=>{s+=GL.wtube(d[0],120,190,40,'#eef4fb',140,`<rect x="${d[0]-26}" y="300" width="52" height="10" rx="2" fill="#a9b0bb"/>`+(on&&V[i]<49?TB(d[0],300,56,i?4:16,t-t0,i+4,i?30:90,150):''));
+   s+=`<rect x="${d[0]-60}" y="70" width="120" height="26" rx="4" fill="#fff" stroke="#002141" stroke-width="2"/><rect x="${d[0]-58}" y="72" width="${V[i]*2.3}" height="22" fill="#dbe9f9"/>`+TX(d[0],88,V[i].toFixed(0)+' cm³ H₂','text-anchor="middle" font-size="16" font-weight="800" fill="#002141"');
+   s+=bold(d[0],386,d[1],'text-anchor="middle"')+grey(d[0],408,i?'few bubbles: slower':'vigorous fizzing: faster','text-anchor="middle"')});
+  if(on)s+=grey(760,440,'same final volume once all the acid has reacted','text-anchor="middle"');
+  [[1130,'HCl',1],[1370,'CH₃COOH',.25]].forEach((d,i)=>{const g=on?d[2]:0;
+   s+=GL.beaker(d[0]-70,170,140,140,'#eef4fb',100)+`<path d="M${d[0]-30} 150v120M${d[0]+30} 150v120" stroke="#5d6779" stroke-width="7"/><path d="M${d[0]-30} 150V100H${d[0]-20}M${d[0]+30} 150V100H${d[0]+20}" fill="none" stroke="#002141" stroke-width="3"/>`;
+   s+=`<circle cx="${d[0]}" cy="96" r="${22+g*30}" fill="#ffe680" opacity="${g*.7}"/><circle cx="${d[0]}" cy="96" r="18" fill="${g?'#fff3a0':'#f2f2ee'}" stroke="#002141" stroke-width="2.5"/>`;
+   s+=bold(d[0],350,d[1],'text-anchor="middle"')+grey(d[0],374,on?(i?'dim bulb: few ions':'bright bulb: many ions'):'','text-anchor="middle"')});
+  sv.innerHTML=s}
+ $('#stGo').onclick=()=>{t0=performance.now()};$('#stReset').onclick=()=>{t0=0;draw(0)};draw(0);
+ TICK.push(t=>{if(t0&&live(sv)&&t-t0<26000)draw(t)})}
+
+/* ---------- oxide periodic table ---------- */
+{const TY={b:['basic','#1f7fd0','#dbe9f9'],a:['acidic','#e4572e','#fde3d8'],m:['amphoteric','#7b3fa0','#ece0f5'],n:['neutral','#5d6779','#eceef2'],x:['no common oxide','#9aa4b5','#f6f6f2']};
+ const E=[
+  ['Li',1,0,'b','Li₂O','Li₂O + H₂O → 2LiOH (alkaline solution)'],['Be',2,0,'m','BeO','reacts with acids and with alkalis'],['B',3,0,'a','B₂O₃','reacts with alkalis'],['C',4,0,'a','CO₂ (CO is neutral)','CO₂ + 2NaOH → Na₂CO₃ + H₂O · CO₂ + H₂O ⇌ H₂CO₃ (weakly acidic)'],['N',5,0,'a','NO₂ (NO is neutral)','NO₂ dissolves in rain → nitric acid: acid rain'],['O',6,0,'x','—',''],['F',7,0,'x','—',''],['Ne',8,0,'x','none','noble gas: no oxide'],
+  ['Na',1,1,'b','Na₂O','Na₂O + H₂O → 2NaOH (pH 13)'],['Mg',2,1,'b','MgO','MgO + 2HCl → MgCl₂ + H₂O'],['Al',3,1,'m','Al₂O₃','Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O<br>Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O'],['Si',4,1,'a','SiO₂','giant covalent; reacts with hot concentrated alkali, not with acids'],['P',5,1,'a','P₄O₁₀','dissolves → phosphoric acid'],['S',6,1,'a','SO₂, SO₃','SO₂ + 2NaOH → Na₂SO₃ + H₂O · SO₂ + H₂O → H₂SO₃: acid rain'],['Cl',7,1,'x','—','not needed at O Level'],['Ar',8,1,'x','none','noble gas: no oxide'],
+  ['K',1,2,'b','K₂O','K₂O + H₂O → 2KOH'],['Ca',2,2,'b','CaO','CaO + H₂O → Ca(OH)₂ · CaO + 2HCl → CaCl₂ + H₂O (used to neutralise acidic soil)'],['Fe',3.4,2,'b','Fe₂O₃','Fe₂O₃ + 6HCl → 2FeCl₃ + 3H₂O'],['Cu',4.6,2,'b','CuO','CuO + H₂SO₄ → CuSO₄ + H₂O'],['Zn',5.8,2,'m','ZnO','ZnO + 2HCl → ZnCl₂ + H₂O<br>ZnO + 2NaOH → Na₂ZnO₂ + H₂O']];
+ const sv=$('#oxPT');let sel=9;
+ function draw(){let s=MK('ox');E.forEach((e,i)=>{const x=20+(e[1]-1)*108,y=50+e[2]*120,t=TY[e[3]];
+   s+=`<g class="ctrl" data-ox="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="100" height="100" rx="12" fill="${t[2]}" stroke="${i===sel?'#002141':t[1]}" stroke-width="${i===sel?5:2}"/>`+TX(x+50,y+60,e[0],`text-anchor="middle" font-size="36" font-weight="800" fill="${t[1]}"`)+`</g>`});
+  s+=grey(20,30,'Period 2 · 3 · 4 (selected elements)')+`<path d="M30 420H860" stroke="#946c2c" stroke-width="4" marker-end="url(#oxO)"/>`+bold(30,450,'across a period: metal → non-metal, so oxides go basic → amphoteric → acidic','font-size="18" fill="#946c2c"');
+  ['b','a','m','n'].forEach((k,i)=>{s+=`<rect x="700" y="${282+i*30}" width="22" height="22" rx="5" fill="${TY[k][2]}" stroke="${TY[k][1]}" stroke-width="2"/>`+TX(732,299+i*30,TY[k][0],`font-size="18" font-weight="800" fill="${TY[k][1]}"`)});
+  sv.innerHTML=s;const e=E[sel],t=TY[e[3]];
+  $('#oxOut').innerHTML=`<div class="card" style="background:#fff;border-color:${t[1]}"><p style="font-size:40px;font-weight:800;margin:0;color:${t[1]}">${e[4]}</p><p style="font-size:26px;margin:4px 0 10px"><b style="color:${t[1]}">${t[0]}</b>${e[3]==='b'?' · metal oxide':e[3]==='a'?' · non-metal oxide':''}</p><p style="font-size:22px;margin:0;line-height:1.5">${e[5]||'—'}</p></div>`+
+   `<div class="tip" style="margin-top:12px;font-size:20px">${e[3]==='b'?'<b>Basic oxides</b> react with acids to form a salt and water.':e[3]==='a'?'<b>Acidic oxides</b> react with bases (alkalis) to form a salt and water.':e[3]==='m'?'<b>Amphoteric oxides</b> react with acids <b>and</b> with bases.':'Tap a coloured element.'}</div>`}
+ sv.addEventListener('click',e=>{const g=e.target.closest('[data-ox]');if(g){sel=+g.dataset.ox;draw()}});draw()}
+
+/* ---------- oxide lab ---------- */
+{const OX=[['MgO','b','white powder'],['CuO','b','black powder'],['ZnO','m','white powder'],['Al₂O₃','m','white powder'],['SiO₂','a','sand'],['CO₂','a','gas'],['SO₂','a','gas'],['CO','n','gas']];
+ const NAME={b:['BASIC','#1f7fd0'],a:['ACIDIC','#e4572e'],m:['AMPHOTERIC','#7b3fa0'],n:['NEUTRAL','#5d6779']};
+ let i=0,done=false;$('#olPick').innerHTML=OX.map((o,k)=>`<button class="ctrl" data-ol="${k}">${o[0]}</button>`).join('');
+ function draw(){$$('[data-ol]').forEach(b=>b.classList.toggle('sel',+b.dataset.ol===i));const o=OX[i],gas=o[2]==='gas';
+  const rA=o[1]==='b'||o[1]==='m',rB=o[1]==='a'||o[1]==='m';let s='';
+  [[230,'+ dilute HCl',rA],[670,'+ NaOH(aq)',rB]].forEach((d,k)=>{const react=done&&d[2];
+   let sol=gas?(done?'':TB(d[0],372,50,8,0,k+2,0,150)):(react?'':`<ellipse cx="${d[0]}" cy="380" rx="${o[2]==='sand'?30:26}" ry="9" fill="${o[0]==='CuO'?'#222':o[2]==='sand'?'#e2cf9a':'#f4f4f4'}" stroke="#9aa4b5"/>`);
+   s+=GL.wtube(d[0],120,230,46,react&&o[0]==='CuO'?'#7fb7e8':'#eef4fb',180,sol);
+   if(gas)s+=`<path d="M${d[0]+110} 104H${d[0]}V350" fill="none" stroke="#002141" stroke-width="5"/>`+grey(d[0]+60,96,o[0]+' bubbled in');
+   s+=bold(d[0],450,d[1],'text-anchor="middle"');
+   if(done)s+=TX(d[0],40,d[2]?'reacts ✓':'no reaction ✗',`text-anchor="middle" font-size="26" font-weight="800" fill="${d[2]?'#16935a':'#d6342c'}"`)+grey(d[0],68,d[2]?(gas?'gas absorbed':'solid dissolves'):(gas?'gas bubbles out unchanged':'solid stays'),'text-anchor="middle"')});
+  $('#olSvg').innerHTML=s;
+  $('#olOut').innerHTML=`<div class="card" style="background:#fff;font-size:22px"><p style="margin:0 0 6px">Oxide: <b style="font-size:30px">${o[0]}</b> (${o[2]})</p>`+(done?`<p style="margin:0 0 6px">Reacts with acid: <b>${rA?'yes':'no'}</b> · with alkali: <b>${rB?'yes':'no'}</b></p><p style="font-size:34px;font-weight:800;margin:6px 0 0;color:${NAME[o[1]][1]}">${NAME[o[1]][0]} oxide</p>`:'<p class="mute" style="margin:0">Predict first, then add the acid and the alkali.</p>')+`</div>`+
+   `<table style="font-size:19px;margin-top:12px"><tr><th>acid?</th><th>alkali?</th><th>type</th></tr><tr><td>✓</td><td>✗</td><td style="color:#1f7fd0"><b>basic</b></td></tr><tr><td>✗</td><td>✓</td><td style="color:#e4572e"><b>acidic</b></td></tr><tr><td>✓</td><td>✓</td><td style="color:#7b3fa0"><b>amphoteric</b></td></tr><tr><td>✗</td><td>✗</td><td><b>neutral</b></td></tr></table>`}
+ $('#olPick').addEventListener('click',e=>{const b=e.target.closest('[data-ol]');if(b){i=+b.dataset.ol;done=false;draw()}});
+ $('#olGo').onclick=()=>{done=true;draw()};draw()}
+
+/* ---------- oxide sorter (4 bins) ---------- */
+{const IT=[['MgO','b'],['SO₂','a'],['ZnO','m'],['CO','n'],['CaO','b'],['CO₂','a'],['Al₂O₃','m'],['Na₂O','b'],['NO₂','a'],['H₂O','n'],['CuO','b'],['SiO₂','a'],['NO','n'],['P₄O₁₀','a'],['K₂O','b'],['Fe₂O₃','b']];
+ const BIN={b:'osB',a:'osA',m:'osM',n:'osN'},COL={b:'#1f7fd0',a:'#e4572e',m:'#7b3fa0',n:'#5d6779'},HINT={b:'a metal oxide',a:'a non-metal oxide',m:'aluminium or zinc oxide',n:'CO, NO or water'};
+ let pick=-1,ok=0;$('#osPool').innerHTML=IT.map((s,i)=>`<button class="ctrl" data-os="${i}" style="font-size:22px;padding:8px 16px">${s[0]}</button>`).join('');
+ $('#osBtns').innerHTML=[['b','basic'],['a','acidic'],['m','amphoteric'],['n','neutral']].map(x=>`<button class="ctrl" data-ot="${x[0]}" style="border-color:${COL[x[0]]};color:${COL[x[0]]}">→ ${x[1]}</button>`).join('');
+ $('#osPool').addEventListener('click',e=>{const b=e.target.closest('[data-os]');if(!b)return;pick=+b.dataset.os;$$('[data-os]').forEach(x=>x.classList.toggle('sel',x===b));$('#osMsg').textContent='Now choose its type.'});
+ $('#osBtns').addEventListener('click',e=>{const b=e.target.closest('[data-ot]');if(!b||pick<0)return;const it=IT[pick];
+  if(it[1]===b.dataset.ot){const d=document.createElement('div');d.className='we';d.style.cssText=`font-size:22px;margin:0 0 8px;padding:6px 14px;border-color:${COL[it[1]]}`;d.textContent=it[0];$('#'+BIN[it[1]]).appendChild(d);$(`[data-os="${pick}"]`).remove();pick=-1;ok++;$('#osMsg').innerHTML=`<b style="color:var(--ok)">Correct.</b> ${ok} of ${IT.length} sorted.`}
+  else $('#osMsg').innerHTML=`<b style="color:var(--bad)">Not quite.</b> ${it[0]} is ${HINT[it[1]]}.`})}
+
+/* ---------- salt name builder ---------- */
+const CAT=[['sodium','Na',1],['potassium','K',1],['ammonium','NH4',1],['magnesium','Mg',2],['calcium','Ca',2],['zinc','Zn',2],['copper(II)','Cu',2],['iron(II)','Fe',2],['iron(III)','Fe',3],['silver','Ag',1],['lead(II)','Pb',2],['barium','Ba',2]];
+const ANI=[['hydrochloric acid','chloride','Cl',1],['sulfuric acid','sulfate','SO4',2],['nitric acid','nitrate','NO3',1],['ethanoic acid','ethanoate','CH3COO',1]];
+const formula=(c,a)=>{const g=(x,y)=>y?g(y,x%y):x,l=c[2]*a[3]/g(c[2],a[3]),nc=l/c[2],na=l/a[3];const poly=s=>s.length>2&&/[A-Z].*[A-Z]/.test(s);
+ if(a[2]==='CH3COO')return na===1?'CH3COO'+c[1]:c[1]+'(CH3COO)'+na;
+ const cs=nc>1?(poly(c[1])?'('+c[1]+')'+nc:c[1]+nc):c[1],as=na>1?(poly(a[2])?'('+a[2]+')'+na:a[2]+na):a[2];return cs+as};
+const soluble=(c,a)=>{if(['Na','K','NH4'].includes(c[1]))return true;if(a[2]==='NO3'||a[2]==='CH3COO')return true;if(a[2]==='Cl')return !['Ag','Pb'].includes(c[1]);if(a[2]==='SO4')return !['Ba','Pb','Ca'].includes(c[1]);return true};
+const methodFor=(c,a)=>{if(!soluble(c,a)){const src=a[2]==='Cl'?'NaCl(aq)':a[2]==='SO4'?'Na₂SO₄(aq)':'—';return ['C','precipitation',`${c[0]} nitrate(aq) + ${src}`]}
+ if(['Na','K','NH4'].includes(c[1]))return ['B','titration',`${c[1]==='NH4'?'aqueous ammonia':c[0]+' hydroxide'} + ${a[0]}`];
+ const base=c[1]==='Ag'?'silver carbonate':c[0]==='iron(III)'?'iron(III) oxide':c[0]+(c[1]==='Cu'?' oxide or carbonate':' oxide, carbonate or the metal');return ['A','excess insoluble solid + acid, filter',`${base} + ${a[0]}`]};
+{let ci=6,ai=1;$('#nmM').innerHTML=CAT.map((c,i)=>`<button class="ctrl" data-nc="${i}" style="font-size:19px;padding:8px 14px">${c[0]}</button>`).join('');
+ $('#nmA').innerHTML=ANI.map((a,i)=>`<button class="ctrl" data-na="${i}" style="font-size:19px;padding:8px 14px">${a[0]} → ${a[1]}</button>`).join('');
+ function draw(){$$('[data-nc]').forEach(b=>b.classList.toggle('sel',+b.dataset.nc===ci));$$('[data-na]').forEach(b=>b.classList.toggle('sel',+b.dataset.na===ai));
+  const c=CAT[ci],a=ANI[ai],sol=soluble(c,a),m=methodFor(c,a);
+  $('#nmOut').innerHTML=`<span style="color:var(--goldt);font-weight:800">${c[0]}</span> + <span style="color:var(--hot);font-weight:800">${a[1]}</span> = <b style="font-size:36px">${c[0]} ${a[1]}</b> &nbsp; <b style="font-size:36px">${fmt(formula(c,a))}</b><br><span style="font-size:21px">ions ${fmt(c[1])}${['','⁺','²⁺','³⁺'][c[2]]} and ${fmt(a[2])}${['','⁻','²⁻'][a[3]]} · <b style="color:${sol?'var(--ok)':'var(--bad)'}">${sol?'soluble':'insoluble'}</b> in water · method <b>${m[0]}</b> (${m[1]})</span>`}
+ $('#nmM').addEventListener('click',e=>{const b=e.target.closest('[data-nc]');if(b){ci=+b.dataset.nc;draw()}});
+ $('#nmA').addEventListener('click',e=>{const b=e.target.closest('[data-na]');if(b){ai=+b.dataset.na;draw()}});draw()}
+
+/* ---------- solubility quiz ---------- */
+{const Q=[['sodium carbonate',1,'all sodium salts are soluble'],['calcium carbonate',0,'carbonates are insoluble except Na, K, NH₄'],['silver chloride',0,'chlorides are soluble except silver and lead(II)'],['copper(II) sulfate',1,'most sulfates are soluble'],['barium sulfate',0,'barium sulfate is an exception'],['lead(II) nitrate',1,'all nitrates are soluble'],['ammonium sulfate',1,'all ammonium salts are soluble'],['iron(II) hydroxide',0,'most hydroxides are insoluble'],['potassium iodide',1,'all potassium salts are soluble'],['lead(II) iodide',0,'lead(II) halides are insoluble'],['zinc chloride',1,'most chlorides are soluble'],['magnesium carbonate',0,'carbonates are insoluble except Na, K, NH₄'],['calcium sulfate',0,'calcium sulfate is only slightly soluble: treat as insoluble'],['silver nitrate',1,'all nitrates are soluble'],['copper(II) hydroxide',0,'most hydroxides are insoluble'],['sodium hydroxide',1,'Na, K and NH₄ hydroxides are soluble'],['lead(II) sulfate',0,'lead(II) sulfate is an exception'],['magnesium chloride',1,'most chlorides are soluble']];
+ let i=0,sc=0,tot=0,ans=false;const show=()=>{ans=false;$('#slQ').textContent=Q[i][0];$('#slMsg').innerHTML='';$('#slScore').textContent=tot?`score ${sc} / ${tot}`:''};
+ const pick=v=>{if(ans)return;ans=true;tot++;const ok=v===Q[i][1];if(ok)sc++;$('#slMsg').innerHTML=`<b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'Correct':'No'}: ${Q[i][1]?'soluble':'insoluble'}.</b> ${Q[i][2]}.`;$('#slScore').textContent=`score ${sc} / ${tot}`};
+ $('#slYes').onclick=()=>pick(1);$('#slNo').onclick=()=>pick(0);$('#slNext').onclick=()=>{i=(i+1)%Q.length;show()};show()}
+
+/* ---------- method A: excess CuO ---------- */
+{const BL='#7fb7e8',PB='#b9d7f2';
+ const steps=[
+  ['Warm the acid','Pour dilute sulfuric acid into a beaker. Stand it on a gauze and tripod and <b>warm gently</b> with a Bunsen burner.','<b>Why warm?</b> To make the reaction faster. Do not boil.'],
+  ['Add CuO, stir','Add black <b>copper(II) oxide</b> a spatula at a time and <b>stir</b>. It dissolves and the solution turns <b>blue</b>.<br><b>CuO + H₂SO₄ → CuSO₄ + H₂O</b>',''],
+  ['Until in excess','Keep adding until some <b>black solid is left over</b> and no more dissolves.','<b>Why excess?</b> So that <b>all the acid reacts</b>: no acid is left in the salt.'],
+  ['Filter','Filter the warm mixture. The excess CuO stays in the filter paper (<b>residue</b>); blue copper(II) sulfate solution passes through (<b>filtrate</b>).','<b>Why filter?</b> To remove the unreacted copper(II) oxide.'],
+  ['Evaporate to saturation','Heat the filtrate in an evaporating basin until it is <b>saturated</b>. Test: dip in a cold glass rod; small crystals form on it.','<b>Do not evaporate to dryness</b>: the crystals would lose their water of crystallisation.'],
+  ['Crystallise and dry','Leave the saturated solution to <b>cool</b>: blue crystals of <b>CuSO₄·5H₂O</b> form. Filter them off, <b>wash</b> with a little cold distilled water and <b>dry between filter papers</b>.','<b>Exam wording:</b> heat “to the point of crystallisation” (until saturated), <b>never</b> “to dryness”.']];
+ stepper('maSteps','maSvg','maOut',steps,i=>{let s=MK('ma');
+  if(i===0)s+=GL.beaker(170,110,260,190,'#e8f1fa',130,GL.bubbles(300,288,180,7,2))+KIT.rig(300,300,true)+LB(410,230,560,190,'dilute sulfuric acid')+LB(440,304,560,262,'gauze')+LB(440,380,560,340,'tripod')+LB(300,338,560,412,'Bunsen burner: gentle heat');
+  if(i===1)s+=GL.beaker(170,110,260,190,PB,130,KIT.blackLayer(300,270,120,6,4))+KIT.rig(300,300,true)+KIT.rod(250,60,290,284)+`<path d="M620 40L380 128" stroke="#7a8494" stroke-width="9" stroke-linecap="round"/><path d="M372 124l22-6 4 14-22 6z" fill="#1d1d1d"/>`+[0,1,2,3].map(k=>`<circle class="fall" cx="${378+k*7}" cy="138" r="5" fill="#1d1d1d" style="animation-delay:${k*.25}s"/>`).join('')+LB(560,62,620,90,'spatula of black CuO')+LB(252,66,40,36,'glass rod: stir')+LB(420,232,560,240,'solution turns blue');
+  if(i===2)s+=GL.beaker(170,110,260,190,BL,130,KIT.blackLayer(300,268,220,40,5))+KIT.rig(300,300,false)+LB(330,280,560,300,'excess black CuO left over')+LB(410,200,560,190,'blue CuSO₄(aq)')+LBs(560,330,'no more solid dissolves');
+  if(i===3)s+=KIT.stand(110,40,110,250)+KIT.funnel(330,90,`<path d="M282 160L330 194L378 160q-48 18-96 0z" fill="#1d1d1d"/>`)+`<rect x="324" y="200" width="12" height="60" fill="${BL}" opacity=".7"/><circle class="drip" cx="330" cy="266" r="5" fill="${BL}"/>`+KIT.flask(330,240,BL)+LB(395,110,560,90,'filter paper in funnel')+LB(340,176,560,160,'residue: excess CuO')+LB(400,400,560,380,'filtrate: CuSO₄(aq)');
+  if(i===4)s+=KIT.basin(300,258,300,BL)+KIT.rig(300,300,true)+KIT.steam(300,238)+LB(440,268,540,330,'evaporating basin')+LB(300,200,150,150,'steam','end')+
+   `<rect x="560" y="40" width="280" height="220" rx="16" fill="#fff" stroke="#c1954b" stroke-width="2.5"/>`+TX(700,74,'SATURATION TEST','text-anchor="middle" font-size="20" font-weight="800" fill="#946c2c"')+KIT.rod(600,230,780,104)+GL.crystals(770,112,6,'#2f7fd6',7,30)+TX(700,248,'crystals on a cold glass rod','text-anchor="middle" font-size="18" font-weight="800" fill="#002141"');
+  if(i===5)s+=`<rect x="40" y="320" width="380" height="14" rx="3" fill="#c9b79a"/>`+KIT.basin(230,236,320,PB,GL.crystals(230,270,10,'#2f7fd6',7,170))+LB(240,290,240,370,'blue crystals form on cooling')+
+   `<rect x="480" y="250" width="340" height="16" rx="3" fill="#fff" stroke="#9aa4b5" stroke-width="2"/><rect x="480" y="224" width="340" height="16" rx="3" fill="#fff" stroke="#9aa4b5" stroke-width="2"/>`+GL.crystals(650,240,7,'#2f7fd6',8,240)+LB(700,224,830,170,'dry between filter papers','end')+TX(650,310,'CuSO₄·5H₂O','text-anchor="middle" font-size="26" font-weight="800" fill="#1f7fd0"');
+  return s})}
+
+/* ---------- method B: titration ---------- */
+{const BL='#2f6fc0',PL='#b9d3ef';
+ const steps=[
+  ['Pipette the alkali','Use a <b>pipette</b> (with a pipette filler) to put exactly <b>25.0 cm³</b> of NaOH(aq) into a conical flask on a white tile.','A pipette delivers one fixed volume very accurately.'],
+  ['Add indicator','Add 2–3 drops of <b>thymolphthalein</b>. It is <b>blue</b> in the alkali.','Methyl orange also works: yellow in alkali, red in acid.'],
+  ['Titrate','Fill the <b>burette</b> with HCl(aq). Add it to the flask, swirling, until the indicator <b>just turns colourless</b>. Record the volume, e.g. <b>24.60 cm³</b>.','Add the acid <b>drop by drop</b> near the end point.'],
+  ['Repeat, no indicator','Mix <b>25.0 cm³</b> NaOH(aq) with exactly <b>24.60 cm³</b> HCl(aq) <b>without indicator</b>.','<b>Why?</b> The indicator would contaminate the salt.'],
+  ['Evaporate, crystallise','Heat the NaCl solution until <b>saturated</b>, then leave to cool and crystallise. Filter and dry the crystals.','<b>NaOH + HCl → NaCl + H₂O</b>']];
+ const titr=(liq,noInd)=>KIT.stand(130,20,90,312)+KIT.burette(330,40,.82)+`<circle class="drip" cx="330" cy="356" r="5" fill="#9cc7ee"/>`+KIT.flask(330,250,liq)+KIT.tile(200,442,260)+
+   `<rect x="560" y="120" width="260" height="140" rx="14" fill="#fff" stroke="#002141" stroke-width="2"/>`+TX(690,152,'burette readings','text-anchor="middle" font-size="20" font-weight="800" fill="#002141"')+TX(580,190,'start: 0.00 cm³','font-size="19" fill="#1c2434"')+TX(580,222,'end: 24.60 cm³','font-size="19" fill="#1c2434"')+TX(580,250,'used: 24.60 cm³','font-size="19" font-weight="800" fill="#16935a"')+
+   LB(348,120,470,70,'burette: HCl(aq)')+LB(352,325,470,320,'tap')+LB(400,420,560,400,noInd?'no indicator':'swirl: blue → colourless');
+ stepper('mbSteps','mbSvg','mbOut',steps,i=>{let s='';
+  if(i===0)s+=KIT.flask(330,250,'#eef4fb')+KIT.tile(200,442,260)+`<path d="M330 40V230" stroke="#002141" stroke-width="5"/><ellipse cx="330" cy="140" rx="24" ry="54" fill="#eef4fb" stroke="#002141" stroke-width="3"/><circle cx="330" cy="26" r="18" fill="#e57373" stroke="#002141" stroke-width="2"/><path d="M314 64h32" stroke="#e4572e" stroke-width="3.5"/><circle class="drip" cx="330" cy="236" r="5" fill="#9cc7ee"/>`+
+   LB(350,26,480,26,'pipette filler')+LB(346,64,480,74,'fill exactly to the line')+LB(354,140,480,130,'pipette: 25.0 cm³ NaOH(aq)')+LB(400,400,540,380,'conical flask')+LB(440,449,540,440,'white tile');
+  if(i===1)s+=KIT.flask(330,250,BL)+KIT.tile(200,442,260)+`<path d="M330 130v100" stroke="#002141" stroke-width="5"/><rect x="316" y="96" width="28" height="40" rx="10" fill="#e57373" stroke="#002141" stroke-width="2"/><circle class="drip" cx="330" cy="236" r="6" fill="${BL}"/>`+KIT.bottle(650,250)+TX(695,436,'indicator','text-anchor="middle" font-size="17" fill="#5d6779"')+LB(346,150,480,110,'dropper: thymolphthalein')+LB(390,410,460,370,'blue: still alkaline');
+  if(i===2)s+=titr(PL,false);
+  if(i===3)s+=titr('#eef4fb',true)+TX(430,30,'same volumes · NO indicator','text-anchor="middle" font-size="24" font-weight="800" fill="#e4572e"');
+  if(i===4)s+=KIT.basin(300,258,300,'#eef4fb',GL.crystals(300,288,8,'#ffffff',4,150).replace(/#1b4f8f/g,'#9aa4b5'))+KIT.rig(300,300,true)+KIT.steam(300,238)+LB(440,268,540,320,'evaporating basin')+LB(330,286,560,240,'white NaCl crystals')+LB(300,200,150,150,'steam','end');
+  return s})}
+
+/* ---------- method C: precipitation ---------- */
+{const steps=[
+  ['Dissolve both salts','Dissolve <b>lead(II) nitrate</b> and <b>potassium sulfate</b> separately in <b>distilled water</b>. Both are soluble: colourless solutions.',''],
+  ['Mix and stir','Pour one solution into the other and stir. A <b>white precipitate</b> of lead(II) sulfate forms at once.<br><b>Pb(NO₃)₂(aq) + K₂SO₄(aq) → PbSO₄(s) + 2KNO₃(aq)</b><br>Ionic: <b>Pb²⁺(aq) + SO₄²⁻(aq) → PbSO₄(s)</b>',''],
+  ['Filter','Filter the mixture. PbSO₄ stays in the filter paper as the <b>residue</b>; KNO₃(aq) passes through as the <b>filtrate</b>.','Here we keep the <b>residue</b>, not the filtrate.'],
+  ['Wash the residue','Pour a little <b>distilled water</b> over the solid in the filter paper.','<b>Why?</b> To wash away the soluble K⁺ and NO₃⁻ ions. Distilled water adds no new ions.'],
+  ['Dry','Dry the solid in a <b>warm oven</b> (or between filter papers).','']];
+ const filt=extra=>KIT.stand(110,40,110,250)+KIT.funnel(330,90,`<path d="M282 160L330 194L378 160q-48 18-96 0z" fill="#fff" stroke="#9aa4b5"/>`+KIT.whiteLayer(330,158,80,12,6))+`<circle class="drip" cx="330" cy="266" r="5" fill="#cfe3f5"/>`+KIT.flask(330,240,'#eef4fb')+LB(345,176,470,290,'residue: white PbSO₄')+LB(400,400,560,380,'filtrate: KNO₃(aq)')+extra;
+ stepper('mcSteps','mcSvg','mcOut',steps,i=>{let s='';
+  if(i===0)s+=GL.beaker(90,150,240,230,'#eef4fb',170)+KIT.rod(150,110,220,360)+GL.beaker(520,150,240,230,'#eef4fb',170)+KIT.rod(580,110,650,360)+TX(210,420,'lead(II) nitrate(aq)','text-anchor="middle" font-size="22" font-weight="800" fill="#002141"')+LBs(210,446,'colourless','middle')+TX(640,420,'potassium sulfate(aq)','text-anchor="middle" font-size="22" font-weight="800" fill="#002141"')+LBs(640,446,'colourless','middle');
+  if(i===1)s+=GL.beaker(220,120,280,280,'#f3f6fa',220,KIT.whiteLayer(360,352,240,70,3)+KIT.whiteLayer(360,250,220,26,5))+KIT.rod(330,70,400,392)+`<path d="M560 60l-60 70" stroke="#002141" stroke-width="0"/>`+LB(470,360,560,380,'white precipitate: PbSO₄(s)')+LB(470,230,560,210,'KNO₃ stays dissolved');
+  if(i===2)s+=filt('');
+  if(i===3)s+=filt(KIT.bottle(640,20).replace('M700 32q70-10 80 40','M700 32Q540 0 396 106')+`<circle class="drip" cx="392" cy="118" r="5" fill="#9cc7ee"/>`+LB(685,182,685,214,'wash bottle')+LBs(693,242,'distilled water'));
+  if(i===4)s+=`<rect x="160" y="70" width="440" height="330" rx="18" fill="#fdf3df" stroke="#002141" stroke-width="3.5"/><rect x="190" y="100" width="380" height="270" rx="10" fill="#fff8ec" stroke="#c9b79a"/><path d="M210 330h340" stroke="#9aa4b5" stroke-width="4"/><path d="M290 318q90 30 180 0z" fill="#e9edf2" stroke="#9aa4b5"/>`+KIT.whiteLayer(380,300,120,20,9)+[0,1,2].map(k=>`<path class="wisp" d="M${330+k*40} 280q8-10 0-20q-8-10 0-20" fill="none" stroke="#e4572e" stroke-width="2.5" opacity=".6" style="animation-delay:${k*.6}s"/>`).join('')+TX(380,140,'WARM OVEN','text-anchor="middle" font-size="24" font-weight="800" fill="#946c2c"')+LB(460,306,640,300,'pure, dry PbSO₄');
+  return s})}
+
+/* ---------- method flowchart ---------- */
+{const P=[['copper(II) sulfate',6,1],['zinc chloride',5,0],['magnesium nitrate',3,2],['potassium nitrate',1,2],['sodium sulfate',0,1],['ammonium sulfate',2,1],['barium sulfate',11,1],['silver chloride',9,0],['lead(II) chloride',10,0]];
+ const EQX={'copper(II) sulfate':'CuO + H₂SO₄ → CuSO₄ + H₂O','zinc chloride':'ZnCO₃ + 2HCl → ZnCl₂ + H₂O + CO₂','magnesium nitrate':'MgO + 2HNO₃ → Mg(NO₃)₂ + H₂O','potassium nitrate':'KOH + HNO₃ → KNO₃ + H₂O','sodium sulfate':'2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O','ammonium sulfate':'2NH₃ + H₂SO₄ → (NH₄)₂SO₄','barium sulfate':'Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)','silver chloride':'Ag⁺(aq) + Cl⁻(aq) → AgCl(s)','lead(II) chloride':'Pb²⁺(aq) + 2Cl⁻(aq) → PbCl₂(s)'};
+ let k=0;$('#mfPick').innerHTML=P.map((p,i)=>`<button class="ctrl" data-mf="${i}" style="font-size:19px;padding:8px 14px">${p[0]}</button>`).join('');
+ function draw(){$$('[data-mf]').forEach(b=>b.classList.toggle('sel',+b.dataset.mf===k));const p=P[k],c=CAT[p[1]],a=ANI[p[2]],sol=soluble(c,a),grp=['Na','K','NH4'].includes(c[1]),m=methodFor(c,a)[0];let s=MK('mf');
+  const node=(x,y,w,h,lines,act,fill,big)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${act?fill:'#fff'}" stroke="${act?'#002141':'#c9cfd9'}" stroke-width="${act?4:2}"/>`+lines.map((t,j)=>TX(x+w/2,y+h/2+(j-(lines.length-1)/2)*30+8,t,`text-anchor="middle" font-size="${j===0&&big?26:21}" font-weight="${j===0?800:600}" fill="${act?'#002141':'#a8b0bc'}"`)).join('');
+  const arr=(d,act,lab,lx,ly)=>`<path d="${d}" fill="none" stroke="${act?'#c1954b':'#d9dde5'}" stroke-width="${act?6:3}" marker-end="url(#mf${act?'O':'N'})"/>`+`<rect x="${lx-32}" y="${ly-22}" width="64" height="32" rx="16" fill="${act?'#c1954b':'#eef0f3'}"/>`+TX(lx,ly,lab,`text-anchor="middle" font-size="19" font-weight="800" fill="${act?'#fff':'#a8b0bc'}"`);
+  s+=node(270,8,460,90,['Is the salt SOLUBLE in water?'],true,'#fdf6e3',true);
+  s+=arr('M380 98V150H160V200',!sol,'NO',270,158)+arr('M620 98V150H760V200',sol,'YES',690,158);
+  s+=node(10,204,300,150,['METHOD C','precipitation:','mix two soluble salts, filter'],m==='C','#fde3d8',true);
+  s+=node(560,204,400,96,['Is it a sodium, potassium','or ammonium salt?'],sol,'#fdf6e3');
+  s+=arr('M660 300V350H520V376',sol&&!grp,'NO',590,358)+arr('M860 300V376',sol&&grp,'YES',860,345);
+  s+=node(340,380,360,116,['METHOD A','excess insoluble base, carbonate','or metal + acid, then filter'],m==='A','#e9f7ef',true);
+  s+=node(730,380,260,116,['METHOD B','titration:','acid + alkali'],m==='B','#dbe9f9',true);
+  $('#mfSvg').innerHTML=s;
+  const why=!sol?'It is <b>insoluble</b>, so it can be made as a precipitate and filtered off.':grp?'Its alkali and carbonate are <b>soluble</b>, so an excess could not be filtered off. Use exact volumes found by titration.':'Its base or carbonate is <b>insoluble</b>, so add it in excess and filter off what is left.';
+  $('#mfOut').innerHTML=`<div class="card" style="background:#fff;font-size:22px"><p style="font-size:30px;font-weight:800;margin:0 0 8px">${p[0]}</p><p style="margin:0 0 8px">${why}</p><p style="margin:0 0 8px">Reagents: <b>${methodFor(c,a)[2]}</b></p><p style="font-size:24px;font-weight:800;color:var(--goldt);margin:0">${EQX[p[0]]}</p></div>`}
+ $('#mfPick').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(b){k=+b.dataset.mf;draw()}});draw()}
+
+/* ---------- why cards ---------- */
+{const W=[['Why warm the acid?','To make the reaction faster.'],['Why add the solid in excess?','To make sure all the acid reacts / is used up.'],['How do you know it is in excess?','Solid stops dissolving and remains. With a carbonate: fizzing stops.'],['Why filter?','To remove the excess (unreacted) solid.'],['Why not evaporate to dryness?','To keep the water of crystallisation; crystals form on cooling.'],['How do you test for saturation?','Dip in a cold glass rod: crystals form on it.'],['Why wash the precipitate?','To remove soluble impurities (other ions in solution).'],['Why wash with distilled water?','Tap water contains dissolved ions that would contaminate the salt.'],['Why repeat the titration without indicator?','So the indicator does not contaminate the salt.'],['Why can NaCl not be made by Method A?','Sodium compounds are soluble, so the excess cannot be filtered off.'],['Why can BaSO₄ not be made from BaCO₃ + H₂SO₄?','Insoluble BaSO₄ coats the BaCO₃ and stops the reaction; it cannot be separated.'],['Why dry the crystals with filter paper?','Strong heating would remove the water of crystallisation.']];
+ $('#whyGrid').innerHTML=W.map(w=>`<div class="why ctrl"><b>${w[0]}</b><div class="a">${w[1]}</div></div>`).join('');
+ $('#whyGrid').addEventListener('click',e=>{const c=e.target.closest('.why');if(c)c.classList.toggle('on')})}
+
+/* ---------- hydrated copper sulfate ---------- */
+{let st=0,t0=0;const sv=$('#hySvg');
+ function draw(t){const k=t0?Math.min(1,(t-t0)/2500):1;const from=st===1?['#2f7fd6','#f4f4f4']:['#f4f4f4','#2f7fd6'];
+  const mix=(a,b,k)=>{const p=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')+')'};
+  const col=st===0?'#2f7fd6':mix(from[0],from[1],k);let s='';
+  s+=`<path d="M140 120h200l-24 110h-152z" fill="#fff" stroke="#002141" stroke-width="3"/><path d="M162 170h156l-12 56h-132z" fill="${col}"/>`;
+  for(let i=0;i<10;i++)s+=`<path d="M${180+(i%5)*28} ${184+Math.floor(i/5)*22}l8-8l8 8l-8 8z" fill="${col}" stroke="rgba(0,0,0,.25)"/>`;
+  s+=`<path d="M120 240h240" stroke="#5d6779" stroke-width="6"/><path d="M130 240l-14 70M350 240l14 70" stroke="#5d6779" stroke-width="5"/>`+GL.bunsen(240,262,st===1&&k<1);
+  if(st===1&&k<1)for(let i=0;i<4;i++){const q=((t-t0)/1500+i/4)%1;s+=`<path d="M${200+i*26} ${110-q*80}q8-10 0-20q-8-10 0-20" fill="none" stroke="#9aa4b5" stroke-width="2.5" opacity="${(1-q).toFixed(2)}"/>`}
+  if(st===2&&k<1)s+=`<path d="M300 20v60" stroke="#7a8494" stroke-width="7" stroke-linecap="round"/><circle cx="300" cy="${90+((t-t0)/6)%70}" r="6" fill="#9cc7ee"/>`;
+  const lab=st===0?['blue crystals','CuSO₄·5H₂O (hydrated)']:st===1?(k<1?['heating…','water vapour given off']:['white powder','CuSO₄ (anhydrous)']):(k<1?['adding water…','gets hot: exothermic']:['blue again','CuSO₄·5H₂O']);
+  s+=bold(420,160,lab[0],'font-size="26"')+grey(420,190,lab[1],'font-size="20"');
+  s+=TX(360,40,'CuSO₄·5H₂O ⇌ CuSO₄ + 5H₂O','text-anchor="middle" font-size="24" font-weight="800" fill="#946c2c"');
+  sv.innerHTML=s;$('#hyMsg').innerHTML=st===1&&k>=1?'Heating removes the <b>water of crystallisation</b>: blue → white (endothermic).':st===2&&k>=1?'Adding water re-forms the hydrate: white → blue. This is a <b>test for water</b>.':''}
+ $('#hyHeat').onclick=()=>{st=1;t0=performance.now()};$('#hyWater').onclick=()=>{if(st!==1)return;st=2;t0=performance.now()};draw(0);
+ TICK.push(t=>{if(t0&&live(sv)&&t-t0<2700)draw(t)})}
+
+/* ---------- % water ---------- */
+{const H=[['LiCl·H₂O',42.5,1],['LiCl·2H₂O',42.5,2],['LiCl·3H₂O',42.5,3],['CuSO₄·5H₂O',160,5],['MgSO₄·7H₂O',120,7],['CoCl₂·6H₂O',130,6]];
+ let i=1;$('#pwPick').innerHTML=H.map((h,k)=>`<button class="ctrl" data-pw="${k}" style="font-size:18px;padding:6px 12px">${h[0]}</button>`).join('');
+ function draw(){$$('[data-pw]').forEach(b=>b.classList.toggle('sel',+b.dataset.pw===i));const h=H[i],w=18*h[2],M=h[1]+w,p=w/M*100;
+  $('#pwSvg').innerHTML=`<rect x="10" y="30" width="${620*h[1]/M}" height="50" rx="6" fill="#e9e0f3" stroke="#7b3fa0"/><rect x="${10+620*h[1]/M}" y="30" width="${620*w/M}" height="50" rx="6" fill="#dbe9f9" stroke="#1f7fd0"/>`+TX(14+620*h[1]/M/2,62,'salt '+h[1],'text-anchor="middle" font-size="18" font-weight="800" fill="#7b3fa0"')+TX(10+620*h[1]/M+620*w/M/2,62,'water '+w,'text-anchor="middle" font-size="18" font-weight="800" fill="#1f7fd0"')+grey(10,20,'Mr = '+M.toFixed(1));
+  $('#pwOut').innerHTML=`% water = ${w} ÷ ${M.toFixed(1)} × 100 = <b style="font-size:30px;color:var(--cold)">${p.toFixed(1)}%</b>${Math.abs(p-45.9)<.2?' <b style="color:var(--ok)">✓ matches 45.9%</b>':''}`}
+ $('#pwPick').addEventListener('click',e=>{const b=e.target.closest('[data-pw]');if(b){i=+b.dataset.pw;draw()}});draw()}
+
+/* ================= question bank ================= */
+const QBL={A:'7.1 Acids, alkalis, pH and indicators',B:'7.1 Proton transfer, strong and weak acids',C:'7.2 Oxides',D:'7.3 Preparing salts',E:'7.3 Hydrated salts, calculations and practical'};
+const QB={A:[[
+ {t:'m',q:'An insect bite injects a weak acid into the skin. Which substance could be used to neutralise it?',o:['battery acid, pH 1','toothpaste, pH 8','grill cleaner, pH 13','lime juice, pH 3'],a:1,x:'A weak alkali neutralises without harming skin.'},
+ {t:'m',q:'Calcium reacts with sulfuric acid to form calcium sulfate and one other product. What is it?',o:['oxygen','hydrogen','water','carbon dioxide'],a:1,x:'metal + acid → salt + hydrogen'},
+ {t:'m',q:'Aqueous solutions of acids contain ...1... ions and aqueous solutions of alkalis contain ...2... ions.',o:['1: Na⁺ · 2: OH⁻','1: OH⁻ · 2: H⁺','1: H⁺ · 2: Cl⁻','1: H⁺ · 2: OH⁻'],a:3},
+ {t:'m',q:'Which indicator shows the correct colours? methyl orange: red in acid, orange in alkali · litmus: red in acid, blue in alkali · thymolphthalein: blue in acid, colourless in alkali · universal indicator: green in acid, purple in alkali',o:['methyl orange','litmus','thymolphthalein','universal indicator'],a:1,x:'Methyl orange is yellow in alkali; thymolphthalein is colourless in acid, blue in alkali.'}
+],[
+ {t:'m',q:'Which statement is <b>not</b> correct?',o:['Ammonia is released when a base reacts with an ammonium salt.','Neutralisation occurs when an acid and an alkali react together.','Carbon dioxide is released when an acid and a carbonate react together.','The higher the pH of a solution, the higher its acidity.'],a:3},
+ {t:'m',q:'An unknown substance: 1 releases a gas when heated with ammonium chloride; 2 turns methyl orange yellow; 3 does not react with potassium carbonate. What is it?',o:['a salt','a metal','a base','an acid'],a:2,x:'Ammonia from an ammonium salt and yellow methyl orange both show a base.'},
+ {t:'m',q:'Excess potassium hydroxide is added from a burette to sulfuric acid. How does the pH change?',o:['decreases from 14 to 7 and stays constant','decreases from 12 to 2','increases from 1 to 7 and stays constant','increases from 1 to about 13'],a:3,x:'Once neutralised, excess KOH makes it alkaline.'},
+ {t:'m',q:'Which row shows the pH values of 0.1 mol/dm³ NH₃, HCl, NaCl and NaOH, in that order?',o:['1, 7, 13, 11','7, 1, 11, 13','11, 1, 7, 13','13, 11, 7, 1'],a:2,x:'NH₃ is a weak base (≈11); NaOH a strong base (≈13).'}
+],[
+ {t:'m',q:'A lake is acidic and the fish are dying. Which compound can be added <b>in excess</b> to neutralise it?',o:['calcium carbonate','phosphoric acid','potassium hydroxide','sodium nitrate'],a:0,x:'CaCO₃ is insoluble, so excess does not make the water alkaline.'},
+ {t:'m',q:'A colourless solution of pH 13 is tested with methyl orange and with thymolphthalein. Which colours are seen?',o:['red · blue','red · colourless','yellow · blue','yellow · colourless'],a:2},
+ {t:'m',q:'Which equation does <b>not</b> show a correct reaction of an acid?',o:['CuO + 2HCl → CuCl₂ + H₂O','CaCO₃ + 2HNO₃ → Ca(NO₃)₂ + CO₂ + H₂','2KOH + H₂SO₄ → K₂SO₄ + 2H₂O','Zn + H₂SO₄ → ZnSO₄ + H₂'],a:1,x:'Carbonates give water, not hydrogen.'},
+ {t:'m',q:'Acid X has pH 6. Acid Y has pH 3. Which statement is correct?',o:['[H⁺] in X is 1000 times greater than in Y','[H⁺] in Y is 3 times greater than in X','[H⁺] in Y is 1000 times greater than in X','[H⁺] in X is 100 times greater than in Y'],a:2,x:'3 pH units = 10 × 10 × 10 = 1000.'}
+],[
+ {t:'t',q:'Universal indicator is added to aqueous sodium oxide. State the colour change, from green to …, and give a reason.',mk:2,ans:'green → <b>blue / purple</b> [1]; sodium oxide is a <b>basic oxide</b> that dissolves to form an <b>alkali</b> (NaOH) [1]'},
+ {t:'t',q:'Hydrochloric acid reacts with magnesium carbonate. Name the products and give two observations.',mk:4,ans:'<b>magnesium chloride, water, carbon dioxide</b> [2]; <b>fizzing / effervescence</b> [1]; the solid <b>disappears / dissolves</b> [1]'},
+ {t:'t',q:'Match pH 1, 3, 7, 10, 13 to these solutions of the same concentration: aqueous ammonia · dilute HCl · aqueous NaOH · aqueous NaCl · dilute ethanoic acid.',mk:5,ans:'ammonia <b>10</b> · HCl <b>1</b> · NaOH <b>13</b> · NaCl <b>7</b> · ethanoic acid <b>3</b>'},
+ {t:'t',q:'Describe the reaction of aqueous sodium hydroxide with an ammonium salt, and the test for the gas formed.',mk:3,ans:'warm the mixture: <b>ammonia gas</b> is given off [1]; it turns <b>damp red litmus blue</b> [1]; e.g. NH₄Cl + NaOH → NaCl + H₂O + NH₃ [1]'}
+]],
+B:[[
+ {t:'m',q:'Which statement about weak acids is correct?',o:['They are partially dissociated in aqueous solution.','They do not react with alkalis.','They do not react with metals.','They form solutions with pH 0 to 2.'],a:0},
+ {t:'m',q:'Propanoic acid is a weak acid. What is a possible pH for a dilute solution of it?',o:['1','5','7','13'],a:1},
+ {t:'m',q:'Equation 1: X⁻ + H⁺ → XH. Equation 2: X → X⁻ + H⁺. In which equation does the X species act as an acid, and in which as a base?',o:['acid 1 · base 1','acid 1 · base 2','acid 2 · base 2','acid 2 · base 1'],a:3,x:'In 2, X donates H⁺ (acid). In 1, X⁻ accepts H⁺ (base).'},
+ {t:'m',q:'Equal volumes of acids P and Q react with excess magnesium. P gives hydrogen faster, but both give the same total volume. Which statement explains this?',o:['P has a higher pH than Q.','P is a carboxylic acid.','Q is a weaker acid than P.','P is more concentrated than Q.'],a:2,x:'Same moles of acid (same total H₂); Q ionises less, so fewer H⁺ ions at any moment.'}
+],[
+ {t:'t',q:'HNO₃ + H₂O → NO₃⁻ + H₃O⁺. Give the name and formula of the particle transferred from nitric acid to water.',mk:2,ans:'<b>proton</b> [1]; <b>H⁺</b> [1]'},
+ {t:'t',q:'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. (a) How does this show that ammonia is a base? (b) Suggest the pH of aqueous ammonia.',mk:2,ans:'(a) NH₃ <b>accepts a proton</b> (H⁺) [1] (b) about <b>10–11</b> (weak base) [1]'},
+ {t:'t',q:'(a) Define <i>strong acid</i> and <i>weak acid</i>. (b) Complete the equation for ethanoic acid in water: CH₃COOH ⇌ …',mk:3,ans:'(a) strong: <b>completely ionised</b> in water [1]; weak: <b>partially ionised</b> [1] (b) CH₃COOH ⇌ <b>CH₃COO⁻ + H⁺</b> [1]'},
+ {t:'t',q:'Hydrochloric acid and ethanoic acid have the same concentration. (a) Why do they have different pH? (b) Describe one other method, apart from pH, to show which is the weak acid.',mk:3,ans:'(a) HCl is fully ionised, so it has a <b>higher concentration of H⁺ ions</b> [1] (b) add <b>magnesium</b> (or a carbonate) to each [1]: the weak acid <b>fizzes more slowly</b> [1] (or: conductivity, the weak acid conducts less)'}
+]],
+C:[[
+ {t:'m',q:'Hydrochloric acid cleans metals by reacting with the surface coating. Which row describes the coating?',o:['oxide · basic · reacts with acid','oxide · acidic · reacts with base','alloy · acidic · reacts with base','alloy · basic · reacts with acid'],a:0},
+ {t:'m',q:'Which element forms an oxide that can neutralise an alkaline solution?',o:['nitrogen','magnesium','iron','helium'],a:0,x:'Non-metal oxides are acidic.'},
+ {t:'t',q:'From Al₂O₃, CaO, CO₂, CO, MgO, SO₂ choose an oxide that reacts (i) with HCl but not with NaOH(aq) (ii) with NaOH(aq) but not with HCl (iii) with both (iv) with neither.',mk:4,ans:'(i) <b>CaO</b> or <b>MgO</b> (ii) <b>CO₂</b> or <b>SO₂</b> (iii) <b>Al₂O₃</b> (iv) <b>CO</b>'}
+],[
+ {t:'t',q:'Complete the table for oxides: type · pH of solution · example, for acidic, basic and neutral oxides. Then explain the term <i>amphoteric</i> and name the two reagents needed to show an oxide is amphoteric.',mk:5,ans:'acidic: pH <b>below 7</b>, e.g. SO₂ · basic: pH <b>above 7</b>, e.g. Na₂O · neutral: pH <b>7</b>, e.g. CO [3]; amphoteric: reacts with <b>both acids and bases</b> [1]; <b>HCl(aq) and NaOH(aq)</b> [1]'},
+ {t:'t',q:'Gallium(III) oxide, Ga₂O₃, is amphoteric. (a) Write the equation with dilute nitric acid. (b) With NaOH it forms water and a salt containing Ga₂O₄²⁻. Write the equation.',mk:4,ans:'(a) <b>Ga₂O₃ + 6HNO₃ → 2Ga(NO₃)₃ + 3H₂O</b> [2] (b) <b>Ga₂O₃ + 2NaOH → Na₂Ga₂O₄ + H₂O</b> [2]'},
+ {t:'t',q:'Zirconium(IV) oxide is tested with HCl and with NaOH(aq). Predict R (reacts) or NR for each if the oxide is acidic, basic, neutral or amphoteric.',mk:4,ans:'acidic: HCl <b>NR</b>, NaOH <b>R</b> · basic: HCl <b>R</b>, NaOH <b>NR</b> · neutral: <b>NR, NR</b> · amphoteric: <b>R, R</b>'}
+]],
+D:[[
+ {t:'m',q:'Pb(NO₃)₂( ) + Na₂SO₄( ) → PbSO₄( ) + 2NaNO₃( ). Which state symbols are correct, in order?',o:['aq, aq, s, aq','aq, aq, s, s','s, aq, aq, s','s, aq, s, aq'],a:0},
+ {t:'m',q:'CuO is added to hot sulfuric acid until it is ...1... . Then the CuO no longer ...2..., and you ...3... and ...4... the solution to get crystals.',o:['in excess · precipitates · cool · dissolve','in excess · dissolves · filter · cool','reacting · dissolves · cool · filter','reacting · precipitates · filter · cool'],a:1},
+ {t:'m',q:'Which salt preparation can be done with a burette and a pipette?',o:['nitric acid + calcium carbonate → calcium nitrate','sulfuric acid + copper(II) oxide → copper(II) sulfate','hydrochloric acid + zinc → zinc chloride','hydrochloric acid + potassium hydroxide → potassium chloride'],a:3},
+ {t:'m',q:'Copper(II) sulfate is made from solid copper(II) carbonate and hot sulfuric acid. Why is the solid added in excess?',o:['to ensure all of the acid reacts','to make the reaction faster','to ensure all of the solid reacts','to increase the yield'],a:0}
+],[
+ {t:'m',q:'What is the correct order of steps to make pure lead(II) iodide from solid potassium iodide and solid lead(II) nitrate?',o:['mixing → dissolving → filtration → rinsing → drying','rinsing → dissolving → mixing → filtration → drying','dissolving → mixing → filtration → rinsing → drying','dissolving → filtration → mixing → rinsing → drying'],a:2},
+ {t:'m',q:'Which pair of solutions gives an insoluble product on mixing?',o:['potassium chloride + sodium hydroxide','ammonium chloride + potassium sulfate','sodium nitrate + magnesium sulfate','barium chloride + sodium sulfate'],a:3,x:'Barium sulfate is insoluble.'},
+ {t:'m',q:'...1... can make insoluble salts such as ...2... . The salt is collected by ...3... and then ...4... .',o:['precipitation · barium nitrate · filtration · evaporated','precipitation · lead sulfate · evaporation · washed and dried','precipitation · lead sulfate · filtration · washed and dried','titration · barium nitrate · evaporation · washed and dried'],a:2},
+ {t:'m',q:'Which pair of reagents is suitable for making pure copper(II) chloride crystals?',o:['copper(II) nitrate(aq) + sodium chloride(aq)','copper + sodium chloride(aq)','copper + dilute hydrochloric acid','copper(II) oxide + dilute hydrochloric acid'],a:3,x:'Copper does not react with dilute acids; CuCl₂ is soluble, so it cannot be precipitated.'}
+],[
+ {t:'m',q:'A student has dilute HCl, dilute H₂SO₄, magnesium oxide, zinc carbonate and copper. How many different salts can be made?',o:['2','3','4','6'],a:2,x:'MgCl₂, MgSO₄, ZnCl₂, ZnSO₄. Copper does not react.'},
+ {t:'m',q:'A substance reacts with dilute H₂SO₄ to form a salt that is separated by filtration. What is the substance?',o:['aqueous sodium hydroxide','aqueous barium chloride','copper','copper(II) carbonate'],a:1,x:'BaSO₄ is an insoluble precipitate.'},
+ {t:'m',q:'Which methods could make magnesium chloride? 1 titration · 2 acid + excess metal · 3 acid + excess insoluble base',o:['1 and 2 only','1 and 3 only','2 and 3 only','1 only'],a:2,x:'Mg reacts with acid, and MgO is insoluble, so excess can be filtered off.'},
+ {t:'m',q:'Aqueous silver nitrate is added to aqueous sodium chloride to make pure, dry silver chloride. What are the correct steps?',o:['mix, filter, wash the residue with distilled water, dry the residue','mix, filter, wash the filtrate with distilled water, dry the filtrate','mix, heat to crystallisation point, cool, filter off crystals','mix, heat until all the water evaporates, dry the solid'],a:0}
+],[
+ {t:'t',q:'Zinc sulfate is made by adding excess zinc carbonate to dilute sulfuric acid, filtering, then heating the filtrate to saturation. (a) Give two observations that show the reaction in step 1 is complete. (b) Why add excess zinc carbonate? (c) Define <i>saturated solution</i>.',mk:4,ans:'(a) <b>fizzing stops</b> [1]; <b>solid remains</b> / no more dissolves [1] (b) to make sure <b>all the acid reacts</b> [1] (c) a solution that <b>cannot dissolve any more solute</b> at that temperature [1]'},
+ {t:'t',q:'Suggest why this method would <b>not</b> work to make barium sulfate from barium carbonate and dilute sulfuric acid.',mk:1,ans:'barium sulfate is <b>insoluble</b>: it forms a layer on the carbonate, stops the reaction, and cannot be separated from the excess solid by filtering'},
+ {t:'t',q:'Nickel(II) carbonate is added to hot dilute HCl until in excess. The mixture is filtered and the filtrate partially evaporated, then cooled. (i) Why filter? (ii) Why partially evaporate rather than to dryness? (iii) What steps give dry crystals?',mk:4,ans:'(i) to remove the <b>excess nickel(II) carbonate</b> [1] (ii) to form <b>hydrated crystals</b> / keep the water of crystallisation [1] (iii) <b>filter off</b> the crystals [1], <b>wash</b> with a little cold water and <b>dry between filter papers</b> [1]'}
+],[
+ {t:'t',q:'For each salt choose a method (A excess solid + filter, B titration, C precipitation), name the extra reagent and write the equation: (i) zinc sulfate from zinc oxide (ii) potassium chloride from potassium hydroxide (iii) lead(II) iodide from lead(II) nitrate.',mk:6,ans:'(i) <b>A</b>, sulfuric acid: ZnO + H₂SO₄ → ZnSO₄ + H₂O (ii) <b>B</b>, hydrochloric acid: KOH + HCl → KCl + H₂O (iii) <b>C</b>, potassium (or sodium) iodide: Pb(NO₃)₂ + 2KI → PbI₂ + 2KNO₃'},
+ {t:'t',q:'Silver chloride is made by precipitation from aqueous barium chloride and an aqueous silver salt. (a) What is a precipitate? (b) Name a suitable silver salt and write the equation.',mk:3,ans:'(a) an <b>insoluble solid</b> formed when two solutions are mixed [1] (b) <b>silver nitrate</b> [1]; <b>BaCl₂ + 2AgNO₃ → 2AgCl + Ba(NO₃)₂</b> [1]'},
+ {t:'t',q:'Calcium fluoride is made by adding 30 cm³ of NaF(aq) to 15 cm³ of CaCl₂(aq), both 1.00 mol/dm³. (i) Complete: CaCl₂ + 2NaF → … (ii) Why double the volume of NaF? (iii) Why wash with distilled water? (iv) Why heat the solid?',mk:4,ans:'(i) <b>CaF₂ + 2NaCl</b> (ii) <b>1 : 2 mole ratio</b> (iii) to remove <b>soluble impurities</b> (NaCl) (iv) to <b>dry</b> it'}
+]],
+E:[[
+ {t:'m',q:'Which statement is correct?',o:['Anhydrous copper sulfate decreases in mass on gentle warming.','Water of crystallisation is the water present in hydrated crystals.','All soluble salts contain water of crystallisation.','Hydrated copper(II) sulfate is CuSO₄·2H₂O.'],a:1,x:'Hydrated copper(II) sulfate is CuSO₄·5H₂O.'},
+ {t:'t',q:'Lithium chloride forms LiCl·H₂O, LiCl·2H₂O and LiCl·3H₂O. Which contains 45.9% water? Show your working. (Li = 7, Cl = 35.5, H₂O = 18)',mk:2,ans:'LiCl·2H₂O: 36 ÷ 78.5 × 100 = <b>45.9%</b> [2] (LiCl·H₂O = 29.8%, LiCl·3H₂O = 56.0%)'},
+ {t:'t',q:'25.0 cm³ of LiOH(aq) is neutralised by 20.0 cm³ of 2.20 mol/dm³ HCl. LiOH + HCl → LiCl + H₂O. Calculate the concentration of LiOH.',mk:2,ans:'mol HCl = 2.20 × 0.0200 = <b>0.0440</b> = mol LiOH [1]; 0.0440 ÷ 0.0250 = <b>1.76 mol/dm³</b> [1]'}
+],[
+ {t:'t',q:'5.95 g of cobalt(II) carbonate was added to 40 cm³ of 2.0 mol/dm³ HCl. CoCO₃ + 2HCl → CoCl₂ + CO₂ + H₂O; CoCl₂ + 6H₂O → CoCl₂·6H₂O. (i) Calculate the maximum mass of CoCl₂·6H₂O (M = 238). (ii) Show that CoCO₃ (M = 119) was in excess.',mk:4,ans:'(i) mol HCl = 0.080 → mol CoCl₂ = <b>0.040</b> → 0.040 × 238 = <b>9.52 g</b> [2] (ii) mol CoCO₃ = 5.95 ÷ 119 = <b>0.050</b> [1]; only 0.040 mol needed, so <b>0.050 &gt; 0.040</b>: excess [1]'},
+ {t:'t',q:'Silver(I) chromate(VI) is made from 20 cm³ of 0.2 mol/dm³ AgNO₃: 2AgNO₃ + K₂CrO₄ → Ag₂CrO₄ + 2KNO₃. (i) What mass of AgNO₃ (M = 170) is needed for 100 cm³ of 0.2 mol/dm³ solution? (ii) Maximum mass of Ag₂CrO₄ (M = 332)?',mk:4,ans:'(i) 0.2 × 0.100 = 0.020 mol × 170 = <b>3.40 g</b> [2] (ii) mol AgNO₃ = 0.0040 → Ag₂CrO₄ = 0.0020 mol × 332 = <b>0.664 g</b> [2]'},
+ {t:'t',q:'15.0 cm³ of hydriodic acid neutralises 20.0 cm³ of 1.00 mol/dm³ NaOH. NaOH + HI → NaI + H₂O. Calculate the concentration of the acid.',mk:2,ans:'mol NaOH = 0.0200 = mol HI [1]; 0.0200 ÷ 0.0150 = <b>1.33 mol/dm³</b> [1]'}
+],[
+ {t:'t',q:'Magnesium sulfate crystals: warm 50 cm³ of dilute H₂SO₄, add MgO until in excess, separate the excess, then heat until crystals form. (a) Why warm the acid? (b) How do you know MgO is in excess? (c) What method separates the excess? (d) Why take care when drying the crystals? (e) How would the method differ with MgCO₃?',mk:5,ans:'(a) to <b>speed up</b> the reaction (b) <b>solid remains</b> / no more dissolves (c) <b>filtration</b> (d) strong heating removes the <b>water of crystallisation</b> (e) <b>fizzing</b> (CO₂); add until the fizzing <b>stops</b>'},
+ {t:'t',q:'KOH(aq) was added from a burette to 25.0 cm³ of nitric acid and the pH recorded: 5.0 cm³ 1.2 · 10.0 1.4 · 15.0 2.6 · 20.0 2.0 · 24.0 2.7 · 24.5 3.0 · 25.5 11.0 · 26.0 11.3 · 30.0 12.0. (a) Which point is inaccurate? (b) What is the pH when the acid is just neutralised, and the volume of KOH needed? (c) How should the student get pure KNO₃ crystals?',mk:5,ans:'(a) <b>15.0 cm³, pH 2.6</b> (does not fit the trend) [1] (b) <b>pH 7</b> [1]; about <b>25.0 cm³</b> [1] (c) repeat using <b>25.0 cm³ KOH with no indicator</b>/pH probe, then <b>evaporate to saturation and crystallise</b> [2]'},
+ {t:'t',q:'Zinc nitrate crystals are dried on filter paper rather than by heating. Explain why. How could you show the solution was saturated before cooling?',mk:2,ans:'heating would remove the <b>water of crystallisation</b> (or decompose the salt) [1]; dip in a <b>glass rod</b>: <b>crystals form</b> on it as it cools [1]'}
+]]};
+Object.values(QB).forEach(pg=>pg.flat().forEach(it=>{if(it.t==='m'&&it.x===undefined)it.x=''}));
+const regroup=(k,sz)=>{const all=QB[k].flat();if(sz.reduce((a,b)=>a+b,0)!==all.length)console.error('regroup',k,all.length);QB[k]=sz.map(n=>all.splice(0,n))};
+
+/* ---------- MCQ ---------- */
+$$('.opts button').forEach(b=>{const sp=document.createElement('span');[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='B')).forEach(n=>sp.appendChild(n));b.appendChild(sp)});
+$$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+$$('section.qb').forEach(sec=>{
+  const k=sec.dataset.qb,i=+sec.dataset.qi,items=QB[k][i],nm=QB[k].length;let qn=QB[k].slice(0,i).reduce((a,pg)=>a+pg.length,0);
+  sec.dataset.sec='';
+  const body=items.map(it=>{
+    if(it.t==='m'){const short=it.o.every(o=>o.length<26);
+      return `<div class="qi mcq"><p class="q"><span class="lv">Q${++qn}</span>${it.q}</p><div class="opts" style="grid-template-columns:${short?'1fr 1fr':'1fr'}">${it.o.map((o,j)=>`<button class="ctrl"${j===it.a?' data-ok':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div><div class="ans f"><b>${'ABCD'[it.a]}.</b> ${it.x}</div></div>`}
+    return `<div class="qi"><p class="q"><span class="lv">Q${++qn}</span>${it.q} <span class="mk">[${it.mk}]</span></p><div class="ans f">${it.ans}</div></div>`}).join('');
+  sec.innerHTML=`<p class="tag">${QBL[k]||k} · Past paper practice${nm>1?` · ${i+1} of ${nm}`:''}</p><h2 style="margin-bottom:16px">${items.every(x=>x.t==='m')?'Multiple choice':items.every(x=>x.t==='t')?'Structured questions':'Practice questions'}</h2><div class="qbg${items.filter(x=>x.t==='m'&&!x.o.every(o=>o.length<26)).length>1?' tight':''}">${body}</div>`;
+});
+$$('section.qb .opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+
+/* ---------- slides, fragments, footer ---------- */
+let slides=[],cur=0,uid=0;
+const LOGO_S='<img src="logo-mark.png" alt="">';
+function refresh(){
+  slides=$$('#stage .slide');let sec='';
+  slides.forEach((s,i)=>{if(!s.dataset.id)s.dataset.id='k'+(uid++);if(s.dataset.sec)sec=s.dataset.sec;
+    if(i===0)return;
+    let f=s.querySelector('.foot');if(!f){f=document.createElement('div');f.className='foot';s.appendChild(f)}
+    f.innerHTML=LOGO_S+`<span class="wm">CATALYZE <i>ACADEMY</i></span><span>· O Level Chemistry 5070 · ${sec}</span><span class="num">${i+1} / ${slides.length}</span>`});
+  $('#cnt').textContent=(cur+1)+' / '+slides.length;
+}
+/* config grid reveals in rows of 5: treat each row as one fragment */
+function frags(s){const fs=[...s.querySelectorAll('.f')];return fs}
+function go(i,all){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
+  frags(s).forEach(f=>f.classList.toggle('on',!!all));
+  if(s.querySelector('#cfgGrid'))syncCfg();
+  refresh();renderInk();
+}
+function syncCfg(){const cards=$$('#cfgGrid .card');cards.forEach((c,i)=>{if(i%5){const lead=cards[i-i%5];c.style.opacity=lead.classList.contains('on')?1:0;c.style.transition='opacity .45s'}})}
+function next(){const f=slides[cur].querySelector('.f:not(.on)');if(f){f.classList.add('on');syncCfg()}else go(cur+1,false)}
+function prev(){const on=slides[cur].querySelectorAll('.f.on');if(on.length){on[on.length-1].classList.remove('on');syncCfg()}else go(cur-1,true)}
+refresh();slides[0].classList.add('active');
+const goId=id=>{const i=slides.findIndex(s=>s.id===id);if(i>=0)go(i,false)};
+$$('[data-go]').forEach(b=>b.onclick=()=>goId(b.dataset.go));
+
+/* ---------- ink ---------- */
+const ink=$('#ink'),ic=ink.getContext('2d'),las=$('#laser'),lc=las.getContext('2d');
+ic.setTransform(2,0,0,2,0,0);lc.setTransform(2,0,0,2,0,0);
+const COLORS=['#002141','#d6342c','#1f6feb','#16935a','#c1954b'],SIZES=[3,5,9];
+let tool='pen',color=COLORS[0],size=SIZES[1],drawing=null,erasing=false,laserPts=[];
+const inks={},undos={};
+const sid=()=>slides[cur].dataset.id;
+const strokes=()=>inks[sid()]||(inks[sid()]=[]);
+const snap=()=>(undos[sid()]||(undos[sid()]=[])).push(strokes().slice());
+function drawStroke(s){
+  const P=s.pts;ic.save();ic.lineCap=ic.lineJoin='round';ic.strokeStyle=ic.fillStyle=s.c;
+  if(s.t==='hl'){ic.globalAlpha=.35;ic.lineWidth=s.s*5;ic.beginPath();ic.moveTo(P[0][0],P[0][1]);for(const p of P)ic.lineTo(p[0],p[1]);ic.stroke()}
+  else if(P.length<2){ic.beginPath();ic.arc(P[0][0],P[0][1],s.s*(0.35+P[0][2]*1.3)/2,0,6.283);ic.fill()}
+  else for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];ic.lineWidth=s.s*(0.35+(a[2]+b[2])*0.65);ic.beginPath();ic.moveTo(a[0],a[1]);ic.lineTo(b[0],b[1]);ic.stroke()}
+  ic.restore();
+}
+function renderInk(){ic.clearRect(0,0,1600,900);for(const s of strokes())drawStroke(s)}
+const pt=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*900,e.pointerType==='pen'&&e.pressure>0?e.pressure:0.5]};
+function eraseAt(p){const S=strokes(),keep=S.filter(s=>!s.pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<18+s.s));if(keep.length!==S.length){inks[sid()]=keep;renderInk()}}
+stage.addEventListener('pointerdown',e=>{
+  if(tool==='cursor'||e.target.closest('.ctrl'))return;
+  e.preventDefault();stage.setPointerCapture(e.pointerId);const p=pt(e);
+  if(tool==='pen'||tool==='hl'){snap();drawing={t:tool,c:tool==='hl'?(color===COLORS[0]?'#ffd400':color):color,s:size,pts:[p]};strokes().push(drawing);renderInk()}
+  else if(tool==='eraser'){snap();erasing=true;eraseAt(p)}
+});
+stage.addEventListener('pointermove',e=>{
+  if(tool==='laser'){laserPts.push([...pt(e),performance.now()]);return}
+  if(drawing){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)drawing.pts.push(pt(ev));renderInk()}
+  else if(erasing)eraseAt(pt(e));
+});
+const end=()=>{drawing=null;erasing=false};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerleave',()=>{if(tool==='laser')laserPts=[]});
+function drawLaser(t){
+  lc.clearRect(0,0,1600,900);laserPts=laserPts.filter(p=>t-p[3]<350);if(!laserPts.length)return;
+  lc.lineCap='round';for(let i=1;i<laserPts.length;i++){const a=laserPts[i-1],b=laserPts[i],k=1-(t-b[3])/350;lc.strokeStyle=`rgba(230,40,40,${k*.7})`;lc.lineWidth=10*k;lc.beginPath();lc.moveTo(a[0],a[1]);lc.lineTo(b[0],b[1]);lc.stroke()}
+  const h=laserPts[laserPts.length-1];lc.fillStyle='rgba(230,40,40,.3)';lc.beginPath();lc.arc(h[0],h[1],18,0,6.283);lc.fill();lc.fillStyle='#e62828';lc.beginPath();lc.arc(h[0],h[1],8,0,6.283);lc.fill();
+}
+
+/* ---------- toolbar ---------- */
+$('#colors').innerHTML=COLORS.map((c,i)=>`<button data-c="${i}" title="Colour ${i+1}"><span class="sw" style="background:${c}"></span></button>`).join('');
+$('#sizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" title="Size"><span class="sz" style="width:${4+s*1.4}px;height:${4+s*1.4}px"></span></button>`).join('');
+function setTool(t){tool=t;stage.classList.toggle('pen',t!=='cursor');if(t!=='laser')laserPts=[];$$('#bar [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+function setColor(i){color=COLORS[i];$$('#bar [data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));if(tool!=='hl')setTool('pen')}
+function setSize(i){size=SIZES[i];$$('#bar [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===i))}
+function undo(){const u=undos[sid()];if(u&&u.length){inks[sid()]=u.pop();renderInk()}}
+function clearInk(){if(!strokes().length)return;snap();inks[sid()]=[];renderInk()}
+function addBlank(){const s=document.createElement('section');s.className='slide blank';s.innerHTML='<p class="tag">Whiteboard</p>';slides[cur].after(s);refresh();go(cur+1,false)}
+function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)setTool(b.dataset.t);else if(b.dataset.c)setColor(+b.dataset.c);else if(b.dataset.s)setSize(+b.dataset.s);
+  else ({undo,clear:clearInk,addBlank,prev,next,home:()=>go(0,false),fs:fullscreen,hideBar:()=>$('#bar').classList.add('hide'),helpBtn:()=>$('#help').classList.toggle('on')})[b.id]?.();
+  b.blur()});
+$('#help').onclick=()=>$('#help').classList.remove('on');
+setTool('pen');setColor(0);setSize(1);
+document.addEventListener('pointerup',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur()});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home'){e.preventDefault();go(0,false)}
+  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();undo()}
+  else if(e.ctrlKey||e.metaKey||e.altKey)return;
+  else if(k==='p'||k==='P')setTool('pen');else if(k==='m'||k==='M')setTool('hl');else if(k==='e'||k==='E')setTool('eraser');
+  else if(k==='l'||k==='L')setTool('laser');else if(k==='v'||k==='V')setTool('cursor');
+  else if(k>='1'&&k<='5')setColor(+k-1);
+  else if(k==='[')setSize(Math.max(0,SIZES.indexOf(size)-1));else if(k===']')setSize(Math.min(2,SIZES.indexOf(size)+1));
+  else if(k==='z'||k==='Z')undo();else if(k==='c'||k==='C')clearInk();else if(k==='b'||k==='B')addBlank();
+  else if(k==='f'||k==='F')fullscreen();else if(k==='h'||k==='H')$('#bar').classList.toggle('hide');
+  else if(k==='?'||k==='/')$('#help').classList.toggle('on');else if(k==='Escape')$('#help').classList.remove('on');
+});
+
+if(location.hash)goId(location.hash.slice(1));
+addEventListener('hashchange',()=>goId(location.hash.slice(1)));
+/* ---------- loop ---------- */
+function loop(t){drawLaser(t);TICK.forEach(f=>f(t));requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stoichiometry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Roboto+Slab:wght@600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching, premium and calm: a recorded O Level 5070 lecture board
+   IDEA a clean white lab notebook page carrying the Catalyze Academy mark
+   PICTURE working models: atom builder, electron transfer, dot-and-cross, rotating lattices, electron sea
+   COLOUR white ground, brand navy ink, brand gold accent, blue and coral only inside diagrams
+   TYPE Plus Jakarta Sans, 800 titles, 400/500 text
+   LAYOUT fixed 16:9 stage scaled to the window, logo mark in every footer, pen bar bottom centre (H hides) */
+:root{color-scheme:light;--bg:#fbfaf7;--soft:#f3f2ed;--line:#e3e7ef;--ink:#002141;--text:#1c2434;--mute:#5d6779;--gold:#c1954b;--goldt:#946c2c;--hot:#e4572e;--cold:#1f7fd0;--ok:#16935a;--bad:#d6342c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#dfe3ea;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.pen{cursor:crosshair}
+.slide{position:absolute;inset:0;padding:54px 80px 100px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.slide.active{opacity:1;visibility:visible}
+.slide.blank{background-image:linear-gradient(#0021410d 1px,transparent 1px),linear-gradient(90deg,#0021410d 1px,transparent 1px);background-size:50px 50px}
+.tag{color:var(--goldt);font-size:21px;font-weight:600;margin:0 0 6px}
+h2{font-size:50px;line-height:1.06;letter-spacing:-.02em;margin:0 0 28px;font-weight:800;color:var(--ink)}
+h3{font-size:30px;margin:0 0 10px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+p,li{font-size:26px;line-height:1.45;margin:0 0 14px}
+ul{margin:0;padding-left:28px}
+b,strong{color:var(--ink);font-weight:800}
+.mute{color:var(--mute)}.gold{color:var(--goldt)}.hot{color:var(--hot)}.cold{color:var(--cold)}.okc{color:var(--ok)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.f.on{opacity:1;transform:none}
+g.f{transform:none}
+.f path.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.f.on path.draw{stroke-dashoffset:0}
+.grid{display:grid;gap:32px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.tip{background:#fdf6e3;border:1px solid #f0dfb0;border-radius:16px;padding:16px 22px;font-size:22px;line-height:1.45}
+.tip b{color:var(--goldt)}
+.foot{position:absolute;left:80px;right:80px;bottom:30px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:17px;border-top:1px solid var(--line);padding-top:14px}
+.foot img{height:38px;width:auto;flex:none}
+.foot .wm{font-family:'Roboto Slab',serif;font-weight:600;color:var(--ink);letter-spacing:.06em;font-size:18px}
+.foot .wm i{font-family:Montserrat,sans-serif;font-weight:500;font-style:normal;color:var(--gold);letter-spacing:.28em;font-size:14px;margin-left:6px}
+.foot .num{margin-left:auto;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:800;background:var(--soft)}
+td:first-child{color:var(--mute);font-weight:600}
+button.ctrl{font:inherit;font-size:21px;font-weight:600;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:10px 20px;cursor:pointer;min-height:46px}
+button.ctrl:hover{background:var(--soft)}
+button.ctrl.pri{background:var(--ink);color:#fff}
+button.ctrl.sel{background:var(--ink);color:#fff}
+button.ctrl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range].ctrl{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;background:var(--line);cursor:pointer}
+input[type=range].ctrl::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 2px var(--goldt)}
+input[type=range].ctrl::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #fff}
+canvas.c3{display:block;border-radius:20px;background:var(--soft);cursor:grab}
+svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* covers */
+.cover{background:linear-gradient(120deg,var(--bg) 55%,#f5eedd)}
+.cover .big{font-size:230px;font-weight:800;line-height:.9;color:var(--gold);letter-spacing:-.04em;margin:70px 0 10px}
+.cover h2{font-size:68px;margin-bottom:34px}
+.cover .wmk{position:absolute;right:20px;top:120px;width:470px;opacity:.08}
+.cover .wmk img{width:100%}
+.cover li{font-size:27px}
+/* title */
+.title{display:grid;grid-template-columns:600px 1fr;gap:70px;align-items:center;padding-top:80px}
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center}
+.lock svg{width:330px;height:330px}
+.lock .w1{font-size:92px;font-weight:800;color:var(--ink);letter-spacing:.08em;line-height:1;margin-top:10px}
+.lock .w2{font-size:46px;font-weight:600;color:var(--gold);letter-spacing:.42em;margin:8px 0 0 .42em}
+.lock .tl{font-size:24px;color:var(--mute);margin-top:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:26px}
+.chips button{text-align:left;font-size:20px;border-color:var(--line);font-weight:500}
+.chips button b{color:var(--goldt);margin-right:8px}
+.bub{animation:bub 3.4s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+/* questions */
+.qk{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:4px 12px;margin-bottom:12px}
+.mk{color:var(--mute);font-weight:600;white-space:nowrap}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opts button{text-align:left;border-color:var(--line);font-weight:500;display:flex;gap:14px;align-items:center}
+.opts button b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);flex:none}
+.opts button.right,.mcq:has(.ans.on) .opts button[data-ok]{border-color:var(--ok);background:#e9f7ef}
+.opts button.wrong{border-color:var(--bad);background:#fdecea}
+.ans{background:#e9f7ef;border-radius:14px;padding:14px 20px;font-size:22px;margin-top:12px;line-height:1.45}
+.ans b{color:var(--ok)}
+/* atom builder */
+.pt{display:grid;grid-template-columns:repeat(8,62px);grid-template-rows:repeat(4,54px);gap:6px}
+.pt button{font:inherit;font-weight:800;font-size:20px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.pt button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.step{display:grid;grid-template-columns:150px 46px 64px 46px;align-items:center;gap:8px;font-size:22px}
+.step button{width:46px;padding:0}
+.step .v{text-align:center;font-weight:800;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nota{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:800}
+.nota .ms{display:flex;flex-direction:column;align-items:flex-end;font-size:30px;line-height:1.05}
+.nota .sym{font-size:84px;line-height:1}
+.nota .chg{font-size:34px;align-self:flex-start;color:var(--hot)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:23px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){font-weight:800;color:var(--ink)}
+.spin{transform-origin:0 0;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* classify */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles button{font:inherit;min-height:112px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:24px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tiles button span{font-size:18px;font-weight:600;color:var(--mute)}
+.tiles button.el{background:#eaf2fc;border-color:var(--cold)}
+.tiles button.co{background:#fdf3df;border-color:var(--gold)}
+.tiles button.mi{background:#fdeee9;border-color:var(--hot)}
+.tiles button.el span{color:var(--cold)}.tiles button.co span{color:var(--goldt)}.tiles button.mi span{color:var(--hot)}
+/* question bank */
+.qbg.tight .opts button{font-size:16px;min-height:30px;padding:3px 10px}
+.qbg.tight .opts{gap:4px}
+.qbg.tight .qi{padding:12px 16px;margin-bottom:12px}
+.qbg.tight .q{font-size:19px}
+.qbg{column-count:2;column-gap:22px}
+.qi{break-inside:avoid;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 16px}
+.qi .q{font-size:20px;line-height:1.4;margin:0 0 8px}
+.qi .lv{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;vertical-align:1px}
+.qi .lv.t{background:var(--goldt)}
+.qi .opts{gap:6px;margin-top:4px}
+.qi .opts button{font-size:18px;padding:5px 12px;min-height:36px;border-radius:10px}
+.qi .opts button b{width:28px;height:28px}
+.qi .ans{font-size:18px;padding:9px 14px;margin-top:8px}
+.qi table{font-size:16px;margin:4px 0 8px}.qi th,.qi td{padding:4px 8px}
+.pcc{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;color:var(--ink)}
+.pcc .sy{font-size:30px;font-weight:800}
+.pcc .pn{font-size:16px;color:var(--mute);min-height:22px}
+.pcc.on{border-color:var(--gold);background:#fbf6ec}
+.pcc.on .pn{color:var(--ink);font-weight:700}
+.isoc{border:1.5px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;background:#fff}
+.isoc b{display:block;font-size:30px}
+.isoc span{font-size:16px;color:var(--mute)}
+.isoc.ng{border-color:var(--gold);background:#fbf6ec}
+.bpr{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:12px;margin:0 0 12px;font-size:21px}
+.bpr i{display:block;height:30px;border-radius:8px;background:var(--cold)}
+.bpr span:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+/* toolbar */
+#bar{position:fixed;right:10px;bottom:10px;opacity:.55;width:max-content;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:7px 9px;background:#ffffffee;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #00214122;z-index:100;transition:opacity .3s,transform .3s}
+#bar:hover{opacity:1}
+#bar.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+#bar button{width:36px;height:36px;border-radius:10px;border:1.5px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#bar button:hover{background:var(--soft)}
+#bar button.on{border-color:var(--gold);background:#fdf6e3}
+#bar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .sw{width:22px;height:22px;border-radius:50%;display:block}
+#bar .sz{border-radius:50%;background:var(--ink);display:block}
+#bar .sep{width:1px;height:26px;background:var(--line);margin:0 3px}
+#bar .cnt{font-size:14px;color:var(--mute);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#help{position:fixed;inset:0;display:none;place-items:center;background:#00214155;z-index:120}
+#help.on{display:grid}
+#help div{background:#fff;border-radius:18px;padding:28px 34px;max-width:min(700px,92vw);font-size:16px;line-height:1.9;color:var(--text)}
+#help kbd{display:inline-block;min-width:28px;text-align:center;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin-right:6px;font-family:inherit}
+#help h3{font-size:22px}
+#ink,#laser{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#ink{z-index:50}#laser{z-index:51}
+@media (prefers-reduced-motion:reduce){.slide,.f{transition:none}.spin,.bub{animation:none}}
+.we{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:0 0 12px}
+.spec{transition:color .4s}
+.spec.x{color:#9aa4b5;text-decoration:line-through;text-decoration-color:#d6342c;text-decoration-thickness:4px}
+.bal{animation:floaty 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- ================= TITLE ================= -->
+<section class="slide" id="start">
+  <div class="title">
+    <div class="lock"><img src="logo-full.png" alt="Catalyze Academy" style="width:520px;height:auto"><div class="tl">Understand Deeper. Connect Faster.</div></div>
+    <div>
+      <p class="tag" style="font-size:24px">Cambridge O Level Chemistry 5070</p>
+      <h2 style="font-size:92px;margin-bottom:16px">Stoichiometry</h2>
+      <p style="font-size:30px;color:var(--goldt);font-weight:700;margin-top:6px">Chapter 3</p>
+      <p class="mute" style="font-size:24px;margin-top:30px;max-width:620px">Formulae and equations · relative masses · the mole · chemical calculations</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3.1 ================= -->
+<section class="slide cover" id="s3-1" data-sec="3.1 Formulae">
+  <div class="wmk"></div>
+  <div class="big">3.1</div>
+  <h2>Formulae</h2>
+  <ul><li class="f">Read and write chemical formulae</li><li class="f">Deduce formulae from valency and ion charges</li><li class="f">Empirical and molecular formulae</li><li class="f">Write word, symbol and ionic equations with state symbols</li></ul>
+</section>
+
+<section class="slide" data-k="fd">
+  <p class="tag">3.1 What a formula tells you</p>
+  <h2 style="margin-bottom:14px">A formula counts the atoms</h2>
+  <div class="row" id="fdPick" style="margin-bottom:14px"></div>
+  <div class="grid" style="grid-template-columns:1fr 470px;gap:40px;align-items:start">
+    <div class="card" style="min-height:430px">
+      <div id="fdBig" style="font-size:96px;font-weight:800;color:var(--ink);line-height:1;margin-bottom:20px"></div>
+      <div id="fdAtoms"></div>
+    </div>
+    <div>
+      <table id="fdTab" style="font-size:24px"></table>
+      <div class="tip f" style="margin-top:18px"><b>Rules:</b> a small number after a symbol counts that atom only. A number after a bracket multiplies everything inside it. Two-letter symbols: capital then small letter (Na, not NA).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.1 Types of formula</p>
+  <h2>Four ways to write butane</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:24px">
+    <div class="card f"><p class="mute" style="font-size:20px;margin:0 0 8px">Displayed formula</p><svg id="butDisp" viewBox="0 0 330 170" style="width:100%"></svg><p style="font-size:20px;margin:6px 0 0">every atom and every bond drawn</p></div>
+    <div class="card f"><p class="mute" style="font-size:20px;margin:0 0 8px">Structural formula</p><p style="font-size:34px;font-weight:800;color:var(--ink);margin:40px 0">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></p><p style="font-size:20px;margin:0">how the atoms are grouped</p></div>
+    <div class="card f"><p class="mute" style="font-size:20px;margin:0 0 8px">Molecular formula</p><p style="font-size:56px;font-weight:800;color:var(--ink);margin:28px 0">C<sub>4</sub>H<sub>10</sub></p><p style="font-size:20px;margin:0">actual number of each atom in one molecule</p></div>
+    <div class="card f"><p class="mute" style="font-size:20px;margin:0 0 8px">Empirical formula</p><p style="font-size:56px;font-weight:800;color:var(--goldt);margin:28px 0">C<sub>2</sub>H<sub>5</sub></p><p style="font-size:20px;margin:0">simplest whole-number ratio</p></div>
+  </div>
+  <div class="tip f" style="margin-top:24px"><b>More examples:</b> ethanoic acid C<sub>2</sub>H<sub>4</sub>O<sub>2</sub> → CH<sub>2</sub>O · glucose C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → CH<sub>2</sub>O · the formula of an ionic compound is always an empirical formula (NaCl, MgO).</div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.1 Ions you need to know</p>
+  <h2>Common ions and their charges</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:40px">
+    <table style="font-size:23px">
+      <thead><tr><th>Positive ions</th><th>Charge</th></tr></thead>
+      <tbody>
+        <tr><td>Group I: Li⁺, Na⁺, K⁺ · ammonium NH₄⁺ · silver Ag⁺</td><td>1+</td></tr>
+        <tr><td>Group II: Mg²⁺, Ca²⁺ · copper(II) Cu²⁺ · zinc Zn²⁺ · iron(II) Fe²⁺</td><td>2+</td></tr>
+        <tr><td>Group III: Al³⁺ · iron(III) Fe³⁺</td><td>3+</td></tr>
+      </tbody>
+    </table>
+    <table style="font-size:23px">
+      <thead><tr><th>Negative ions</th><th>Charge</th></tr></thead>
+      <tbody>
+        <tr><td>Group VII: F⁻, Cl⁻, Br⁻, I⁻ · hydroxide OH⁻ · nitrate NO₃⁻</td><td>1−</td></tr>
+        <tr><td>Group VI: O²⁻, S²⁻ · sulfate SO₄²⁻ · carbonate CO₃²⁻</td><td>2−</td></tr>
+        <tr><td>Group V: N³⁻ · phosphate PO₄³⁻</td><td>3−</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;margin-top:24px">
+    <div class="tip f"><b>Roman numerals</b> give the charge: copper(II) = Cu²⁺, iron(III) = Fe³⁺.</div>
+    <div class="tip f"><b>Compound ions</b> (polyatomic) stay together. Use brackets when you need more than one: Cu(OH)<sub>2</sub>, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>.</div>
+  </div>
+</section>
+
+<section class="slide" data-k="xo">
+  <p class="tag">3.1 Formula builder</p>
+  <h2 style="margin-bottom:12px">Balance the charges to build any ionic formula</h2>
+  <div class="row" id="xoC" style="margin-bottom:8px"></div>
+  <div class="row" id="xoA" style="margin-bottom:10px"></div>
+  <div class="grid" style="grid-template-columns:1fr 520px;gap:40px;align-items:start">
+    <div class="card" style="min-height:400px">
+      <div id="xoTiles" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;min-height:170px"></div>
+      <div id="xoBar" style="margin-top:22px"></div>
+    </div>
+    <div>
+      <p class="mute" style="font-size:22px;margin:0">Formula</p>
+      <div id="xoF" style="font-size:84px;font-weight:800;color:var(--ink);line-height:1.1"></div>
+      <p id="xoN" style="font-size:28px;color:var(--goldt);font-weight:700;margin:8px 0 16px"></p>
+      <p id="xoT" style="font-size:22px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.1 Worked example</p>
+  <h2>Formula from valency: aluminium sulfide</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:50px;align-items:center">
+    <svg id="crossSvg" viewBox="0 0 600 360" style="width:600px"></svg>
+    <div>
+      <p class="f"><b>1.</b> Write the symbols: Al and S</p>
+      <p class="f"><b>2.</b> Write the valencies (charges): Al = 3, S = 2</p>
+      <p class="f"><b>3.</b> Swap them over and write them as subscripts</p>
+      <p class="f"><b>4.</b> Simplify if possible: <b style="font-size:40px">Al<sub>2</sub>S<sub>3</sub></b></p>
+      <div class="tip f"><b>Check:</b> 2 × (+3) = +6 and 3 × (−2) = −6. Total charge = 0 ✓ (Mg²⁺ O²⁻ → Mg<sub>2</sub>O<sub>2</sub> simplifies to MgO.)</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.1 Naming compounds and word equations</p>
+  <h2>Names follow simple rules</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:40px">
+    <div>
+      <div class="card f" style="margin-bottom:14px"><p style="margin:0;font-size:23px"><b>Metal + non-metal:</b> metal first, non-metal ends in <b>-ide</b>. NaCl = sodium chlor<b>ide</b>, MgO = magnesium ox<b>ide</b></p></div>
+      <div class="card f" style="margin-bottom:14px"><p style="margin:0;font-size:23px"><b>Two non-metals:</b> hydrogen comes first (hydrogen chloride); otherwise the lower group number first (carbon dioxide).</p></div>
+      <div class="card f"><p style="margin:0;font-size:23px"><b>Compound ions:</b> metal first, ion name kept. KOH = potassium hydroxide, CaCO<sub>3</sub> = calcium carbonate, CuSO<sub>4</sub> = copper(II) sulfate</p></div>
+    </div>
+    <div>
+      <p class="mute" style="font-size:22px;margin:0 0 8px">Word equation</p>
+      <div class="card f" style="font-size:28px;line-height:1.5"><span class="cold" style="font-weight:800">sodium hydroxide + hydrochloric acid</span><br>→ <span class="hot" style="font-weight:800">sodium chloride + water</span></div>
+      <p class="f" style="font-size:22px;margin-top:14px"><span class="cold"><b>Reactants</b></span> on the left, <span class="hot"><b>products</b></span> on the right. The arrow means “react to form”. Conditions or a catalyst can be written above the arrow.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="bal">
+  <p class="tag">3.1 Balancing equations</p>
+  <h2 style="margin-bottom:12px">Change the big numbers, never the formulae</h2>
+  <div class="row" id="balPick" style="margin-bottom:12px"></div>
+  <div class="card" style="padding:22px 28px"><div id="balEq" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:44px;font-weight:800;color:var(--ink);min-height:110px"></div></div>
+  <div class="grid" style="grid-template-columns:1fr 420px;gap:40px;margin-top:18px;align-items:start">
+    <table id="balTab" style="font-size:24px"></table>
+    <div>
+      <div id="balOk" style="font-size:34px;font-weight:800;margin:0 0 14px"></div>
+      <div class="row"><button class="ctrl" id="balShow">Show answer</button><button class="ctrl" id="balReset">Reset</button></div>
+      <p class="mute" style="font-size:20px;margin-top:14px">Count each element on both sides. Diatomic gases: H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂. Keep a group like NO₃ together if it appears unchanged on both sides.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.1 State symbols</p>
+  <h2>Show the state of every substance</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:22px">
+    <div class="card f" style="text-align:center"><p style="font-size:60px;font-weight:800;color:var(--ink);margin:0">(s)</p><p style="margin:0">solid</p><p class="mute" style="font-size:19px;margin:6px 0 0">metals, most ionic compounds, precipitates</p></div>
+    <div class="card f" style="text-align:center"><p style="font-size:60px;font-weight:800;color:var(--ink);margin:0">(l)</p><p style="margin:0">liquid</p><p class="mute" style="font-size:19px;margin:6px 0 0">water, pure ethanol, bromine</p></div>
+    <div class="card f" style="text-align:center"><p style="font-size:60px;font-weight:800;color:var(--ink);margin:0">(g)</p><p style="margin:0">gas</p><p class="mute" style="font-size:19px;margin:6px 0 0">O₂, CO₂, H₂, Cl₂</p></div>
+    <div class="card f" style="text-align:center"><p style="font-size:60px;font-weight:800;color:var(--cold);margin:0">(aq)</p><p style="margin:0">aqueous</p><p class="mute" style="font-size:19px;margin:6px 0 0">dissolved in water: acids, alkalis, soluble salts</p></div>
+  </div>
+  <div class="card f" style="margin-top:26px;font-size:32px;font-weight:700;color:var(--ink);text-align:center">CuCO<sub>3</sub>(s) + 2HCl(aq) → CuCl<sub>2</sub>(aq) + CO<sub>2</sub>(g) + H<sub>2</sub>O(l)</div>
+  <div class="tip f" style="margin-top:18px"><b>Watch out:</b> pure ethanol is (l), but ethanol dissolved in water is (aq).</div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.1 Ionic equations</p>
+  <h2>Cancel the spectator ions</h2>
+  <p class="mute" style="font-size:22px">Example: aqueous chlorine reacts with aqueous potassium iodide</p>
+  <div class="card f" style="margin-bottom:14px"><p class="mute" style="font-size:19px;margin:0 0 4px">Step 1 · balanced equation</p><p style="font-size:32px;font-weight:700;color:var(--ink);margin:0">2KI(aq) + Cl<sub>2</sub>(aq) → 2KCl(aq) + I<sub>2</sub>(aq)</p></div>
+  <div class="card f" style="margin-bottom:14px"><p class="mute" style="font-size:19px;margin:0 0 4px">Step 2 · split the ionic compounds into ions</p><p style="font-size:32px;font-weight:700;color:var(--ink);margin:0"><span class="spec">2K⁺(aq)</span> + 2I⁻(aq) + Cl<sub>2</sub>(aq) → <span class="spec">2K⁺(aq)</span> + 2Cl⁻(aq) + I<sub>2</sub>(aq)</p></div>
+  <div class="card f" style="margin-bottom:14px"><p class="mute" style="font-size:19px;margin:0 0 4px">Step 3 · cross out ions that appear unchanged on both sides (spectator ions)</p><p style="font-size:32px;font-weight:700;color:var(--ink);margin:0"><span class="spec x">2K⁺(aq)</span> + 2I⁻(aq) + Cl<sub>2</sub>(aq) → <span class="spec x">2K⁺(aq)</span> + 2Cl⁻(aq) + I<sub>2</sub>(aq)</p></div>
+  <div class="card f" style="background:#fdf6e3;border-color:#f0dfb0"><p class="mute" style="font-size:19px;margin:0 0 4px">Ionic equation</p><p style="font-size:38px;font-weight:800;color:var(--ink);margin:0">2I⁻(aq) + Cl<sub>2</sub>(aq) → 2Cl⁻(aq) + I<sub>2</sub>(aq)</p></div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.1 Deducing an equation</p>
+  <h2>Aluminium burns in chlorine</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:40px">
+    <div>
+      <p class="f" style="font-size:24px"><b>Formulae:</b> aluminium is a metal element, Al(s). Chlorine is diatomic, Cl<sub>2</sub>(g). Al³⁺ and Cl⁻ give AlCl<sub>3</sub>(s).</p>
+      <div class="card f" style="font-size:30px;font-weight:700;color:var(--ink)">Al + Cl<sub>2</sub> → AlCl<sub>3</sub></div>
+      <p class="f" style="font-size:22px;margin-top:14px">Make Cl even on the right: <b>2</b>AlCl<sub>3</sub> (6 Cl)</p>
+      <p class="f" style="font-size:22px">Balance Cl on the left: <b>3</b>Cl<sub>2</sub> (6 Cl)</p>
+      <p class="f" style="font-size:22px">Balance Al: <b>2</b>Al</p>
+    </div>
+    <div>
+      <div class="card f" style="background:#fdf6e3;border-color:#f0dfb0;font-size:36px;font-weight:800;color:var(--ink);text-align:center;margin-top:30px">2Al(s) + 3Cl<sub>2</sub>(g) → 2AlCl<sub>3</sub>(s)</div>
+      <div class="tip f" style="margin-top:22px"><b>Golden rule:</b> you can only change the numbers in front of formulae, never the small numbers inside them.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="3.1" data-qi="0"></section>
+<section class="slide qb" data-qb="3.1" data-qi="1"></section>
+<section class="slide qb" data-qb="3.1" data-qi="2"></section>
+<section class="slide qb" data-qb="3.1" data-qi="3"></section>
+
+<!-- ================= 3.2 ================= -->
+<section class="slide cover" id="s3-2" data-sec="3.2 Relative masses of atoms and molecules">
+  <div class="wmk"></div>
+  <div class="big">3.2</div>
+  <h2>Relative masses of<br>atoms and molecules</h2>
+  <ul><li class="f">Relative atomic mass, A<sub>r</sub>, compared with carbon-12</li><li class="f">Calculate relative molecular / formula mass, M<sub>r</sub></li><li class="f">Use M<sub>r</sub> in reacting mass calculations</li></ul>
+</section>
+
+<section class="slide">
+  <p class="tag">3.2 Relative atomic mass</p>
+  <h2>Atoms are weighed against carbon-12</h2>
+  <div class="grid" style="grid-template-columns:680px 1fr;gap:40px;align-items:center">
+    <svg id="seesaw" viewBox="0 0 680 380" style="width:680px"></svg>
+    <div>
+      <div class="card f"><p style="font-size:23px;margin:0"><b>A<sub>r</sub></b>: the average mass of the isotopes of an element compared with <b>1/12</b> of the mass of a <b>carbon-12</b> atom.</p></div>
+      <p class="f" style="margin-top:18px">C = 12, so Mg = 24 means a magnesium atom is <b>twice as heavy</b> as a carbon atom. H = 1 is 1/12 of a carbon atom.</p>
+      <p class="f mute" style="font-size:22px">A<sub>r</sub> is the larger number in each box of the Periodic Table. It has no units.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="mr">
+  <p class="tag">3.2 Relative molecular / formula mass</p>
+  <h2 style="margin-bottom:12px">M<sub>r</sub>: add up the A<sub>r</sub> of every atom</h2>
+  <div class="row" id="mrPick" style="margin-bottom:14px"></div>
+  <div class="grid" style="grid-template-columns:1fr 470px;gap:40px;align-items:start">
+    <table id="mrTab" style="font-size:26px"></table>
+    <div>
+      <div class="card" style="text-align:center"><p class="mute" style="font-size:22px;margin:0">M<sub>r</sub> of</p><div id="mrF" style="font-size:52px;font-weight:800;color:var(--ink)"></div><div id="mrV" style="font-size:96px;font-weight:800;color:var(--goldt);line-height:1.1"></div></div>
+      <p class="mute" style="font-size:20px;margin-top:14px">Use <b>relative formula mass</b> for ionic compounds (they are not molecules). A<sub>r</sub>: H 1, C 12, N 14, O 16, Na 23, Mg 24, S 32, Cl 35.5, Ca 40, Fe 56, Cu 64</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.2 Reacting masses</p>
+  <h2>Mass is conserved, so masses react in a fixed ratio</h2>
+  <div class="card" style="font-size:44px;font-weight:800;color:var(--ink);text-align:center;padding:20px">2Ca &nbsp;+&nbsp; O<sub>2</sub> &nbsp;→&nbsp; 2CaO</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px;text-align:center">
+    <div class="card f"><p style="font-size:24px;margin:0">2 × 40</p><p style="font-size:52px;font-weight:800;color:var(--cold);margin:0">80</p></div>
+    <div class="card f"><p style="font-size:24px;margin:0">2 × 16</p><p style="font-size:52px;font-weight:800;color:var(--cold);margin:0">32</p></div>
+    <div class="card f"><p style="font-size:24px;margin:0">2 × (40 + 16)</p><p style="font-size:52px;font-weight:800;color:var(--hot);margin:0">112</p></div>
+  </div>
+  <p class="f" style="margin-top:20px;text-align:center">80 + 32 = 112 · the ratio works in any unit: <b>80 g + 32 g → 112 g</b>, or <b>40 t of Ca → 56 t of CaO</b></p>
+  <div class="tip f"><b>Law of conservation of mass:</b> the total mass of reactants equals the total mass of products. Atoms are rearranged, not created or destroyed.</div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.2 Worked example</p>
+  <h2>What mass of CO<sub>2</sub> forms from 32 g of methane?</h2>
+  <div class="card" style="font-size:40px;font-weight:800;color:var(--ink);text-align:center;padding:18px">CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px">
+    <div class="card f"><p class="mute" style="font-size:19px;margin:0">Step 1 · relative masses</p><p style="font-size:26px;margin:8px 0 0">CH<sub>4</sub> = 12 + 4 = <b>16</b><br>CO<sub>2</sub> = 12 + 32 = <b>44</b></p></div>
+    <div class="card f"><p class="mute" style="font-size:19px;margin:0">Step 2 · ratio from equation</p><p style="font-size:26px;margin:8px 0 0">1 CH<sub>4</sub> → 1 CO<sub>2</sub><br><b>16 g → 44 g</b></p></div>
+    <div class="card f"><p class="mute" style="font-size:19px;margin:0">Step 3 · scale up</p><p style="font-size:26px;margin:8px 0 0">32 g is 2 × 16 g<br>so 2 × 44 = <b class="gold" style="font-size:36px">88 g</b></p></div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="3.2" data-qi="0"></section>
+<section class="slide qb" data-qb="3.2" data-qi="1"></section>
+
+<!-- ================= 3.3 ================= -->
+<section class="slide cover" id="s3-3" data-sec="3.3 The mole and the Avogadro constant">
+  <div class="wmk"></div>
+  <div class="big">3.3</div>
+  <h2>The mole and the<br>Avogadro constant</h2>
+  <ul><li class="f">Moles, mass and number of particles</li><li class="f">Gas volumes and solution concentrations</li><li class="f">Reacting masses, limiting reactants and titrations</li><li class="f">Empirical formulae, yield and purity</li></ul>
+</section>
+
+<section class="slide">
+  <p class="tag">3.3 The mole</p>
+  <h2>A mole is a chemist’s counting number</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:40px;align-items:start">
+    <div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px">
+        <div class="card" style="text-align:center"><svg id="dozen" viewBox="0 0 220 120" style="width:100%"></svg><p style="margin:6px 0 0;font-size:22px">1 dozen = <b>12</b></p></div>
+        <div class="card" style="text-align:center"><svg id="moleBag" viewBox="0 0 220 120" style="width:100%"></svg><p style="margin:6px 0 0;font-size:22px">1 mole = <b>6.02 × 10<sup>23</sup></b></p></div>
+      </div>
+      <div class="card f" style="margin-top:18px"><p style="font-size:23px;margin:0">The <b>Avogadro constant</b> is <b>6.02 × 10<sup>23</sup></b>: the number of particles in one mole of any substance. Unit of amount: the <b>mole (mol)</b>.</p></div>
+    </div>
+    <div>
+      <p class="f" style="font-size:24px">1 mol of Na contains 6.02 × 10<sup>23</sup> <b>atoms</b></p>
+      <p class="f" style="font-size:24px">1 mol of H<sub>2</sub> contains 6.02 × 10<sup>23</sup> <b>molecules</b></p>
+      <p class="f" style="font-size:24px">1 mol of NaCl contains 6.02 × 10<sup>23</sup> <b>formula units</b></p>
+      <div class="tip f" style="margin-top:16px"><b>Molar mass</b> = the mass of 1 mole, in g/mol. It equals A<sub>r</sub> or M<sub>r</sub> in grams: 1 mol of C = 12 g, 1 mol of H<sub>2</sub>O = 18 g.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="triM">
+  <p class="tag">3.3 Moles, mass and molar mass</p>
+  <h2 style="margin-bottom:14px">One triangle, three calculations</h2>
+  <div class="grid" style="grid-template-columns:520px 1fr;gap:50px;align-items:start">
+    <div class="tri" data-t="mass|moles|M_r|g|mol|g/mol"></div>
+    <div>
+      <div class="we f"><p class="mute" style="font-size:19px;margin:0">Example 1 · find the mass</p><p style="font-size:24px;margin:6px 0 0">0.250 mol of zinc (A<sub>r</sub> 65): mass = 0.250 × 65 = <b>16.25 g</b></p></div>
+      <div class="we f"><p class="mute" style="font-size:19px;margin:0">Example 2 · find the moles</p><p style="font-size:24px;margin:6px 0 0">2.64 g of sucrose (M<sub>r</sub> 342): moles = 2.64 ÷ 342 = <b>7.72 × 10<sup>−3</sup> mol</b></p></div>
+      <div class="we f"><p class="mute" style="font-size:19px;margin:0">Example 3 · count the particles</p><p style="font-size:24px;margin:6px 0 0">15.7 g of water (M<sub>r</sub> 18) = 0.872 mol<br>molecules = 0.872 × 6.02 × 10<sup>23</sup> = <b>5.25 × 10<sup>23</sup></b><br>atoms = 3 × 5.25 × 10<sup>23</sup> = <b>1.58 × 10<sup>24</sup></b></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.3 Molar gas volume</p>
+  <h2>One mole of any gas fills 24 dm<sup>3</sup> at r.t.p.</h2>
+  <svg id="balloons" viewBox="0 0 1440 330" style="width:100%"></svg>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:30px">
+    <p class="f" style="font-size:23px">At room temperature and pressure (r.t.p.), 1 mol of any gas occupies <b>24 dm<sup>3</sup> = 24 000 cm<sup>3</sup></b>, whatever its mass.</p>
+    <p class="f" style="font-size:23px"><b>moles = volume ÷ 24</b> (volume in dm<sup>3</sup>)<br><b>moles = volume ÷ 24 000</b> (volume in cm<sup>3</sup>)</p>
+  </div>
+</section>
+
+<section class="slide" data-k="triV">
+  <p class="tag">3.3 Gas volume calculations</p>
+  <h2 style="margin-bottom:14px">From mass or from an equation</h2>
+  <div class="grid" style="grid-template-columns:520px 1fr;gap:50px;align-items:start">
+    <div class="tri" data-t="volume|moles|24|dm³|mol|dm³/mol"></div>
+    <div>
+      <div class="we f"><p class="mute" style="font-size:19px;margin:0">Example 1 · volume of 154 g of N<sub>2</sub></p><p style="font-size:24px;margin:6px 0 0">moles = 154 ÷ 28 = 5.5 mol<br>volume = 5.5 × 24 = <b>132 dm<sup>3</sup></b></p></div>
+      <div class="we f"><p class="mute" style="font-size:19px;margin:0">Example 2 · reacting volumes</p><p style="font-size:24px;margin:6px 0 0">C<sub>3</sub>H<sub>8</sub>(g) + 5O<sub>2</sub>(g) → 3CO<sub>2</sub>(g) + 4H<sub>2</sub>O(g)<br>150 cm<sup>3</sup> propane needs 5 × 150 = <b>750 cm<sup>3</sup> O<sub>2</sub></b><br>gaseous products: 7 × 150 = <b>1050 cm<sup>3</sup></b></p></div>
+      <div class="tip f"><b>Gas volumes react in the same ratio as the moles</b> in the balanced equation (same temperature and pressure).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="triC">
+  <p class="tag">3.3 Concentration</p>
+  <h2 style="margin-bottom:14px">How much solute is in each dm<sup>3</sup></h2>
+  <div class="grid" style="grid-template-columns:520px 1fr;gap:50px;align-items:start">
+    <div class="tri" data-t="moles|conc.|volume|mol|mol/dm³|dm³"></div>
+    <div>
+      <p class="f" style="font-size:23px;margin:0 0 8px">Units: <b>g/dm<sup>3</sup></b> or <b>mol/dm<sup>3</sup></b>. 1 dm<sup>3</sup> = 1000 cm<sup>3</sup> = 1 litre. <b>cm<sup>3</sup> → dm<sup>3</sup>: ÷ 1000</b></p>
+      <div class="we f"><p style="font-size:23px;margin:0">10 g NaOH in 2 dm<sup>3</sup>: 10 ÷ 2 = <b>5 g/dm<sup>3</sup></b></p></div>
+      <div class="we f"><p style="font-size:23px;margin:0">2.5 dm<sup>3</sup> of 0.2 mol/dm<sup>3</sup>: 2.5 × 0.2 = <b>0.5 mol</b></p></div>
+      <div class="we f"><p style="font-size:23px;margin:0">80 g NaOH (M<sub>r</sub> 40) in 500 cm<sup>3</sup>: 2 mol ÷ 0.500 dm<sup>3</sup> = <b>4 mol/dm<sup>3</sup></b></p></div>
+      <div class="tip f" style="font-size:20px"><b>g/dm<sup>3</sup> ⇄ mol/dm<sup>3</sup>:</b> divide by M<sub>r</sub> to get mol/dm<sup>3</sup>; multiply by M<sub>r</sub> to get g/dm<sup>3</sup>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.3 Reacting masses with moles</p>
+  <h2>The mole bridge: mass → moles → ratio → moles → mass</h2>
+  <svg id="bridge" viewBox="0 0 1440 250" style="width:100%"></svg>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:30px;margin-top:6px">
+    <div class="we f"><p class="mute" style="font-size:19px;margin:0">Example · 6.0 g of Mg burns: 2Mg + O<sub>2</sub> → 2MgO</p><p style="font-size:23px;margin:6px 0 0">moles Mg = 6.0 ÷ 24 = 0.25 mol<br>ratio Mg : MgO = 2 : 2, so 0.25 mol MgO<br>mass = 0.25 × 40 = <b>10 g</b></p></div>
+    <div class="we f"><p class="mute" style="font-size:19px;margin:0">Example · 51 t of Al<sub>2</sub>O<sub>3</sub>: 2Al<sub>2</sub>O<sub>3</sub> → 4Al + 3O<sub>2</sub></p><p style="font-size:23px;margin:6px 0 0">“moles” = 51 ÷ 102 = 0.5 (tonne-moles)<br>ratio 2 : 4, so 1.0 of Al<br>mass = 1.0 × 27 = <b>27 t</b></p></div>
+  </div>
+</section>
+
+<section class="slide" data-k="lim">
+  <p class="tag">3.3 Limiting reactant</p>
+  <h2 style="margin-bottom:12px">The reactant that runs out first decides the yield</h2>
+  <div class="grid" style="grid-template-columns:820px 1fr;gap:36px;align-items:start">
+    <div>
+      <svg id="limSvg" viewBox="0 0 820 420" style="width:820px;background:var(--soft);border-radius:20px"></svg>
+      <div class="row" style="margin-top:12px"><button class="ctrl pri" id="limGo">React</button><button class="ctrl" id="limReset">Reset</button></div>
+    </div>
+    <div>
+      <p style="font-size:22px" class="mute">9.2 g Na + 8.0 g S → Na<sub>2</sub>S</p>
+      <p class="f" style="font-size:23px"><b>1.</b> 2Na + S → Na<sub>2</sub>S, ratio 2 : 1</p>
+      <p class="f" style="font-size:23px"><b>2.</b> Na: 9.2 ÷ 23 = 0.40 mol<br>S: 8.0 ÷ 32 = 0.25 mol</p>
+      <p class="f" style="font-size:23px"><b>3.</b> 0.40 mol Na needs only 0.20 mol S. S is in <b>excess</b>; <b>Na is limiting</b>.</p>
+      <p class="f mute" style="font-size:20px">The animation shows 8 Na and 5 S (the same 0.40 : 0.25 ratio).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.3 Titration calculations</p>
+  <h2>Finding an unknown concentration</h2>
+  <div class="grid" style="grid-template-columns:330px 1fr;gap:40px;align-items:start">
+    <svg id="burette" viewBox="0 0 420 600" style="width:330px"></svg>
+    <div>
+      <p style="font-size:23px" class="mute">25.0 cm<sup>3</sup> HCl is neutralised by 12.1 cm<sup>3</sup> of 0.100 mol/dm<sup>3</sup> NaOH</p>
+      <div class="we f"><p style="font-size:23px;margin:0"><b>1.</b> HCl(aq) + NaOH(aq) → NaCl(aq) + H<sub>2</sub>O(l), ratio 1 : 1</p></div>
+      <div class="we f"><p style="font-size:23px;margin:0"><b>2.</b> moles NaOH = (12.1 ÷ 1000) × 0.100 = <b>1.21 × 10<sup>−3</sup> mol</b></p></div>
+      <div class="we f"><p style="font-size:23px;margin:0"><b>3.</b> moles HCl = 1.21 × 10<sup>−3</sup> mol (1 : 1)</p></div>
+      <div class="we f"><p style="font-size:23px;margin:0"><b>4.</b> concentration HCl = 1.21 × 10<sup>−3</sup> ÷ 0.0250 = <b>0.0484 mol/dm<sup>3</sup></b></p></div>
+      <div class="tip f"><b>Not 1 : 1?</b> Na<sub>2</sub>CO<sub>3</sub> + 2HCl → … : 25.0 cm<sup>3</sup> of 0.050 mol/dm<sup>3</sup> Na<sub>2</sub>CO<sub>3</sub> = 1.25 × 10<sup>−3</sup> mol, so HCl = 2.50 × 10<sup>−3</sup> mol. If 20.0 cm<sup>3</sup> was used: 2.50 × 10<sup>−3</sup> ÷ 0.0200 = <b>0.125 mol/dm<sup>3</sup></b></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.3 Empirical formula</p>
+  <h2>From percentages to the simplest ratio</h2>
+  <p class="mute" style="font-size:22px">Compound X: 31.58% C, 5.26% H, 63.16% O</p>
+  <table style="font-size:24px">
+    <thead><tr><th style="width:34%">Step</th><th>C</th><th>H</th><th>O</th></tr></thead>
+    <tbody>
+      <tr class="f"><td>1. % → mass in 100 g</td><td>31.58 g</td><td>5.26 g</td><td>63.16 g</td></tr>
+      <tr class="f"><td>2. ÷ A<sub>r</sub> → moles</td><td>31.58 ÷ 12 = 2.63</td><td>5.26 ÷ 1 = 5.26</td><td>63.16 ÷ 16 = 3.95</td></tr>
+      <tr class="f"><td>3. ÷ smallest (2.63)</td><td>1</td><td>2</td><td>1.5</td></tr>
+      <tr class="f"><td>4. × 2 → whole numbers</td><td><b>2</b></td><td><b>4</b></td><td><b>3</b></td></tr>
+    </tbody>
+  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;margin-top:10px">
+    <div class="card f" style="text-align:center"><p class="mute" style="font-size:20px;margin:0">Empirical formula</p><p style="font-size:52px;font-weight:800;color:var(--goldt);margin:0">C<sub>2</sub>H<sub>4</sub>O<sub>3</sub></p></div>
+    <div class="tip f"><b>Not whole?</b> A ratio like 1.5 means multiply everything by 2; 1.33 means multiply by 3. Never round 1.5 to 2.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.3 Molecular formula and hydrated salts</p>
+  <h2>Scale up the empirical formula</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:40px">
+    <div>
+      <p class="mute" style="font-size:22px;margin:0 0 8px">Empirical formula C<sub>4</sub>H<sub>10</sub>S, M<sub>r</sub> of X = 180</p>
+      <div class="we f"><p style="font-size:23px;margin:0"><b>1.</b> M<sub>r</sub> of empirical formula = 48 + 10 + 32 = <b>90</b></p></div>
+      <div class="we f"><p style="font-size:23px;margin:0"><b>2.</b> 180 ÷ 90 = <b>2</b></p></div>
+      <div class="we f"><p style="font-size:23px;margin:0"><b>3.</b> multiply every number by 2: <b style="font-size:32px">C<sub>8</sub>H<sub>20</sub>S<sub>2</sub></b></p></div>
+    </div>
+    <div>
+      <p class="mute" style="font-size:22px;margin:0 0 8px">11.25 g CuSO<sub>4</sub>·xH<sub>2</sub>O → heated → 7.19 g CuSO<sub>4</sub></p>
+      <div class="we f"><p style="font-size:23px;margin:0">water lost = 11.25 − 7.19 = <b>4.06 g</b></p></div>
+      <div class="we f"><p style="font-size:23px;margin:0">CuSO<sub>4</sub>: 7.19 ÷ 160 = 0.0449 mol<br>H<sub>2</sub>O: 4.06 ÷ 18 = 0.226 mol</p></div>
+      <div class="we f"><p style="font-size:23px;margin:0">ratio 0.226 ÷ 0.0449 = 5.0 → <b style="font-size:32px">CuSO<sub>4</sub>·5H<sub>2</sub>O</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">3.3 Percentages</p>
+  <h2>Yield, percentage by mass and purity</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:24px">
+    <div class="card"><h3>Percentage yield</h3><p style="font-size:22px;font-weight:800;color:var(--ink)">actual yield ÷ theoretical yield × 100</p><p class="f" style="font-size:21px">1.6 g made, 2.0 g expected:<br>1.6 ÷ 2.0 × 100 = <b>80%</b></p><p class="f mute" style="font-size:19px">Below 100% because: product lost in transfer or filtering, reaction incomplete or reversible, side reactions.</p></div>
+    <div class="card"><h3>% by mass of an element</h3><p style="font-size:22px;font-weight:800;color:var(--ink)">(A<sub>r</sub> × number of atoms) ÷ M<sub>r</sub> × 100</p><p class="f" style="font-size:21px">Fe in Fe<sub>2</sub>O<sub>3</sub> (M<sub>r</sub> 160):<br>112 ÷ 160 × 100 = <b>70%</b></p></div>
+    <div class="card"><h3>Percentage purity</h3><p style="font-size:22px;font-weight:800;color:var(--ink)">mass of pure substance ÷ total mass × 100</p><p class="f" style="font-size:21px">13.5 g pure PbBr<sub>2</sub> in a 15 g sample:<br>13.5 ÷ 15 × 100 = <b>90%</b></p></div>
+  </div>
+  <div class="tip f" style="margin-top:22px"><b>Sense check:</b> a percentage yield can never be above 100%. If yours is, you divided the wrong way round.</div>
+</section>
+
+<section class="slide qb" data-qb="3.3" data-qi="0"></section>
+<section class="slide qb" data-qb="3.3" data-qi="1"></section>
+<section class="slide qb" data-qb="3.3" data-qi="2"></section>
+<section class="slide qb" data-qb="3.3" data-qi="3"></section>
+<section class="slide qb" data-qb="3.3" data-qi="4"></section>
+<section class="slide qb" data-qb="3.3" data-qi="5"></section>
+
+<!-- CALCULATION SKILLS (NEW, Phase 1) -->
+<section class="slide" data-new="phase1" data-sec="3.3 Calculation skills">
+  <p class="tag">3.3 Exam skills for every calculation</p>
+  <h2 style="margin-bottom:16px">Significant figures, units, working</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+    <div>
+      <div class="we f" style="font-size:21px"><b>1. Significant figures.</b> Give the answer to the same number of significant figures as the <b>least precise</b> data in the question. Data like 25.0 cm³ and 0.100 mol/dm³ are 3 s.f., so answer to <b>3 s.f.</b> Keep all the figures on your calculator until the last step.</div>
+      <div class="we f" style="font-size:21px"><b>2. Units.</b> A missing or wrong unit normally loses the <b>final</b> mark, unless the unit has its own mark.</div>
+      <div class="we f" style="font-size:21px"><b>3. Working.</b> A correct answer scores even with no working. A <b>wrong</b> answer scores only through working: examiners carry your error forward (ECF) and still give the later marks if you use your wrong value correctly.</div>
+    </div>
+    <div class="card" style="background:#fff;font-size:21px">
+      <p style="font-size:21px;margin:0 0 8px"><b>Example.</b> 25.0 cm³ of 0.100 mol/dm³ NaOH is neutralised by 20.0 cm³ of H₂SO₄. 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O. Find the concentration of the acid.</p>
+      <p class="f" style="font-size:21px;margin:0 0 6px">NaOH: 0.100 × 25.0 ÷ 1000 = <b>0.00250 mol</b></p>
+      <p class="f" style="font-size:21px;margin:0 0 6px">H₂SO₄: 0.00250 ÷ 2 = <b>0.00125 mol</b></p>
+      <p class="f" style="font-size:21px;margin:0 0 6px">Concentration: 0.00125 ÷ 0.0200 = <b>0.0625 mol/dm³</b> (3 s.f., with unit)</p>
+      <p class="f mute" style="font-size:19px;margin:10px 0 0">Forgot to halve? 0.00250 ÷ 0.0200 = 0.125 mol/dm³ is wrong, but with the working shown the first and last steps can still score (ECF).</p>
+    </div>
+  </div>
+  <p class="f mute" style="font-size:17px;margin-top:12px">Sources: 5070 syllabus, “Presentation of data”, p. 45; 5070 mark scheme May/June 2026 Paper 21, general principle 4 (ECF) and “Calculation specific guidance”.</p>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="slide" id="sum" data-sec="Chapter 3 summary">
+  <p class="tag">Chapter 3 summary</p>
+  <h2 style="margin-bottom:10px">The mole map: every calculation goes through moles</h2>
+  <svg id="moleMap" viewBox="0 0 1440 640" style="width:100%"></svg>
+</section>
+
+<section class="slide blank" data-sec="Notes">
+  <p class="tag">Worked examples and notes</p>
+</section>
+
+<canvas id="ink" width="3200" height="1800"></canvas>
+<canvas id="laser" width="3200" height="1800"></canvas>
+</div>
+
+<div id="bar">
+  <button data-t="cursor" title="Cursor (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
+  <button data-t="pen" title="Pen (P)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+  <button data-t="hl" title="Highlighter (M)"><svg viewBox="0 0 24 24"><path d="M9 15l-3 3h5l1-1"/><path d="M9 15l8-11 4 3-8 11z"/></svg></button>
+  <button data-t="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/></svg></button>
+  <button data-t="laser" title="Laser pointer (L)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <span class="sep"></span>
+  <span id="colors" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <span id="sizes" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <button id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button id="clear" title="Clear this slide (C)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  <button id="addBlank" title="New blank board after this slide (B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg></button>
+  <span class="sep"></span>
+  <button id="home" title="Contents (Home)"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <button id="prev" title="Back (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1</span>
+  <button id="next" title="Next step (→ or Space)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="fs" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="hideBar" title="Hide toolbar (H)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="helpBtn" title="Shortcuts (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+</div>
+
+<div id="help"><div>
+  <h3>Recording shortcuts</h3>
+  <kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next step or slide &nbsp; <kbd>←</kbd><kbd>PgUp</kbd> back &nbsp; <kbd>Home</kbd> contents<br>
+  <kbd>P</kbd> pen &nbsp; <kbd>M</kbd> highlighter &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>L</kbd> laser &nbsp; <kbd>V</kbd> cursor<br>
+  <kbd>1</kbd>–<kbd>5</kbd> pen colour &nbsp; <kbd>[</kbd> <kbd>]</kbd> thinner / thicker<br>
+  <kbd>Z</kbd> undo &nbsp; <kbd>C</kbd> clear slide &nbsp; <kbd>B</kbd> new blank board<br>
+  <kbd>F</kbd> full screen &nbsp; <kbd>H</kbd> hide or show toolbar &nbsp; <kbd>?</kbd> this help<br>
+  <span style="color:var(--mute)">Buttons, sliders and 3D models keep working while the pen is on. In a multiple-choice question, press → to reveal the answer, or tap an option. Writing stays on each slide until you reload.</span>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+const NAVY='#002141',GOLD='#c1954b',HOT='#e4572e',COLD='#1f7fd0';
+
+/* ---------- logo ---------- */
+const logo=(anim)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M155 45A78 78 0 1 0 155 155" fill="none" stroke="${NAVY}" stroke-width="24" stroke-linecap="round"/><path d="M90 60h20M93 62v30L70 133q-5 11 7 11h46q12 0 7-11L107 92V62" fill="#fff" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/><path d="M80 114h40l10 19q5 9-7 9H77q-12 0-7-9z" fill="${GOLD}"/><g fill="${GOLD}"><circle ${anim?'class="bub" style="transform-box:fill-box"':''} cx="96" cy="100" r="4"/><circle ${anim?'class="bub" style="animation-delay:1.1s;transform-box:fill-box"':''} cx="106" cy="88" r="3"/><circle ${anim?'class="bub" style="animation-delay:2.2s;transform-box:fill-box"':''} cx="99" cy="76" r="2.5"/><circle cx="112" cy="44" r="6"/><circle cx="126" cy="28" r="4"/><circle cx="108" cy="20" r="3"/></g></svg>`;
+$$('.wmk').forEach(w=>w.innerHTML='<img src="logo-mark.png" alt="">');
+
+/* ---------- fit ---------- */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- seeded random ---------- */
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+
+/* ================= Chapter 3 interactive parts ================= */
+const AR={H:1,C:12,N:14,O:16,Na:23,Mg:24,Al:27,S:32,Cl:35.5,K:39,Ca:40,Fe:56,Cu:64,Zn:65,Br:80,I:127};
+const ACOL={H:'#f4f4f4',C:'#3a4558',N:'#3b6fd8',O:'#e4572e',Na:'#8b7bd8',Mg:'#4caf7d',Al:'#9aa4b5',S:'#e6c229',Cl:'#2fa36b',K:'#a06cd5',Ca:'#7f8c8d',Fe:'#b5651d',Cu:'#c97b3a',Zn:'#8aa1b1',Br:'#8b2f2f',I:'#5d3a7a'};
+function parseGroup(s){const st=[{}];let i=0;
+  while(i<s.length){const c=s[i];
+    if(c==='('){st.push({});i++}
+    else if(c===')'){i++;let n='';while(/\d/.test(s[i]||''))n+=s[i++];const g=st.pop(),k=n?+n:1;for(const e in g)st[st.length-1][e]=(st[st.length-1][e]||0)+g[e]*k}
+    else{let e=c;i++;if(/[a-z]/.test(s[i]||''))e+=s[i++];let n='';while(/\d/.test(s[i]||''))n+=s[i++];st[st.length-1][e]=(st[st.length-1][e]||0)+(n?+n:1)}}
+  return st[0]}
+function parseF(str){const tot={};str.split('·').forEach(p=>{const m=p.match(/^(\d*)(.*)$/),mult=m[1]?+m[1]:1,g=parseGroup(m[2]);for(const e in g)tot[e]=(tot[e]||0)+g[e]*mult});return tot}
+const fmt=str=>str.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+const order=str=>{const seen=[];str.replace(/[A-Z][a-z]?/g,e=>{if(!seen.includes(e))seen.push(e)});return seen};
+
+/* ---------- formula decoder ---------- */
+const FD=['H2O','NH3','CO2','CaCO3','C4H10','Mg(NO3)2','(NH4)2SO4'];
+$('#fdPick').innerHTML=FD.map(f=>`<button class="ctrl" data-fd="${f}" style="font-size:22px;min-width:90px">${fmt(f)}</button>`).join('');
+function showFD(f){const c=parseF(f),ord=order(f);
+  $('#fdBig').innerHTML=fmt(f);
+  $('#fdAtoms').innerHTML=ord.map(e=>`<div style="display:flex;align-items:center;gap:10px;margin:0 0 10px"><b style="width:44px;font-size:26px">${e}</b><div style="display:flex;flex-wrap:wrap;gap:6px">${Array.from({length:c[e]},()=>`<span style="width:30px;height:30px;border-radius:50%;background:${ACOL[e]};border:2px solid #002141;display:inline-block"></span>`).join('')}</div></div>`).join('');
+  const tot=ord.reduce((a,e)=>a+c[e],0);
+  $('#fdTab').innerHTML=`<thead><tr><th>Element</th><th>Atoms</th></tr></thead><tbody>${ord.map(e=>`<tr><td>${e}</td><td>${c[e]}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${tot}</b></td></tr></tbody>`;
+  $$('[data-fd]').forEach(b=>b.classList.toggle('sel',b.dataset.fd===f))}
+$('#fdPick').addEventListener('click',e=>{const b=e.target.closest('[data-fd]');if(b)showFD(b.dataset.fd)});
+showFD('Mg(NO3)2');
+
+/* ---------- butane displayed formula ---------- */
+{let s='';const y=85,xs=[60,130,200,270],L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#002141" stroke-width="3"/>`,T=(x,y,t)=>`<text x="${x}" y="${y+9}" text-anchor="middle" font-size="26" font-weight="800" fill="#002141">${t}</text>`;
+ for(let i=0;i<3;i++)s+=L(xs[i]+14,y,xs[i+1]-14,y);
+ xs.forEach(x=>{s+=L(x,y-14,x,y-42)+L(x,y+14,x,y+42)+T(x,y,'C')+T(x,y-58,'H')+T(x,y+58,'H')});
+ s+=L(xs[0]-14,y,xs[0]-38,y)+T(xs[0]-50,y,'H')+L(xs[3]+14,y,xs[3]+38,y)+T(xs[3]+50,y,'H');
+ $('#butDisp').innerHTML=s}
+
+/* ---------- formula builder (cross-over) ---------- */
+const CAT=[['Na','+',1,'sodium'],['K','+',1,'potassium'],['NH4','+',1,'ammonium'],['Ag','+',1,'silver'],['Mg','2+',2,'magnesium'],['Ca','2+',2,'calcium'],['Cu','2+',2,'copper(II)'],['Zn','2+',2,'zinc'],['Fe','2+',2,'iron(II)'],['Fe','3+',3,'iron(III)'],['Al','3+',3,'aluminium']];
+const ANI=[['Cl','−',1,'chloride'],['Br','−',1,'bromide'],['OH','−',1,'hydroxide'],['NO3','−',1,'nitrate'],['O','2−',2,'oxide'],['S','2−',2,'sulfide'],['SO4','2−',2,'sulfate'],['CO3','2−',2,'carbonate'],['N','3−',3,'nitride'],['PO4','3−',3,'phosphate']];
+const poly=s=>/[A-Z].*[A-Z]|\d/.test(s);
+const supq=q=>`<sup>${q}</sup>`;
+const xo={c:10,a:4};
+$('#xoC').innerHTML='<span class="mute" style="font-size:18px;width:96px">Positive ion</span>'+CAT.map((c,i)=>`<button class="ctrl" data-xc="${i}" style="font-size:18px;padding:6px 10px;min-height:40px">${fmt(c[0])}${supq(c[1])}</button>`).join('');
+$('#xoA').innerHTML='<span class="mute" style="font-size:18px;width:96px">Negative ion</span>'+ANI.map((a,i)=>`<button class="ctrl" data-xa="${i}" style="font-size:18px;padding:6px 10px;min-height:40px">${fmt(a[0])}${supq(a[1])}</button>`).join('');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function showXO(){const c=CAT[xo.c],a=ANI[xo.a],L=c[2]*a[2]/gcd(c[2],a[2]),nc=L/c[2],na=L/a[2];
+  const part=(s,n)=>n===1?fmt(s):(poly(s)?`(${fmt(s)})<sub>${n}</sub>`:`${fmt(s)}<sub>${n}</sub>`);
+  $('#xoF').innerHTML=part(c[0],nc)+part(a[0],na);
+  $('#xoN').textContent=`${c[3]} ${a[3]}`;
+  const tile=(s,q,bg,fg)=>`<div style="background:${bg};color:${fg};border-radius:16px;padding:14px 18px;font-size:30px;font-weight:800;min-width:92px;text-align:center">${fmt(s)}${supq(q)}</div>`;
+  $('#xoTiles').innerHTML=Array.from({length:nc},()=>tile(c[0],c[1],'#c1954b','#fff')).join('')+'<span style="width:16px"></span>'+Array.from({length:na},()=>tile(a[0],a[1],'#1f7a8c','#fff')).join('');
+  const pos=nc*c[2],neg=na*a[2];
+  $('#xoBar').innerHTML=`<div style="display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;font-size:22px;margin-bottom:8px"><span>positive</span><i style="display:block;height:26px;border-radius:8px;background:#c1954b;width:${pos/6*100}%"></i><b>+${pos}</b></div><div style="display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;font-size:22px"><span>negative</span><i style="display:block;height:26px;border-radius:8px;background:#1f7a8c;width:${neg/6*100}%"></i><b>−${neg}</b></div>`;
+  $('#xoT').innerHTML=`${nc} × (+${c[2]}) + ${na} × (−${a[2]}) = 0<br><span class="mute">ratio ${nc} : ${na}${poly(a[0])&&na>1||poly(c[0])&&nc>1?' · brackets keep the compound ion together':''}</span>`;
+  $$('[data-xc]').forEach(b=>b.classList.toggle('sel',+b.dataset.xc===xo.c));$$('[data-xa]').forEach(b=>b.classList.toggle('sel',+b.dataset.xa===xo.a))}
+$('#xoC').addEventListener('click',e=>{const b=e.target.closest('[data-xc]');if(b){xo.c=+b.dataset.xc;showXO()}});
+$('#xoA').addEventListener('click',e=>{const b=e.target.closest('[data-xa]');if(b){xo.a=+b.dataset.xa;showXO()}});
+showXO();
+
+/* ---------- cross-over worked example ---------- */
+{const N='#002141';let s=`<defs><marker id="xa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e4572e"/></marker></defs>`;
+ s+=`<text x="140" y="120" text-anchor="middle" font-size="96" font-weight="800" fill="${N}">Al</text><text x="440" y="120" text-anchor="middle" font-size="96" font-weight="800" fill="${N}">S</text>`;
+ s+=`<g class="f"><text x="215" y="58" font-size="44" font-weight="800" fill="#e4572e">3</text><text x="490" y="58" font-size="44" font-weight="800" fill="#e4572e">2</text></g>`;
+ s+=`<g class="f"><path class="draw" pathLength="1" d="M225 70 C290 150, 360 200, 400 268" fill="none" stroke="#e4572e" stroke-width="4" marker-end="url(#xa)"/><path class="draw" pathLength="1" d="M500 70 C430 150, 300 200, 238 268" fill="none" stroke="#e4572e" stroke-width="4" marker-end="url(#xa)"/></g>`;
+ s+=`<g class="f"><text x="300" y="340" text-anchor="middle" font-size="80" font-weight="800" fill="${N}">Al<tspan font-size="48" dy="18">2</tspan><tspan dy="-18">S</tspan><tspan font-size="48" dy="18">3</tspan></text></g>`;
+ $('#crossSvg').innerHTML=s}
+
+/* ---------- equation balancer ---------- */
+const BAL=[{l:['Al','CuO'],r:['Al2O3','Cu'],a:[2,3,1,3]},{l:['MgO','HNO3'],r:['Mg(NO3)2','H2O'],a:[1,2,1,1]},{l:['Al','Cl2'],r:['AlCl3'],a:[2,3,2]},{l:['CH4','O2'],r:['CO2','H2O'],a:[1,2,1,2]},{l:['Fe2O3','C'],r:['Fe','CO2'],a:[2,3,4,3]},{l:['Na','H2O'],r:['NaOH','H2'],a:[2,2,2,1]},{l:['C3H8','O2'],r:['CO2','H2O'],a:[1,5,3,4]}];
+let bi=0,coef=[];
+$('#balPick').innerHTML=BAL.map((q,i)=>`<button class="ctrl" data-bi="${i}" style="font-size:17px;padding:6px 10px;min-height:40px">${q.l.map(fmt).join(' + ')} → ${q.r.map(fmt).join(' + ')}</button>`).join('');
+function balDraw(){const q=BAL[bi],all=[...q.l,...q.r];
+  const term=(f,j)=>`<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-flex;flex-direction:column;align-items:center"><button class="ctrl" data-cj="${j}" data-d="1" style="width:40px;min-height:30px;padding:0;font-size:18px">+</button><span style="font-size:48px;color:${coef[j]>1?'#c1954b':'#c9ced8'};min-width:36px;text-align:center">${coef[j]}</span><button class="ctrl" data-cj="${j}" data-d="-1" style="width:40px;min-height:30px;padding:0;font-size:18px">−</button></span><span>${fmt(f)}</span></span>`;
+  $('#balEq').innerHTML=q.l.map((f,j)=>term(f,j)).join('<span>+</span>')+'<span style="margin:0 10px">→</span>'+q.r.map((f,j)=>term(f,j+q.l.length)).join('<span>+</span>');
+  const els=[];all.forEach(f=>order(f).forEach(e=>{if(!els.includes(e))els.push(e)}));
+  const side=(arr,off)=>{const t={};arr.forEach((f,j)=>{const c=parseF(f);for(const e in c)t[e]=(t[e]||0)+c[e]*coef[j+off]});return t};
+  const L=side(q.l,0),R=side(q.r,q.l.length);let ok=true;
+  $('#balTab').innerHTML=`<thead><tr><th>Element</th><th>Left</th><th>Right</th><th></th></tr></thead><tbody>${els.map(e=>{const g=L[e]===R[e];ok=ok&&g;return `<tr><td>${e}</td><td>${L[e]||0}</td><td>${R[e]||0}</td><td style="color:${g?'#16935a':'#d6342c'};font-weight:800">${g?'✓':'✗'}</td></tr>`}).join('')}</tbody>`;
+  $('#balOk').innerHTML=ok?'<span style="color:#16935a">Balanced ✓</span>':'<span style="color:#d6342c">Not balanced yet</span>';
+  $$('[data-bi]').forEach(b=>b.classList.toggle('sel',+b.dataset.bi===bi))}
+function balSet(i){bi=i;coef=BAL[i].a.map(()=>1);balDraw()}
+$('#balPick').addEventListener('click',e=>{const b=e.target.closest('[data-bi]');if(b)balSet(+b.dataset.bi)});
+$('#balEq').addEventListener('click',e=>{const b=e.target.closest('[data-cj]');if(!b)return;const j=+b.dataset.cj;coef[j]=Math.max(1,Math.min(9,coef[j]+ +b.dataset.d));balDraw()});
+$('#balShow').onclick=()=>{coef=BAL[bi].a.slice();balDraw()};$('#balReset').onclick=()=>balSet(bi);
+balSet(0);
+
+/* ---------- seesaw: Mg vs 2 C ---------- */
+{const N='#002141';let s=`<path d="M340 330 l-40 40 h80 z" fill="#c1954b"/><rect x="60" y="318" width="560" height="12" rx="6" fill="${N}"/>`;
+ const ball=(x,y,r,f,t,ar)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${N}" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="${r>50?34:26}" font-weight="800" fill="#fff">${t}</text><text x="${x}" y="${y-r-12}" text-anchor="middle" font-size="22" fill="${N}">A<tspan font-size="15" dy="5">r</tspan><tspan dy="-5"> ${ar}</tspan></text>`;
+ s+=ball(150,262,56,'#4caf7d','Mg',24)+ball(470,276,42,'#3a4558','C',12)+ball(560,276,42,'#3a4558','C',12);
+ s+=`<text x="150" y="365" text-anchor="middle" font-size="22" fill="${N}">1 Mg atom</text><text x="515" y="365" text-anchor="middle" font-size="22" fill="${N}">2 C atoms</text><text x="340" y="40" text-anchor="middle" font-size="24" font-weight="800" fill="#946c2c">24 = 2 × 12: they balance</text>`;
+ $('#seesaw').innerHTML=s}
+
+/* ---------- Mr calculator ---------- */
+const MRL=['H2O','CO2','NaCl','CaCO3','H2SO4','NaOH','Mg(NO3)2','(NH4)2SO4','Fe2O3','C6H12O6','CuSO4·5H2O'];
+$('#mrPick').innerHTML=MRL.map(f=>`<button class="ctrl" data-mr="${f}" style="font-size:19px;padding:6px 11px;min-height:42px">${fmt(f)}</button>`).join('');
+const nf=v=>Number.isInteger(v)?v:v.toFixed(1);
+function showMr(f){const c=parseF(f),ord=order(f);let tot=0;
+  $('#mrTab').innerHTML=`<thead><tr><th>Element</th><th>Number of atoms</th><th>A<sub>r</sub></th><th>Total</th></tr></thead><tbody>${ord.map(e=>{const t=c[e]*AR[e];tot+=t;return `<tr><td>${e}</td><td>${c[e]}</td><td>${AR[e]}</td><td>${c[e]} × ${AR[e]} = <b>${nf(t)}</b></td></tr>`}).join('')}<tr><td colspan="3"><b>M<sub>r</sub></b></td><td><b style="color:var(--goldt);font-size:30px">${nf(tot)}</b></td></tr></tbody>`;
+  $('#mrF').innerHTML=fmt(f);$('#mrV').textContent=nf(tot);
+  $$('[data-mr]').forEach(b=>b.classList.toggle('sel',b.dataset.mr===f))}
+$('#mrPick').addEventListener('click',e=>{const b=e.target.closest('[data-mr]');if(b)showMr(b.dataset.mr)});
+showMr('Mg(NO3)2');
+
+/* ---------- dozen and mole ---------- */
+{let s='<rect x="10" y="30" width="200" height="80" rx="12" fill="#e9d9b8" stroke="#946c2c" stroke-width="3"/>';for(let r=0;r<2;r++)for(let c=0;c<6;c++)s+=`<ellipse cx="${30+c*32}" cy="${52+r*36}" rx="13" ry="16" fill="#fffaf0" stroke="#c9b48a" stroke-width="2"/>`;$('#dozen').innerHTML=s;
+ let m='<path d="M60 40 q50 -30 100 0 l20 70 h-140 z" fill="#1f7fd0" opacity=".15" stroke="#1f7fd0" stroke-width="3"/>';const R=rng(4);for(let i=0;i<60;i++)m+=`<circle cx="${(60+R()*100).toFixed(0)}" cy="${(48+R()*58).toFixed(0)}" r="3.4" fill="#002141"/>`;m+='<text x="110" y="24" text-anchor="middle" font-size="10.5" font-weight="800" fill="#002141">602 000 000 000 000 000 000 000</text>';$('#moleBag').innerHTML=m}
+
+/* ---------- formula triangles ---------- */
+$$('.tri').forEach(el=>{const [top,bl,br,ut,ul,ur]=el.dataset.t.split('|'),N='#002141';
+  const nice=t=>t.replace('M_r','M<tspan font-size="70%" dy="8">r</tspan><tspan dy="-8"></tspan>');
+  const niceH=t=>t.replace('M_r','M<sub>r</sub>');
+  el.innerHTML=`<svg viewBox="0 0 520 420" style="width:520px"><path class="t0" d="M260 20 L500 400 L20 400 Z" fill="#fff" stroke="${N}" stroke-width="4"/>
+   <path class="pt" d="M260 20 L380 210 L140 210 Z" fill="transparent"/><path class="pl" d="M140 210 L260 210 L260 400 L20 400 Z" fill="transparent"/><path class="pr" d="M260 210 L380 210 L500 400 L260 400 Z" fill="transparent"/>
+   <line x1="140" y1="210" x2="380" y2="210" stroke="${N}" stroke-width="4"/><line x1="260" y1="210" x2="260" y2="400" stroke="${N}" stroke-width="4"/>
+   <text x="260" y="160" text-anchor="middle" font-size="42" font-weight="800" fill="${N}">${nice(top)}</text><text x="260" y="192" text-anchor="middle" font-size="18" fill="#5d6779">${ut}</text>
+   <text x="160" y="320" text-anchor="middle" font-size="42" font-weight="800" fill="${N}">${nice(bl)}</text><text x="160" y="352" text-anchor="middle" font-size="18" fill="#5d6779">${ul}</text>
+   <text x="360" y="320" text-anchor="middle" font-size="42" font-weight="800" fill="${N}">${nice(br)}</text><text x="360" y="352" text-anchor="middle" font-size="18" fill="#5d6779">${ur}</text>
+</svg>
+   <div class="row" style="margin-top:10px">${[top,bl,br].map((t,i)=>`<button class="ctrl" data-ti="${i}" style="font-size:19px">Find ${niceH(t)}</button>`).join('')}</div>
+   <p class="triF" style="font-size:30px;font-weight:800;color:${N};margin-top:14px;min-height:44px">Tap a button: cover what you want to find</p>`;
+  const forms=[`${niceH(top)} = ${niceH(bl)} × ${niceH(br)}`,`${niceH(bl)} = ${niceH(top)} ÷ ${niceH(br)}`,`${niceH(br)} = ${niceH(top)} ÷ ${niceH(bl)}`],parts=['.pt','.pl','.pr'];
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-ti]');if(!b)return;const i=+b.dataset.ti;parts.forEach((p,j)=>el.querySelector(p).setAttribute('fill',j===i?'#c1954b44':'transparent'));el.querySelector('.triF').innerHTML=forms[i];el.querySelectorAll('[data-ti]').forEach(x=>x.classList.toggle('sel',x===b))});
+});
+
+/* ---------- balloons ---------- */
+{let s='';[['H₂','2 g','#9ecbf0'],['O₂','32 g','#f3a48b'],['CO₂','44 g','#b7c0cd'],['N₂','28 g','#bfe3c9']].forEach(([g,m,c],i)=>{const x=180+i*360;
+  s+=`<g class="bal" style="animation-delay:${i*.4}s"><path d="M${x} 250 q-6 30 4 60" stroke="#5d6779" stroke-width="2" fill="none"/><ellipse cx="${x}" cy="140" rx="105" ry="118" fill="${c}" stroke="#002141" stroke-width="3"/><path d="M${x-8} 256 h16 l-8 -10 z" fill="${c}" stroke="#002141" stroke-width="2"/><ellipse cx="${x-38}" cy="90" rx="22" ry="34" fill="#fff" opacity=".45"/><text x="${x}" y="130" text-anchor="middle" font-size="44" font-weight="800" fill="#002141">1 mol ${g}</text><text x="${x}" y="172" text-anchor="middle" font-size="26" fill="#002141">24 dm³</text></g><text x="${x}" y="326" text-anchor="middle" font-size="24" font-weight="700" fill="#946c2c">mass ${m}</text>`});
+ $('#balloons').innerHTML=s}
+
+/* ---------- mole bridge ---------- */
+{const N='#002141';let s=`<defs><marker id="br" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GOLD}"/></marker></defs>`;
+ const box=(x,t,sub,c)=>`<rect x="${x}" y="70" width="250" height="110" rx="20" fill="${c}" stroke="${N}" stroke-width="3"/><text x="${x+125}" y="122" text-anchor="middle" font-size="32" font-weight="800" fill="${N}">${t}</text><text x="${x+125}" y="155" text-anchor="middle" font-size="20" fill="#5d6779">${sub}</text>`;
+ s+=box(20,'mass of A','given (g)','#fff')+box(410,'moles of A','÷ M of A','#eaf2fc')+box(780,'moles of B','× ratio from equation','#fdf3df')+box(1170,'mass of B','× M of B','#fff');
+ [[270,410,'÷ M'],[660,780,'× ratio'],[1030,1170,'× M']].forEach(([a,b,t])=>s+=`<line x1="${a+4}" y1="125" x2="${b-8}" y2="125" stroke="${GOLD}" stroke-width="5" marker-end="url(#br)"/><text x="${(a+b)/2}" y="105" text-anchor="middle" font-size="24" font-weight="800" fill="#946c2c">${t}</text>`);
+ $('#bridge').innerHTML=s}
+
+/* ---------- limiting reactant ---------- */
+function limDraw(){const R=rng(9);let s='<text x="200" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="#002141">reactants</text><text x="620" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="#002141">products: Na₂S</text><line x1="410" y1="50" x2="410" y2="400" stroke="#c9ced8" stroke-width="2" stroke-dasharray="6 6"/>';
+  const na=[],ss=[];for(let i=0;i<8;i++)na.push([50+(i%4)*70+R()*12,90+Math.floor(i/4)*70+R()*12]);for(let i=0;i<5;i++)ss.push([60+(i%3)*110+R()*12,250+Math.floor(i/3)*66+R()*10]);
+  const prod=[[540,110],[700,110],[540,250],[700,250]];
+  na.forEach(([x,y],i)=>{const p=prod[i>>1],tx=p[0]+(i%2?28:-28),ty=p[1]+26;s+=`<g class="lm" data-t="translate(${(tx-x).toFixed(0)}px,${(ty-y).toFixed(0)}px)" style="transition:transform 1.4s cubic-bezier(.5,0,.3,1) ${i*.08}s"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="22" fill="#8b7bd8" stroke="#002141" stroke-width="2.5"/><text x="${x.toFixed(0)}" y="${(y+7).toFixed(0)}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">Na</text></g>`});
+  ss.forEach(([x,y],i)=>{const used=i<4,p=prod[i]||[0,0];s+=`<g class="lm${used?'':' xs'}" data-t="${used?`translate(${(p[0]-x).toFixed(0)}px,${(p[1]-12-y).toFixed(0)}px)`:'none'}" style="transition:transform 1.4s cubic-bezier(.5,0,.3,1) ${i*.08}s"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="28" fill="#e6c229" stroke="#002141" stroke-width="2.5"/><text x="${x.toFixed(0)}" y="${(y+7).toFixed(0)}" text-anchor="middle" font-size="20" font-weight="800" fill="#002141">S</text></g>`});
+  s+=`<g id="limLab" opacity="0" style="transition:opacity .6s 1.5s"><text x="200" y="395" text-anchor="middle" font-size="22" font-weight="800" fill="#e4572e">1 S left over: sulfur is in excess</text><text x="620" y="395" text-anchor="middle" font-size="22" font-weight="800" fill="#16935a">all Na used: sodium is limiting</text></g>`;
+  $('#limSvg').innerHTML=s}
+$('#limGo').onclick=()=>{$$('#limSvg .lm').forEach(g=>{if(g.dataset.t!=='none')g.style.transform=g.dataset.t;else{g.querySelector('circle').setAttribute('stroke','#e4572e');g.querySelector('circle').setAttribute('stroke-width','5')}});$('#limLab').setAttribute('opacity',1)};
+$('#limReset').onclick=limDraw;limDraw();
+
+/* ---------- burette ---------- */
+{const N='#002141';let s=`<rect x="140" y="20" width="50" height="330" rx="8" fill="#eaf2fc" stroke="${N}" stroke-width="3"/><rect x="143" y="120" width="44" height="227" fill="#9ecbf0"/>`;
+ for(let i=0;i<=10;i++){const y=40+i*30;s+=`<line x1="140" y1="${y}" x2="${i%5?156:166}" y2="${y}" stroke="${N}" stroke-width="2"/>`;if(i%5===0)s+=`<text x="132" y="${y+6}" text-anchor="end" font-size="16" fill="#5d6779">${i*5}</text>`}
+ s+=`<path d="M152 350 h26 l-6 40 h-14 z" fill="#eaf2fc" stroke="${N}" stroke-width="3"/><rect x="146" y="366" width="38" height="10" rx="3" fill="${N}"/><line x1="165" y1="392" x2="165" y2="420" stroke="#9ecbf0" stroke-width="4" stroke-dasharray="4 6"/>`;
+ s+=`<path d="M135 440 h60 v40 l60 90 q6 14 -10 14 h-160 q-16 0 -10 -14 l60 -90 z" fill="#fff" stroke="${N}" stroke-width="3"/><path d="M88 530 h154 l14 24 q6 14 -10 14 h-162 q-16 0 -10 -14 z" fill="#f7b6c8"/>`;
+ s+=`<text x="210" y="70" font-size="18" fill="${N}">burette: NaOH</text><text x="210" y="92" font-size="18" fill="${N}">0.100 mol/dm³</text><text x="262" y="510" font-size="18" fill="${N}">25.0 cm³</text><text x="262" y="532" font-size="18" fill="${N}">HCl + indicator</text>`;
+ $('#burette').innerHTML=s}
+
+/* ---------- mole map ---------- */
+{const N='#002141';let s=`<defs><marker id="mm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${N}"/></marker></defs>`;
+ s+=`<circle cx="720" cy="320" r="120" fill="#fdf3df" stroke="#c1954b" stroke-width="5"/><text x="720" y="312" text-anchor="middle" font-size="56" font-weight="800" fill="${N}">moles</text><text x="720" y="356" text-anchor="middle" font-size="26" fill="#946c2c">n (mol)</text>`;
+ const box=(x,y,t,sub)=>`<rect x="${x-170}" y="${y-58}" width="340" height="116" rx="22" fill="#fff" stroke="${N}" stroke-width="3"/><text x="${x}" y="${y-6}" text-anchor="middle" font-size="34" font-weight="800" fill="${N}">${t}</text><text x="${x}" y="${y+30}" text-anchor="middle" font-size="21" fill="#5d6779">${sub}</text>`;
+ const B=[[230,110,'mass (g)','solids, liquids, gases'],[1210,110,'particles','atoms, molecules, ions'],[230,530,'gas volume','dm³ at r.t.p.'],[1210,530,'solution','concentration × volume']];
+ B.forEach(b=>s+=box(...b));
+ const arr=(x1,y1,x2,y2,t1,t2,lx,ly)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${N}" stroke-width="3.5" marker-end="url(#mm)"/><line x1="${x2+(y1<y2?-14:14)*0}" y1="${y2}" x2="${x1}" y2="${y1}" stroke="none"/><text x="${lx}" y="${ly}" text-anchor="middle" font-size="24" font-weight="800" fill="#946c2c">${t1}</text><text x="${lx}" y="${ly+30}" text-anchor="middle" font-size="24" font-weight="800" fill="#1f7fd0">${t2}</text>`;
+ s+=arr(400,140,612,255,'÷ M (g/mol)','× M',450,240);
+ s+=arr(1040,140,828,255,'÷ 6.02 × 10²³','× 6.02 × 10²³',1010,240);
+ s+=arr(400,500,612,385,'÷ 24 dm³','× 24 dm³',450,420);
+ s+=arr(1040,500,828,385,'n = c × V','c = n ÷ V',1010,420);
+ s+=`<text x="720" y="625" text-anchor="middle" font-size="22" fill="#5d6779">gold: going towards moles · blue: going away from moles · use the balanced equation's ratio to switch from one substance to another</text>`;
+ $('#moleMap').innerHTML=s}
+
+/* ---------- practice questions ---------- */
+const QB={
+'3.1':[[
+ {t:'m',q:'A molecule contains carbon, hydrogen and oxygen. For every carbon atom there are twice as many hydrogen atoms but the same number of oxygen atoms. What is the formula of the molecule?',o:['C₂H₆O','C₂H₄O₂','C₄H₈O₂','C₂H₂O₂'],a:1,x:'C : H : O must be 1 : 2 : 1. Only C₂H₄O₂ (2 : 4 : 2) fits.'},
+ {t:'m',q:'A molecule of hydrogen reacts with a molecule of fluorine to produce hydrogen fluoride. What is the correct equation?',o:['2H + 2F → 2HF','H₂ + F₂ → H₂F₂','2H + 2F → H₂F₂','H₂ + F₂ → 2HF'],a:3,x:'Both elements are diatomic (H₂, F₂) and hydrogen fluoride is HF.'},
+ {t:'m',q:'What is the balanced equation for the reaction of methane and oxygen?',o:['CH₄(g) + 2O₂(g) → CO₂(g) + H₂O(g)','CH₄(g) + O₂(g) → CO₂(g) + 2H₂O(g)','2CH₄(g) + 4O₂(g) → 2CO₂(g) + H₂O(g)','CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g)'],a:3,x:'Left: 1 C, 4 H, 4 O. Right: 1 C, 4 H, 2 + 2 = 4 O.'},
+ {t:'m',q:'Ions: Al³⁺, Mg²⁺, Cu²⁺, Fe²⁺, Li⁺ and F⁻, CO₃²⁻, NO₃⁻, S²⁻, SO₄²⁻. Which name and formula is NOT correct?',o:['lithium sulfide, Li₂S','iron(II) fluoride, Fe₂F₃','aluminium sulfate, Al₂(SO₄)₃','magnesium nitrate, Mg(NO₃)₂'],a:1,x:'Fe²⁺ needs two F⁻, so iron(II) fluoride is FeF₂.'}
+],[
+ {t:'m',q:'The empirical formula of compound X is CH₂ and its relative molecular mass, Mr, is 70. What is the molecular formula of X?',o:['CH₂','C₂H₄','C₅H₁₀','CₙH₂ₙ'],a:2,x:'Mr of CH₂ = 14; 70 ÷ 14 = 5, so C₅H₁₀.'},
+ {t:'m',q:'2C₂H₂(g) + xO₂(g) → yCO₂(g) + zH₂O(g). When the equation is balanced, what is x?',o:['2','3','4','5'],a:3,x:'y = 4, z = 2. Oxygen on the right: 8 + 2 = 10 atoms, so x = 5.'},
+ {t:'m',q:'What is the balanced equation for the reaction between aqueous NaOH and Fe₂(SO₄)₃?',o:['Fe₂(SO₄)₃(aq) + 6NaOH(aq) → 2Fe(OH)₃(s) + 3Na₂SO₄(aq)','Fe₂(SO₄)₃(aq) + 2NaOH(aq) → Fe(OH)₃(s) + Na₂SO₄(aq)','2Fe₂(SO₄)₃(aq) + 4NaOH(aq) → Fe(OH)₃(s) + Na₂SO₄(aq)','3Fe₂(SO₄)₃(aq) + 6NaOH(aq) → 3Fe(OH)₃(s) + 2Na₂SO₄(aq)'],a:0,x:'2 Fe, 3 SO₄, 6 Na and 6 OH on each side.'},
+ {t:'m',q:'Mg(NO₃)₂(aq) + Na₂CO₃(aq) → MgCO₃(s) + 2NaNO₃(aq). What are the spectator ions and the net ionic equation?',o:['Mg²⁺ and CO₃²⁻; Mg²⁺(aq) + CO₃²⁻(aq) → MgCO₃(s)','NO₃⁻ and Na⁺; NO₃⁻(aq) + Na⁺(aq) → NaNO₃(aq)','Mg²⁺ and CO₃²⁻; NO₃⁻(aq) + Na⁺(aq) → NaNO₃(aq)','NO₃⁻ and Na⁺; Mg²⁺(aq) + CO₃²⁻(aq) → MgCO₃(s)'],a:3,x:'Na⁺ and NO₃⁻ stay dissolved on both sides; the ions that form the precipitate appear in the ionic equation.'}
+],[
+ {t:'t',q:'When cobalt(II) oxide is heated in air, Co₃O₄ forms. Balance: ….CoO + O₂ → 2Co₃O₄',mk:1,ans:'<b>6</b>CoO + O₂ → 2Co₃O₄'},
+ {t:'t',q:'Balance: ….Na₂S₂O₃ + I₂ → Na₂S₄O₆ + ….NaI',mk:2,ans:'<b>2</b>Na₂S₂O₃ + I₂ → Na₂S₄O₆ + <b>2</b>NaI'},
+ {t:'t',q:'Predict the formula of (i) aluminium fluoride (ii) arsenic oxide (iii) silicon bromide. Deduce the formula of the ions (iv) phosphide (v) barium (vi) francium.',mk:6,ans:'(i) <b>AlF₃</b> (ii) <b>As₂O₃</b> (iii) <b>SiBr₄</b> (iv) <b>P³⁻</b> (v) <b>Ba²⁺</b> (vi) <b>Fr⁺</b>'},
+ {t:'t',q:'Aqueous silver nitrate is added to aqueous magnesium chloride and a white precipitate forms. Write the ionic equation, including state symbols.',mk:2,ans:'<b>Ag⁺(aq) + Cl⁻(aq) → AgCl(s)</b>'}
+],[
+ {t:'t',q:'Balance: (a) ….Cl₂ + 2P → ….PCl₅ (b) KI + CuSO₄ → CuI + I₂ + K₂SO₄',mk:4,ans:'(a) <b>5</b>Cl₂ + 2P → <b>2</b>PCl₅ (b) <b>4</b>KI + <b>2</b>CuSO₄ → <b>2</b>CuI + I₂ + <b>2</b>K₂SO₄'},
+ {t:'t',q:'Iron pyrite, FeS₂, reacts with oxygen to form iron(III) oxide, Fe₂O₃, and sulfur dioxide. Construct the equation.',mk:2,ans:'<b>4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂</b>'},
+ {t:'t',q:'Balance: (a) ….Ca(NO₃)₂ → ….CaO + ….NO₂ + ….O₂ (b) ….Fe + ….Cl₂ → Fe₂Cl₆',mk:3,ans:'(a) <b>2</b>Ca(NO₃)₂ → <b>2</b>CaO + <b>4</b>NO₂ + O₂ (b) <b>2</b>Fe + <b>3</b>Cl₂ → Fe₂Cl₆'},
+ {t:'t',q:'Hydrocarbon X contains 85.7% carbon. One mole of X has a mass of 84 g. (i) What is the percentage of hydrogen? (ii) Calculate its empirical formula. (iii) What is its molecular formula?',mk:5,ans:'(i) <b>14.3%</b> (ii) C: 85.7 ÷ 12 = 7.14; H: 14.3 ÷ 1 = 14.3 → 1 : 2 → <b>CH₂</b> (iii) 84 ÷ 14 = 6 → <b>C₆H₁₂</b>'}
+]],
+'3.2':[[
+ {t:'m',q:'What mass of magnesium oxide forms when 21 g of magnesium carbonate decomposes? MgCO₃(s) → MgO(s) + CO₂(g) (Ar: Mg 24, C 12, O 16)',o:['10 g','11 g','20 g','22 g'],a:0,x:'84 g MgCO₃ → 40 g MgO, so 21 g (a quarter) → 10 g.'},
+ {t:'m',q:'6 g of hydrogen react with 48 g of oxygen to form water. What mass of oxygen combines with 2 g of hydrogen?',o:['24 g','12 g','16 g','72 g'],a:2,x:'The ratio is fixed: 2 g is a third of 6 g, so 48 ÷ 3 = 16 g.'},
+ {t:'m',q:'N₂ + 3H₂ → 2NH₃. In a plant, 16.8 tonnes of ammonia are produced from 14 tonnes of nitrogen. How much nitrogen is needed to produce 51 tonnes of ammonia?',o:['42.5 t','34 t','17 t','24.5 t'],a:0,x:'Use the plant’s ratio: 14 ÷ 16.8 × 51 = 42.5 t.'},
+ {t:'t',q:'CaO + H₂O → Ca(OH)₂. 112 g of calcium oxide reacts with 36 g of water. Calculate the mass of calcium hydroxide produced.',mk:1,ans:'Mass is conserved: 112 + 36 = <b>148 g</b>'}
+],[
+ {t:'t',q:'Calculate the relative molecular mass of sulfuric acid, H₂SO₄.',mk:2,ans:'(2 × 1) + 32 + (4 × 16) = 2 + 32 + 64 = <b>98</b>'},
+ {t:'t',q:'Calculate the relative formula mass of anhydrous copper(II) sulfate, CuSO₄, and of anhydrous cobalt(II) sulfate, CoSO₄.',mk:4,ans:'CuSO₄: 64 + 32 + 64 = <b>160</b> · CoSO₄: 59 + 32 + 64 = <b>155</b>'},
+ {t:'t',q:'Calculate the Mr of calcium carbonate, CaCO₃ (Ar: C 12, O 16, Ca 40). Then calculate the percentage by mass of oxygen in it.',mk:4,ans:'Mr = 40 + 12 + 48 = <b>100</b> · % O = 48 ÷ 100 × 100 = <b>48%</b>'},
+ {t:'t',q:'In a blast furnace, carbon reacts with oxygen to form carbon monoxide. Complete: ….C + …. → 2CO',mk:2,ans:'<b>2C + O₂ → 2CO</b>'}
+]],
+'3.3':[[
+ {t:'m',q:'CH₄(g) + 2O₂(g) → 2H₂O(g) + CO₂(g). Which statements are correct? 1 the empirical formula of methane is CH₄ · 2 1 mol of methane contains 4 × Avogadro’s constant atoms · 3 1 mol of methane produces 72 dm³ of gaseous products at r.t.p. · 4 1 mol of methane occupies 12 dm³ at r.t.p.',o:['1, 2 and 3','1 and 2','1 and 3','2 and 4'],a:2,x:'CH₄ has 5 atoms (2 is wrong); 3 mol of gaseous products × 24 = 72 dm³; 1 mol of gas is 24 dm³ (4 is wrong).'},
+ {t:'m',q:'MgCO₃(s) + 2HCl(aq) → MgCl₂(aq) + H₂O(l) + CO₂(g). What volume of CO₂ forms when 21 g of MgCO₃ (Mr 84) reacts with excess acid?',o:['4 dm³','8 dm³','6 dm³','2 dm³'],a:2,x:'21 ÷ 84 = 0.25 mol → 0.25 mol CO₂ × 24 = 6 dm³'},
+ {t:'m',q:'What is the concentration of a solution containing 16 g of NaOH in 200 cm³ of water?',o:['2 mol/dm³','2.5 mol/cm³','0.2 mol/dm³','1 mol/cm³'],a:0,x:'16 ÷ 40 = 0.40 mol; 0.40 ÷ 0.200 dm³ = 2 mol/dm³'},
+ {t:'m',q:'25 cm³ of hydrochloric acid is titrated with 0.1 mol/dm³ NaOH. The average titre is 30 cm³. What is the concentration of the acid?',o:['0.50 mol/dm³','0.12 mol/dm³','1.25 mol/dm³','1.0 mol/dm³'],a:1,x:'NaOH: 0.030 × 0.1 = 0.0030 mol = HCl (1 : 1); 0.0030 ÷ 0.025 = 0.12 mol/dm³'}
+],[
+ {t:'m',q:'24.8 g of copper carbonate is decomposed and 11.2 g of copper(II) oxide is obtained. CuCO₃ → CuO + CO₂. What is the percentage yield of CuO?',o:['55%','70%','82%','90%'],a:1,x:'24.8 ÷ 124 = 0.20 mol → 0.20 × 80 = 16.0 g expected; 11.2 ÷ 16.0 × 100 = 70%'},
+ {t:'m',q:'1.70 g of chalk reacts with excess HCl and 0.36 dm³ of CO₂ is collected at r.t.p. CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O. What is the percentage purity of the chalk?',o:['75%','88%','90%','98%'],a:1,x:'0.36 ÷ 24 = 0.015 mol CaCO₃ = 1.5 g; 1.5 ÷ 1.70 × 100 = 88%'},
+ {t:'m',q:'A compound contains 70% iron and 30% oxygen by mass. What is its empirical formula? (Ar: O 16, Fe 56)',o:['FeO','Fe₂O₃','Fe₃O₂','Fe₃O₄'],a:1,x:'Fe 70 ÷ 56 = 1.25; O 30 ÷ 16 = 1.875; ratio 1 : 1.5 = 2 : 3'},
+ {t:'m',q:'50.0 cm³ of 0.10 mol/dm³ AgNO₃ is added to 150.0 cm³ of 0.05 mol/dm³ NaI. Solid silver iodide forms. What else is present?',o:['aqueous silver nitrate and aqueous sodium nitrate','aqueous sodium iodide and aqueous sodium nitrate','aqueous sodium iodide only','aqueous sodium nitrate only'],a:1,x:'AgNO₃ 0.0050 mol, NaI 0.0075 mol. Ag⁺ runs out; NaI is left over, plus the NaNO₃ formed.'}
+],[
+ {t:'m',q:'Which compound has the lowest percentage by mass of nitrogen?',o:['(NH₂)₂CO, Mr 60','(NH₄)₂SO₄, Mr 132','(NH₄)₃PO₄, Mr 149','NH₄NO₃, Mr 80'],a:1,x:'% N: 46.7, 21.2, 28.2 and 35.0. (NH₄)₂SO₄ is lowest.'},
+ {t:'m',q:'CaC₂(s) + 2H₂O(l) → C₂H₂(g) + Ca(OH)₂(s). What volume of C₂H₂ forms at r.t.p. when 45 g of water reacts completely?',o:['72 dm³','30 dm³','24 dm³','6 dm³'],a:1,x:'45 ÷ 18 = 2.5 mol water → 1.25 mol C₂H₂ × 24 = 30 dm³'},
+ {t:'m',q:'Mg₃N₂ + 6H₂O → 3Mg(OH)₂ + 2NH₃. What mass of magnesium nitride is needed to produce 87 g of Mg(OH)₂?',o:['24 g','50 g','30 g','12 g'],a:1,x:'87 ÷ 58 = 1.5 mol Mg(OH)₂ → 0.5 mol Mg₃N₂ × 100 = 50 g'},
+ {t:'m',q:'How many oxygen atoms are in 10.0 g of magnesium nitrate, Mg(NO₃)₂? (L = 6.02 × 10²³ mol⁻¹)',o:['4.07 × 10²²','8.14 × 10²²','1.22 × 10²³','2.44 × 10²³'],a:3,x:'10.0 ÷ 148 = 0.0676 mol; × 6 O atoms × 6.02 × 10²³ = 2.44 × 10²³'}
+],[
+ {t:'t',q:'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. 30.0 g of glucose is fermented. Calculate (i) the moles of glucose (ii) the maximum mass of ethanol (iii) the volume of CO₂ at r.t.p.',mk:5,ans:'(i) 30.0 ÷ 180 = <b>0.167 mol</b> (ii) 0.333 mol × 46 = <b>15.3 g</b> (iii) 0.333 × 24 = <b>8.0 dm³</b>'},
+ {t:'t',q:'CaCO₃ → CaO + CO₂. (i) Calculate the Mr of CaCO₃ and CaO. (ii) 7.00 kg of calcium oxide was formed. What mass of calcium carbonate was heated?',mk:4,ans:'(i) CaCO₃ <b>100</b>, CaO <b>56</b> (ii) 7.00 ÷ 56 = 0.125 kmol → 0.125 × 100 = <b>12.5 kg</b>'},
+ {t:'t',q:'Mg + CuSO₄ → Cu + MgSO₄. A student adds 4.8 g of magnesium. (i) Calculate the moles of Mg. (ii) Calculate the theoretical yield of copper (Ar Cu 63.5). (iii) 10.16 g of copper is obtained. Calculate the percentage yield.',mk:5,ans:'(i) 4.8 ÷ 24 = <b>0.20 mol</b> (ii) 0.20 × 63.5 = <b>12.7 g</b> (iii) 10.16 ÷ 12.7 × 100 = <b>80%</b>'},
+ {t:'t',q:'Which two contain the same number of molecules: 2.0 g CH₄, 8.0 g O₂, 2.0 g O₃, 8.0 g SO₂? Show how you decided.',mk:2,ans:'Moles: CH₄ 0.125, O₂ 0.25, O₃ 0.042, SO₂ 0.125 → <b>CH₄ and SO₂</b>'}
+],[
+ {t:'t',q:'4.8 g of calcium is added to 3.6 g of water: Ca + 2H₂O → Ca(OH)₂ + H₂. (i) Calculate the moles of each. (ii) Which reagent is in excess? Explain. (iii) Calculate the mass of it left over.',mk:4,ans:'(i) Ca 0.12 mol, H₂O 0.20 mol (ii) 0.12 mol Ca needs 0.24 mol water, but only 0.20 mol is present, so <b>calcium is in excess</b> (iii) 0.10 mol Ca reacts; 0.02 × 40 = <b>0.80 g</b>'},
+ {t:'t',q:'10.0 cm³ of 0.100 mol/dm³ HCl reacts with 16.2 cm³ of Na₂CO₃ solution. 2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂. Calculate (i) the moles of HCl (ii) the moles of Na₂CO₃ (iii) the concentration of Na₂CO₃.',mk:4,ans:'(i) <b>1.00 × 10⁻³ mol</b> (ii) <b>5.00 × 10⁻⁴ mol</b> (iii) 5.00 × 10⁻⁴ ÷ 0.0162 = <b>0.0309 mol/dm³</b>'},
+ {t:'t',q:'25.0 cm³ of 2.53 mol/dm³ KOH is neutralised by 28.2 cm³ of H₂SO₄. 2KOH + H₂SO₄ → K₂SO₄ + 2H₂O. Calculate the concentration of the sulfuric acid.',mk:3,ans:'KOH = 0.06325 mol → H₂SO₄ = 0.03163 mol → ÷ 0.0282 = <b>1.12 mol/dm³</b>'},
+ {t:'t',q:'25.0 cm³ of 0.200 mol/dm³ NaOH is neutralised by 20.0 cm³ of H₂SO₄. 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O. Find the concentration of the acid in mol/dm³ and in g/dm³.',mk:4,ans:'NaOH 5.00 × 10⁻³ mol → H₂SO₄ 2.50 × 10⁻³ mol → ÷ 0.0200 = <b>0.125 mol/dm³</b> × 98 = <b>12.25 g/dm³</b>'}
+],[
+ {t:'t',q:'3.0 g of Mg is added to 12.0 g of ethanoic acid: Mg + 2CH₃COOH → (CH₃COO)₂Mg + H₂. (i) Which is in excess? Show your reasoning. (ii) How many moles of H₂ form? (iii) What volume is this at r.t.p.?',mk:6,ans:'(i) Mg 0.125 mol needs 0.25 mol acid; only 0.20 mol present, so <b>magnesium is in excess</b> (ii) 0.20 ÷ 2 = <b>0.10 mol</b> (iii) 0.10 × 24 = <b>2.4 dm³</b>'},
+ {t:'t',q:'Fe₂(SO₄)₃(s) → Fe₂O₃(s) + 3SO₃(g). 10.0 g of iron(III) sulfate (M 400 g) is heated. Calculate the mass of Fe₂O₃ formed and the volume of SO₃ at r.t.p.',mk:5,ans:'0.025 mol Fe₂(SO₄)₃ → 0.025 mol Fe₂O₃ × 160 = <b>4.0 g</b>; 0.075 mol SO₃ × 24 = <b>1.8 dm³</b>'},
+ {t:'t',q:'SO₂ + Cl₂ → SO₂Cl₂. 8.0 g of SO₂ is mixed with 14.2 g of Cl₂ (M of SO₂Cl₂ = 135 g). Find the limiting reagent and the mass of SO₂Cl₂ formed.',mk:5,ans:'SO₂ 0.125 mol, Cl₂ 0.20 mol → <b>SO₂ is limiting</b> → 0.125 × 135 = <b>16.9 g</b>'},
+ {t:'t',q:'2H₂O₂(aq) → 2H₂O(l) + O₂(g). 25.0 cm³ of hydrogen peroxide forms 48.0 cm³ of O₂ at r.t.p. Calculate the concentration of the hydrogen peroxide.',mk:3,ans:'O₂ = 48.0 ÷ 24 000 = 0.00200 mol → H₂O₂ = 0.00400 mol → ÷ 0.0250 = <b>0.160 mol/dm³</b>'}
+]]};
+
+/* ---------- MCQ ---------- */
+$$('.opts button').forEach(b=>{const sp=document.createElement('span');[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='B')).forEach(n=>sp.appendChild(n));b.appendChild(sp)});
+$$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+$$('section.qb').forEach(sec=>{
+  const k=sec.dataset.qb,i=+sec.dataset.qi,items=QB[k][i],nm=QB[k].length;let qn=QB[k].slice(0,i).reduce((a,pg)=>a+pg.length,0);
+  sec.dataset.sec='';
+  const body=items.map(it=>{
+    if(it.t==='m'){const short=it.o.every(o=>o.length<26);
+      return `<div class="qi mcq"><p class="q"><span class="lv">Q${++qn}</span>${it.q}</p><div class="opts" style="grid-template-columns:${short?'1fr 1fr':'1fr'}">${it.o.map((o,j)=>`<button class="ctrl"${j===it.a?' data-ok':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div><div class="ans f"><b>${'ABCD'[it.a]}.</b> ${it.x}</div></div>`}
+    return `<div class="qi"><p class="q"><span class="lv">Q${++qn}</span>${it.q} <span class="mk">[${it.mk}]</span></p><div class="ans f">${it.ans}</div></div>`}).join('');
+  sec.innerHTML=`<p class="tag">${k} Past paper practice${nm>1?` · ${i+1} of ${nm}`:''}</p><h2 style="margin-bottom:16px">${items.every(x=>x.t==='m')?'Multiple choice':items.every(x=>x.t==='t')?'Structured questions':'Practice questions'}</h2><div class="qbg${items.filter(x=>x.t==='m'&&!x.o.every(o=>o.length<26)).length>1?' tight':''}">${body}</div>`;
+});
+$$('section.qb .opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+
+/* ---------- slides, fragments, footer ---------- */
+let slides=[],cur=0,uid=0;
+const LOGO_S='<img src="logo-mark.png" alt="">';
+function refresh(){
+  slides=$$('#stage .slide');let sec='';
+  slides.forEach((s,i)=>{if(!s.dataset.id)s.dataset.id='k'+(uid++);if(s.dataset.sec)sec=s.dataset.sec;
+    if(i===0)return;
+    let f=s.querySelector('.foot');if(!f){f=document.createElement('div');f.className='foot';s.appendChild(f)}
+    f.innerHTML=LOGO_S+`<span class="wm">CATALYZE <i>ACADEMY</i></span><span>· O Level Chemistry 5070 · ${sec}</span><span class="num">${i+1} / ${slides.length}</span>`});
+  $('#cnt').textContent=(cur+1)+' / '+slides.length;
+}
+/* config grid reveals in rows of 5: treat each row as one fragment */
+function frags(s){const fs=[...s.querySelectorAll('.f')];return fs}
+function go(i,all){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
+  frags(s).forEach(f=>f.classList.toggle('on',!!all));
+  if(s.querySelector('#cfgGrid'))syncCfg();
+  refresh();renderInk();
+}
+function syncCfg(){const cards=$$('#cfgGrid .card');cards.forEach((c,i)=>{if(i%5){const lead=cards[i-i%5];c.style.opacity=lead.classList.contains('on')?1:0;c.style.transition='opacity .45s'}})}
+function next(){const f=slides[cur].querySelector('.f:not(.on)');if(f){f.classList.add('on');syncCfg()}else go(cur+1,false)}
+function prev(){const on=slides[cur].querySelectorAll('.f.on');if(on.length){on[on.length-1].classList.remove('on');syncCfg()}else go(cur-1,true)}
+refresh();slides[0].classList.add('active');
+const goId=id=>{const i=slides.findIndex(s=>s.id===id);if(i>=0)go(i,false)};
+$$('[data-go]').forEach(b=>b.onclick=()=>goId(b.dataset.go));
+
+/* ---------- ink ---------- */
+const ink=$('#ink'),ic=ink.getContext('2d'),las=$('#laser'),lc=las.getContext('2d');
+ic.setTransform(2,0,0,2,0,0);lc.setTransform(2,0,0,2,0,0);
+const COLORS=['#002141','#d6342c','#1f6feb','#16935a','#c1954b'],SIZES=[3,5,9];
+let tool='pen',color=COLORS[0],size=SIZES[1],drawing=null,erasing=false,laserPts=[];
+const inks={},undos={};
+const sid=()=>slides[cur].dataset.id;
+const strokes=()=>inks[sid()]||(inks[sid()]=[]);
+const snap=()=>(undos[sid()]||(undos[sid()]=[])).push(strokes().slice());
+function drawStroke(s){
+  const P=s.pts;ic.save();ic.lineCap=ic.lineJoin='round';ic.strokeStyle=ic.fillStyle=s.c;
+  if(s.t==='hl'){ic.globalAlpha=.35;ic.lineWidth=s.s*5;ic.beginPath();ic.moveTo(P[0][0],P[0][1]);for(const p of P)ic.lineTo(p[0],p[1]);ic.stroke()}
+  else if(P.length<2){ic.beginPath();ic.arc(P[0][0],P[0][1],s.s*(0.35+P[0][2]*1.3)/2,0,6.283);ic.fill()}
+  else for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];ic.lineWidth=s.s*(0.35+(a[2]+b[2])*0.65);ic.beginPath();ic.moveTo(a[0],a[1]);ic.lineTo(b[0],b[1]);ic.stroke()}
+  ic.restore();
+}
+function renderInk(){ic.clearRect(0,0,1600,900);for(const s of strokes())drawStroke(s)}
+const pt=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*900,e.pointerType==='pen'&&e.pressure>0?e.pressure:0.5]};
+function eraseAt(p){const S=strokes(),keep=S.filter(s=>!s.pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<18+s.s));if(keep.length!==S.length){inks[sid()]=keep;renderInk()}}
+stage.addEventListener('pointerdown',e=>{
+  if(tool==='cursor'||e.target.closest('.ctrl'))return;
+  e.preventDefault();stage.setPointerCapture(e.pointerId);const p=pt(e);
+  if(tool==='pen'||tool==='hl'){snap();drawing={t:tool,c:tool==='hl'?(color===COLORS[0]?'#ffd400':color):color,s:size,pts:[p]};strokes().push(drawing);renderInk()}
+  else if(tool==='eraser'){snap();erasing=true;eraseAt(p)}
+});
+stage.addEventListener('pointermove',e=>{
+  if(tool==='laser'){laserPts.push([...pt(e),performance.now()]);return}
+  if(drawing){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)drawing.pts.push(pt(ev));renderInk()}
+  else if(erasing)eraseAt(pt(e));
+});
+const end=()=>{drawing=null;erasing=false};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerleave',()=>{if(tool==='laser')laserPts=[]});
+function drawLaser(t){
+  lc.clearRect(0,0,1600,900);laserPts=laserPts.filter(p=>t-p[3]<350);if(!laserPts.length)return;
+  lc.lineCap='round';for(let i=1;i<laserPts.length;i++){const a=laserPts[i-1],b=laserPts[i],k=1-(t-b[3])/350;lc.strokeStyle=`rgba(230,40,40,${k*.7})`;lc.lineWidth=10*k;lc.beginPath();lc.moveTo(a[0],a[1]);lc.lineTo(b[0],b[1]);lc.stroke()}
+  const h=laserPts[laserPts.length-1];lc.fillStyle='rgba(230,40,40,.3)';lc.beginPath();lc.arc(h[0],h[1],18,0,6.283);lc.fill();lc.fillStyle='#e62828';lc.beginPath();lc.arc(h[0],h[1],8,0,6.283);lc.fill();
+}
+
+/* ---------- toolbar ---------- */
+$('#colors').innerHTML=COLORS.map((c,i)=>`<button data-c="${i}" title="Colour ${i+1}"><span class="sw" style="background:${c}"></span></button>`).join('');
+$('#sizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" title="Size"><span class="sz" style="width:${4+s*1.4}px;height:${4+s*1.4}px"></span></button>`).join('');
+function setTool(t){tool=t;stage.classList.toggle('pen',t!=='cursor');if(t!=='laser')laserPts=[];$$('#bar [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+function setColor(i){color=COLORS[i];$$('#bar [data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));if(tool!=='hl')setTool('pen')}
+function setSize(i){size=SIZES[i];$$('#bar [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===i))}
+function undo(){const u=undos[sid()];if(u&&u.length){inks[sid()]=u.pop();renderInk()}}
+function clearInk(){if(!strokes().length)return;snap();inks[sid()]=[];renderInk()}
+function addBlank(){const s=document.createElement('section');s.className='slide blank';s.innerHTML='<p class="tag">Whiteboard</p>';slides[cur].after(s);refresh();go(cur+1,false)}
+function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)setTool(b.dataset.t);else if(b.dataset.c)setColor(+b.dataset.c);else if(b.dataset.s)setSize(+b.dataset.s);
+  else ({undo,clear:clearInk,addBlank,prev,next,home:()=>go(0,false),fs:fullscreen,hideBar:()=>$('#bar').classList.add('hide'),helpBtn:()=>$('#help').classList.toggle('on')})[b.id]?.();
+  b.blur()});
+$('#help').onclick=()=>$('#help').classList.remove('on');
+setTool('pen');setColor(0);setSize(1);
+document.addEventListener('pointerup',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur()});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home'){e.preventDefault();go(0,false)}
+  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();undo()}
+  else if(e.ctrlKey||e.metaKey||e.altKey)return;
+  else if(k==='p'||k==='P')setTool('pen');else if(k==='m'||k==='M')setTool('hl');else if(k==='e'||k==='E')setTool('eraser');
+  else if(k==='l'||k==='L')setTool('laser');else if(k==='v'||k==='V')setTool('cursor');
+  else if(k>='1'&&k<='5')setColor(+k-1);
+  else if(k==='[')setSize(Math.max(0,SIZES.indexOf(size)-1));else if(k===']')setSize(Math.min(2,SIZES.indexOf(size)+1));
+  else if(k==='z'||k==='Z')undo();else if(k==='c'||k==='C')clearInk();else if(k==='b'||k==='B')addBlank();
+  else if(k==='f'||k==='F')fullscreen();else if(k==='h'||k==='H')$('#bar').classList.toggle('hide');
+  else if(k==='?'||k==='/')$('#help').classList.toggle('on');else if(k==='Escape')$('#help').classList.remove('on');
+});
+
+if(location.hash)goId(location.hash.slice(1));
+addEventListener('hashchange',()=>goId(location.hash.slice(1)));
+/* ---------- loop ---------- */
+function loop(t){drawLaser(t);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
