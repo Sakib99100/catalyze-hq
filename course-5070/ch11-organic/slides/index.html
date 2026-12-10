@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organic Chemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Roboto+Slab:wght@600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching, premium and calm: a recorded O Level 5070 lecture board
+   IDEA a clean white lab notebook page carrying the Catalyze Academy mark
+   PICTURE working models: atom builder, electron transfer, dot-and-cross, rotating lattices, electron sea
+   COLOUR white ground, brand navy ink, brand gold accent, blue and coral only inside diagrams
+   TYPE Plus Jakarta Sans, 800 titles, 400/500 text
+   LAYOUT fixed 16:9 stage scaled to the window, logo mark in every footer, pen bar bottom centre (H hides) */
+:root{color-scheme:light;--bg:#fbfaf7;--soft:#f3f2ed;--line:#e3e7ef;--ink:#002141;--text:#1c2434;--mute:#5d6779;--gold:#c1954b;--goldt:#946c2c;--hot:#e4572e;--cold:#1f7fd0;--ok:#16935a;--bad:#d6342c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#dfe3ea;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.pen{cursor:crosshair}
+.slide{position:absolute;inset:0;padding:54px 80px 100px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.slide.active{opacity:1;visibility:visible}
+.slide.blank{background-image:linear-gradient(#0021410d 1px,transparent 1px),linear-gradient(90deg,#0021410d 1px,transparent 1px);background-size:50px 50px}
+.tag{color:var(--goldt);font-size:21px;font-weight:600;margin:0 0 6px}
+h2{font-size:50px;line-height:1.06;letter-spacing:-.02em;margin:0 0 28px;font-weight:800;color:var(--ink)}
+h3{font-size:30px;margin:0 0 10px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+p,li{font-size:26px;line-height:1.45;margin:0 0 14px}
+ul{margin:0;padding-left:28px}
+b,strong{color:var(--ink);font-weight:800}
+.mute{color:var(--mute)}.gold{color:var(--goldt)}.hot{color:var(--hot)}.cold{color:var(--cold)}.okc{color:var(--ok)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.f.on{opacity:1;transform:none}
+g.f{transform:none}
+.f path.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.f.on path.draw{stroke-dashoffset:0}
+.grid{display:grid;gap:32px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.tip{background:#fdf6e3;border:1px solid #f0dfb0;border-radius:16px;padding:16px 22px;font-size:22px;line-height:1.45}
+.tip b{color:var(--goldt)}
+.foot{position:absolute;left:80px;right:80px;bottom:30px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:17px;border-top:1px solid var(--line);padding-top:14px}
+.foot img{height:38px;width:auto;flex:none}
+.foot .wm{font-family:'Roboto Slab',serif;font-weight:600;color:var(--ink);letter-spacing:.06em;font-size:18px}
+.foot .wm i{font-family:Montserrat,sans-serif;font-weight:500;font-style:normal;color:var(--gold);letter-spacing:.28em;font-size:14px;margin-left:6px}
+.foot .num{margin-left:auto;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:800;background:var(--soft)}
+td:first-child{color:var(--mute);font-weight:600}
+button.ctrl{font:inherit;font-size:21px;font-weight:600;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:10px 20px;cursor:pointer;min-height:46px}
+button.ctrl:hover{background:var(--soft)}
+button.ctrl.pri{background:var(--ink);color:#fff}
+button.ctrl.sel{background:var(--ink);color:#fff}
+button.ctrl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range].ctrl{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;background:var(--line);cursor:pointer}
+input[type=range].ctrl::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 2px var(--goldt)}
+input[type=range].ctrl::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #fff}
+canvas.c3{display:block;border-radius:20px;background:var(--soft);cursor:grab}
+svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* covers */
+.cover{background:linear-gradient(120deg,var(--bg) 55%,#f5eedd)}
+.cover .big{font-size:230px;font-weight:800;line-height:.9;color:var(--gold);letter-spacing:-.04em;margin:70px 0 10px}
+.cover h2{font-size:68px;margin-bottom:34px}
+.cover .wmk{position:absolute;right:20px;top:120px;width:470px;opacity:.08}
+.cover .wmk img{width:100%}
+.cover li{font-size:27px}
+/* title */
+.title{display:grid;grid-template-columns:600px 1fr;gap:70px;align-items:center;padding-top:80px}
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center}
+.lock svg{width:330px;height:330px}
+.lock .w1{font-size:92px;font-weight:800;color:var(--ink);letter-spacing:.08em;line-height:1;margin-top:10px}
+.lock .w2{font-size:46px;font-weight:600;color:var(--gold);letter-spacing:.42em;margin:8px 0 0 .42em}
+.lock .tl{font-size:24px;color:var(--mute);margin-top:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:26px}
+.chips button{text-align:left;font-size:20px;border-color:var(--line);font-weight:500}
+.chips button b{color:var(--goldt);margin-right:8px}
+.bub{animation:bub 3.4s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+/* questions */
+.qk{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:4px 12px;margin-bottom:12px}
+.mk{color:var(--mute);font-weight:600;white-space:nowrap}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opts button{text-align:left;border-color:var(--line);font-weight:500;display:flex;gap:14px;align-items:center}
+.opts button b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);flex:none}
+.opts button.right,.mcq:has(.ans.on) .opts button[data-ok]{border-color:var(--ok);background:#e9f7ef}
+.opts button.wrong{border-color:var(--bad);background:#fdecea}
+.ans{background:#e9f7ef;border-radius:14px;padding:14px 20px;font-size:22px;margin-top:12px;line-height:1.45}
+.ans b{color:var(--ok)}
+/* atom builder */
+.pt{display:grid;grid-template-columns:repeat(8,62px);grid-template-rows:repeat(4,54px);gap:6px}
+.pt button{font:inherit;font-weight:800;font-size:20px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.pt button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.step{display:grid;grid-template-columns:150px 46px 64px 46px;align-items:center;gap:8px;font-size:22px}
+.step button{width:46px;padding:0}
+.step .v{text-align:center;font-weight:800;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nota{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:800}
+.nota .ms{display:flex;flex-direction:column;align-items:flex-end;font-size:30px;line-height:1.05}
+.nota .sym{font-size:84px;line-height:1}
+.nota .chg{font-size:34px;align-self:flex-start;color:var(--hot)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:23px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){font-weight:800;color:var(--ink)}
+.spin{transform-origin:0 0;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* classify */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles button{font:inherit;min-height:112px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:24px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tiles button span{font-size:18px;font-weight:600;color:var(--mute)}
+.tiles button.el{background:#eaf2fc;border-color:var(--cold)}
+.tiles button.co{background:#fdf3df;border-color:var(--gold)}
+.tiles button.mi{background:#fdeee9;border-color:var(--hot)}
+.tiles button.el span{color:var(--cold)}.tiles button.co span{color:var(--goldt)}.tiles button.mi span{color:var(--hot)}
+/* question bank */
+.qbg.tight .opts button{font-size:16px;min-height:30px;padding:3px 10px}
+.qbg.tight .opts{gap:4px}
+.qbg.tight .qi{padding:12px 16px;margin-bottom:12px}
+.qbg.tight .q{font-size:19px}
+.qbg{column-count:2;column-gap:22px}
+.qi{break-inside:avoid;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 16px}
+.qi .q{font-size:20px;line-height:1.4;margin:0 0 8px}
+.qi .lv{display:inline-block;font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;vertical-align:1px}
+.qi .lv.t{background:var(--goldt)}
+.qi .opts{gap:6px;margin-top:4px}
+.qi .opts button{font-size:18px;padding:5px 12px;min-height:36px;border-radius:10px}
+.qi .opts button b{width:28px;height:28px}
+.qi .ans{font-size:18px;padding:9px 14px;margin-top:8px}
+.qi table{font-size:16px;margin:4px 0 8px}.qi th,.qi td{padding:4px 8px}
+.pcc{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;color:var(--ink)}
+.pcc .sy{font-size:30px;font-weight:800}
+.pcc .pn{font-size:16px;color:var(--mute);min-height:22px}
+.pcc.on{border-color:var(--gold);background:#fbf6ec}
+.pcc.on .pn{color:var(--ink);font-weight:700}
+.isoc{border:1.5px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;background:#fff}
+.isoc b{display:block;font-size:30px}
+.isoc span{font-size:16px;color:var(--mute)}
+.isoc.ng{border-color:var(--gold);background:#fbf6ec}
+.bpr{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:12px;margin:0 0 12px;font-size:21px}
+.bpr i{display:block;height:30px;border-radius:8px;background:var(--cold)}
+.bpr span:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+/* toolbar */
+#bar{position:fixed;right:10px;bottom:10px;opacity:.55;width:max-content;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:7px 9px;background:#ffffffee;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #00214122;z-index:100;transition:opacity .3s,transform .3s}
+#bar:hover{opacity:1}
+#bar.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+#bar button{width:36px;height:36px;border-radius:10px;border:1.5px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#bar button:hover{background:var(--soft)}
+#bar button.on{border-color:var(--gold);background:#fdf6e3}
+#bar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .sw{width:22px;height:22px;border-radius:50%;display:block}
+#bar .sz{border-radius:50%;background:var(--ink);display:block}
+#bar .sep{width:1px;height:26px;background:var(--line);margin:0 3px}
+#bar .cnt{font-size:14px;color:var(--mute);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#help{position:fixed;inset:0;display:none;place-items:center;background:#00214155;z-index:120}
+#help.on{display:grid}
+#help div{background:#fff;border-radius:18px;padding:28px 34px;max-width:min(700px,92vw);font-size:16px;line-height:1.9;color:var(--text)}
+#help kbd{display:inline-block;min-width:28px;text-align:center;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin-right:6px;font-family:inherit}
+#help h3{font-size:22px}
+#ink,#laser{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#ink{z-index:50}#laser{z-index:51}
+@media (prefers-reduced-motion:reduce){.slide,.f{transition:none}.spin,.bub{animation:none}}
+.bxn{display:inline-block;width:54px;height:28px;border-radius:6px;vertical-align:middle;margin:0 3px}
+.chem{font-size:25px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+.we{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:0 0 12px}
+.spec{transition:color .4s}
+.spec.x{color:#9aa4b5;text-decoration:line-through;text-decoration-color:#d6342c;text-decoration-thickness:4px}
+.bal{animation:floaty 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.rise{animation:rise 2.4s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.95}100%{transform:translateY(-110px);opacity:0}}
+.slide .we{font-size:22px}
+.def{background:#eef4fb;border:1px solid #cfe0f6;border-radius:16px;padding:14px 20px}
+select.ctrl{font:inherit;border:1.5px solid var(--ink);border-radius:10px;padding:4px 10px;background:#fff;color:var(--ink)}
+.fall{animation:fall 1.1s ease-in infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(70px);opacity:0}}
+.wisp{animation:wisp 2.2s ease-out infinite}
+@keyframes wisp{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-70px);opacity:0}}
+.drip{animation:drip .9s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(46px);opacity:.2}}
+.why{cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;min-height:150px;font-size:20px;line-height:1.35}
+.why .a{display:none;margin-top:8px;color:var(--ok);font-weight:600}
+.why.on{border-color:var(--ok);background:#f1faf4}.why.on .a{display:block}
+.tint{transition:fill .9s}
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- ================= TITLE ================= -->
+<section class="slide" id="start">
+  <div class="title">
+    <div class="lock"><img src="logo-full.png" alt="Catalyze Academy" style="width:520px;height:auto"><div class="tl">Understand Deeper. Connect Faster.</div></div>
+    <div>
+      <p class="tag" style="font-size:24px">Cambridge O Level Chemistry 5070</p>
+      <h2 style="font-size:80px;margin-bottom:16px">Organic Chemistry</h2>
+      <p style="font-size:30px;color:var(--goldt);font-weight:700;margin-top:6px">Chapter 11</p>
+      <p class="mute" style="font-size:24px;margin-top:30px;max-width:660px">Formulae and naming · fuels · alkanes · alkenes · alcohols · carboxylic acids · polymers</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11.1–11.2 ================= -->
+<section class="slide cover" id="s11-1" data-sec="11.1–11.2 Formulae and naming">
+  <div class="wmk"></div>
+  <div class="big">11.1</div>
+  <h2>Formulae, Functional Groups and Naming</h2>
+  <ul><li class="f">Four ways to write an organic formula</li><li class="f">Homologous series, functional groups, general formulae</li><li class="f">Saturated, unsaturated and structural isomers</li><li class="f">Naming compounds and esters</li></ul>
+</section>
+
+<section class="slide" data-k="ftype">
+  <p class="tag">11.1 Organic formulae</p>
+  <h2 style="margin-bottom:10px">One molecule, four kinds of formula</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px" id="ftMol"></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card" style="background:#fff;padding:12px 18px"><h3 style="margin:0 0 4px">Displayed formula</h3><p class="mute" style="font-size:18px;margin:0">every atom and every bond</p><svg id="ftSvg" viewBox="0 0 680 280" style="width:100%"></svg></div>
+    <div id="ftOut"></div>
+  </div>
+  <div class="tip f" style="margin-top:12px;font-size:20px"><b>Organic compound:</b> contains carbon (not carbonates, CO or CO₂). <b>Hydrocarbon:</b> contains <b>hydrogen and carbon only</b>.</div>
+</section>
+
+<section class="slide" data-k="hs">
+  <p class="tag">11.1 Homologous series</p>
+  <h2 style="margin-bottom:10px">Same functional group → same chemical reactions</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px" id="hsPick"></div>
+  <div class="grid" style="grid-template-columns:780px 1fr;gap:24px;align-items:start">
+    <svg id="hsSvg" viewBox="0 0 780 330" style="width:780px;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+    <div id="hsOut"></div>
+  </div>
+  <div class="we f" style="margin-top:12px;font-size:20px"><b>Homologous series:</b> a family with the <b>same functional group</b> and <b>general formula</b>, <b>similar chemical properties</b>, a <b>trend in physical properties</b> (e.g. b.p.), and each member differs from the next by <b>CH₂</b>.</div>
+</section>
+
+<section class="slide" data-k="gf">
+  <p class="tag">11.1 General formulae</p>
+  <h2 style="margin-bottom:10px">Use the general formula to find any member</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+    <div class="card" style="background:#fff">
+      <div class="row" style="gap:8px;margin-bottom:12px" id="gfS"></div>
+      <p class="mute" style="font-size:19px;margin:0 0 4px">Number of carbon atoms, n = <b id="gfN"></b></p>
+      <input type="range" class="ctrl" id="gfR" min="1" max="10" value="5" style="margin-bottom:12px">
+      <div id="gfOut" style="font-size:24px"></div>
+    </div>
+    <div>
+      <div class="card" style="background:#fff;font-size:22px;margin-bottom:12px"><b>Which series?</b> Compare H with C.<br>C₁₂H₂₄: H = 2n → <b>alkene</b><br>C₈H₁₈: H = 2n + 2 → <b>alkane</b></div>
+      <div class="tip f" style="font-size:20px"><b>Exam tip:</b> methanol, ethanol and propanol have different molecular formulae but the <b>same general formula</b>, CₙH₂ₙ₊₁OH.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="iso">
+  <p class="tag">11.1 Saturated, unsaturated and isomers</p>
+  <h2 style="margin-bottom:10px">Same molecular formula, different structure</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl sel" data-iso="0">C₄H₁₀</button><button class="ctrl" data-iso="1">C₄H₈</button><button class="ctrl" data-iso="2">C₃H₇OH</button></div>
+  <svg id="isoSvg" viewBox="0 0 1440 330" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:12px">
+    <div class="we f" style="font-size:20px;margin:0"><b>Saturated:</b> only <b>single</b> C–C bonds (alkanes).</div>
+    <div class="we f" style="font-size:20px;margin:0"><b>Unsaturated:</b> one or more C=C <b>double</b> bonds (alkenes).</div>
+    <div class="tip f" style="font-size:20px"><b>Structural isomers:</b> same <b>molecular</b> formula, different <b>structural</b> formula.</div>
+  </div>
+</section>
+
+<section class="slide" data-k="name">
+  <p class="tag">11.2 Naming organic compounds</p>
+  <h2 style="margin-bottom:10px">Stem (number of C) + ending (functional group)</h2>
+  <div class="row" style="gap:8px;margin-bottom:8px" id="nmC"></div>
+  <div class="row" style="gap:8px;margin-bottom:10px" id="nmF"></div>
+  <div class="grid" style="grid-template-columns:860px 1fr;gap:24px;align-items:start">
+    <svg id="nmSvg" viewBox="0 0 860 330" style="width:860px;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+    <div>
+      <div id="nmOut"></div>
+      <table style="font-size:20px;margin-top:10px"><tr><th>C</th><th>stem</th><th>C</th><th>stem</th></tr><tr><td>1</td><td>meth-</td><td>3</td><td>prop-</td></tr><tr><td>2</td><td>eth-</td><td>4</td><td>but-</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): naming by position -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">11.2 Naming by position</p>
+  <h2 style="margin-bottom:10px">Where is the group? The number tells you</h2>
+  <svg id="npSvg" viewBox="0 0 1440 470" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:12px">
+    <div class="we f" style="font-size:20px;margin:0"><b>Rule:</b> number the carbon chain from the end <b>nearest the functional group</b>. Put the number just before the ending: but-<b>1</b>-ene, propan-<b>2</b>-ol.</div>
+    <div class="tip f" style="font-size:20px">Each pair has the <b>same molecular formula</b> but a <b>different structural formula</b>: they are structural isomers. “But-3-ene” is wrong: count from the other end and it is but-1-ene.</div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): displayed formula checklist -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">11.1 Drawing displayed formulae</p>
+  <h2 style="margin-bottom:10px">Show every atom and every bond</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;align-items:start">
+    <div class="card" style="background:#fff;padding:12px 18px"><h3 class="okc" style="margin:0">✓ Scores</h3><svg id="dfOk" viewBox="0 0 640 300" style="width:100%"></svg></div>
+    <div class="card" style="background:#fff;padding:12px 18px"><h3 class="hot" style="margin:0">✗ Rejected</h3><svg id="dfBad" viewBox="0 0 640 300" style="width:100%"></svg></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:12px">
+    <div class="we f" style="font-size:20px;margin:0"><b>Checklist:</b> every C has <b>4</b> bonds, every O has <b>2</b>, every H has <b>1</b>. Draw C=C and C=O as <b>two lines</b>. Write out every H: no “CH₃” in a displayed formula.</div>
+    <div class="tip f" style="font-size:20px"><b>Exam wording:</b> “–OH” with no line between O and H was <b>rejected</b> in 2026. Draw <b>O–H</b>. <span class="mute" style="font-size:16px">(5070 mark scheme May/June 2026, Paper 22 Q8(b), p. 27)</span></div>
+  </div>
+</section>
+
+<section class="slide" data-k="ester">
+  <p class="tag">11.2 Naming esters</p>
+  <h2 style="margin-bottom:10px">alcohol → "-yl" first · acid → "-oate" second</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-bottom:10px">
+    <div class="row" style="gap:8px" id="esAl"></div>
+    <div class="row" style="gap:8px" id="esAc"></div>
+  </div>
+  <svg id="esSvg" viewBox="0 0 1440 300" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+  <div id="esOut" style="margin-top:12px"></div>
+</section>
+
+<!-- NEW (Phase 2): ester naming step by step -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">11.2 Naming esters step by step</p>
+  <h2 style="margin-bottom:10px">Structure → name, and name → structure</h2>
+  <div class="grid" style="grid-template-columns:1fr 1.05fr;gap:26px;align-items:start">
+    <div>
+      <div class="we f" style="font-size:20px"><b>1.</b> Find the ester link <b>–COO–</b> (C=O next to O).</div>
+      <div class="we f" style="font-size:20px"><b>2.</b> The side with the <b>C=O</b> came from the <b>acid</b>. Count its carbons, <b>including the C of C=O</b> → “…<b>anoate</b>”.</div>
+      <div class="we f" style="font-size:20px"><b>3.</b> The side joined to the single-bonded O came from the <b>alcohol</b>. Count its carbons → “…<b>yl</b>”.</div>
+      <div class="we f" style="font-size:20px"><b>4.</b> Write the <b>alcohol part first</b>: CH₃CH₂COOCH₃ is <b>methyl propanoate</b>.</div>
+      <div class="tip f" style="font-size:19px"><b>Name → structure:</b> propyl ethanoate = ethan<b>oate</b> (2 C, with C=O) + <b>propyl</b> (3 C on the O) = <b>CH₃COOCH₂CH₂CH₃</b>. Spell names exactly: “butyl”, not “but-1-yl” (rejected, 2026 Paper 22 Q8(d)(i), p. 27).</div>
+    </div>
+    <div class="card" style="background:#fff;padding:12px 16px">
+      <svg id="enSvg" viewBox="0 0 700 520" style="width:100%"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="A" data-qi="0"></section>
+<section class="slide qb" data-qb="A" data-qi="1"></section>
+<section class="slide qb" data-qb="A" data-qi="2"></section>
+
+<!-- ================= 11.3–11.4 ================= -->
+<section class="slide cover" id="s11-3" data-sec="11.3–11.4 Fuels and alkanes">
+  <div class="wmk"></div>
+  <div class="big">11.3</div>
+  <h2>Fuels and Alkanes</h2>
+  <ul><li class="f">Petroleum and fractional distillation</li><li class="f">Fractions: trends and uses</li><li class="f">Alkanes: combustion and substitution</li></ul>
+</section>
+
+<section class="slide" data-k="frac">
+  <p class="tag">11.3 Fractional distillation of petroleum</p>
+  <h2 style="margin-bottom:10px">Tap a fraction</h2>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:24px;align-items:start">
+    <svg id="frSvg" viewBox="0 0 760 580" style="width:760px"></svg>
+    <div>
+      <div id="frOut"></div>
+      <div class="tip f" style="margin-top:12px;font-size:19px">Hot at the <b>bottom</b>, cool at the <b>top</b>. Vapours rise and each fraction <b>condenses</b> where the temperature falls below its boiling point.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="trend">
+  <p class="tag">11.3 Properties of fractions</p>
+  <h2 style="margin-bottom:10px">Longer chain → stronger attraction between molecules</h2>
+  <p class="mute" style="font-size:19px;margin:0 0 4px">Carbon chain length: <b id="tdL"></b></p>
+  <input type="range" class="ctrl" id="tdR" min="1" max="40" value="8" style="width:900px;margin-bottom:10px">
+  <svg id="tdSvg" viewBox="0 0 1440 430" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+</section>
+
+<section class="slide" data-k="alk">
+  <p class="tag">11.4 Alkanes</p>
+  <h2 style="margin-bottom:10px">Saturated hydrocarbons, CₙH₂ₙ₊₂: generally unreactive</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px" id="akPick"></div>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:24px;align-items:start">
+    <svg id="akSvg" viewBox="0 0 760 300" style="width:760px;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+    <div id="akOut"></div>
+  </div>
+  <div class="tip f" style="margin-top:12px;font-size:20px">Alkanes only undergo <b>combustion</b>, <b>cracking</b> and <b>substitution by halogens</b>. Methane is the main part of <b>natural gas</b>. <b>Hydrogen</b> is also a fuel: it burns to give only water but is hard to store.</div>
+</section>
+
+<section class="slide" data-k="sub">
+  <p class="tag">11.4 Substitution with chlorine</p>
+  <h2 style="margin-bottom:10px">A photochemical reaction: ultraviolet light needed</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl pri" id="sbUV">Switch on UV light</button><button class="ctrl" id="sbReset">Reset</button><button class="ctrl" id="sbMore" style="display:none">Substitute again</button></div>
+  <svg id="sbSvg" viewBox="0 0 1440 360" style="width:100%;background:var(--soft);border-radius:20px"></svg>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:12px">
+    <div class="we f" style="font-size:20px;margin:0"><b>Substitution:</b> one atom (H) is <b>replaced</b> by another (Cl). UV light provides the <b>activation energy</b>.</div>
+    <div class="tip f" style="font-size:20px">CH₄ + Cl₂ → CH₃Cl + HCl (chloromethane + hydrogen chloride). 5070 asks only for <b>monosubstitution</b>: one H replaced by one Cl.</div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="B" data-qi="0"></section>
+<section class="slide qb" data-qb="B" data-qi="1"></section>
+<section class="slide qb" data-qb="B" data-qi="2"></section>
+
+<!-- ================= 11.5 ================= -->
+<section class="slide cover" id="s11-5" data-sec="11.5 Alkenes">
+  <div class="wmk"></div>
+  <div class="big">11.5</div>
+  <h2>Alkenes</h2>
+  <ul><li class="f">Cracking: making alkenes and more petrol</li><li class="f">Bromine water test for C=C</li><li class="f">Addition reactions: bromine, hydrogen, steam</li></ul>
+</section>
+
+<section class="slide" data-k="crack">
+  <p class="tag">11.5 Catalytic cracking</p>
+  <h2 style="margin-bottom:10px">Breaking long alkanes into useful smaller molecules</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px" id="ckPick"></div>
+  <svg id="ckSvg" viewBox="0 0 1440 300" style="width:100%;background:var(--soft);border-radius:20px"></svg>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12px">
+    <div class="we f" style="font-size:20px;margin:0"><b>Conditions:</b> heat to about <b>600–700 °C</b>; vapour over a catalyst of <b>alumina or silica</b>. A <b>thermal decomposition</b>.</div>
+    <div class="we f" style="font-size:20px;margin:0"><b>Products:</b> shorter alkanes (petrol), <b>alkenes</b> (for polymers, ethanol) and sometimes <b>hydrogen</b>.</div>
+    <div class="tip f" style="font-size:19px"><b>Why crack?</b> Supply of long-chain fractions is greater than demand; demand for petrol and alkenes is greater than supply.</div>
+  </div>
+</section>
+
+<section class="slide" data-k="brw">
+  <p class="tag">11.5 Test for unsaturation</p>
+  <h2 style="margin-bottom:10px">Shake with aqueous bromine (bromine water)</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl pri" id="bwGo">Shake both tubes</button><button class="ctrl" id="bwReset">Reset</button></div>
+  <div class="grid" style="grid-template-columns:900px 1fr;gap:24px;align-items:start">
+    <svg id="bwSvg" viewBox="0 0 900 470" style="width:900px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <div class="we f" style="font-size:21px">Alkene: <b>orange → colourless</b>. Bromine adds across the C=C.</div>
+      <div class="we f" style="font-size:21px">Alkane: <b>stays orange</b>. No C=C bond.</div>
+      <div class="tip f" style="font-size:19px">Say <b>colourless</b>, never "clear". Any compound with C=C does this, e.g. mesaconic acid, acrylic acid.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="add">
+  <p class="tag">11.5 Addition reactions of alkenes</p>
+  <h2 style="margin-bottom:10px">The C=C opens and two atoms add on</h2>
+  <div class="row" style="gap:8px;margin-bottom:8px" id="adA"></div>
+  <div class="row" style="gap:8px;margin-bottom:10px" id="adR"></div>
+  <svg id="adSvg" viewBox="0 0 1440 320" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+  <div id="adOut" style="margin-top:12px"></div>
+</section>
+
+<section class="slide qb" data-qb="C" data-qi="0"></section>
+<section class="slide qb" data-qb="C" data-qi="1"></section>
+<section class="slide qb" data-qb="C" data-qi="2"></section>
+
+<!-- ================= 11.6–11.7 ================= -->
+<section class="slide cover" id="s11-6" data-sec="11.6–11.7 Alcohols and acids">
+  <div class="wmk"></div>
+  <div class="big">11.6</div>
+  <h2>Alcohols and Carboxylic Acids</h2>
+  <ul><li class="f">Making ethanol: fermentation vs hydration</li><li class="f">Oxidation of ethanol to ethanoic acid</li><li class="f">Reactions of carboxylic acids</li><li class="f">Esterification</li></ul>
+</section>
+
+<section class="slide" data-k="eth">
+  <p class="tag">11.6 Manufacture of ethanol</p>
+  <h2 style="margin-bottom:10px">Two industrial methods</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl sel" data-et="0">Fermentation</button><button class="ctrl" data-et="1">Hydration of ethene</button></div>
+  <div class="grid" style="grid-template-columns:760px 1fr;gap:24px;align-items:start">
+    <svg id="etSvg" viewBox="0 0 760 470" style="width:760px;background:var(--soft);border-radius:20px"></svg>
+    <div id="etOut"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="tag">11.6 Comparing the two methods</p>
+  <h2 style="margin-bottom:12px">Fermentation or hydration?</h2>
+  <table style="font-size:21px">
+    <tr><th style="width:20%"></th><th style="width:40%">Fermentation of glucose</th><th>Hydration of ethene</th></tr>
+    <tr class="f"><td class="k">raw material</td><td><b style="color:var(--ok)">renewable</b> (sugar cane, crops)</td><td>non-renewable (petroleum, via cracking)</td></tr>
+    <tr class="f"><td class="k">conditions</td><td>25–35 °C, yeast, no oxygen, aqueous</td><td>about 300 °C, 6000 kPa, H₃PO₄ catalyst</td></tr>
+    <tr class="f"><td class="k">type of process</td><td>batch</td><td>continuous</td></tr>
+    <tr class="f"><td class="k">rate</td><td>slow (days)</td><td>fast</td></tr>
+    <tr class="f"><td class="k">product</td><td>dilute, impure: needs fractional distillation</td><td>pure ethanol</td></tr>
+    <tr class="f"><td class="k">energy</td><td>low temperature, little energy</td><td>high temperature and pressure: high energy</td></tr>
+    <tr class="f"><td class="k">other product</td><td>CO₂ (greenhouse gas)</td><td>none (100% atom economy)</td></tr>
+  </table>
+  <div class="tip f" style="margin-top:12px;font-size:20px"><b>Uses of ethanol:</b> solvent, fuel, alcoholic drinks. <b>Combustion:</b> C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O</div>
+</section>
+
+<section class="slide" data-k="ox">
+  <p class="tag">11.7 Making ethanoic acid</p>
+  <h2 style="margin-bottom:10px">Oxidation of ethanol</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl pri" id="oxGo">Heat with acidified KMnO₄</button><button class="ctrl" id="oxReset">Reset</button></div>
+  <div class="grid" style="grid-template-columns:620px 1fr;gap:24px;align-items:start">
+    <svg id="oxSvg" viewBox="0 0 620 470" style="width:620px;background:var(--soft);border-radius:20px"></svg>
+    <div>
+      <svg id="oxMol" viewBox="0 0 760 200" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:16px"></svg>
+      <div class="we f" style="font-size:20px;margin-top:12px"><b>Chemical:</b> acidified <b>potassium manganate(VII)</b>: purple → colourless. Ethanol is the <b>reducing agent</b> (it is oxidised).</div>
+      <div class="tip f" style="font-size:19px"><b>Bacterial:</b> wine left open turns to vinegar: microbes use oxygen from the air. C₂H₅OH + O₂ → CH₃COOH + H₂O</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-k="acid">
+  <p class="tag">11.7 Carboxylic acids are weak acids</p>
+  <h2 style="margin-bottom:10px">Ethanoic acid reacts like a typical acid</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px" id="caPick"></div>
+  <div class="grid" style="grid-template-columns:700px 1fr;gap:24px;align-items:start">
+    <svg id="caSvg" viewBox="0 0 700 440" style="width:700px;background:var(--soft);border-radius:20px"></svg>
+    <div id="caOut"></div>
+  </div>
+</section>
+
+<section class="slide" data-k="estf">
+  <p class="tag">11.7 Esterification</p>
+  <h2 style="margin-bottom:10px">Acid + alcohol ⇌ ester + water</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl pri" id="efGo">React (conc. H₂SO₄, warm)</button><button class="ctrl" id="efReset">Reset</button><select class="ctrl" id="efSel"></select></div>
+  <svg id="efSvg" viewBox="0 0 1440 360" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:12px">
+    <div class="we f" style="font-size:20px;margin:0">The <b>OH</b> from the acid and <b>H</b> from the alcohol form <b>water</b>. Catalyst: <b>concentrated sulfuric acid</b>.</div>
+    <div class="tip f" style="font-size:20px">Esters are <b>sweet-smelling</b> liquids: used in <b>food flavourings and perfumes</b>.</div>
+  </div>
+</section>
+
+<section class="slide qb" data-qb="D" data-qi="0"></section>
+<section class="slide qb" data-qb="D" data-qi="1"></section>
+<section class="slide qb" data-qb="D" data-qi="2"></section>
+
+<!-- ================= 11.8 ================= -->
+<section class="slide cover" id="s11-8" data-sec="11.8 Polymers">
+  <div class="wmk"></div>
+  <div class="big">11.8</div>
+  <h2>Polymers</h2>
+  <ul><li class="f">Addition polymerisation: monomer ↔ repeat unit</li><li class="f">Condensation polymers: nylon, PET, proteins</li><li class="f">Plastics and their disposal</li></ul>
+</section>
+
+<section class="slide" data-k="apol">
+  <p class="tag">11.8 Addition polymerisation</p>
+  <h2 style="margin-bottom:10px">Many monomers with C=C join into one long chain</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px" id="apPick"></div>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl pri" id="apGo">Polymerise</button><button class="ctrl" id="apReset">Reset</button></div>
+  <svg id="apSvg" viewBox="0 0 1440 380" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+  <div id="apOut" style="margin-top:10px"></div>
+</section>
+
+<section class="slide" data-k="mono">
+  <p class="tag">11.8 Working backwards</p>
+  <h2 style="margin-bottom:10px">Find the monomer from a polymer section</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl" id="mnNext">New polymer</button><button class="ctrl pri" id="mnShow">Show the monomer</button></div>
+  <svg id="mnSvg" viewBox="0 0 1440 470" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+  <div class="tip f" style="margin-top:10px;font-size:20px"><b>Method:</b> find the 2-carbon repeat unit → remove the extension bonds → make the C–C a <b>C=C</b>. Keep the groups in the same places.</div>
+</section>
+
+<section class="slide" data-k="cpol">
+  <p class="tag">11.8 Condensation polymerisation</p>
+  <h2 style="margin-bottom:10px">Two functional groups react; water is lost at every link</h2>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="ctrl sel" data-cp="0">Nylon (polyamide)</button><button class="ctrl" data-cp="1">PET (polyester)</button><button class="ctrl" data-cp="2">Protein</button><button class="ctrl pri" id="cpGo">Join the monomers</button></div>
+  <svg id="cpSvg" viewBox="0 0 1440 400" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:20px"></svg>
+  <div id="cpOut" style="margin-top:10px"></div>
+</section>
+
+<section class="slide">
+  <p class="tag">11.8 Comparing polymerisation</p>
+  <h2 style="margin-bottom:12px">Addition vs condensation</h2>
+  <table style="font-size:21px">
+    <tr><th style="width:24%"></th><th style="width:38%">Addition</th><th>Condensation</th></tr>
+    <tr class="f"><td class="k">monomers</td><td>one type, contains <b>C=C</b></td><td>two functional groups per monomer (e.g. –COOH and –NH₂ or –OH)</td></tr>
+    <tr class="f"><td class="k">products</td><td>polymer <b>only</b></td><td>polymer <b>+ small molecule (water)</b></td></tr>
+    <tr class="f"><td class="k">linkage</td><td>C–C bonds</td><td><b>amide</b> –CONH– or <b>ester</b> –COO–</td></tr>
+    <tr class="f"><td class="k">examples</td><td>poly(ethene), poly(propene), poly(chloroethene) PVC</td><td>nylon, PET (Terylene), proteins</td></tr>
+  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:14px">
+    <div class="we f" style="font-size:20px;margin:0"><b>Synthetic</b> polymers: nylon, Terylene, poly(ethene). <b>Natural</b> polymers: proteins, carbohydrates (starch).</div>
+    <div class="tip f" style="font-size:20px"><b>Uses:</b> poly(ethene) bags and bottles · PVC pipes, window frames · nylon clothing, ropes, nets · PET bottles, fibres.</div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): condensation polymers, monomers to repeat unit -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">11.8 Drawing condensation polymers</p>
+  <h2 style="margin-bottom:12px">Monomers → repeat unit</h2>
+  <div class="card f" style="background:#fff;margin-bottom:14px">
+    <p style="margin:0 0 6px;font-size:20px" class="mute"><b>Polyamide (nylon):</b> dicarboxylic acid + diamine</p>
+    <p class="chem" style="margin:0">n HOOC–<span class="bxn" style="background:#1f7fd0"></span>–COOH + n H₂N–<span class="bxn" style="background:#16935a"></span>–NH₂ → –[ OC–<span class="bxn" style="background:#1f7fd0"></span>–CO–NH–<span class="bxn" style="background:#16935a"></span>–NH ]<sub>n</sub>– + 2n H₂O</p>
+  </div>
+  <div class="card f" style="background:#fff;margin-bottom:14px">
+    <p style="margin:0 0 6px;font-size:20px" class="mute"><b>Polyester (PET):</b> dicarboxylic acid + diol</p>
+    <p class="chem" style="margin:0">n HOOC–<span class="bxn" style="background:#1f7fd0"></span>–COOH + n HO–<span class="bxn" style="background:#e4572e"></span>–OH → –[ OC–<span class="bxn" style="background:#1f7fd0"></span>–CO–O–<span class="bxn" style="background:#e4572e"></span>–O ]<sub>n</sub>– + 2n H₂O</p>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div class="we f" style="font-size:20px;margin:0"><b>Method:</b> take <b>OH</b> off each –COOH and <b>H</b> off each –NH₂ or –OH. Join what is left: C(=O)–N(H) is an <b>amide link</b>; C(=O)–O is an <b>ester link</b>.</div>
+    <div class="tip f" style="font-size:20px">Draw C=O and N–H as bonds in a displayed repeat unit, and show the <b>open bonds</b> at both ends. One water forms for every link.</div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): condensation polymers, repeat unit to monomers -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">11.8 Working backwards</p>
+  <h2 style="margin-bottom:12px">Repeat unit → monomers</h2>
+  <div class="card" style="background:#fff;margin-bottom:14px">
+    <p style="margin:0 0 6px;font-size:20px" class="mute">A section of a polymer:</p>
+    <p class="chem" style="margin:0">–CO–<span class="bxn" style="background:#1f7fd0"></span>–CO–O–<span class="bxn" style="background:#e4572e"></span>–O–CO–<span class="bxn" style="background:#1f7fd0"></span>–CO–O–<span class="bxn" style="background:#e4572e"></span>–O–</p>
+  </div>
+  <div class="we f" style="font-size:21px"><b>1.</b> Find the links: <b>–CO–O–</b> → ester links, so it is a <b>polyester</b> (a condensation polymer).</div>
+  <div class="we f" style="font-size:21px"><b>2.</b> Break every link and add water back: <b>OH</b> goes on the C=O side, <b>H</b> on the O side.</div>
+  <div class="card f" style="background:#e9f7ef;border-color:var(--ok)"><p class="chem" style="margin:0">monomers: HOOC–<span class="bxn" style="background:#1f7fd0"></span>–COOH (a dicarboxylic acid) and HO–<span class="bxn" style="background:#e4572e"></span>–OH (a diol)</p></div>
+  <div class="tip f" style="font-size:20px;margin-top:12px">For a polyamide (–CO–NH–) the same method gives a <b>dicarboxylic acid</b> and a <b>diamine</b>, H₂N–▭–NH₂.</div>
+</section>
+
+<!-- NEW (Phase 2): proteins and amino acids -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">11.8 Proteins</p>
+  <h2 style="margin-bottom:10px">Proteins are natural polyamides</h2>
+  <div class="grid" style="grid-template-columns:600px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff;padding:12px 16px"><p class="mute" style="margin:0;font-size:19px">General structure of an amino acid (R = side-chain)</p><svg id="aaSvg" viewBox="0 0 560 300" style="width:100%"></svg></div>
+    <div>
+      <div class="we f" style="font-size:21px">Each amino acid has an <b>–NH₂</b> group and a <b>–COOH</b> group, so it can link at both ends.</div>
+      <div class="we f" style="font-size:21px">–COOH of one amino acid + –NH₂ of the next → <b>amide link –CO–NH–</b> + H₂O.</div>
+      <div class="card f" style="background:#fff"><p style="margin:0 0 6px;font-size:19px" class="mute">A section of a protein (each box is a different R group):</p><p class="chem" style="margin:0">–NH–<span class="bxn" style="background:#1f7fd0"></span>–CO–NH–<span class="bxn" style="background:#16935a"></span>–CO–NH–<span class="bxn" style="background:#e4572e"></span>–CO–</p></div>
+    </div>
+  </div>
+  <div class="tip f" style="font-size:20px;margin-top:12px">Same link as nylon, but nylon uses <b>two different monomers</b> (a dicarboxylic acid and a diamine); a protein uses many <b>amino acids</b>.</div>
+</section>
+
+<!-- NEW (Phase 2): addition or condensation? -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">11.8 Addition or condensation?</p>
+  <h2 style="margin-bottom:12px">Look at the backbone and the monomers</h2>
+  <table style="font-size:21px">
+    <tr><th style="width:42%">Polymer or monomers</th><th>Type</th><th>How you can tell</th></tr>
+    <tr><td style="color:var(--ink);font-weight:700">–CH₂–CH(CH₃)–CH₂–CH(CH₃)–</td><td><span class="f okc"><b>addition</b></span></td><td><span class="f">backbone is only C–C; monomer propene has a C=C</span></td></tr>
+    <tr><td style="color:var(--ink);font-weight:700">–CO–<span class="bxn" style="background:#1f7fd0"></span>–CO–NH–<span class="bxn" style="background:#16935a"></span>–NH–</td><td><span class="f hot"><b>condensation</b></span></td><td><span class="f">amide links –CO–NH–; water lost at each link</span></td></tr>
+    <tr><td style="color:var(--ink);font-weight:700">made from CH₂=CHCl only</td><td><span class="f okc"><b>addition</b></span></td><td><span class="f">one monomer with C=C; the polymer is the only product</span></td></tr>
+    <tr><td style="color:var(--ink);font-weight:700">made from a diol and a dicarboxylic acid</td><td><span class="f hot"><b>condensation</b></span></td><td><span class="f">ester links –COO–; a small molecule (water) also forms</span></td></tr>
+  </table>
+  <div class="tip f" style="font-size:20px;margin-top:14px"><b>Exam wording:</b> condensation = monomers join <b>and a small molecule (e.g. water) is also formed</b>. An addition polymer has the <b>same empirical formula</b> as its monomer; a condensation polymer does not. <span class="mute" style="font-size:16px">(MS May/June 2026 Paper 21 Q7(a), p. 26; May/June 2024 Paper 21, p. 14)</span></div>
+</section>
+
+<section class="slide" data-k="plas">
+  <p class="tag">11.8 Plastics and their disposal</p>
+  <h2 style="margin-bottom:12px">Non-biodegradable: what happens to waste plastic?</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:16px" id="plCards"></div>
+  <div class="tip f" style="margin-top:14px;font-size:20px"><b>PET can be re-polymerised:</b> it is broken back into its monomers (by enzymes or chemical catalysts, mild heat), which are used to make new PET. This saves resources and energy.</div>
+</section>
+
+<section class="slide qb" data-qb="E" data-qi="0"></section>
+<section class="slide qb" data-qb="E" data-qi="1"></section>
+<section class="slide qb" data-qb="E" data-qi="2"></section>
+
+<!-- NEW (Phase 2): worked examples cover -->
+<section class="slide cover" data-new="phase2" data-notes="NEW (Phase 2)" id="s11-we" data-sec="Exam-style worked examples">
+  <div class="wmk"></div>
+  <div class="big">10</div>
+  <h2>Exam-style worked examples</h2>
+  <ul><li class="f">Isomers, naming and displayed formulae</li><li class="f">Reactions of alkanes, alkenes, alcohols and acids</li><li class="f">Esters and polymers, both directions</li><li class="f">Original questions; marks shown are a guide</li></ul>
+</section>
+
+<!-- NEW (Phase 2): worked example 1 -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">Worked example 1 of 10 · isomers</p>
+  <h2 style="margin-bottom:14px">Two alkenes, one formula</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff"><span class="qk">Question</span><p style="font-size:22px;margin:8px 0 0">C₄H₈ is an alkene. (a) Draw the displayed formulae of two unbranched structural isomers of C₄H₈. (b) Name each isomer. (c) Explain why they are structural isomers. <span class="mk">[5]</span></p></div>
+    <div><div class="we f" style="font-size:20px">(a)(b) <b>but-1-ene</b> CH₂=CHCH₂CH₃ and <b>but-2-ene</b> CH₃CH=CHCH₃ [2 + 2]</div><div class="we f" style="font-size:20px">(c) <b>same molecular formula</b>, <b>different structural formula</b> [1]</div><svg id="we1" class="f" viewBox="0 0 760 230" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:4px"></svg></div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): worked example 2 -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">Worked example 2 of 10 · alkanes</p>
+  <h2 style="margin-bottom:14px">Ethane and chlorine</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff"><span class="qk">Question</span><p style="font-size:22px;margin:8px 0 0">Ethane reacts with chlorine in ultraviolet light. (a) Name the type of reaction. (b) State the purpose of the ultraviolet light. (c) Write the equation and draw the displayed formula of the organic product. <span class="mk">[4]</span></p></div>
+    <div><div class="we f" style="font-size:20px">(a) <b>substitution</b> (photochemical) [1]</div><div class="we f" style="font-size:20px">(b) provides the <b>activation energy</b> [1]</div><div class="we f" style="font-size:20px">(c) <b>C₂H₆ + Cl₂ → C₂H₅Cl + HCl</b> [1]; chloroethane: one H replaced by Cl [1]</div><svg id="we2" class="f" viewBox="0 0 760 200" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:4px"></svg></div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): worked example 3 -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">Worked example 3 of 10 · alkenes</p>
+  <h2 style="margin-bottom:14px">Two addition reactions of propene</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff"><span class="qk">Question</span><p style="font-size:22px;margin:8px 0 0">Propene reacts with (a) aqueous bromine and (b) steam. For (a), give the observation. For (b), give the conditions and name the possible products. Draw the displayed formula of the product of (a). <span class="mk">[5]</span></p></div>
+    <div><div class="we f" style="font-size:20px">(a) <b>orange → colourless</b> [1]; product <b>1,2-dibromopropane</b>, CH₂BrCHBrCH₃ [1]</div><div class="we f" style="font-size:20px">(b) <b>acid catalyst</b> (phosphoric acid) [1], about <b>300 °C</b> and <b>60 atm</b> [1]; product: propan-1-ol or propan-2-ol (the OH can add to either carbon of the C=C) [1]</div><svg id="we3" class="f" viewBox="0 0 760 220" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:4px"></svg></div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): worked example 4 -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">Worked example 4 of 10 · alcohols</p>
+  <h2 style="margin-bottom:14px">Balancing a combustion equation</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff"><span class="qk">Question</span><p style="font-size:22px;margin:8px 0 0">Write the balanced symbol equation for the complete combustion of propan-1-ol, C₃H₇OH. <span class="mk">[2]</span></p></div>
+    <div><div class="we f" style="font-size:20px"><b>1.</b> Products of complete combustion: <b>CO₂ + H₂O</b>. C₃H₇OH + O₂ → CO₂ + H₂O</div><div class="we f" style="font-size:20px"><b>2.</b> Balance C, then H: 3 C → <b>3CO₂</b>; 8 H → <b>4H₂O</b></div><div class="we f" style="font-size:20px"><b>3.</b> O on the right: 6 + 4 = 10. The alcohol supplies 1, so O₂ must supply 9 atoms = <b>4½ O₂</b></div><div class="we f" style="font-size:20px"><b>4.</b> Double to remove the half: <b>2C₃H₇OH + 9O₂ → 6CO₂ + 8H₂O</b> [2]</div></div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): worked example 5 -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">Worked example 5 of 10 · carboxylic acids</p>
+  <h2 style="margin-bottom:14px">Salts of propanoic acid</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff"><span class="qk">Question</span><p style="font-size:22px;margin:8px 0 0">Propanoic acid reacts with (a) magnesium and (b) sodium carbonate. Name the salt formed in each, give the formula of the sodium salt, and give one observation for each reaction. <span class="mk">[5]</span></p></div>
+    <div><div class="we f" style="font-size:20px">(a) <b>magnesium propanoate</b> + hydrogen [1]; <b>fizzing</b>, magnesium gets smaller [1]</div><div class="we f" style="font-size:20px">(b) <b>sodium propanoate</b> [1], <b>CH₃CH₂COONa</b> [1], + water + carbon dioxide; <b>fizzing</b> [1]</div><div class="we f" style="font-size:20px">Equation for (b): 2CH₃CH₂COOH + Na₂CO₃ → 2CH₃CH₂COONa + H₂O + CO₂</div></div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): worked example 6 -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">Worked example 6 of 10 · esters</p>
+  <h2 style="margin-bottom:14px">Making an ester</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff"><span class="qk">Question</span><p style="font-size:22px;margin:8px 0 0">Methanol reacts with propanoic acid. (a) Name the catalyst. (b) Name the ester. (c) Draw its displayed formula. (d) Give its molecular formula and calculate its Mr. [Ar: C 12, H 1, O 16] <span class="mk">[6]</span></p></div>
+    <div><div class="we f" style="font-size:20px">(a) <b>concentrated sulfuric acid</b> (warm) [1]</div><div class="we f" style="font-size:20px">(b) <b>methyl propanoate</b>: alcohol part first [1]</div><div class="we f" style="font-size:20px">(c) displayed formula below, with every bond [2]</div><div class="we f" style="font-size:20px">(d) <b>C₄H₈O₂</b> [1]; Mr = 4×12 + 8×1 + 2×16 = <b>88</b> [1]</div><svg id="we6" class="f" viewBox="0 0 760 200" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:4px"></svg></div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): worked example 7 -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">Worked example 7 of 10 · general formula</p>
+  <h2 style="margin-bottom:14px">An alcohol from its Mr</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff"><span class="qk">Question</span><p style="font-size:22px;margin:8px 0 0">An unbranched alcohol has Mr = 74. (a) Use the general formula CₙH₂ₙ₊₁OH to find its molecular formula. (b) Draw and name two isomers that are alcohols. [Ar: C 12, H 1, O 16] <span class="mk">[5]</span></p></div>
+    <div><div class="we f" style="font-size:20px">(a) Mr = 12n + (2n + 1) + 16 + 1 = <b>14n + 18</b>. 14n + 18 = 74 → n = 4 → <b>C₄H₉OH</b> [2]</div><div class="we f" style="font-size:20px">(b) <b>butan-1-ol</b> and <b>butan-2-ol</b> [3]</div><svg id="we7" class="f" viewBox="0 0 760 230" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:4px"></svg></div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): worked example 8 -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">Worked example 8 of 10 · addition polymers</p>
+  <h2 style="margin-bottom:14px">Both directions</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff"><span class="qk">Question</span><p style="font-size:22px;margin:8px 0 0">(a) Draw the repeat unit of the polymer made from propene. (b) A polymer has the repeat unit –[CH₂–CCl₂]–. Draw the displayed formula of its monomer. (c) Why is this called addition polymerisation? <span class="mk">[5]</span></p></div>
+    <div><div class="we f" style="font-size:20px">(a) the C=C opens; CH₃ stays on its carbon; extension bonds at both ends [2]</div><div class="we f" style="font-size:20px">(b) put the C=C back: <b>CH₂=CCl₂</b> [2]</div><div class="we f" style="font-size:20px">(c) the monomers join and the polymer is the <b>only product</b> [1]</div><svg id="we8" class="f" viewBox="0 0 760 230" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:4px"></svg></div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): worked example 9 -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">Worked example 9 of 10 · condensation polymers</p>
+  <h2 style="margin-bottom:14px">Both directions</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff"><span class="qk">Question</span><p style="font-size:22px;margin:8px 0 0">(a) HOOC–<span class="bxn" style="background:#1f7fd0"></span>–COOH reacts with HO–<span class="bxn" style="background:#e4572e"></span>–OH. Draw the repeat unit, name the link and name the other product. (b) A polymer section is –CO–<span class="bxn" style="background:#1f7fd0"></span>–CO–NH–<span class="bxn" style="background:#16935a"></span>–NH–. Give the two monomers. <span class="mk">[6]</span></p></div>
+    <div><div class="we f" style="font-size:20px">(a) –[ OC–<span class="bxn" style="background:#1f7fd0"></span>–CO–O–<span class="bxn" style="background:#e4572e"></span>–O ]– [2]; <b>ester</b> link [1]; <b>water</b> [1]</div><div class="we f" style="font-size:20px">(b) HOOC–<span class="bxn" style="background:#1f7fd0"></span>–COOH [1] and H₂N–<span class="bxn" style="background:#16935a"></span>–NH₂ [1]</div></div>
+  </div>
+</section>
+
+<!-- NEW (Phase 2): worked example 10 -->
+<section class="slide" data-new="phase2" data-notes="NEW (Phase 2)">
+  <p class="tag">Worked example 10 of 10 · making ethanol</p>
+  <h2 style="margin-bottom:14px">Fermentation or hydration?</h2>
+  <div class="grid" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="card" style="background:#fff"><span class="qk">Question</span><p style="font-size:22px;margin:8px 0 0">Ethanol can be made by fermentation of glucose or by the catalytic addition of steam to ethene. Give the conditions for each method and one advantage of each. <span class="mk">[6]</span></p></div>
+    <div><div class="we f" style="font-size:20px"><b>Fermentation:</b> yeast, <b>25–35 °C</b>, <b>no oxygen</b> [2]. Advantage: uses a <b>renewable</b> raw material (sugar) and a low temperature [1]</div><div class="we f" style="font-size:20px"><b>Hydration:</b> <b>300 °C</b>, <b>6000 kPa (60 atm)</b>, <b>acid catalyst</b> [2]. Advantage: <b>fast</b>, continuous, gives <b>pure</b> ethanol [1]</div><div class="we f" style="font-size:20px">Disadvantage of hydration: ethene comes from petroleum, which is <b>non-renewable</b>.</div></div>
+  </div>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="slide" id="sum" data-sec="Chapter 11 summary">
+  <p class="tag">Chapter 11 summary</p>
+  <h2 style="margin-bottom:10px">The organic reaction map</h2>
+  <svg id="smSvg" viewBox="0 0 1440 520" style="width:100%"></svg>
+</section>
+
+<section class="slide blank" data-sec="Notes">
+  <p class="tag">Worked examples and notes</p>
+</section>
+
+<canvas id="ink" width="3200" height="1800"></canvas>
+<canvas id="laser" width="3200" height="1800"></canvas>
+</div>
+
+<div id="bar">
+  <button data-t="cursor" title="Cursor (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
+  <button data-t="pen" title="Pen (P)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+  <button data-t="hl" title="Highlighter (M)"><svg viewBox="0 0 24 24"><path d="M9 15l-3 3h5l1-1"/><path d="M9 15l8-11 4 3-8 11z"/></svg></button>
+  <button data-t="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/></svg></button>
+  <button data-t="laser" title="Laser pointer (L)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <span class="sep"></span>
+  <span id="colors" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <span id="sizes" style="display:flex;gap:2px"></span>
+  <span class="sep"></span>
+  <button id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button id="clear" title="Clear this slide (C)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  <button id="addBlank" title="New blank board after this slide (B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg></button>
+  <span class="sep"></span>
+  <button id="home" title="Contents (Home)"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <button id="prev" title="Back (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1</span>
+  <button id="next" title="Next step (→ or Space)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="fs" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="hideBar" title="Hide toolbar (H)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="helpBtn" title="Shortcuts (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+</div>
+
+<div id="help"><div>
+  <h3>Recording shortcuts</h3>
+  <kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next step or slide &nbsp; <kbd>←</kbd><kbd>PgUp</kbd> back &nbsp; <kbd>Home</kbd> contents<br>
+  <kbd>P</kbd> pen &nbsp; <kbd>M</kbd> highlighter &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>L</kbd> laser &nbsp; <kbd>V</kbd> cursor<br>
+  <kbd>1</kbd>–<kbd>5</kbd> pen colour &nbsp; <kbd>[</kbd> <kbd>]</kbd> thinner / thicker<br>
+  <kbd>Z</kbd> undo &nbsp; <kbd>C</kbd> clear slide &nbsp; <kbd>B</kbd> new blank board<br>
+  <kbd>F</kbd> full screen &nbsp; <kbd>H</kbd> hide or show toolbar &nbsp; <kbd>?</kbd> this help<br>
+  <span style="color:var(--mute)">Buttons, sliders and 3D models keep working while the pen is on. In a multiple-choice question, press → to reveal the answer, or tap an option. Writing stays on each slide until you reload.</span>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+const NAVY='#002141',GOLD='#c1954b',HOT='#e4572e',COLD='#1f7fd0';
+
+/* ---------- logo ---------- */
+const logo=(anim)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M155 45A78 78 0 1 0 155 155" fill="none" stroke="${NAVY}" stroke-width="24" stroke-linecap="round"/><path d="M90 60h20M93 62v30L70 133q-5 11 7 11h46q12 0 7-11L107 92V62" fill="#fff" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/><path d="M80 114h40l10 19q5 9-7 9H77q-12 0-7-9z" fill="${GOLD}"/><g fill="${GOLD}"><circle ${anim?'class="bub" style="transform-box:fill-box"':''} cx="96" cy="100" r="4"/><circle ${anim?'class="bub" style="animation-delay:1.1s;transform-box:fill-box"':''} cx="106" cy="88" r="3"/><circle ${anim?'class="bub" style="animation-delay:2.2s;transform-box:fill-box"':''} cx="99" cy="76" r="2.5"/><circle cx="112" cy="44" r="6"/><circle cx="126" cy="28" r="4"/><circle cx="108" cy="20" r="3"/></g></svg>`;
+$$('.wmk').forEach(w=>w.innerHTML='<img src="logo-mark.png" alt="">');
+
+/* ---------- fit ---------- */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- seeded random ---------- */
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+
+/* ================= Chapter 10 interactive parts ================= */
+const TICK=[];
+const fmt=str=>str.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+const live=el=>el&&el.closest('.slide').classList.contains('active');
+const N=NAVY;
+const MK=p=>`<defs>${[['R','#e4572e'],['B','#1f7fd0'],['G','#16935a'],['N','#002141'],['O','#c1954b']].map(c=>`<marker id="${p}${c[0]}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c[1]}"/></marker>`).join('')}</defs>`;
+const CL={R:'#e4572e',B:'#1f7fd0',G:'#16935a',N:'#002141',O:'#c1954b'};
+const AR=(p,c,x1,y1,x2,y2,w=3.5)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${CL[c]}" stroke-width="${w}" marker-end="url(#${p}${c})"/>`;
+const TX=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
+const sorter=(poolId,aId,bId,items,colA,colB)=>{const pool=$('#'+poolId);pool.innerHTML=items.map((s,i)=>`<button class="ctrl" data-st="${i}" style="font-size:19px;padding:8px 14px;font-weight:500">${s[1]}</button>`).join('');
+ pool.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const s=items[+b.dataset.st],a=s[0]==='a',d=document.createElement('div');d.className='we';d.style.cssText=`font-size:20px;margin:0 0 8px;padding:8px 14px;border-color:${a?colA:colB};background:${a?colA+'18':colB+'18'}`;d.textContent=s[1];$('#'+(a?aId:bId)).appendChild(d);b.remove()})};
+
+const UIC=['#b2182b','#d6342c','#e8582a','#f08a24','#f6b329','#f5d330','#d6dc3a','#5fb548','#2e9b6a','#2a8fa8','#2f6fc0','#3b4fb5','#4b3aa6','#5b2c91','#4a1f7a'];
+const UIN=['red','red','red','orange','orange','yellow','yellow','green','blue-green','blue-green','blue','blue','purple','purple','purple'];
+const bold=(x,y,t,o='')=>TX(x,y,t,`font-size="20" font-weight="800" fill="#002141" ${o}`);
+const grey=(x,y,t,o='')=>TX(x,y,t,`font-size="16" fill="#5d6779" ${o}`);
+const ion=(x,y,r,fill,stroke,lab,fs=15,tc='#002141')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`+TX(x,y+fs*.36,lab,`text-anchor="middle" font-size="${fs}" font-weight="800" fill="${tc}"`);
+/* lab glassware */
+const GL={
+ beaker:(x,y,w,h,liq,lev,extra='')=>`<path d="M${x} ${y+h-lev}h${w}v${lev-10}a10 10 0 0 1-10 10h${-w+20}a10 10 0 0 1-10-10z" fill="${liq}" class="tint"/>${extra}<path d="M${x-6} ${y}h6v${h-10}a10 10 0 0 0 10 10h${w-20}a10 10 0 0 0 10-10V${y}h6" fill="none" stroke="#002141" stroke-width="3"/>`,
+ wtube:(x,y,h,w,liq,lev,extra='')=>`<path d="M${x-w} ${y+h-lev}h${2*w}v${lev}a${w} ${w} 0 0 1-${2*w} 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-w} ${y}v${h}a${w} ${w} 0 0 0 ${2*w} 0V${y}" fill="none" stroke="#002141" stroke-width="3.5"/>`,
+ tube:(x,y,h,liq,lev,extra='')=>`<path d="M${x-22} ${y+h-lev}h44v${lev}a22 22 0 0 1-44 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-22} ${y}v${h}a22 22 0 0 0 44 0V${y}" fill="none" stroke="#002141" stroke-width="3"/>`,
+ flask:(x,y,liq,extra='')=>`<path d="M${x-50} ${y+100}h100l14 26a10 10 0 0 1-9 15h-110a10 10 0 0 1-9-15z" fill="${liq}" class="tint"/>${extra}<path d="M${x-12} ${y}v40l-60 92a10 10 0 0 0 9 15h126a10 10 0 0 0 9-15l-60-92v-40" fill="none" stroke="#002141" stroke-width="3"/>`,
+ bunsen:(x,y,on)=>`<rect x="${x-10}" y="${y}" width="20" height="60" fill="#7a8494"/><rect x="${x-34}" y="${y+60}" width="68" height="12" rx="4" fill="#5d6779"/>`+(on?`<path d="M${x} ${y-4}q-20-34 0-74q20 40 0 74z" fill="#5aa9e6" opacity=".85"/><path d="M${x} ${y-6}q-9-18 0-40q9 22 0 40z" fill="#f6c042"/>`:''),
+ tripod:(x,y,w)=>`<path d="M${x-w/2} ${y}h${w}" stroke="#5d6779" stroke-width="6"/><path d="M${x-w/2+10} ${y}l-14 92M${x+w/2-10} ${y}l14 92M${x} ${y}v92" stroke="#5d6779" stroke-width="4"/>`,
+ basin:(x,y,w,liq,extra='')=>`<path d="M${x-w/2+16} ${y+18}q${w/2-16} ${44} ${w-32} 0z" fill="${liq}" class="tint"/>${extra}<path d="M${x-w/2} ${y}q${w/2} ${80} ${w} 0" fill="none" stroke="#002141" stroke-width="3"/>`,
+ funnel:(x,y,paper=true,res='')=>`<path d="M${x-70} ${y}L${x-10} ${y+80}v60M${x+70} ${y}L${x+10} ${y+80}v60" fill="none" stroke="#002141" stroke-width="3"/>`+(paper?`<path d="M${x-62} ${y+6}L${x} ${y+86}L${x+62} ${y+6}" fill="#fff" stroke="#9aa4b5" stroke-width="2"/>`:'')+res,
+ crystals:(x,y,n,col='#2f7fd6',seed=3,sp=120)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++){const cx=x+(R()-.5)*sp,cy=y+(R()-.5)*16,k=8+R()*8;s+=`<path d="M${cx} ${cy-k}l${k*.8} ${k}l${-k*.8} ${k}l${-k*.8} ${-k}z" fill="${col}" stroke="#1b4f8f" stroke-width="1.2"/>`}return s},
+ bubbles:(x,y,w,n,seed=1,cls='rise')=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle class="${cls}" cx="${x+(R()-.5)*w}" cy="${y-R()*10}" r="${3+R()*4}" fill="#fff" stroke="#5d6779" stroke-width="1.2" style="animation-delay:${(R()*2.2).toFixed(2)}s"/>`;return s}
+};
+const stepper=(btnId,svgId,outId,steps,draw)=>{const host=$('#'+btnId);host.innerHTML=steps.map((s,i)=>`<button class="ctrl" data-sp="${i}" style="font-size:18px;padding:8px 14px">${i+1}. ${s[0]}</button>`).join('');
+ const show=i=>{$$('#'+btnId+' [data-sp]').forEach(b=>b.classList.toggle('sel',+b.dataset.sp===i));$('#'+svgId).innerHTML=draw(i);$('#'+outId).innerHTML=`<div class="card" style="background:#fff;font-size:22px;line-height:1.45"><h3 style="margin-bottom:6px">Step ${i+1}: ${steps[i][0]}</h3>${steps[i][1]}</div>`+(steps[i][2]?`<div class="tip" style="margin-top:12px;font-size:20px">${steps[i][2]}</div>`:'')};
+ host.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b)show(+b.dataset.sp)});show(0)};
+const TB=(x,y,w,n,t,seed,sp=60,h=110)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++){const ox=(R()-.5)*w,ph=R(),r=3+R()*3,k=((t/1000)*sp/h+ph)%1;s+=`<circle cx="${(x+ox+Math.sin(k*9+i)*3).toFixed(1)}" cy="${(y-k*h).toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" stroke="#5d6779" stroke-width="1.2" opacity="${(k<.1?k*10:1-k*.5).toFixed(2)}"/>`}return s};
+
+/* ---------- big lab kit for method slides ---------- */
+const LB=(px,py,tx,ty,t,a='start',c='#002141')=>`<circle cx="${px}" cy="${py}" r="4.5" fill="#c1954b"/><path d="M${px} ${py}L${tx} ${ty}" stroke="#c1954b" stroke-width="2.2"/>`+TX(tx+(a==='end'?-8:8),ty+7,t,`text-anchor="${a}" font-size="21" font-weight="800" fill="${c}"`);
+const LBs=(x,y,t,a='start')=>TX(x,y,t,`text-anchor="${a}" font-size="17" fill="#5d6779"`);
+const KIT={
+ rig:(cx,gy,flame)=>{let s=`<rect x="${cx-150}" y="${gy}" width="300" height="9" rx="2" fill="#9aa4b5"/>`;for(let i=0;i<14;i++)s+=`<path d="M${cx-140+i*20} ${gy+1}v7" stroke="#e6e9ee" stroke-width="2"/>`;
+  s+=`<path d="M${cx-128} ${gy+9}L${cx-150} 452M${cx+128} ${gy+9}L${cx+150} 452" stroke="#5d6779" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<rect x="${cx-12}" y="${gy+70}" width="24" height="${372-gy}" fill="#7a8494"/><rect x="${cx-48}" y="440" width="96" height="14" rx="5" fill="#5d6779"/><circle cx="${cx}" cy="420" r="6" fill="#3f4652"/>`;
+  if(flame)s+=`<path d="M${cx} ${gy+68}q-26-34 0-62q26 30 0 62z" fill="#5aa9e6" opacity=".85"/><path d="M${cx} ${gy+66}q-11-16 0-34q11 18 0 34z" fill="#f6c042"/>`;return s},
+ stand:(rx,top,clampY,toX)=>`<rect x="${rx-70}" y="440" width="200" height="14" rx="4" fill="#5d6779"/><rect x="${rx-5}" y="${top}" width="10" height="${440-top}" fill="#7a8494"/><path d="M${rx+5} ${clampY}H${toX}" stroke="#5d6779" stroke-width="8"/><rect x="${rx-9}" y="${clampY-9}" width="18" height="18" rx="3" fill="#3f4652"/>`,
+ tile:(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="14" rx="3" fill="#fff" stroke="#9aa4b5" stroke-width="2"/>`,
+ flask:(cx,top,liq,extra='')=>{const b=top+190;return `<path d="M${cx-78} ${b-46}h156l14 28a12 12 0 0 1-11 18h-162a12 12 0 0 1-11-18z" fill="${liq}" class="tint"/>${extra}<path d="M${cx-16} ${top}v60l-80 110a12 12 0 0 0 11 18h170a12 12 0 0 0 11-18l-80-110v-60" fill="none" stroke="#002141" stroke-width="3.5"/>`},
+ funnel:(cx,top,res='')=>`<path d="M${cx-90} ${top}L${cx-12} ${top+100}v70M${cx+90} ${top}L${cx+12} ${top+100}v70" fill="none" stroke="#002141" stroke-width="3.5"/><path d="M${cx-80} ${top+6}L${cx} ${top+104}L${cx+80} ${top+6}" fill="#fff" stroke="#9aa4b5" stroke-width="2.5"/>${res}`,
+ basin:(cx,rim,w,liq,extra='')=>`<path d="M${cx-w/2+22} ${rim+16}Q${cx} ${rim+66} ${cx+w/2-22} ${rim+16}z" fill="${liq}" class="tint"/>${extra}<path d="M${cx-w/2} ${rim}Q${cx} ${rim+84} ${cx+w/2} ${rim}" fill="none" stroke="#002141" stroke-width="3.5"/>`,
+ rod:(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#aab3c0" stroke-width="8" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#e7ebf0" stroke-width="3" stroke-linecap="round"/>`,
+ steam:(cx,y,n=3)=>Array.from({length:n},(_,k)=>`<path class="wisp" d="M${cx-30+k*30} ${y}q10-12 0-24q-10-12 0-24" fill="none" stroke="#9aa4b5" stroke-width="3" style="animation-delay:${k*.6}s"/>`).join(''),
+ burette:(cx,top,lev,liq='#eef4fb')=>{let s=`<rect x="${cx-18}" y="${top}" width="36" height="270" rx="4" fill="#fff" stroke="#002141" stroke-width="3"/><rect x="${cx-15}" y="${top+4+(1-lev)*260}" width="30" height="${lev*260}" fill="${liq}"/>`;for(let k=0;k<=12;k++)s+=`<path d="M${cx+18} ${top+10+k*20}h-${k%5?8:14}" stroke="#002141" stroke-width="1.5"/>`;
+  return s+`<path d="M${cx} ${top+270}v42" stroke="#002141" stroke-width="6"/><rect x="${cx-22}" y="${top+280}" width="44" height="10" rx="3" fill="#3f4652"/>`},
+ bottle:(x,y)=>`<path d="M${x} ${y+40}h90v110a10 10 0 0 1-10 10h-70a10 10 0 0 1-10-10z" fill="#eef4fb" stroke="#002141" stroke-width="3"/><rect x="${x+30}" y="${y}" width="30" height="40" fill="#fff" stroke="#002141" stroke-width="3"/><path d="M${x+60} ${y+12}q70-10 80 40" fill="none" stroke="#002141" stroke-width="4"/>`,
+ blackLayer:(cx,y,w,n,seed)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${cx+(R()-.5)*w}" cy="${y+R()*16}" r="${3+R()*3}" fill="#1d1d1d"/>`;return s},
+ whiteLayer:(cx,y,w,n,seed)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${cx+(R()-.5)*w}" cy="${y+R()*20}" r="${3+R()*3}" fill="#fff" stroke="#9aa4b5" stroke-width="1.2"/>`;return s}
+};
+
+/* ================= displayed-formula engine ================= */
+const ECOL={C:'#002141',H:'#5d6779',O:'#e4572e',Cl:'#16935a',Br:'#9b2c1a',N:'#1f7fd0',F:'#7b3fa0'};
+const BB=(bb,o={})=>{const a=[],b=[],ord=o.ord||[],n=bb.length,val={C:4,O:2,N:3};
+ bb.forEach((e,i)=>a.push([e,i,0]));
+ for(let i=0;i<n-1;i++)b.push([i,i+1,ord[i]||1]);
+ const D={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+ bb.forEach((e,i)=>{let used=(i>0?(ord[i-1]||1):0)+(i<n-1?(ord[i]||1):0);
+  const sl=['up','down'];if(i===0)sl.push('left');if(i===n-1)sl.push('right');
+  const taken=new Set();
+  ((o.g||{})[i]||[]).forEach(([s,gr])=>{taken.add(s);const d=D[s];
+   if(gr==='OH'||gr==='NH'){const k=a.length;a.push([gr[0],i+d[0],d[1]]);a.push(['H',i+2*d[0],2*d[1]]);b.push([i,k,1],[k,k+1,1]);used+=1}
+   else if(gr==='NH2'){const k=a.length;a.push(['N',i+d[0],d[1]]);a.push(['H',i+2*d[0],2*d[1]]);a.push(['H',i+d[0]+(d[0]?0:1),d[1]+(d[1]?0:1)]);b.push([i,k,1],[k,k+1,1],[k,k+2,1]);used+=1}
+   else if(gr==='=O'){const k=a.length;a.push(['O',i+d[0],d[1]]);b.push([i,k,2]);used+=2}
+   else if(gr==='ext'){used+=1;a.push(['',i+d[0]*.9,d[1]*.9]);b.push([i,a.length-1,1])}
+   else {const k=a.length;a.push([gr,i+d[0],d[1]]);b.push([i,k,1]);used+=1}});
+  if(e!=='C'&&e!=='N')return;
+  let need=val[e]-used;for(const s of sl){if(need<=0)break;if(taken.has(s))continue;const d=D[s];const k=a.length;a.push(['H',i+d[0],d[1]]);b.push([i,k,1]);need--}});
+ return {a,b}};
+const MOL=(m,o={})=>{const u=o.u||58,fs=o.fs||26;const xs=m.a.map(a=>a[1]),ys=m.a.map(a=>a[2]);
+ const mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2;
+ const P=a=>[(o.cx||0)+(a[1]-mx)*u,(o.cy||0)+(a[2]-my)*u];let s='';
+ (o.hl||[]).forEach(r=>{const [x1,y1]=P(['',r[0],r[1]]),[x2,y2]=P(['',r[2],r[3]]);s+=`<rect x="${x1-fs*.8}" y="${y1-fs*.8}" width="${x2-x1+fs*1.6}" height="${y2-y1+fs*1.6}" rx="${fs*.8}" fill="${r[4]||'#fde9b8'}" stroke="${r[5]||'#c1954b'}" stroke-width="2.5" stroke-dasharray="${r[6]||''}"/>`});
+ const rad=t=>!t?0:fs*(.42+.2*(t.length-1));
+ m.b.forEach(([i,j,k])=>{const A=m.a[i],B=m.a[j];const [x1,y1]=P(A),[x2,y2]=P(B);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+  const r1=rad(A[0]),r2=rad(B[0]);const sx=x1+ux*r1,sy=y1+uy*r1,ex=x2-ux*r2,ey=y2-uy*r2;const col=o.bc||'#002141';
+  const ln=(d)=>`<path d="M${sx+nx*d} ${sy+ny*d}L${ex+nx*d} ${ey+ny*d}" stroke="${col}" stroke-width="${o.bw||2.6}" stroke-linecap="round"/>`;
+  s+=k===1?ln(0):k===2?ln(-4.5)+ln(4.5):ln(-7)+ln(0)+ln(7)});
+ m.a.forEach(a=>{if(!a[0])return;const [x,y]=P(a);s+=TX(x,y+fs*.36,a[0],`text-anchor="middle" font-size="${fs}" font-weight="${a[0]==='H'?600:800}" fill="${ECOL[a[0]]||'#002141'}"`)});
+ return s};
+/* polymer section: units of 2 carbons, groups g0..g3 = up/down for C1, up/down for C2 */
+const POLY=(gr,units,o={})=>{const bb=[],g={};for(let k=0;k<units;k++){bb.push('C','C');g[2*k]=[['up',gr[0]],['down',gr[1]]];g[2*k+1]=[['up',gr[2]],['down',gr[3]]]}
+ g[0].push(['left','ext']);g[2*units-1].push(['right','ext']);const m=BB(bb,{g});let s=MOL(m,o);
+ if(o.br){const u=o.u||58,w=(2*units-1)*u,x0=(o.cx||0)-w/2,y0=o.cy||0,h=u*1.45,bx1=x0-u*.55,bx2=x0+u*1.55;
+  const brk=(x,f)=>`<path d="M${x+f*10} ${y0-h}h${-f*10}v${2*h}h${f*10}" fill="none" stroke="#c1954b" stroke-width="3"/>`;s+=brk(bx1,1)+brk(bx2,-1)+TX(bx2+8,y0+h+4,'n','font-size="24" font-style="italic" font-weight="800" fill="#c1954b"')}
+ return s};
+
+/* ---------- shared organic helpers ---------- */
+const SUB=s=>String(s).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+const STEM=['','meth','eth','prop','but','pent','hex','hept','oct','non','dec'];
+const MF=(c,h,o)=>'C'+(c>1?SUB(c):'')+'H'+SUB(h)+(o?('O'+(o>1?SUB(o):'')):'');
+const chainSF=n=>n===1?'CH₄':'CH₃'+'CH₂'.repeat(n-2)+'CH₃';
+const alkM=n=>BB(Array(n).fill('C'));
+const aleM=n=>BB(Array(n).fill('C'),{ord:[2]});
+const aolM=(n,pos=1)=>pos===1?BB(Array(n).fill('C'),{g:{[n-1]:[['right','OH']]}}):BB(Array(n).fill('C'),{g:{1:[['down','OH']]}});
+const acM=n=>BB(Array(n).fill('C'),{g:{[n-1]:[['up','=O'],['right','OH']]}});
+const esM=(m,k)=>BB([...Array(m).fill('C'),'O',...Array(k).fill('C')],{g:{[m-1]:[['up','=O']]}});
+const HLc=(a,b,c,d)=>[a,b,c,d];
+const fgHL={alkane:[],alkene:[[0,0,1,0]],alcohol:n=>[[n,0,n+1,0]],acid:n=>[[n-1,-1,n+1,0]],ester:m=>[[m-1,-1,m,0]]};
+
+/* ---------- formula types ---------- */
+{const M=[['butane',alkM(4),'C₄H₁₀','CH₃CH₂CH₂CH₃','CₙH₂ₙ₊₂','alkane'],['ethene',aleM(2),'C₂H₄','CH₂=CH₂','CₙH₂ₙ','alkene'],['ethanol',aolM(2),'C₂H₆O or C₂H₅OH','CH₃CH₂OH','CₙH₂ₙ₊₁OH','alcohol'],['ethanoic acid',acM(2),'C₂H₄O₂','CH₃COOH','CₙH₂ₙ₊₁COOH','carboxylic acid'],['propene',aleM(3),'C₃H₆','CH₂=CHCH₃','CₙH₂ₙ','alkene']];
+ let k=0;$('#ftMol').innerHTML=M.map((m,i)=>`<button class="ctrl" data-ft="${i}">${m[0]}</button>`).join('');
+ const row=(t,v,d,c)=>`<div class="card" style="background:#fff;padding:10px 16px;margin-bottom:10px;border-left:6px solid ${c}"><p style="margin:0;font-size:18px;color:var(--mute)">${t} · <i>${d}</i></p><p style="margin:2px 0 0;font-size:30px;font-weight:800">${v}</p></div>`;
+ const draw=()=>{const m=M[k];$$('[data-ft]').forEach(b=>b.classList.toggle('sel',+b.dataset.ft===k));$('#ftSvg').innerHTML=MOL(m[1],{cx:340,cy:150,u:62,fs:28});
+  $('#ftOut').innerHTML=row('Molecular formula',m[2],'actual number of each atom','#1f7fd0')+row('Structural formula',m[3],'groups in order; only C=C shown as bonds','#16935a')+row('General formula',m[4],'for the whole '+m[5]+' series','#c1954b')};
+ $('#ftMol').addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(b){k=+b.dataset.ft;draw()}});draw()}
+
+/* ---------- homologous series ---------- */
+{const S=[['alkanes','C–C single bonds only','CₙH₂ₙ₊₂','-ane',[[alkM(2),[],'ethane'],[alkM(3),[],'propane']],'#5d6779'],
+ ['alkenes','C=C double bond','CₙH₂ₙ','-ene',[[aleM(2),[[0,0,1,0]],'ethene'],[aleM(3),[[0,0,1,0]],'propene']],'#1f7fd0'],
+ ['alcohols','–OH (hydroxyl)','CₙH₂ₙ₊₁OH','-anol',[[aolM(2),[[2,0,3,0]],'ethanol'],[aolM(3),[[3,0,4,0]],'propan-1-ol']],'#e4572e'],
+ ['carboxylic acids','–COOH (carboxyl)','CₙH₂ₙ₊₁COOH','-anoic acid',[[acM(2),[[1,-1,3,0]],'ethanoic acid'],[acM(3),[[2,-1,4,0]],'propanoic acid']],'#16935a'],
+ ['esters','–COO– (ester link)','CₙH₂ₙO₂','-yl -anoate',[[esM(1,1),[[0,-1,1,0]],'methyl methanoate'],[esM(2,1),[[1,-1,2,0]],'methyl ethanoate']],'#7b3fa0']];
+ let k=0;$('#hsPick').innerHTML=S.map((s,i)=>`<button class="ctrl" data-hs="${i}">${s[0]}</button>`).join('');
+ const draw=()=>{const s=S[k];$$('[data-hs]').forEach(b=>b.classList.toggle('sel',+b.dataset.hs===k));let o='';
+  s[4].forEach((m,i)=>{o+=MOL(m[0],{cx:i?585:195,cy:150,u:52,fs:25,hl:m[1]})+TX(i?585:195,300,m[2],'text-anchor="middle" font-size="22" font-weight="800" fill="'+s[5]+'"')});
+  o+='<path d="M390 40V290" stroke="#e3e2dc" stroke-width="2" stroke-dasharray="6 6"/>';$('#hsSvg').innerHTML=o;
+  $('#hsOut').innerHTML=`<div class="card" style="background:#fff;border-color:${s[5]};font-size:22px"><p style="font-size:34px;font-weight:800;margin:0;color:${s[5]}">${s[0]}</p><p style="margin:8px 0 4px"><b>Functional group:</b> ${s[1]}</p><p style="margin:0 0 4px"><b>General formula:</b> ${s[2]}</p><p style="margin:0"><b>Name ending:</b> ${s[3]}</p></div><p class="mute" style="font-size:18px;margin-top:8px">The shaded part is the functional group. The two members differ by CH₂.</p>`};
+ $('#hsPick').addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(b){k=+b.dataset.hs;draw()}});draw()}
+
+/* ---------- general formula calculator ---------- */
+{const S=['alkane','alkene','alcohol','carboxylic acid'];let s=0,n=5;
+ $('#gfS').innerHTML=S.map((x,i)=>`<button class="ctrl" data-gf="${i}">${x}</button>`).join('');
+ const draw=()=>{$$('[data-gf]').forEach(b=>b.classList.toggle('sel',+b.dataset.gf===s));if(s===1&&n<2)n=2;$('#gfR').value=n;$('#gfN').textContent=n;
+  const st=STEM[n];let gf,f,nm,w;
+  if(s===0){gf='CₙH₂ₙ₊₂';f=MF(n,2*n+2);nm=st+'ane';w=`H = 2 × ${n} + 2 = ${2*n+2}`}
+  if(s===1){gf='CₙH₂ₙ';f=MF(n,2*n);nm=st+'ene';w=`H = 2 × ${n} = ${2*n}`}
+  if(s===2){gf='CₙH₂ₙ₊₁OH';f='C'+(n>1?SUB(n):'')+'H'+SUB(2*n+1)+'OH';nm=n>2?st+'an-1-ol':st+'anol';w=`H on chain = 2 × ${n} + 1 = ${2*n+1}`}
+  if(s===3){gf='CₙH₂ₙ₊₁COOH (n = C atoms − 1)';const m=n-1;f=m===0?'HCOOH':'C'+(m>1?SUB(m):'')+'H'+SUB(2*m+1)+'COOH';nm=st+'anoic acid';w=`n = ${m} · H on chain = 2 × ${m} + 1 = ${2*m+1}`}
+  $('#gfOut').innerHTML=`<p class="mute" style="margin:0;font-size:19px">general formula: <b>${gf}</b></p><p style="margin:6px 0;font-size:20px">${w}</p><p style="font-size:44px;font-weight:800;color:var(--cold);margin:4px 0">${f}</p><p style="font-size:26px;font-weight:800;margin:0">${nm}</p>`};
+ $('#gfS').addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(b){s=+b.dataset.gf;draw()}});$('#gfR').oninput=e=>{n=+e.target.value;draw()};draw()}
+
+/* ---------- isomers ---------- */
+{const I=[[[alkM(4),'butane','CH₃CH₂CH₂CH₃'],[BB(['C','C','C'],{g:{1:[['down','CH₃']]}}),'methylpropane','CH₃CH(CH₃)CH₃'],'saturated: both alkanes'],
+ [[aleM(4),'but-1-ene','CH₂=CHCH₂CH₃'],[BB(['C','C','C','C'],{ord:[1,2]}),'but-2-ene','CH₃CH=CHCH₃'],'unsaturated: C=C in a different position'],
+ [[aolM(3,1),'propan-1-ol','CH₃CH₂CH₂OH'],[aolM(3,2),'propan-2-ol','CH₃CH(OH)CH₃'],'–OH on a different carbon']];
+ let k=0;const draw=()=>{$$('[data-iso]').forEach(b=>b.classList.toggle('sel',+b.dataset.iso===k));const p=I[k];let s='';
+  [0,1].forEach(i=>{const x=i?1080:360;s+=MOL(p[i][0],{cx:x,cy:140,u:56,fs:26})+TX(x,268,p[i][1],'text-anchor="middle" font-size="26" font-weight="800" fill="#002141"')+TX(x,302,p[i][2],'text-anchor="middle" font-size="21" fill="#5d6779"')});
+  s+=TX(720,150,'≠','text-anchor="middle" font-size="60" font-weight="800" fill="#c1954b"')+TX(720,200,p[2],'text-anchor="middle" font-size="17" fill="#946c2c"');$('#isoSvg').innerHTML=s};
+ $$('[data-iso]').forEach(b=>b.onclick=()=>{k=+b.dataset.iso;draw()});draw()}
+
+/* ---------- naming builder ---------- */
+{const F=[['alkane','-ane'],['alkene','-ene'],['alcohol (C1)','-ol'],['alcohol (C2)','-2-ol'],['carboxylic acid','-oic acid']];let n=3,f=2;
+ $('#nmC').innerHTML=[1,2,3,4].map(c=>`<button class="ctrl" data-nc="${c}">${c} C · ${STEM[c]}-</button>`).join('');
+ $('#nmF').innerHTML=F.map((x,i)=>`<button class="ctrl" data-nf="${i}">${x[0]}</button>`).join('');
+ const draw=()=>{$$('[data-nc]').forEach(b=>b.classList.toggle('sel',+b.dataset.nc===n));$$('[data-nf]').forEach(b=>b.classList.toggle('sel',+b.dataset.nf===f));
+  let ok=!(f===1&&n<2)&&!(f===3&&n<3),m,nm,sf,mf,hl=[];
+  if(ok){const st=STEM[n];
+   if(f===0){m=alkM(n);nm=[st,'ane'];sf=chainSF(n);mf=MF(n,2*n+2)}
+   if(f===1){m=aleM(n);nm=n>3?[st,'-1-ene']:[st,'ene'];sf=['','CH₂=CH₂','CH₂=CHCH₃','CH₂=CHCH₂CH₃'][n-1];mf=MF(n,2*n);hl=[[0,0,1,0]]}
+   if(f===2){m=aolM(n);nm=n>2?[st,'an-1-ol']:[st,'anol'];sf=(n===1?'CH₃':'CH₃'+'CH₂'.repeat(n-1))+'OH';mf=MF(n,2*n+2,1);hl=[[n,0,n+1,0]]}
+   if(f===3){m=aolM(n,2);nm=[st,'an-2-ol'];sf=n===3?'CH₃CH(OH)CH₃':'CH₃CH(OH)CH₂CH₃';mf=MF(n,2*n+2,1);hl=[[1,1,1,2]]}
+   if(f===4){m=acM(n);nm=[st,'anoic acid'];sf=n===1?'HCOOH':(n===2?'CH₃':'CH₃'+'CH₂'.repeat(n-2))+'COOH';mf=MF(n,2*n,2);hl=[[n-1,-1,n+1,0]]}
+   $('#nmSvg').innerHTML=MOL(m,{cx:430,cy:165,u:58,fs:27,hl});
+   $('#nmOut').innerHTML=`<div class="card" style="background:#fff;font-size:22px"><p style="font-size:38px;font-weight:800;margin:0"><span style="color:var(--cold)">${nm[0]}</span><span style="color:var(--hot)">${nm[1]}</span></p><p style="margin:8px 0 0">structural: <b>${sf}</b></p><p style="margin:4px 0 0">molecular: <b>${mf}</b></p>${f===2&&n>2||f===1&&n>3||f===3?'<p class="mute" style="font-size:18px;margin:6px 0 0">The number shows which carbon the group is on.</p>':''}</div>`}
+  else{$('#nmSvg').innerHTML=TX(430,170,f===1?'An alkene needs at least 2 carbons':'C2 position needs at least 3 carbons','text-anchor="middle" font-size="26" font-weight="800" fill="#d6342c"');$('#nmOut').innerHTML=''}};
+ $('#nmC').addEventListener('click',e=>{const b=e.target.closest('[data-nc]');if(b){n=+b.dataset.nc;draw()}});$('#nmF').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(b){f=+b.dataset.nf;draw()}});draw()}
+
+/* ---------- ester naming ---------- */
+{let k=2,m=2;const AL=['','methanol','ethanol','propan-1-ol','butan-1-ol'];
+ $('#esAl').innerHTML='<span class="mute" style="font-size:18px;align-self:center">alcohol:</span>'+[1,2,3,4].map(c=>`<button class="ctrl" data-ea="${c}" style="font-size:18px">${AL[c]}</button>`).join('');
+ $('#esAc').innerHTML='<span class="mute" style="font-size:18px;align-self:center">acid:</span>'+[1,2,3,4].map(c=>`<button class="ctrl" data-ec="${c}" style="font-size:18px">${STEM[c]}anoic</button>`).join('');
+ const draw=()=>{$$('[data-ea]').forEach(b=>b.classList.toggle('sel',+b.dataset.ea===k));$$('[data-ec]').forEach(b=>b.classList.toggle('sel',+b.dataset.ec===m));
+  const hl=[[-1,-1,m-1,1,'#e3eefb','#1f7fd0'],[m+1,-1,m+k,1,'#e2f4e7','#16935a'],[m-1,-1,m,0,'#fde9b8','#c1954b','6 4']];
+  let s=MOL(esM(m,k),{cx:720,cy:140,u:58,fs:26,hl});
+  s+=TX(170,270,'from the acid','text-anchor="middle" font-size="20" font-weight="800" fill="#1f7fd0"')+TX(1270,270,'from the alcohol','text-anchor="middle" font-size="20" font-weight="800" fill="#16935a"');
+  $('#esSvg').innerHTML=s;
+  const sf=(m===1?'H':(m===2?'CH₃':'CH₃'+'CH₂'.repeat(m-2)))+'COO'+(k===1?'CH₃':'CH₂'.repeat(k-1)+'CH₃');
+  $('#esOut').innerHTML=`<div class="grid" style="grid-template-columns:1.3fr 1fr;gap:20px"><div class="card" style="background:#fff;font-size:22px"><p style="font-size:40px;font-weight:800;margin:0"><span style="color:#16935a">${STEM[k]}yl</span> <span style="color:#1f7fd0">${STEM[m]}anoate</span></p><p style="margin:6px 0 0">made from <b style="color:#1f7fd0">${STEM[m]}anoic acid</b> + <b style="color:#16935a">${AL[k]}</b></p></div><div class="card" style="background:#fff;font-size:22px"><p style="margin:0">structural: <b>${sf}</b></p><p style="margin:6px 0 0">molecular: <b>${MF(m+k,2*(m+k),2)}</b></p><p class="mute" style="margin:6px 0 0;font-size:18px">Alcohol part named first, even though it is drawn on the right.</p></div></div>`};
+ $('#esAl').addEventListener('click',e=>{const b=e.target.closest('[data-ea]');if(b){k=+b.dataset.ea;draw()}});$('#esAc').addEventListener('click',e=>{const b=e.target.closest('[data-ec]');if(b){m=+b.dataset.ec;draw()}});draw()}
+
+/* ---------- NEW (Phase 2) static drawings ---------- */
+{const L=(x,y,t,c='#002141',fs=22)=>TX(x,y,t,`text-anchor="middle" font-size="${fs}" font-weight="800" fill="${c}"`);
+ const G=(x,y,t)=>TX(x,y,t,'text-anchor="middle" font-size="18" fill="#5d6779"');
+ const but2=BB(['C','C','C','C'],{ord:[1,2]});
+ let s='';
+ [[aleM(4),'but-1-ene','CH₂=CHCH₂CH₃',but2,'but-2-ene','CH₃CH=CHCH₃'],
+  [aolM(3,1),'propan-1-ol','CH₃CH₂CH₂OH',aolM(3,2),'propan-2-ol','CH₃CH(OH)CH₃'],
+  [aolM(4,1),'butan-1-ol','CH₃CH₂CH₂CH₂OH',aolM(4,2),'butan-2-ol','CH₃CH(OH)CH₂CH₃']].forEach((p,i)=>{const x=240+i*480;
+  s+=MOL(p[0],{cx:x,cy:80,u:40,fs:21})+L(x,168,p[1],'#1f7fd0')+G(x,192,p[2]);
+  s+=MOL(p[3],{cx:x,cy:290,u:40,fs:21})+L(x,385,p[4],'#e4572e')+G(x,409,p[5]);
+  if(i)s+=`<path d="M${x-240} 30V440" stroke="#e3e2dc" stroke-width="2" stroke-dasharray="6 6"/>`});
+ s+=L(240,452,'C₄H₈','#c1954b',20)+L(720,452,'C₃H₈O','#c1954b',20)+L(1200,452,'C₄H₁₀O','#c1954b',20);
+ $('#npSvg').innerHTML=s;
+ // displayed formula: correct vs rejected
+ $('#dfOk').innerHTML=MOL(aolM(2),{cx:320,cy:120,u:58,fs:26})+L(320,262,'ethanol: O–H bond drawn','#16935a',20);
+ const bad=aolM(2);const oi=bad.a.findIndex(a=>a[0]==='O');bad.a[oi]=['OH',bad.a[oi][1]+.15,bad.a[oi][2]];bad.a[oi+1]=['',bad.a[oi][1],0];bad.b=bad.b.filter(b=>!(b[0]===oi&&b[1]===oi+1));
+ $('#dfBad').innerHTML=MOL(bad,{cx:300,cy:120,u:58,fs:26})+L(320,262,'“–OH”: no bond between O and H','#d6342c',20);
+ // ester naming
+ const m=3,k=1,hl=[[-1,-1,m-1,1,'#e3eefb','#1f7fd0'],[m+1,-1,m+k,1,'#e2f4e7','#16935a'],[m-1,-1,m,0,'#fde9b8','#c1954b','6 4']];
+ $('#enSvg').innerHTML=MOL(esM(m,k),{cx:350,cy:150,u:62,fs:26,hl})+L(190,300,'from propanoic acid','#1f7fd0',20)+L(560,300,'from methanol','#16935a',20)+L(350,372,'methyl propanoate',undefined,34)+G(350,404,'CH₃CH₂COOCH₃ · C₄H₈O₂')+L(350,470,'Read it: alcohol part first, then the acid part','#946c2c',19);
+ // amino acid
+ const aa=BB(['N','C','C'],{g:{1:[['up','R'],['down','H']],2:[['up','=O'],['right','OH']]}});
+ $('#aaSvg').innerHTML=MOL(aa,{cx:280,cy:150,u:62,fs:27});
+ // worked examples
+ $('#we1').innerHTML=MOL(aleM(4),{cx:190,cy:90,u:42,fs:21})+L(190,200,'but-1-ene','#1f7fd0',20)+MOL(but2,{cx:570,cy:90,u:42,fs:21})+L(570,200,'but-2-ene','#e4572e',20);
+ $('#we2').innerHTML=MOL(BB(['C','C'],{g:{1:[['right','Cl']]}}),{cx:380,cy:90,u:50,fs:24})+L(380,185,'chloroethane, C₂H₅Cl','#16935a',20);
+ $('#we3').innerHTML=MOL(BB(['C','C','C'],{g:{0:[['up','Br']],1:[['up','Br']]}}),{cx:380,cy:105,u:46,fs:23})+L(380,205,'1,2-dibromopropane','#9b2c1a',20);
+ $('#we6').innerHTML=MOL(esM(3,1),{cx:380,cy:90,u:46,fs:22})+L(380,188,'methyl propanoate','#7b3fa0',20);
+ $('#we7').innerHTML=MOL(aolM(4,1),{cx:200,cy:80,u:38,fs:20})+L(200,200,'butan-1-ol','#1f7fd0',20)+MOL(aolM(4,2),{cx:570,cy:80,u:38,fs:20})+L(570,200,'butan-2-ol','#e4572e',20);
+ $('#we8').innerHTML=POLY(['H','H','H','CH₃'],1,{cx:190,cy:105,u:52,fs:23,br:true})+L(190,212,'repeat unit of poly(propene)','#16935a',19)+MOL(BB(['C','C'],{ord:[2],g:{1:[['up','Cl'],['down','Cl']]}}),{cx:570,cy:105,u:52,fs:23,hl:[[0,0,1,0,'#e3eefb','#1f7fd0']]})+L(570,212,'monomer CH₂=CCl₂','#1f7fd0',19);
+}
+
+/* ---------- fractional distillation ---------- */
+{const F=[['refinery gas','C₁–C₄','below 40 °C','bottled gas for heating and cooking'],['gasoline (petrol)','C₅–C₁₀','40–100 °C','fuel for cars'],['naphtha','C₇–C₁₀','90–150 °C','making chemicals (feedstock)'],['kerosene (paraffin)','C₁₀–C₁₆','150–250 °C','jet fuel'],['diesel oil (gas oil)','C₁₄–C₂₀','250–350 °C','fuel for diesel engines (lorries, buses)'],['fuel oil','C₂₀–C₄₀','350–400 °C','fuel for ships and home heating'],['lubricating oil','C₃₀–C₅₀','about 400 °C','lubricants, waxes and polishes'],['bitumen','over C₅₀','over 400 °C','surfacing roads and roofs']];
+ let k=0;const sv=$('#frSvg');const top=30,rh=58,cx0=250,cw=200;
+ function render(){let s=MK('fr')+`<defs><linearGradient id="frG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe9f9"/><stop offset="1" stop-color="#f6c3b0"/></linearGradient></defs>`;
+  s+=`<rect x="${cx0}" y="${top-12}" width="${cw}" height="${F.length*rh+24}" rx="26" fill="url(#frG)" stroke="#002141" stroke-width="3"/>`;
+  F.forEach((f,i)=>{const y=top+i*rh,on=i===k,my=y+rh/2;
+   if(on)s+=`<rect x="${cx0+6}" y="${y+4}" width="${cw-12}" height="${rh-8}" rx="8" fill="#fde9b8" stroke="#c1954b" stroke-width="3"/>`;
+   if(i)s+=`<path d="M${cx0+10} ${y}h${cw-20}" stroke="#9aa4b5" stroke-width="2" stroke-dasharray="10 6"/>`;
+   s+=`<path d="M${cx0+cw} ${my}h40v0" stroke="#002141" stroke-width="5"/>`;
+   s+=`<g data-fr="${i}" style="cursor:pointer"><rect x="${cx0+cw+40}" y="${my-22}" width="270" height="44" rx="10" fill="${on?'#002141':'#fff'}" stroke="#002141" stroke-width="2"/>`+TX(cx0+cw+54,my+7,f[0],`font-size="19" font-weight="800" fill="${on?'#fff':'#002141'}" pointer-events="none"`)+TX(cx0+cw+300,my+7,f[1],`text-anchor="end" font-size="15" fill="${on?'#fde9b8':'#5d6779'}" pointer-events="none"`)+`</g>`});
+  const by=top+F.length*rh+12;
+  s+=`<path d="M40 ${by+30}H${cx0+60}V${by}" fill="none" stroke="#002141" stroke-width="5"/>`+AR('fr','N',cx0+60,by+4,cx0+60,by-2,1);
+  s+=`<rect x="40" y="${by-20}" width="120" height="50" rx="8" fill="#5d6779"/>`+`<path d="M70 ${by-20}q-8-24 8-38q0 16 10 10q-2-18 14-28q4 24 16 32q8-12 4-20q18 20 8 44z" fill="#f6a623"/>`+TX(100,by+56,'crude oil heated','text-anchor="middle" font-size="17" font-weight="800" fill="#002141"');
+  s+=AR('fr','N',205,top+10,205,by-40,3)+TX(205,top-2,'cool','text-anchor="middle" font-size="18" font-weight="800" fill="#1f7fd0"')+TX(160,by-50,'hot','text-anchor="middle" font-size="18" font-weight="800" fill="#e4572e"');
+  ['chain length ↑','boiling point ↑','viscosity ↑','volatility ↓'].forEach((t,i)=>s+=TX(190,top+150+i*26,t,'text-anchor="end" font-size="16" fill="#002141"'));
+  s+=TX(190,top+120,'going down:','text-anchor="end" font-size="16" font-weight="800" fill="#946c2c"');
+  s+=`<g id="frBub"></g>`;sv.innerHTML=s;
+  const f=F[k];$('#frOut').innerHTML=`<div class="card" style="background:#fff;font-size:22px"><p style="font-size:32px;font-weight:800;margin:0">${f[0]}</p><p style="margin:10px 0 4px"><b>Carbon atoms:</b> ${f[1]}</p><p style="margin:0 0 4px"><b>Boiling range:</b> ${f[2]}</p><p style="margin:0"><b style="color:var(--goldt)">Use:</b> ${f[3]}</p></div>`}
+ sv.addEventListener('click',e=>{const g=e.target.closest('[data-fr]');if(g){k=+g.dataset.fr;render()}});render();
+ TICK.push(t=>{if(!live(sv))return;const g=sv.querySelector('#frBub');if(!g)return;let o='';const bot=top+F.length*rh,tgt=top+k*rh+rh/2;
+  for(let i=0;i<12;i++){const q=((t/3200)+i/12)%1,y=bot-q*(bot-top),x=cx0+30+((i*53)%140);const cond=y<=tgt+rh/2&&y>=tgt-rh/2;o+=`<circle cx="${x}" cy="${y}" r="${cond?6:5}" fill="${cond?'#c1954b':'#9aa4b5'}" opacity="${1-q*.6}"/>`}
+  g.innerHTML=o})}
+
+/* ---------- trends in fractions ---------- */
+{const BP=[[1,-162],[2,-89],[3,-42],[4,-1],[5,36],[6,69],[7,98],[8,126],[10,174],[12,216],[16,287],[20,343],[30,450],[40,525]];
+ const bp=n=>{for(let i=0;i<BP.length-1;i++)if(n<=BP[i+1][0]){const [a,A]=BP[i],[b,B]=BP[i+1];return A+(B-A)*(n-a)/(b-a)}return 525};
+ const sv=$('#tdSvg');const draw=n=>{$('#tdL').textContent='C'+SUB(n)+' · '+(n<=4?'gas':n<=17?'liquid':'solid / very thick')+' at room temperature';let s='';
+  for(let i=0;i<n;i++){const x=60+i*33,y=60+(i%2)*28;if(i)s+=`<path d="M${x-33} ${60+((i-1)%2)*28}L${x} ${y}" stroke="#002141" stroke-width="4"/>`;s+=`<circle cx="${x}" cy="${y}" r="12" fill="#002141"/>`}
+  const bar=(y,lab,v,col,txt)=>`<rect x="300" y="${y}" width="900" height="48" rx="10" fill="#eef0f3"/><rect x="300" y="${y}" width="${900*v}" height="48" rx="10" fill="${col}"/>`+TX(285,y+33,lab,'text-anchor="end" font-size="22" font-weight="800" fill="#002141"')+TX(1215,y+33,txt,'font-size="22" font-weight="800" fill="'+col+'"');
+  const b=bp(n),v=n/40;s+=bar(140,'boiling point',(b+170)/700,'#e4572e',Math.round(b)+' °C')+bar(210,'viscosity',Math.pow(v,1.3),'#7a5a3a',v<.2?'runny':v<.6?'thicker':'very thick')+bar(280,'volatility',1-Math.pow(v,.6),'#1f7fd0',v<.2?'high':v<.6?'medium':'low');
+  const c=Math.round(255-200*Math.min(1,n/40));s+=TX(285,383,'colour','text-anchor="end" font-size="22" font-weight="800" fill="#002141"')+`<rect x="300" y="350" width="220" height="48" rx="10" fill="rgb(${c},${Math.round(c*.85)},${Math.round(c*.5)})" stroke="#9aa4b5"/>`+TX(540,383,n<5?'colourless gas':n<12?'pale':'darker','font-size="20" font-weight="800" fill="#5d6779"');
+  s+=TX(1400,383,'longer chains: stronger forces between molecules','text-anchor="end" font-size="18" fill="#946c2c"');sv.innerHTML=s};
+ $('#tdR').oninput=e=>draw(+e.target.value);draw(8)}
+
+/* ---------- alkanes + combustion ---------- */
+{let k=0;const nm=['methane','ethane','propane','butane'];$('#akPick').innerHTML=nm.map((x,i)=>`<button class="ctrl" data-ak="${i}">${x}</button>`).join('');
+ const draw=()=>{const n=k+1;$$('[data-ak]').forEach(b=>b.classList.toggle('sel',+b.dataset.ak===k));$('#akSvg').innerHTML=MOL(alkM(n),{cx:380,cy:150,u:62,fs:28});
+  const o2=(3*n+1)/2,dbl=o2%1!==0,f=dbl?2:1,cf=c=>c===1?'':c;
+  const eq=`${cf(f)}${MF(n,2*n+2)} + ${cf(o2*f)}O₂ → ${cf(n*f)}CO₂ + ${cf((n+1)*f)}H₂O`;
+  $('#akOut').innerHTML=`<div class="card" style="background:#fff;font-size:22px"><p style="font-size:32px;font-weight:800;margin:0">${nm[k]} · ${MF(n,2*n+2)}</p><p style="margin:6px 0 0">structural: <b>${chainSF(n)}</b> · Mᵣ = ${12*n+2*n+2}</p></div>
+  <div class="we" style="font-size:21px;margin-top:10px"><b>Complete combustion</b> (excess O₂)<br><span style="font-size:24px;font-weight:800">${eq}</span></div>
+  <div class="tip" style="font-size:19px">Limited oxygen → <b>carbon monoxide</b> and soot (incomplete combustion).</div>`};
+ $('#akPick').addEventListener('click',e=>{const b=e.target.closest('[data-ak]');if(b){k=+b.dataset.ak;draw()}});draw()}
+
+/* ---------- substitution ---------- */
+{let st=0;const sv=$('#sbSvg');const SL=['right','up','down','left'];
+ const meth=c=>BB(['C'],{g:{0:SL.slice(0,c).map(s=>[s,'Cl'])}});
+ const nm=['methane','chloromethane','dichloromethane','trichloromethane','tetrachloromethane'];
+ const draw=t=>{let s=MK('sb');const on=st>0;
+  s+=`<circle cx="720" cy="70" r="${on?34+3*Math.sin(t/200):30}" fill="${on?'#b48cff':'#d9d4e6'}"/>`+TX(720,78,'UV','text-anchor="middle" font-size="20" font-weight="800" fill="#fff"');
+  if(on)for(let i=0;i<8;i++){const a=i/8*6.283;s+=`<path d="M${720+Math.cos(a)*44} ${70+Math.sin(a)*44}L${720+Math.cos(a)*58} ${70+Math.sin(a)*58}" stroke="#b48cff" stroke-width="4"/>`}
+  const r=Math.max(0,st-1);s+=MOL(meth(r),{cx:220,cy:200,u:60,fs:28})+TX(370,214,'+','text-anchor="middle" font-size="40" fill="#002141"')+MOL({a:[['Cl',0,0],['Cl',1,0]],b:[[0,1,1]]},{cx:470,cy:200,u:60,fs:28});
+  s+=TX(220,320,nm[r],'text-anchor="middle" font-size="20" font-weight="800" fill="#002141"')+TX(470,320,'chlorine','text-anchor="middle" font-size="20" font-weight="800" fill="#16935a"');
+  s+=AR('sb','N',590,200,850,200,4)+TX(720,236,'ultraviolet light','text-anchor="middle" font-size="18" fill="#7b3fa0"');
+  if(on){s+=MOL(meth(st),{cx:1010,cy:200,u:60,fs:28,hl:[[1,0,1,0,'#e2f4e7','#16935a']]})+TX(1160,214,'+','text-anchor="middle" font-size="40" fill="#002141"')+MOL({a:[['H',0,0],['Cl',1,0]],b:[[0,1,1]]},{cx:1270,cy:200,u:60,fs:28});
+   s+=TX(1010,320,nm[st],'text-anchor="middle" font-size="20" font-weight="800" fill="#16935a"')+TX(1270,320,'hydrogen chloride','text-anchor="middle" font-size="20" font-weight="800" fill="#002141"')}
+  else s+=TX(1100,214,'no reaction in the dark','text-anchor="middle" font-size="24" font-weight="800" fill="#9aa4b5"');
+  sv.innerHTML=s};
+ $('#sbUV').onclick=()=>{if(!st)st=1};$('#sbReset').onclick=()=>{st=0};$('#sbMore').onclick=()=>{st=Math.min(4,Math.max(1,st+1))};TICK.push(t=>{if(live(sv))draw(t)})}
+
+/* ---------- cracking ---------- */
+{const C=[['decane → octane + ethene',10,[[8,0],[2,1]],'C₁₀H₂₂ → C₈H₁₈ + C₂H₄'],['dodecane → octane + butene',12,[[8,0],[4,1]],'C₁₂H₂₆ → C₈H₁₈ + C₄H₈'],['decane → propane + propene + butene',10,[[3,0],[3,1],[4,1]],'C₁₀H₂₂ → C₃H₈ + C₃H₆ + C₄H₈'],['decane → ethane + ethene',10,[[2,0],[2,1],[2,1],[2,1],[2,1]],'C₁₀H₂₂ → C₂H₆ + 4C₂H₄'],['ethane → ethene + hydrogen',2,[[2,1],[0,2]],'C₂H₆ → C₂H₄ + H₂']];
+ let k=0,t0=0;const sv=$('#ckSvg');$('#ckPick').innerHTML=C.map((c,i)=>`<button class="ctrl" data-ck="${i}" style="font-size:18px">${c[0]}</button>`).join('');
+ const draw=t=>{const c=C[k],p=t0?Math.min(1,(t-t0)/1600):0;let s='';
+  const tot=c[1],w=40,x0=720-(tot-1)*w/2;let idx=0;const nP=c[2].length;
+  c[2].forEach((pc,j)=>{const len=pc[0],typ=pc[1];const gap=(j-(nP-1)/2)*Math.max(120,1100/nP)*p;
+   if(typ===2){const x=720+gap+((j-(nP-1)/2)*20);s+=`<g opacity="${p}"><circle cx="${x-12}" cy="130" r="11" fill="#fff" stroke="#5d6779" stroke-width="2"/><circle cx="${x+12}" cy="130" r="11" fill="#fff" stroke="#5d6779" stroke-width="2"/>`+TX(x,190,'H₂','text-anchor="middle" font-size="20" font-weight="800" fill="#5d6779"')+'</g>';return}
+   const xs=[];for(let i=0;i<len;i++){xs.push(x0+(idx+i)*w+gap*1)}idx+=len;
+   for(let i=0;i<len-1;i++){const dbl=typ===1&&i===0&&p>.5;s+=dbl?`<path d="M${xs[i]} ${125}L${xs[i+1]} 125M${xs[i]} 135L${xs[i+1]} 135" stroke="#1f7fd0" stroke-width="4"/>`:`<path d="M${xs[i]} 130L${xs[i+1]} 130" stroke="#002141" stroke-width="4"/>`}
+   if(j<nP-1&&p<.05&&c[2][j+1][1]!==2)s+=`<path d="M${xs[len-1]} 130L${xs[len-1]+w} 130" stroke="#002141" stroke-width="4"/>`;
+   xs.forEach(x=>s+=`<circle cx="${x}" cy="130" r="13" fill="${p>.5&&typ===1?'#1f7fd0':'#002141'}"/>`);
+   if(p>.6){const mx=(xs[0]+xs[len-1])/2;s+=TX(mx,190,typ===1?'alkene':'alkane','text-anchor="middle" font-size="19" font-weight="800" fill="'+(typ===1?'#1f7fd0':'#002141')+'"')}});
+  s+=TX(720,50,p<1?'heat 600–700 °C + Al₂O₃ / SiO₂ catalyst':c[3],'text-anchor="middle" font-size="26" font-weight="800" fill="'+(p<1?'#e4572e':'#002141')+'"');
+  s+=TX(720,260,p>=1?'C and H atoms are conserved: check the equation balances':'click a reaction to crack it','text-anchor="middle" font-size="18" fill="#5d6779"');sv.innerHTML=s};
+ $('#ckPick').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b){k=+b.dataset.ck;$$('[data-ck]').forEach(x=>x.classList.toggle('sel',x===b));t0=performance.now()}});TICK.push(t=>{if(live(sv))draw(t)})}
+
+/* ---------- bromine water ---------- */
+{let t0=0;const sv=$('#bwSvg');
+ const mix=(a,b,k)=>{const p=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')+')'};
+ const draw=t=>{const p=t0?Math.min(1,(t-t0)/2200):0,wob=t0&&p<.45?Math.sin(t/50)*8:0;let s='';
+  const tube=(x,lab,f,col)=>`<g transform="rotate(${wob} ${x} 300)"><path d="M${x-40} 80v260a40 40 0 0 0 80 0V80" fill="#fff" stroke="#002141" stroke-width="3"/><path d="M${x-37} 190v150a37 37 0 0 0 74 0V190z" fill="${col}"/><rect x="${x-46}" y="62" width="92" height="22" rx="6" fill="#c8a27a"/></g>`+TX(x,430,lab,'text-anchor="middle" font-size="22" font-weight="800" fill="#002141"')+TX(x,456,f,'text-anchor="middle" font-size="18" fill="#5d6779"');
+  const k=Math.max(0,(p-.4)/.6);
+  s+=tube(250,'hexane (alkane)','C₆H₁₄','#f08a24')+tube(650,'hexene (alkene)','C₆H₁₂',mix('#f08a24','#f4f8fd',k));
+  if(p>=1){s+=TX(250,40,'stays orange','text-anchor="middle" font-size="22" font-weight="800" fill="#f08a24"')+TX(650,40,'decolourised','text-anchor="middle" font-size="22" font-weight="800" fill="#1f7fd0"')}
+  else s+=TX(450,40,t0?'shaking…':'both tubes contain orange bromine water','text-anchor="middle" font-size="20" font-weight="800" fill="#5d6779"');
+  sv.innerHTML=s};
+ $('#bwGo').onclick=()=>{t0=performance.now()};$('#bwReset').onclick=()=>{t0=0};TICK.push(t=>{if(live(sv))draw(t)})}
+
+/* ---------- addition reactions ---------- */
+{let a=0,r=0;const A=['ethene','propene'],Rg=[['bromine','Br₂'],['hydrogen','H₂'],['steam','H₂O']];
+ $('#adA').innerHTML=A.map((x,i)=>`<button class="ctrl" data-ad="${i}">${x}</button>`).join('');$('#adR').innerHTML=Rg.map((x,i)=>`<button class="ctrl" data-ar="${i}">+ ${x[0]} (${x[1]})</button>`).join('');
+ const sv=$('#adSvg');const draw=()=>{$$('[data-ad]').forEach(b=>b.classList.toggle('sel',+b.dataset.ad===a));$$('[data-ar]').forEach(b=>b.classList.toggle('sel',+b.dataset.ar===r));
+  const n=a+2,bb=Array(n).fill('C');let s=MK('ad')+MOL(aleM(n),{cx:250,cy:150,u:56,fs:26,hl:[[0,0,1,0]]});
+  const rg=r===0?{a:[['Br',0,0],['Br',1,0]],b:[[0,1,1]]}:r===1?{a:[['H',0,0],['H',1,0]],b:[[0,1,1]]}:{a:[['H',0,0],['O',1,0],['H',2,0]],b:[[0,1,1],[1,2,1]]};
+  s+=TX(470,164,'+','text-anchor="middle" font-size="40" fill="#002141"')+MOL(rg,{cx:580,cy:150,u:52,fs:26});
+  s+=AR('ad','N',700,150,850,150,4);
+  const pm=r===0?BB(bb,{g:{0:[['down','Br']],1:[['down','Br']]}}):r===1?alkM(n):BB(bb,{g:{[n===2?1:0]:[['down','OH']]}});
+  const hl=r===2?[[n===2?1:0,1,n===2?1:0,2,'#e2f4e7','#16935a']]:[[0,1,1,1,'#e2f4e7','#16935a']];
+  s+=MOL(pm,{cx:1100,cy:160,u:56,fs:26,hl});
+  const pn=[[['1,2-dibromoethane','1,2-dibromopropane'],['ethane','propane'],['ethanol','propan-1-ol']]][0][r][a];
+  s+=TX(250,295,A[a],'text-anchor="middle" font-size="22" font-weight="800" fill="#1f7fd0"')+TX(1100,295,pn,'text-anchor="middle" font-size="22" font-weight="800" fill="#16935a"');
+  sv.innerHTML=s;
+  const C=[['room temperature, no catalyst','orange bromine water → colourless: the <b>test for C=C</b>'],['<b>nickel catalyst</b>, about 150 °C','<b>hydrogenation</b>: makes margarine from vegetable oils (liquid oils → solid fats)'],['<b>300 °C, 6000 kPa (60 atm), phosphoric acid catalyst</b>','<b>hydration</b>: manufactures ethanol'+(a?'. Propene can also give <b>propan-2-ol</b>.':'')]][r];
+  $('#adOut').innerHTML=`<div class="grid" style="grid-template-columns:1fr 1fr;gap:20px"><div class="we" style="font-size:21px;margin:0"><b>Conditions:</b> ${C[0]}</div><div class="tip" style="font-size:20px">${C[1]}. One product only: <b>addition</b>; product is <b>saturated</b>.</div></div>`};
+ $('#adA').addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(b){a=+b.dataset.ad;draw()}});$('#adR').addEventListener('click',e=>{const b=e.target.closest('[data-ar]');if(b){r=+b.dataset.ar;draw()}});draw()}
+
+/* ---------- making ethanol ---------- */
+{let k=0;const sv=$('#etSvg');
+ const draw=t=>{let s=MK('et');
+  if(k===0){s+=`<rect x="40" y="250" width="420" height="190" rx="18" fill="#dbe9f9" stroke="#1f7fd0" stroke-width="2.5"/>`+TX(250,428,'warm water bath, 25–35 °C','text-anchor="middle" font-size="17" font-weight="800" fill="#1f7fd0"');
+   s+=`<path d="M215 110v80l-95 170a14 14 0 0 0 12 20h236a14 14 0 0 0 12-20l-95-170v-80" fill="#fff" stroke="#002141" stroke-width="3"/>`;
+   s+=`<path d="M177 258h146l57 102a14 14 0 0 1-12 20H132a14 14 0 0 1-12-20z" fill="#f2e3b3" opacity=".95"/>`;
+   const R=rng(4);for(let i=0;i<22;i++)s+=`<circle cx="${150+R()*200}" cy="${300+R()*70}" r="4.5" fill="#c1954b"/>`;
+   for(let i=0;i<8;i++){const q=((t/2000)+i/8)%1;s+=`<circle cx="${200+((i*29)%100)}" cy="${370-q*120}" r="5" fill="#fff" stroke="#5d6779" opacity="${1-q*.7}"/>`}
+   s+=`<rect x="205" y="92" width="90" height="24" rx="5" fill="#c8a27a"/><path d="M250 92V60h330v290" fill="none" stroke="#002141" stroke-width="5"/>`;
+   s+=`<path d="M540 300v120a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V300" fill="#fff" stroke="#002141" stroke-width="3"/><path d="M543 340v80a13 13 0 0 0 13 13h48a13 13 0 0 0 13-13v-80z" fill="${t%12000<0?'#fff':'#e9edf0'}"/>`;
+   for(let i=0;i<5;i++){const q=((t/1500)+i/5)%1;s+=`<circle cx="${574+(i%2)*14}" cy="${425-q*80}" r="4" fill="#fff" stroke="#5d6779" opacity="${1-q}"/>`}
+   s+=LB(240,540,198,152,'glucose solution','end')+LBs(188,178,'with yeast','end')+LB(612,400,636,330,'limewater','start')+LBs(644,356,'turns milky')+TX(415,48,'no air (O₂) gets in','text-anchor="middle" font-size="17" font-weight="800" fill="#002141"')}
+  else{const box=(x,y,w,h,t1,t2,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="${c}" stroke-width="3"/>`+TX(x+w/2,y+h/2-4,t1,`text-anchor="middle" font-size="19" font-weight="800" fill="${c}"`)+TX(x+w/2,y+h/2+20,t2,'text-anchor="middle" font-size="15" fill="#5d6779"');
+   s+=box(20,60,170,80,'ethene','from cracking','#1f7fd0')+box(20,200,170,80,'steam','H₂O(g)','#5d6779')+box(280,110,200,140,'reactor','H₃PO₄ catalyst','#e4572e')+box(560,130,180,90,'condenser','cools','#16935a')+box(560,330,180,80,'ethanol','liquid','#16935a');
+   s+=AR('et','N',190,100,276,150,3)+AR('et','N',190,240,276,210,3)+AR('et','N',480,175,556,175,3)+AR('et','G',650,220,650,326,3);
+   s+=`<path d="M650 130V30H380v76" fill="none" stroke="#9aa4b5" stroke-width="3" stroke-dasharray="8 6"/>`+TX(515,24,'unreacted ethene recycled','text-anchor="middle" font-size="15" fill="#5d6779"');
+   s+=TX(380,290,'300 °C · 6000 kPa','text-anchor="middle" font-size="18" font-weight="800" fill="#e4572e"');
+   for(let i=0;i<5;i++){const q=((t/1600)+i/5)%1;s+=`<circle cx="${195+q*78}" cy="${180+Math.sin(q*12)*14}" r="6" fill="#1f7fd0" opacity=".7"/>`}}
+  sv.innerHTML=s};
+ const info=()=>{$$('[data-et]').forEach(b=>b.classList.toggle('sel',+b.dataset.et===k));$('#etOut').innerHTML=k===0?
+  `<div class="card" style="background:#fff;font-size:22px"><p style="font-size:30px;font-weight:800;margin:0;color:var(--ok)">Fermentation</p><p style="margin:8px 0;font-size:24px;font-weight:800">C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂</p><p style="margin:0">glucose → ethanol + carbon dioxide</p></div><div class="we" style="font-size:20px;margin-top:10px"><b>Conditions:</b> yeast (enzymes), 25–35 °C, <b>absence of oxygen</b> (anaerobic), aqueous.</div><div class="tip" style="font-size:19px">Too cold: too slow. Too hot: enzymes <b>denatured</b>. Yeast dies at about 15% ethanol, so it is a <b>batch</b> process.</div>`:
+  `<div class="card" style="background:#fff;font-size:22px"><p style="font-size:30px;font-weight:800;margin:0;color:var(--cold)">Hydration of ethene</p><p style="margin:8px 0;font-size:24px;font-weight:800">C₂H₄ + H₂O → C₂H₅OH</p><p style="margin:0">ethene + steam → ethanol</p></div><div class="we" style="font-size:20px;margin-top:10px"><b>Conditions:</b> about 300 °C, 6000 kPa, <b>phosphoric acid</b> catalyst. An <b>addition</b> reaction.</div><div class="tip" style="font-size:19px">Fast, <b>continuous</b>, pure product, but uses a <b>non-renewable</b> raw material.</div>`};
+ $$('[data-et]').forEach(b=>b.onclick=()=>{k=+b.dataset.et;info()});info();TICK.push(t=>{if(live(sv))draw(t)})}
+
+/* ---------- oxidation ---------- */
+{let t0=0;const sv=$('#oxSvg');
+ const mix=(a,b,k)=>{const p=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')+')'};
+ const draw=t=>{const p=t0?Math.min(1,(t-t0)/3000):0;let s='';
+  s+=`<rect x="276" y="30" width="48" height="230" rx="10" fill="#dbe9f9" stroke="#002141" stroke-width="3"/><rect x="290" y="30" width="20" height="240" fill="#fff" stroke="#002141" stroke-width="2"/>`;
+  s+=`<path d="M324 70h40M276 220h-40" stroke="#1f7fd0" stroke-width="5"/>`+TX(372,76,'water out','font-size="16" fill="#1f7fd0"')+TX(228,226,'water in','text-anchor="end" font-size="16" fill="#1f7fd0"');
+  s+=`<path d="M288 270v30a70 70 0 1 0 24 0v-30" fill="#fff" stroke="#002141" stroke-width="3"/><path d="M234 360a66 66 0 0 0 132 0z" fill="${mix('#7b2fa0','#eef3f8',p)}"/>`;
+  if(t0)for(let i=0;i<5;i++){const q=((t/900)+i/5)%1;s+=`<circle cx="${270+i*15}" cy="${400-q*50}" r="4" fill="#fff" opacity="${1-q}"/>`}
+  s+=`<rect x="270" y="440" width="60" height="14" fill="#5d6779"/>`+(t0?`<path d="M300 440q-14-18 0-34q14 16 0 34z" fill="#5aa9e6"/>`:'');
+  s+=LB(300,140,420,150,'reflux condenser','start')+LB(330,370,430,330,p>=1?'colourless':'purple: KMnO₄','start')+TX(300,20,'vapour condenses and drips back','text-anchor="middle" font-size="15" fill="#5d6779"');
+  s+=TX(100,330,'ethanol','text-anchor="middle" font-size="18" font-weight="800" fill="#002141"')+TX(100,354,'+ acidified','text-anchor="middle" font-size="16" fill="#5d6779"')+TX(100,374,'KMnO₄','text-anchor="middle" font-size="16" fill="#5d6779"');
+  sv.innerHTML=s};
+ $('#oxMol').innerHTML=MK('om')+MOL(aolM(2),{cx:170,cy:100,u:44,fs:22,hl:[[1,-1,3,1,'#fde3d8','#e4572e','6 4']]})+AR('om','N',330,100,430,100,3)+TX(380,86,'[O]','text-anchor="middle" font-size="20" font-weight="800" fill="#7b2fa0"')+MOL(acM(2),{cx:585,cy:100,u:44,fs:22,hl:[[1,-1,3,0]]})+TX(170,188,'ethanol','text-anchor="middle" font-size="18" font-weight="800"')+TX(585,188,'ethanoic acid','text-anchor="middle" font-size="18" font-weight="800"');
+ $('#oxGo').onclick=()=>{t0=performance.now()};$('#oxReset').onclick=()=>{t0=0};TICK.push(t=>{if(live(sv))draw(t)})}
+
+/* ---------- reactions of carboxylic acids ---------- */
+{const R=[['magnesium','Mg','2CH₃COOH + Mg → (CH₃COO)₂Mg + H₂','magnesium ethanoate + hydrogen','fizzing; magnesium dissolves; gas gives a squeaky pop',1,'#b9bec7'],
+ ['sodium carbonate','Na₂CO₃','2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂','sodium ethanoate + water + carbon dioxide','fizzing; gas turns limewater milky',1,'#fff'],
+ ['sodium hydroxide','NaOH','CH₃COOH + NaOH → CH₃COONa + H₂O','sodium ethanoate + water','neutralisation: no visible change (use an indicator)',0,null],
+ ['calcium','Ca','2CH₃COOH + Ca → (CH₃COO)₂Ca + H₂','calcium ethanoate + hydrogen','fizzing; calcium dissolves',1,'#d9dde3'],
+ ['universal indicator','UI','pH about 3–4','orange','<b>weak</b> acid: only <b>partially ionised</b> in water',0,null]];
+ let k=0,t0=0;const sv=$('#caSvg');$('#caPick').innerHTML=R.map((r,i)=>`<button class="ctrl" data-ca="${i}">+ ${r[0]}</button>`).join('');
+ const draw=t=>{const r=R[k],p=Math.min(1,(t-t0)/1500);let s='';
+  s+=`<path d="M200 140v220a20 20 0 0 0 20 20h260a20 20 0 0 0 20-20V140" fill="#fff" stroke="#002141" stroke-width="3"/><path d="M203 220v140a17 17 0 0 0 17 17h260a17 17 0 0 0 17-17V220z" fill="${k===4?'#f6a623':'#eef3f8'}"/>`;
+  if(r[6]){for(let i=0;i<6;i++)s+=`<rect x="${260+i*30}" y="${355-(i%2)*6}" width="22" height="12" rx="3" fill="${r[6]}" stroke="#5d6779" opacity="${1-p*.6}"/>`}
+  if(r[5])for(let i=0;i<14;i++){const q=((t/1300)+i/14)%1;s+=`<circle cx="${250+((i*41)%200)}" cy="${360-q*140}" r="${3+(i%3)}" fill="#fff" stroke="#5d6779" opacity="${1-q}"/>`}
+  s+=TX(350,110,'aqueous ethanoic acid + '+r[1],'text-anchor="middle" font-size="22" font-weight="800" fill="#002141"');
+  if(k===4)s+=TX(350,420,'orange: pH ≈ 3–4','text-anchor="middle" font-size="20" font-weight="800" fill="#c46a16"');
+  sv.innerHTML=s};
+ const info=()=>{$$('[data-ca]').forEach(b=>b.classList.toggle('sel',+b.dataset.ca===k));const r=R[k];
+  $('#caOut').innerHTML=k===4?`<div class="card" style="background:#fff;font-size:22px"><p style="font-size:30px;font-weight:800;margin:0">pH about 3–4</p><p style="margin:8px 0 0">${r[4]}.</p></div><div class="tip" style="font-size:19px">Hydrochloric acid (strong) has pH 1. Both react with metals, carbonates and bases, but ethanoic acid reacts more <b>slowly</b>.</div>`:
+  `<div class="card" style="background:#fff;font-size:22px"><p style="margin:0;font-size:24px;font-weight:800">${r[2]}</p><p style="margin:8px 0 0">→ ${r[3]}</p></div><div class="we" style="font-size:20px;margin-top:10px"><b>Observation:</b> ${r[4]}.</div><div class="tip" style="font-size:19px">Salts of ethanoic acid are <b>ethanoates</b>; of methanoic acid, <b>methanoates</b>; of propanoic acid, <b>propanoates</b>.</div>`};
+ $('#caPick').addEventListener('click',e=>{const b=e.target.closest('[data-ca]');if(b){k=+b.dataset.ca;t0=performance.now();info()}});info();TICK.push(t=>{if(live(sv))draw(t)})}
+
+/* ---------- esterification ---------- */
+{const E=[[2,2,'ethanoic acid','ethanol','ethyl ethanoate'],[1,2,'methanoic acid','ethanol','ethyl methanoate'],[3,2,'propanoic acid','ethanol','ethyl propanoate'],[2,1,'ethanoic acid','methanol','methyl ethanoate'],[4,1,'butanoic acid','methanol','methyl butanoate'],[3,3,'propanoic acid','propan-1-ol','propyl propanoate']];
+ let k=0,t0=0;const sv=$('#efSvg');$('#efSel').innerHTML=E.map((e,i)=>`<option value="${i}">${e[2]} + ${e[3]}</option>`).join('');
+ const alc=n=>BB(['O',...Array(n).fill('C')],{g:{0:[['left','H']]}});
+ const draw=t=>{const e=E[k],p=t0?Math.min(1,(t-t0)/1800):0;let s=MK('ef');const m=e[0],n=e[1];
+  s+=`<g opacity="${1-p}">`+MOL(acM(m),{cx:330-p*80,cy:140,u:50,fs:24,hl:[[m,0,m+1,0,'#fde3d8','#e4572e','6 4']]})+TX(620,154,'+','text-anchor="middle" font-size="40" fill="#002141"')+MOL(alc(n),{cx:950+p*-80,cy:140,u:50,fs:24,hl:[[-1,0,-1,0,'#fde3d8','#e4572e','6 4']]});
+  s+=TX(330,290,e[2],'text-anchor="middle" font-size="22" font-weight="800" fill="#1f7fd0"')+TX(950,290,e[3],'text-anchor="middle" font-size="22" font-weight="800" fill="#16935a"')+'</g>';
+  if(p>0){s+=`<g opacity="${p}">`+MOL(esM(m,n),{cx:560,cy:140,u:50,fs:24,hl:[[m-1,-1,m,0]]})+TX(560,290,e[4],'text-anchor="middle" font-size="24" font-weight="800" fill="#7b3fa0"')+TX(1000,154,'+','text-anchor="middle" font-size="40" fill="#002141"')+MOL({a:[['H',0,0],['O',1,0],['H',2,0]],b:[[0,1,1],[1,2,1]]},{cx:1170,cy:140-(1-p)*30,u:46,fs:24})+TX(1170,290,'water','text-anchor="middle" font-size="22" font-weight="800" fill="#e4572e"')+'</g>'}
+  s+=TX(720,340,p>=1?'reversible: ⇌ · catalyst: concentrated H₂SO₄':'the circled OH and H will form water','text-anchor="middle" font-size="19" fill="#5d6779"');sv.innerHTML=s};
+ $('#efGo').onclick=()=>{t0=performance.now()};$('#efReset').onclick=()=>{t0=0};$('#efSel').onchange=e=>{k=+e.target.value;t0=0};TICK.push(t=>{if(live(sv))draw(t)})}
+
+/* ---------- addition polymerisation ---------- */
+{const P=[['ethene',['H','H','H','H'],'poly(ethene)','plastic bags, bottles, cling film','CH₂=CH₂','–[CH₂–CH₂]ₙ–'],['propene',['H','H','H','CH₃'],'poly(propene)','ropes, crates, carpets','CH₂=CHCH₃','–[CH₂–CH(CH₃)]ₙ–'],['chloroethene',['H','H','H','Cl'],'poly(chloroethene), PVC','water pipes, window frames, cable insulation','CH₂=CHCl','–[CH₂–CHCl]ₙ–'],['but-1-ene',['H','H','H','C₂H₅'],'poly(but-1-ene)','pipes (past-paper example)','CH₂=CHC₂H₅','–[CH₂–CH(C₂H₅)]ₙ–'],['tetrafluoroethene',['F','F','F','F'],'poly(tetrafluoroethene), PTFE','non-stick pans','CF₂=CF₂','–[CF₂–CF₂]ₙ–']];
+ let k=0,t0=0;const sv=$('#apSvg');$('#apPick').innerHTML=P.map((p,i)=>`<button class="ctrl" data-ap="${i}">${p[0]}</button>`).join('');
+ const mono=g=>BB(['C','C'],{ord:[2],g:{0:[['up',g[0]],['down',g[1]]],1:[['up',g[2]],['down',g[3]]]}});
+ const draw=t=>{const p=P[k],q=t0?Math.min(1,(t-t0)/1600):0;let s='';
+  s+=`<g opacity="${Math.max(0,1-q*2.2)}">`;[280,720,1160].forEach((x,i)=>s+=MOL(mono(p[1]),{cx:x+(720-x)*q*.3,cy:130+q*40,u:52,fs:24,hl:[[0,0,1,0,'#e3eefb','#1f7fd0']]}));s+=TX(500,144,'+','text-anchor="middle" font-size="36" fill="#002141"')+TX(940,144,'+','text-anchor="middle" font-size="36" fill="#002141"')+'</g>';
+  if(q>.4){s+=`<g opacity="${(q-.4)/.6}">`+POLY(p[1],3,{cx:470,cy:180,u:56,fs:25})+POLY(p[1],1,{cx:1170,cy:180,u:56,fs:25,br:true})+TX(470,330,'section of '+p[2],'text-anchor="middle" font-size="20" font-weight="800" fill="#16935a"')+TX(1170,330,'repeat unit','text-anchor="middle" font-size="20" font-weight="800" fill="#c1954b"')+'</g>'}
+  else s+=TX(720,300,'monomers: each has a C=C double bond','text-anchor="middle" font-size="22" font-weight="800" fill="#1f7fd0"');
+  sv.innerHTML=s};
+ const info=()=>{$$('[data-ap]').forEach(b=>b.classList.toggle('sel',+b.dataset.ap===k));const p=P[k];$('#apOut').innerHTML=`<div class="grid" style="grid-template-columns:1.2fr 1fr;gap:20px"><div class="we" style="font-size:21px;margin:0"><b>n ${p[4]} → ${p[5]}</b><br>The C=C opens; monomers join by C–C single bonds. <b>Only one product.</b></div><div class="tip" style="font-size:20px"><b>${p[2]}</b>: ${p[3]}.</div></div>`};
+ $('#apPick').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(b){k=+b.dataset.ap;t0=0;info()}});$('#apGo').onclick=()=>{t0=performance.now()};$('#apReset').onclick=()=>{t0=0};info();TICK.push(t=>{if(live(sv))draw(t)})}
+
+/* ---------- monomer from polymer ---------- */
+{const P=[[['H','H','H','Cl'],'chloroethene'],[['CH₃','H','Cl','F'],'CH₃CH=CClF'],[['H','H','H','CH₃'],'propene'],[['F','F','F','F'],'tetrafluoroethene'],[['Cl','H','H','CH₃'],'CHCl=CHCH₃'],[['H','H','H','H'],'ethene']];
+ let k=0,sh=false;const sv=$('#mnSvg');const draw=()=>{const p=P[k];let s=MK('mn')+POLY(p[0],3,{cx:720,cy:120,u:68,fs:26,br:sh});
+  if(sh){s+=AR('mn','G',720,230,720,290,4)+MOL(BB(['C','C'],{ord:[2],g:{0:[['up',p[0][0]],['down',p[0][1]]],1:[['up',p[0][2]],['down',p[0][3]]]}}),{cx:720,cy:370,u:58,fs:26,hl:[[0,0,1,0,'#e3eefb','#1f7fd0']]})+TX(960,384,'monomer: '+p[1],'font-size="24" font-weight="800" fill="#16935a"')}
+  else s+=TX(720,360,'What is the monomer?','text-anchor="middle" font-size="30" font-weight="800" fill="#c1954b"');sv.innerHTML=s};
+ $('#mnNext').onclick=()=>{k=(k+1)%P.length;sh=false;draw()};$('#mnShow').onclick=()=>{sh=true;draw()};draw()}
+
+/* ---------- condensation polymers ---------- */
+{let k=0,t0=0;const sv=$('#cpSvg');
+ const A=(el,up,down)=>({t:'a',el,up,down}),BX=(c,l)=>({t:'b',c,l});
+ const DEF=[{name:'nylon',mons:[[A('H'),A('O'),A('C','=O'),BX('#1f7fd0',''),A('C','=O'),A('O'),A('H')],[A('H'),A('N',null,'H'),BX('#16935a',''),A('N',null,'H'),A('H')]],
+   poly:[A('C','=O'),BX('#1f7fd0',''),A('C','=O'),A('N',null,'H'),BX('#16935a',''),A('N',null,'H'),A('C','=O'),BX('#1f7fd0',''),A('C','=O'),A('N',null,'H'),BX('#16935a',''),A('N',null,'H')],link:'amide link –CONH–',ml:['dicarboxylic acid','diamine'],
+   out:'<b>Nylon</b> is a <b>polyamide</b>: dicarboxylic acid + diamine. Each –COOH reacts with an –NH₂: an <b>amide link</b> and one H₂O per link. Uses: clothing, ropes, fishing nets.'},
+  {name:'PET',mons:[[A('H'),A('O'),A('C','=O'),BX('#1f7fd0',''),A('C','=O'),A('O'),A('H')],[A('H'),A('O'),BX('#e4572e',''),A('O'),A('H')]],
+   poly:[A('C','=O'),BX('#1f7fd0',''),A('C','=O'),A('O'),BX('#e4572e',''),A('O'),A('C','=O'),BX('#1f7fd0',''),A('C','=O'),A('O'),BX('#e4572e',''),A('O')],link:'ester link –COO–',ml:['dicarboxylic acid','diol'],
+   out:'<b>PET (Terylene)</b> is a <b>polyester</b>: dicarboxylic acid + diol. Each –COOH reacts with an –OH: an <b>ester link</b> and one H₂O per link. Uses: bottles, clothing fibres.'},
+  {name:'protein',mons:[[A('H'),A('N',null,'H'),BX('#7b3fa0','R'),A('C','=O'),A('O'),A('H')],[A('H'),A('N',null,'H'),BX('#c46a16','R′'),A('C','=O'),A('O'),A('H')]],
+   poly:[A('N',null,'H'),BX('#7b3fa0','R'),A('C','=O'),A('N',null,'H'),BX('#c46a16','R′'),A('C','=O'),A('N',null,'H'),BX('#7b3fa0','R'),A('C','=O'),A('N',null,'H'),BX('#c46a16','R′'),A('C','=O')],link:'amide (peptide) link',ml:['amino acid','another amino acid'],
+   out:'<b>Proteins</b> are natural polyamides made from <b>amino acids</b> (each has –NH₂ and –COOH). They are joined by <b>amide links</b>, like nylon, with loss of water.'}];
+ const W=it=>it.t==='b'?120:52;
+ const row=(items,x0,y,hlL)=>{let s='',x=x0;const pos=[];items.forEach(it=>{pos.push(x+W(it)/2);x+=W(it)});
+  for(let i=0;i<items.length-1;i++){const a=pos[i]+(items[i].t==='b'?60:14),b=pos[i+1]-(items[i+1].t==='b'?60:14);s+=`<path d="M${a} ${y}L${b} ${y}" stroke="#002141" stroke-width="2.6"/>`}
+  items.forEach((it,i)=>{const x=pos[i];if(it.t==='b'){s+=`<rect x="${x-58}" y="${y-22}" width="116" height="44" rx="8" fill="${it.c}" opacity=".85"/>`+(it.l?TX(x,y+8,it.l,'text-anchor="middle" font-size="22" font-weight="800" fill="#fff"'):'')}
+   else{s+=TX(x,y+9,it.el,`text-anchor="middle" font-size="25" font-weight="800" fill="${ECOL[it.el]}"`);if(it.up){s+=`<path d="M${x-4} ${y-14}V${y-42}M${x+4} ${y-14}V${y-42}" stroke="#002141" stroke-width="2.6"/>`+TX(x,y-48,'O','text-anchor="middle" font-size="25" font-weight="800" fill="#e4572e"')}
+    if(it.down){s+=`<path d="M${x} ${y+14}V${y+40}" stroke="#002141" stroke-width="2.6"/>`+TX(x,y+64,it.down,'text-anchor="middle" font-size="24" font-weight="700" fill="#5d6779"')}}});
+  return {s,pos,end:x}};
+ const draw=t=>{const d=DEF[k],p=t0?Math.min(1,(t-t0)/1800):0;let s='';
+  if(p<1){let o='';const m1=row(d.mons[0],60,150),m2=row(d.mons[1],m1.end+60,150);const m3=row(d.mons[0],m2.end+60,150);
+   o+=m1.s+m2.s+(m3.end<1420?m3.s:'');o+=TX((60+m1.end)/2,250,d.ml[0],'text-anchor="middle" font-size="20" font-weight="800" fill="#002141"')+TX((m1.end+60+m2.end)/2,250,d.ml[1],'text-anchor="middle" font-size="20" font-weight="800" fill="#002141"');
+   s+=`<g opacity="${1-p}">${o}</g>`}
+  if(p>0){const tot=d.poly.reduce((a,b)=>a+W(b),0),x0=720-tot/2;const r=row(d.poly,x0,230,true);let o=`<path d="M${x0-40} 230H${x0+10}M${x0+tot-10} 230H${x0+tot+40}" stroke="#002141" stroke-width="2.6"/>`+r.s;
+   d.poly.forEach((it,i)=>{const nx=d.poly[i+1];if(!nx)return;if(it.t==='a'&&it.el==='C'&&nx.t==='a'&&(nx.el==='N'||nx.el==='O')||it.t==='a'&&(it.el==='N'||it.el==='O')&&nx.t==='a'&&nx.el==='C'){const a=Math.min(r.pos[i],r.pos[i+1]),b=Math.max(r.pos[i],r.pos[i+1]);o=`<rect x="${a-26}" y="${170}" width="${b-a+52}" height="${it.el==='O'||nx.el==='O'?82:130}" rx="14" fill="#fde9b8" stroke="#c1954b" stroke-width="2.5"/>`+o}});
+   for(let i=0;i<3;i++)o+=`<g transform="translate(${400+i*320},${120-p*60})" opacity="${1-Math.max(0,p-.7)/.3*.3}">`+TX(0,0,'H₂O','text-anchor="middle" font-size="22" font-weight="800" fill="#1f7fd0"')+'</g>';
+   o+=TX(720,370,d.link+' (shaded) · water lost at each link','text-anchor="middle" font-size="21" font-weight="800" fill="#c1954b"');s+=`<g opacity="${p}">${o}</g>`}
+  sv.innerHTML=s};
+ const info=()=>{$$('[data-cp]').forEach(b=>b.classList.toggle('sel',+b.dataset.cp===k));$('#cpOut').innerHTML=`<div class="tip" style="font-size:20px">${DEF[k].out}</div>`};
+ $$('[data-cp]').forEach(b=>b.onclick=()=>{k=+b.dataset.cp;t0=0;info()});$('#cpGo').onclick=()=>{t0=performance.now()};info();TICK.push(t=>{if(live(sv))draw(t)})}
+
+/* ---------- plastics ---------- */
+$('#plCards').innerHTML=[['Landfill','#7a5a3a','Plastics are <b>non-biodegradable</b>: microorganisms cannot break them down, so landfill sites fill up.'],['Oceans','#1f7fd0','Plastic waste <b>accumulates in the oceans</b>; it harms and kills marine animals and breaks into microplastics.'],['Burning','#e4572e','Releases <b>CO₂</b> (greenhouse gas → climate change), <b>CO</b> if incomplete, and <b>toxic gases</b> such as HCl from PVC.'],['Recycling','#16935a','Saves resources and energy, but plastics must be <b>sorted</b> by type, which is difficult and expensive.']].map(c=>`<div class="card f" style="background:#fff;border-color:${c[1]};border-width:3px;min-height:280px"><h3 style="color:${c[1]};font-size:30px">${c[0]}</h3><p style="font-size:21px;margin:0">${c[2]}</p></div>`).join('');
+
+/* ---------- summary map ---------- */
+{let s=MK('sm');const B={};const bx=(id,x,y,w,t,c,sub)=>{B[id]=[x,y,w];return `<rect x="${x}" y="${y}" width="${w}" height="70" rx="14" fill="#fff" stroke="${c}" stroke-width="3"/>`+TX(x+w/2,y+31,t,`text-anchor="middle" font-size="20" font-weight="800" fill="${c}"`)+(sub?TX(x+w/2,y+56,sub,'text-anchor="middle" font-size="15" fill="#5d6779"'):'')};
+ const lab=(x,y,t,a='middle')=>TX(x,y,t,`text-anchor="${a}" font-size="15" font-weight="800" fill="#946c2c"`);
+ s+=bx('pe',20,20,190,'petroleum','#002141','crude oil')+bx('fr',300,20,200,'fractions','#002141','mixtures of alkanes')+bx('ak',590,20,200,'alkanes','#5d6779','CₙH₂ₙ₊₂')+bx('ae',960,20,200,'alkenes','#1f7fd0','CₙH₂ₙ, C=C');
+ s+=AR('sm','N',210,55,296,55,3)+lab(253,14,'fractional distillation')+AR('sm','N',500,55,586,55,3);
+ s+=AR('sm','N',790,42,956,42,3)+lab(873,34,'cracking')+AR('sm','N',956,72,794,72,3)+lab(873,96,'H₂, Ni catalyst');
+ s+=bx('co',420,170,200,'CO₂ + H₂O','#5d6779','combustion')+bx('cl',660,170,200,'chloroalkane','#16935a','+ HCl')+AR('sm','N',650,90,560,166,3)+AR('sm','G',720,90,750,166,3)+lab(752,128,'Cl₂, UV','start');
+ s+=bx('br',900,170,200,'dibromoalkane','#9b2c1a','Br₂: orange → colourless')+bx('po',1220,170,200,'poly(alkene)','#7b3fa0','addition polymer')+AR('sm','R',1020,90,1000,166,3)+AR('sm','N',1140,90,1270,166,3)+lab(1215,118,'many monomers','start');
+ s+=bx('gl',640,320,200,'glucose','#c46a16','from sugar cane')+bx('et',960,320,220,'ethanol','#e4572e','CₙH₂ₙ₊₁OH')+AR('sm','O',840,355,956,355,3)+lab(898,345,'yeast');
+ s+=`<path d="M1120 90V316" stroke="#e4572e" stroke-width="3" marker-end="url(#smR)"/>`+lab(1130,290,'steam, H₃PO₄, 300 °C','start');
+ s+=bx('ea',960,440,220,'ethanoic acid','#16935a','CₙH₂ₙ₊₁COOH')+AR('sm','G',1070,390,1070,436,3)+lab(1080,420,'KMnO₄ / H⁺','start');
+ s+=bx('es',560,440,240,'ester + water','#7b3fa0','e.g. ethyl ethanoate')+AR('sm','N',956,475,804,475,3)+lab(880,505,'+ alcohol, H₂SO₄');
+ s+=bx('sa',1220,440,200,'salts','#002141','ethanoates')+AR('sm','N',1180,475,1216,475,3)+lab(1320,430,'metals, carbonates, bases');
+ s+=bx('cp',20,320,420,'condensation polymers','#1f7fd0','nylon (amide), PET (ester), proteins')+bx('wa',20,440,420,'all hydrocarbons burn','#5d6779','complete: CO₂ + H₂O · limited O₂: CO');
+ $('#smSvg').innerHTML=s}
+/* ================= question bank ================= */
+const QBL={A:'11.1–11.2 Formulae and naming',B:'11.3–11.4 Fuels and alkanes',C:'11.5 Alkenes',D:'11.6–11.7 Alcohols and carboxylic acids',E:'11.8 Polymers'};
+const QB={A:[[
+ {t:'m',q:'Which type of compound is also the name of a homologous series?',o:['carbonate','carboxylic acid','halide','hydroxide'],a:1},
+ {t:'m',q:'C₄H₁₀ → C₂H₄ + C₂H₆ · C₂H₄ + H₂O → C₂H₅OH · C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O. How many different homologous series are shown?',o:['1','2','3','4'],a:2,x:'Alkanes, alkenes and alcohols.'},
+ {t:'m',q:'In which lists are all the compounds in the same homologous series? 1: CH₄, C₂H₄, C₃H₈ · 2: CH₃OH, C₂H₅OH, C₃H₇OH · 3: CH₃CO₂H, CH₃CH₂OH, CH₃CH₂CH₂OH',o:['1 and 2','1 and 3','2 only','3 only'],a:2},
+ {t:'m',q:'Which statement defines structural isomers?',o:['same displayed formula, different molecular formula','same molecular formula, different structural formula','same structural formula, different displayed formula','same general formula, different number of carbon atoms'],a:1}
+],[
+ {t:'m',q:'Which formula is the same for methanol, ethanol and propanol?',o:['empirical formula','general formula','molecular formula','structural formula'],a:1},
+ {t:'m',q:'CH₃CH₂CH₂CH₃ and CH₃CH(CH₃)CH₃. Which statement is correct?',o:['They are both alkenes.','They decolourise aqueous bromine.','They are structural isomers.','They undergo addition reactions.'],a:2},
+ {t:'m',q:'What is the name of CH₃CH₂CH₂COOCH₂CH₂CH₃?',o:['butyl butanoate','butyl propanoate','propyl butanoate','propyl propanoate'],a:2,x:'Alcohol part (propyl) is named first; acid part has 4 C (butanoate).'},
+ {t:'m',q:'What is the name of the ester CH₃COOCH₃?',o:['ethyl ethanoate','ethyl methanoate','methyl ethanoate','methyl methanoate'],a:2}
+],[
+ {t:'t',q:'Crotyl alcohol is CH₃CH=CHCH₂OH. (a) Name the two functional groups. (b) Deduce its molecular formula. (c) State the feature that shows it is unsaturated, and describe a test for this.',mk:5,ans:'(a) <b>C=C</b> (alkene) [1] and <b>–OH</b> (alcohol) [1] (b) <b>C₄H₈O</b> [1] (c) has a <b>C=C double bond</b> [1]; aqueous bromine turns from <b>orange to colourless</b> [1]'},
+ {t:'t',q:'Methyl, ethyl, propyl and butyl propanoate are esters, formula CₙH₂ₙO₂. (a) Name a family with similar chemical properties, and explain why they are similar. (b) Name a formula such as CₙH₂ₙO₂. (c) Find n for butyl propanoate. (d) Name the alcohol used to make methyl propanoate.',mk:5,ans:'(a) <b>homologous series</b> [1]; same <b>functional group</b> [1] (b) <b>general formula</b> [1] (c) n = <b>7</b> [1] (d) <b>methanol</b> [1]'},
+ {t:'t',q:'Propanoic acid and methanol form an ester, C₄H₈O₂. (a) Name this ester. (b) Name two other esters with formula C₄H₈O₂. (c) Name a carboxylic acid that is a structural isomer of these esters.',mk:4,ans:'(a) <b>methyl propanoate</b> [1] (b) <b>ethyl ethanoate</b> [1]; <b>propyl methanoate</b> [1] (c) <b>butanoic acid</b> [1]'}
+]],
+B:[[
+ {t:'m',q:'Which fraction from the fractional distillation of petroleum is the least volatile?',o:['bitumen','diesel oil','gasoline','refinery gas'],a:0},
+ {t:'m',q:'Which row describes a use of the named fraction?',o:['bitumen: fuel for ships','refinery gas: jet fuel','fuel oil: road making','gasoline: fuel for cars'],a:3},
+ {t:'m',q:'What are the major uses of fuel oil and naphtha?',o:['jet fuel · making chemicals','jet fuel · making roads','ship fuel · making chemicals','ship fuel · making roads'],a:2},
+ {t:'m',q:'Which fuels release carbon dioxide when burned? 1 gasoline · 2 hydrogen · 3 methane',o:['1 and 2','1 and 3','2 and 3','3 only'],a:1}
+],[
+ {t:'m',q:'Which statement about ethane is correct?',o:['It decolourises bromine water.','It burns in excess oxygen to form water and carbon dioxide.','Its molecular formula is C₂H₄.','Its atoms are joined by ionic bonding.'],a:1},
+ {t:'m',q:'Methane reacts with chlorine to form chloromethane. Which row gives the condition and type of reaction?',o:['ultraviolet light · substitution','nickel catalyst · substitution','nickel catalyst · addition','ultraviolet light · addition'],a:0},
+ {t:'m',q:'Which equation for a reaction of methane is correct?',o:['CH₄ + Cl₂ → CH₃Cl + HCl','CH₄ + Cl₂ → CH₄Cl₂','CH₄ + Cl₂ → CH₂Cl₂ + H₂','2CH₄ + 2Cl₂ → 2CH₃Cl + Cl₂ + H₂'],a:0},
+ {t:'m',q:'Which equation shows the complete combustion of ethane?',o:['2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O','2C₂H₆ + 5O₂ → 4CO + 6H₂O','C₂H₄ + 3O₂ → 2CO₂ + 2H₂O','C₂H₄ + 2O₂ → 2CO + 2H₂O'],a:0}
+],[
+ {t:'t',q:'Petroleum is separated in a fractionating column. (a) Name this process. (b) Where does the fraction with the highest viscosity collect? (c) Name the fraction with the lowest boiling point. (d) State one use of bitumen. (e) Explain why boiling point increases down the column.',mk:6,ans:'(a) <b>fractional distillation</b> [1] (b) at the <b>bottom</b> (bitumen) [1] (c) <b>refinery gas</b> [1] (d) <b>road surfacing</b> [1] (e) <b>longer chains</b> / larger molecules [1] have <b>stronger attraction between molecules</b> [1]'},
+ {t:'t',q:'Butane reacts with chlorine in ultraviolet light: C₄H₁₀ + Cl₂ → C₄H₉Cl + HCl. (a) State the meaning of photochemical and the purpose of the UV light. (b) Name the type of reaction. (c) How many structural isomers of C₄H₉Cl can form from butane? (d) Write the equation for the complete combustion of butane.',mk:6,ans:'(a) reaction needing <b>light</b> [1]; UV provides the <b>activation energy</b> [1] (b) <b>substitution</b> [1] (c) <b>2</b> (1-chlorobutane, 2-chlorobutane) [1] (d) <b>2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O</b> [2]'}
+]],
+C:[[
+ {t:'m',q:'Which formula represents an unsaturated hydrocarbon?',o:['C₃H₆','C₃H₈','C₄H₁₀','C₅H₁₂'],a:0},
+ {t:'m',q:'Which row shows the bond between the carbon atoms in ethene and its effect on aqueous bromine?',o:['single · brown → colourless','single · colourless → brown','double · brown → colourless','double · colourless → brown'],a:2},
+ {t:'m',q:'A large hydrocarbon is cracked. A smaller hydrocarbon X and a gas are the only products. Which row identifies X and the gas?',o:['saturated · carbon dioxide','saturated · hydrogen','unsaturated · carbon dioxide','unsaturated · hydrogen'],a:3},
+ {t:'m',q:'CₓHᵧ + H₂O → CₓH₅OH (catalyst). What are x and y?',o:['x = 1, y = 4','x = 1, y = 6','x = 2, y = 4','x = 2, y = 6'],a:2}
+],[
+ {t:'m',q:'What is the structural formula of the product of propene with bromine?',o:['CH₃CHBrCH₂Br','CH₂BrCH₂CH₂Br','CHBr₂CH₂CH₃','CH₃CBr₂CH₃'],a:0},
+ {t:'m',q:'Liquid L boils at 65 °C, does not mix with water, does not react with sodium carbonate and has no effect on bromine water. What is L?',o:['ethanol','hexane','hexene','ethanoic acid'],a:1},
+ {t:'m',q:'Ethene reacts with steam. 1: the product has a higher Mᵣ than ethane · 2: the product reacts with aqueous bromine · 3: the number of electrons shared between the carbon atoms decreases · 4: an alcohol and hydrogen are produced. Which are correct?',o:['1 and 2','1 and 3','2 and 4','3 and 4'],a:1},
+ {t:'m',q:'Which statement about the reaction of ethene with water is correct?',o:['The product has Mᵣ = 46.','Two different products form.','It occurs in cold water with an acid catalyst.','It is a redox reaction.'],a:0}
+],[
+ {t:'t',q:'(a) State the meaning of cracking and describe two conditions needed. (b) Explain why cracking is needed. (c) Complete: C₁₂H₂₆ → C₂H₄ + ____ and C₁₃H₂₈ → C₈H₁₈ + ____',mk:6,ans:'(a) breaking <b>long-chain alkanes</b> into shorter molecules [1]; <b>600–700 °C</b> [1]; <b>alumina / silica catalyst</b> [1] (b) demand for <b>petrol / alkenes</b> is greater than supply (excess long chains) [1] (c) <b>C₁₀H₂₂</b> [1]; <b>C₅H₁₀</b> [1]'},
+ {t:'t',q:'Decane is cracked to give ethane and ethene only. (a) Write the equation. (b) Ethane reacts with chlorine to form chloroethane: name the other product and the condition. (c) Ethene reacts with chlorine: C₂H₄ + Cl₂ → C₂H₄Cl₂. Why is this an addition reaction?',mk:5,ans:'(a) <b>C₁₀H₂₂ → C₂H₆ + 4C₂H₄</b> [2] (b) <b>hydrogen chloride</b> [1]; <b>ultraviolet light</b> [1] (c) <b>only one product</b> is formed (two reactants join) [1]'},
+ {t:'t',q:'But-1-ene reacts with steam. (a) Name the type of catalyst. (b) Name the two possible products. (c) State the conditions for the reaction of ethene with steam.',mk:5,ans:'(a) <b>acid</b> (phosphoric acid) [1] (b) <b>butan-1-ol</b> [1] and <b>butan-2-ol</b> [1] (c) about <b>300 °C</b> and <b>6000 kPa</b> [2]'}
+]],
+D:[[
+ {t:'m',q:'1: ethanol is made from steam and ethene at 300 °C · 2: ethanol is made by fermentation at 55 °C · 3: ethanol burns to give CO₂ and H₂O · 4: ethanol contains C=C. Which are correct?',o:['1 and 2','1 and 3','2 and 3','3 and 4'],a:1},
+ {t:'m',q:'Which row gives one advantage of each process? (fermentation · catalytic addition of steam)',o:['renewable reactant · continuous process','renewable reactant · requires little energy','very rapid · continuous process','very rapid · requires little energy'],a:0},
+ {t:'m',q:'Ethanol reacts with acidified potassium manganate(VII) to make ethanoic acid. What type of reaction is this?',o:['displacement','fermentation','oxidation','neutralisation'],a:2},
+ {t:'m',q:'Which substances react with aqueous ethanoic acid to form a gas? 1 magnesium · 2 magnesium carbonate · 3 magnesium oxide',o:['1, 2 and 3','1 and 2 only','1 and 3 only','2 and 3 only'],a:1}
+],[
+ {t:'m',q:'1: turns universal indicator purple · 2: reacts with magnesium to form hydrogen · 3: reacts with calcium carbonate to form CO₂ · 4: decolourises aqueous bromine. Which are correct for ethanoic acid?',o:['1, 2 and 3','1 and 2 only','2, 3 and 4','2 and 3 only'],a:3},
+ {t:'m',q:'What is the catalyst for the reaction of a carboxylic acid with an alcohol?',o:['aqueous potassium manganate(VII)','iron','sulfuric acid','vanadium(V) oxide'],a:2},
+ {t:'m',q:'Which carboxylic acid and alcohol react to form CH₃COOCH₂CH₂CH₃?',o:['ethanoic acid · ethanol','ethanoic acid · propan-1-ol','propanoic acid · ethanol','propanoic acid · propan-1-ol'],a:1},
+ {t:'m',q:'Ester W is HCOOCH₂CH₃. Which row gives its name and the acid and alcohol it is made from?',o:['ethyl methanoate · ethanoic acid · methanol','ethyl methanoate · methanoic acid · ethanol','methyl ethanoate · ethanoic acid · methanol','methyl ethanoate · methanoic acid · ethanol'],a:1}
+],[
+ {t:'t',q:'Ethanol is made by (1) fermentation of glucose and (2) catalytic addition of steam to an alkene. (a) State two conditions for method 1 besides room temperature and pressure. (b) State the temperature and pressure for method 2 and name the alkene. (c) Give one advantage of each method. (d) Name the oxidising agent that converts ethanol to ethanoic acid.',mk:7,ans:'(a) <b>yeast</b> [1]; <b>absence of oxygen</b> (anaerobic) [1] (b) <b>300 °C</b>, <b>6000 kPa</b> [1]; <b>ethene</b> [1] (c) method 1: <b>renewable</b> raw material / low energy [1]; method 2: <b>fast / continuous / pure</b> product [1] (d) acidified <b>potassium manganate(VII)</b> [1]'},
+ {t:'t',q:'Propanoic acid. (a) Name its homologous series and give the general formula. (b) Name the salt formed with sodium carbonate and give the formula of its anion. (c) Name the catalyst and the ester formed with ethanol.',mk:6,ans:'(a) <b>carboxylic acids</b> [1]; <b>CₙH₂ₙ₊₁COOH</b> [1] (b) <b>sodium propanoate</b> [1]; <b>CH₃CH₂COO⁻</b> [1] (c) <b>concentrated sulfuric acid</b> [1]; <b>ethyl propanoate</b> [1]'},
+ {t:'t',q:'(a) Ethanoic acid reacts with calcium. Name the salt, give its formula and name the other product. (b) Ester X is CH₃CH₂CH₂COOCH₃. Name X and the acid and alcohol used to make it.',mk:6,ans:'(a) <b>calcium ethanoate</b> [1]; <b>(CH₃COO)₂Ca</b> [1]; <b>hydrogen</b> [1] (b) <b>methyl butanoate</b> [1]; <b>butanoic acid</b> [1] and <b>methanol</b> [1]'}
+]],
+E:[[
+ {t:'m',q:'Which row describes the relative sizes of monomer and polymer molecules?',o:['large · large','large · small','small · large','small · small'],a:2},
+ {t:'m',q:'2000 molecules of CH₂=CH₂ react to form a single molecule X only. Which terms describe the reaction, CH₂=CH₂ and X?',o:['addition · monomer · polymer','addition · polymer · monomer','substitution · monomer · polymer','substitution · polymer · monomer'],a:0},
+ {t:'m',q:'Which are synthetic polymers? 1 carbohydrates · 2 nylon · 3 proteins · 4 Terylene',o:['1 and 3','1 and 4','2 and 3','2 and 4'],a:3},
+ {t:'m',q:'Why do plastics such as poly(ethene) cause pollution? (produce toxic gases when burned · accumulate in oceans)',o:['no · no','no · yes','yes · no','yes · yes'],a:3}
+],[
+ {t:'m',q:'Kevlar is made from a dicarboxylic acid and a diamine, with loss of water. Which row describes Kevlar?',o:['addition · polyamide','addition · polyester','condensation · polyamide','condensation · polyester'],a:2},
+ {t:'m',q:'Which is the repeat unit of the addition polymer made from but-1-ene, CH₂=CHC₂H₅?',o:['–CH₂–CH(C₂H₅)–','–CH(CH₃)–CH(CH₃)–','–CH₂–CH₂–CH₂–CH₂–','–CH=CH(C₂H₅)–'],a:0},
+ {t:'m',q:'Part of a polymer is –C(CH₃)H–CClF–C(CH₃)H–CClF–. Which is the monomer?',o:['CH₃CH=CClF','CH₃CCl=CHF','CH₃CF=CHCl','CH₂=CHCl'],a:0},
+ {t:'m',q:'Nylon and PET. 1: both are condensation polymers · 2: HOCH₂CH₂CH₂OH could be a monomer for both · 3: complete combustion of both gives two products only. Which are correct?',o:['1 and 2','1 and 3','1 only','2 and 3'],a:2,x:'A diol only makes polyesters; nylon also contains nitrogen.'}
+],[
+ {t:'t',q:'Propene forms poly(propene). (a) State the type of polymerisation. (b) Draw a section of poly(propene) showing three repeat units. (c) Give one reason why poly(propene) waste causes problems.',mk:4,ans:'(a) <b>addition</b> [1] (b) six-carbon chain of single bonds with a <b>CH₃ on every other carbon</b> and continuation bonds at both ends [2] (c) <b>non-biodegradable</b> / fills landfill / harms marine life [1]'},
+ {t:'t',q:'Compound A is HOOC–CH=CH–CH₂OH. (a) Give its molecular formula. (b) Name the homologous series for –C=C–, –OH and –COOH. (c) State what is seen when A is added to aqueous bromine and to aqueous sodium carbonate. (d) Name the condensation polymer formed from a dicarboxylic acid and a diol.',mk:7,ans:'(a) <b>C₄H₆O₃</b> [1] (b) <b>alkene</b>, <b>alcohol</b>, <b>carboxylic acid</b> [2] (c) bromine: <b>orange → colourless</b> [1]; sodium carbonate: <b>fizzing</b> [1] (d) <b>polyester</b> [1]; e.g. PET [1]'},
+ {t:'t',q:'(a) Name the linkage in nylon and in PET, and the small molecule lost when each forms. (b) Describe how PET can be re-polymerised.',mk:5,ans:'(a) nylon: <b>amide</b> [1]; PET: <b>ester</b> [1]; <b>water</b> [1] (b) PET is broken down into its <b>monomers</b> (by enzymes / catalysts, mild heat) [1]; the monomers are <b>polymerised again</b> into new PET [1]'}
+]]};
+Object.values(QB).forEach(pg=>pg.flat().forEach(it=>{if(it.t==='m'&&it.x===undefined)it.x=''}));
+
+/* ---------- MCQ ---------- */
+$$('.opts button').forEach(b=>{const sp=document.createElement('span');[...b.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='B')).forEach(n=>sp.appendChild(n));b.appendChild(sp)});
+$$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+$$('section.qb').forEach(sec=>{
+  const k=sec.dataset.qb,i=+sec.dataset.qi,items=QB[k][i],nm=QB[k].length;let qn=QB[k].slice(0,i).reduce((a,pg)=>a+pg.length,0);
+  sec.dataset.sec='';
+  const body=items.map(it=>{
+    if(it.t==='m'){const short=it.o.every(o=>o.length<26);
+      return `<div class="qi mcq"><p class="q"><span class="lv">Q${++qn}</span>${it.q}</p><div class="opts" style="grid-template-columns:${short?'1fr 1fr':'1fr'}">${it.o.map((o,j)=>`<button class="ctrl"${j===it.a?' data-ok':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div><div class="ans f"><b>${'ABCD'[it.a]}.</b> ${it.x}</div></div>`}
+    return `<div class="qi"><p class="q"><span class="lv">Q${++qn}</span>${it.q} <span class="mk">[${it.mk}]</span></p><div class="ans f">${it.ans}</div></div>`}).join('');
+  sec.innerHTML=`<p class="tag">${QBL[k]||k} · Past paper practice${nm>1?` · ${i+1} of ${nm}`:''}</p><h2 style="margin-bottom:16px">${items.every(x=>x.t==='m')?'Multiple choice':items.every(x=>x.t==='t')?'Structured questions':'Practice questions'}</h2><div class="qbg${items.filter(x=>x.t==='m'&&!x.o.every(o=>o.length<26)).length>1?' tight':''}">${body}</div>`;
+});
+$$('section.qb .opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.hasAttribute('data-ok')?'right':'wrong')}));
+
+
+/* ---------- slides, fragments, footer ---------- */
+let slides=[],cur=0,uid=0;
+const LOGO_S='<img src="logo-mark.png" alt="">';
+function refresh(){
+  slides=$$('#stage .slide');let sec='';
+  slides.forEach((s,i)=>{if(!s.dataset.id)s.dataset.id='k'+(uid++);if(s.dataset.sec)sec=s.dataset.sec;
+    if(i===0)return;
+    let f=s.querySelector('.foot');if(!f){f=document.createElement('div');f.className='foot';s.appendChild(f)}
+    f.innerHTML=LOGO_S+`<span class="wm">CATALYZE <i>ACADEMY</i></span><span>· O Level Chemistry 5070 · ${sec}</span><span class="num">${i+1} / ${slides.length}</span>`});
+  $('#cnt').textContent=(cur+1)+' / '+slides.length;
+}
+/* config grid reveals in rows of 5: treat each row as one fragment */
+function frags(s){const fs=[...s.querySelectorAll('.f')];return fs}
+function go(i,all){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
+  frags(s).forEach(f=>f.classList.toggle('on',!!all));
+  if(s.querySelector('#cfgGrid'))syncCfg();
+  refresh();renderInk();
+}
+function syncCfg(){const cards=$$('#cfgGrid .card');cards.forEach((c,i)=>{if(i%5){const lead=cards[i-i%5];c.style.opacity=lead.classList.contains('on')?1:0;c.style.transition='opacity .45s'}})}
+function next(){const f=slides[cur].querySelector('.f:not(.on)');if(f){f.classList.add('on');syncCfg()}else go(cur+1,false)}
+function prev(){const on=slides[cur].querySelectorAll('.f.on');if(on.length){on[on.length-1].classList.remove('on');syncCfg()}else go(cur-1,true)}
+refresh();slides[0].classList.add('active');
+const goId=id=>{const i=slides.findIndex(s=>s.id===id);if(i>=0)go(i,false)};
+$$('[data-go]').forEach(b=>b.onclick=()=>goId(b.dataset.go));
+
+/* ---------- ink ---------- */
+const ink=$('#ink'),ic=ink.getContext('2d'),las=$('#laser'),lc=las.getContext('2d');
+ic.setTransform(2,0,0,2,0,0);lc.setTransform(2,0,0,2,0,0);
+const COLORS=['#002141','#d6342c','#1f6feb','#16935a','#c1954b'],SIZES=[3,5,9];
+let tool='pen',color=COLORS[0],size=SIZES[1],drawing=null,erasing=false,laserPts=[];
+const inks={},undos={};
+const sid=()=>slides[cur].dataset.id;
+const strokes=()=>inks[sid()]||(inks[sid()]=[]);
+const snap=()=>(undos[sid()]||(undos[sid()]=[])).push(strokes().slice());
+function drawStroke(s){
+  const P=s.pts;ic.save();ic.lineCap=ic.lineJoin='round';ic.strokeStyle=ic.fillStyle=s.c;
+  if(s.t==='hl'){ic.globalAlpha=.35;ic.lineWidth=s.s*5;ic.beginPath();ic.moveTo(P[0][0],P[0][1]);for(const p of P)ic.lineTo(p[0],p[1]);ic.stroke()}
+  else if(P.length<2){ic.beginPath();ic.arc(P[0][0],P[0][1],s.s*(0.35+P[0][2]*1.3)/2,0,6.283);ic.fill()}
+  else for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];ic.lineWidth=s.s*(0.35+(a[2]+b[2])*0.65);ic.beginPath();ic.moveTo(a[0],a[1]);ic.lineTo(b[0],b[1]);ic.stroke()}
+  ic.restore();
+}
+function renderInk(){ic.clearRect(0,0,1600,900);for(const s of strokes())drawStroke(s)}
+const pt=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*900,e.pointerType==='pen'&&e.pressure>0?e.pressure:0.5]};
+function eraseAt(p){const S=strokes(),keep=S.filter(s=>!s.pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<18+s.s));if(keep.length!==S.length){inks[sid()]=keep;renderInk()}}
+stage.addEventListener('pointerdown',e=>{
+  if(tool==='cursor'||e.target.closest('.ctrl'))return;
+  e.preventDefault();stage.setPointerCapture(e.pointerId);const p=pt(e);
+  if(tool==='pen'||tool==='hl'){snap();drawing={t:tool,c:tool==='hl'?(color===COLORS[0]?'#ffd400':color):color,s:size,pts:[p]};strokes().push(drawing);renderInk()}
+  else if(tool==='eraser'){snap();erasing=true;eraseAt(p)}
+});
+stage.addEventListener('pointermove',e=>{
+  if(tool==='laser'){laserPts.push([...pt(e),performance.now()]);return}
+  if(drawing){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)drawing.pts.push(pt(ev));renderInk()}
+  else if(erasing)eraseAt(pt(e));
+});
+const end=()=>{drawing=null;erasing=false};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerleave',()=>{if(tool==='laser')laserPts=[]});
+function drawLaser(t){
+  lc.clearRect(0,0,1600,900);laserPts=laserPts.filter(p=>t-p[3]<350);if(!laserPts.length)return;
+  lc.lineCap='round';for(let i=1;i<laserPts.length;i++){const a=laserPts[i-1],b=laserPts[i],k=1-(t-b[3])/350;lc.strokeStyle=`rgba(230,40,40,${k*.7})`;lc.lineWidth=10*k;lc.beginPath();lc.moveTo(a[0],a[1]);lc.lineTo(b[0],b[1]);lc.stroke()}
+  const h=laserPts[laserPts.length-1];lc.fillStyle='rgba(230,40,40,.3)';lc.beginPath();lc.arc(h[0],h[1],18,0,6.283);lc.fill();lc.fillStyle='#e62828';lc.beginPath();lc.arc(h[0],h[1],8,0,6.283);lc.fill();
+}
+
+/* ---------- toolbar ---------- */
+$('#colors').innerHTML=COLORS.map((c,i)=>`<button data-c="${i}" title="Colour ${i+1}"><span class="sw" style="background:${c}"></span></button>`).join('');
+$('#sizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" title="Size"><span class="sz" style="width:${4+s*1.4}px;height:${4+s*1.4}px"></span></button>`).join('');
+function setTool(t){tool=t;stage.classList.toggle('pen',t!=='cursor');if(t!=='laser')laserPts=[];$$('#bar [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+function setColor(i){color=COLORS[i];$$('#bar [data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));if(tool!=='hl')setTool('pen')}
+function setSize(i){size=SIZES[i];$$('#bar [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===i))}
+function undo(){const u=undos[sid()];if(u&&u.length){inks[sid()]=u.pop();renderInk()}}
+function clearInk(){if(!strokes().length)return;snap();inks[sid()]=[];renderInk()}
+function addBlank(){const s=document.createElement('section');s.className='slide blank';s.innerHTML='<p class="tag">Whiteboard</p>';slides[cur].after(s);refresh();go(cur+1,false)}
+function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)setTool(b.dataset.t);else if(b.dataset.c)setColor(+b.dataset.c);else if(b.dataset.s)setSize(+b.dataset.s);
+  else ({undo,clear:clearInk,addBlank,prev,next,home:()=>go(0,false),fs:fullscreen,hideBar:()=>$('#bar').classList.add('hide'),helpBtn:()=>$('#help').classList.toggle('on')})[b.id]?.();
+  b.blur()});
+$('#help').onclick=()=>$('#help').classList.remove('on');
+setTool('pen');setColor(0);setSize(1);
+document.addEventListener('pointerup',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur()});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home'){e.preventDefault();go(0,false)}
+  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();undo()}
+  else if(e.ctrlKey||e.metaKey||e.altKey)return;
+  else if(k==='p'||k==='P')setTool('pen');else if(k==='m'||k==='M')setTool('hl');else if(k==='e'||k==='E')setTool('eraser');
+  else if(k==='l'||k==='L')setTool('laser');else if(k==='v'||k==='V')setTool('cursor');
+  else if(k>='1'&&k<='5')setColor(+k-1);
+  else if(k==='[')setSize(Math.max(0,SIZES.indexOf(size)-1));else if(k===']')setSize(Math.min(2,SIZES.indexOf(size)+1));
+  else if(k==='z'||k==='Z')undo();else if(k==='c'||k==='C')clearInk();else if(k==='b'||k==='B')addBlank();
+  else if(k==='f'||k==='F')fullscreen();else if(k==='h'||k==='H')$('#bar').classList.toggle('hide');
+  else if(k==='?'||k==='/')$('#help').classList.toggle('on');else if(k==='Escape')$('#help').classList.remove('on');
+});
+
+if(location.hash)goId(location.hash.slice(1));
+addEventListener('hashchange',()=>goId(location.hash.slice(1)));
+/* ---------- loop ---------- */
+function loop(t){drawLaser(t);TICK.forEach(f=>f(t));requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

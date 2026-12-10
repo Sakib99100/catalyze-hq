@@ -10,3 +10,10 @@
 | 6 | No 5070 examiner reports in `00-sources/` | all | not supplied | Add them if you have them; they may change wording advice. |
 
 Confirmed from the M/J 2026 mark schemes and used in Phase 1: "mobile electrons" (metals), "small space between particles" (rejected), "more chance of collision" (ignored), "heat to dryness" (rejected), cryolite wording, oven drying (allowed only if washed; "heat in an oven" rejected), energy-diagram axes, "more bonds made than broken" (ignored), "copper(II) ions gain electrons".
+
+## Phase 2 (Ch11)
+
+| # | Claim | Why not confirmed | Status |
+|---|---|---|---|
+| 7 | Marks shown on the 10 worked examples ([1], [2] …) | They are my guide, not Cambridge marks: the questions are original | Labelled "marks shown are a guide" on the cover slide. |
+| 8 | Worked example 3: propene + steam gives propan-1-ol **or** propan-2-ol | Chemistry fact; no 5070 mark scheme in `00-sources/` asks for both products | Kept; a past mark scheme question on but-1-ene + steam is already in the deck's question bank. |

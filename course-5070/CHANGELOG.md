@@ -107,3 +107,35 @@ Checked, no change: 10.1.3 (distilled vs tap water) is already on the "Is the wa
 ## Phase 1 check (browser)
 
 All 10 decks opened in headless Chromium (Playwright 1.65.2) at 1600×900 and 390×844: **0 console errors, 0 page errors**. Every new or changed slide was shown with all steps revealed: nothing runs into the footer. Slide counts: Ch1 18, Ch2 69, Ch3 44, Ch4 52, Ch5 34, Ch6 53, Ch7 45, Ch8 36, Ch9 37, Ch10 32.
+
+## Phase 2: Ch11 Organic chemistry (`ch11-organic/slides/index.html`)
+
+Every new slide carries `data-new="phase2" data-notes="NEW (Phase 2)"` and an HTML comment `<!-- NEW (Phase 2): … -->`. The deck has no speaker-notes panel, so this is the "slide notes" marker; students don't see it. The deck goes from 46 to 64 slides.
+
+### Fixes to existing slides
+
+| Slide | Old → new | Reason | Source |
+|---|---|---|---|
+| 16 (substitution with chlorine) | "Substitute again" button hidden (it went up to tetrachloromethane); tip "With more Cl₂, further H atoms can be replaced" → "5070 asks only for monosubstitution: one H replaced by one Cl" | outside the syllabus | SYL p. 28, 11.4.4 ("limited to monosubstitution") |
+
+Checked, no change: salt names (magnesium/sodium/calcium ethanoate) and their formulae are correct; the condensation-polymer animation is correct. The amino acid general structure was not drawn anywhere, so it is now on a new slide (below).
+
+### New slides
+
+| Position (original numbering) | New slide | Covers | Source |
+|---|---|---|---|
+| after 7 | Naming by position: but-1-ene/but-2-ene, propan-1-ol/propan-2-ol, butan-1-ol/butan-2-ol (displayed + structural formulae) | the "thin" naming points | SYL p. 27, 11.2.1(b)(c), 11.1.4 |
+| after 7 | Displayed formulae: show every atom and every bond ("✓ scores / ✗ rejected" ethanol) + checklist | drawing practice | SYL p. 27, 11.1.2; MS s26 22 Q8(b), p. 27 ("REJECT –OH since no bond between O and H") |
+| after 8 | Naming esters step by step (4 steps, structure → name and name → structure) | ester naming | SYL p. 27, 11.2.3; MS s26 22 Q8(d)(i), p. 27 ("REJECT but-1-yl propanoate"; spelling must be correct) |
+| after 40 | Condensation polymers: monomers → repeat unit (polyamide, polyester, box notation) | polymers, one direction | SYL p. 30, 11.8.4, 11.8.9 |
+| after 40 | Condensation polymers: repeat unit → monomers | polymers, the other direction | SYL p. 30, 11.8.4 ("and vice versa") |
+| after 40 | Proteins: amino acid general structure, amide link, protein section | 11.8.11–12 | SYL p. 30 |
+| after 40 | Addition or condensation? Identify four examples + exam wording | addition vs condensation | SYL p. 30, 11.8.5; MS s26 21 Q7(a), p. 26 (small molecule formed); MS s24 21, p. 14 (empirical formula) |
+| after 44 (before the summary) | Cover: "Exam-style worked examples" | — | — |
+| after 44 | 10 worked examples: (1) isomers of C₄H₈; (2) ethane + chlorine; (3) propene + bromine / steam; (4) combustion of propan-1-ol; (5) salts of propanoic acid; (6) making methyl propanoate, Mr 88; (7) alcohol from Mr 74 → C₄H₉OH; (8) addition polymers both ways; (9) condensation polymers both ways; (10) fermentation vs hydration | ≥ 8 worked examples | Original questions (no past-paper text). Conditions from SYL p. 29 (11.6.1: 25–35 °C, yeast, no oxygen; 300 °C, 6000 kPa/60 atm, acid catalyst) |
+
+Answers checked by hand: 2C₃H₇OH + 9O₂ → 6CO₂ + 8H₂O (C 6 = 6, H 16 = 16, O 2 + 18 = 12 + 8); Mr of C₄H₈O₂ = 48 + 8 + 32 = 88; alcohol 14n + 18 = 74 gives n = 4.
+
+### Phase 2 check (browser)
+
+The Ch11 deck opened in headless Chromium at 1600×900 and 390×844: **0 console errors, 0 page errors**. All 18 new slides were shown with every step revealed and screenshotted; nothing runs into the footer.
