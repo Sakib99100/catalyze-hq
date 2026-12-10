@@ -298,3 +298,53 @@ Fixed during the check:
 - Ch9: furnace labels hidden behind the equation box; layer "force" arrow unclear.
 - Ch11: "C₁H₄O" → "CH₄O".
 - Ch12: burette scale overlapped the flask; baseline label hit spot "X"; a double full stop.
+
+## Catalyze Ink (handwriting tool for the decks)
+
+### Stage 1: drawing layer and per-slide memory (Ch3 only, 2026-12-11)
+
+| Where | Old → new | Reason |
+|---|---|---|
+| `_shared/ink/ink.js` (new) | — → shared Catalyze Ink module: ink layer inside the 1600×900 stage (scales with the slide), pen with pressure, gold highlighter, eraser (E or the pen's back end), laser, 5 colours (navy, gold, red, black, white), 3 sizes, floating toolbar (H hides), pen tap on the left/right slide edge = back/next | one shared pen for every deck instead of 12 copies |
+| `_shared/ink/ink.js` | writing lost on reload → saved per slide in the browser and in `<deck>/slides/ink.json` | Sakib asked for annotations that survive a refresh |
+| `_shared/ink/helper/` (new) | — → `ink-helper.ps1` + `Start Ink Helper.cmd`: local server on localhost:5071 (local pages only) that saves/loads `ink.json`, one dated backup per day in `ink-backups/` | browsers cannot write files on their own; nothing installed (Windows PowerShell) |
+| `_shared/ink/tools/swap-old-pen.py` (new) | — → script that removes a deck's old inline pen and adds the one-line include | for the Stage 4 roll-out |
+| Ch3 `slides/index.html` | old inline pen (ink/laser canvases, tool buttons, ink JS, keys P M E L V 1–5 [ ] Z C) → removed; `<script src="../../_shared/ink/ink.js"></script>` added; help panel updated | replaced by Catalyze Ink |
+| Ch3 hotkeys | C = clear slide → X = clear slide (C is kept free for "convert now" in Stage 3); Z / Ctrl+Z undo kept; V cursor removed (the mouse never draws now, the pen does) | Sakib's spec |
+
+### Stage 2: recogniser test (2026-12-11)
+
+| Where | Old → new | Reason |
+|---|---|---|
+| `_shared/ink/helper/recognize.ps1` (new) | — → Windows handwriting recognition (built into Windows, nothing installed): modern API, classic API with and without dictionary, whole-line and word-by-word alternatives | the offline, free recogniser to test |
+| `_shared/ink/helper/ink-helper.ps1` | save/load only → also `POST /recognize` and `POST /samples` | slides and the test page reach the recogniser through the helper |
+| `_shared/ink/chem-pick.js` (new) | — → chemistry-aware chooser: picks the best reading among the recogniser's alternatives; fixes a misread (CI → Cl, H20 → H₂O, ZNH3 → 2NH₃) only when the fix is a formula used in the course; otherwise marks it "not sure" (ink stays) | never guess chemistry |
+| `_shared/ink/vocab.js` + `tools/build-vocab.js` (new) | — → 324 formulas and ions collected from the 12 decks | the course's own vocabulary for the chooser |
+| `_shared/ink/test/` (new) | — → `samples.html` (Sakib writes the 9 test samples twice), `make-synthetic.js` + `targets.json` (synthetic handwriting), `bench.js` (accuracy table → `results-*.md`) | Stage 2 accuracy test |
+
+### Stage 3: ink → text, shapes, symbols, chemistry formatting (Ch3, 2026-12-11)
+
+| Where | Old → new | Reason |
+|---|---|---|
+| `_shared/ink/ink.js` | ink only → after a pause (1 s; 0.6/1/1.5/2.5 s on the toolbar) the last writing is recognised and fades into text in a handwriting font (Windows "Ink Free", Stage 4 adds the 4 bundled fonts) at the same place, size and colour | Sakib's main request |
+| `_shared/ink/ink.js` | — → Ctrl+Z turns text back into ink (and it stays ink); hold Space while writing = keep as ink (a quick Space tap still goes to the next step); C = convert now; "Aa" toolbar switch turns conversion off | control while recording |
+| `_shared/ink/ink.js` | — → unsure readings keep the ink and get a small gold "?" (tap: "Use it" / "Keep ink"); "?" is hidden when the toolbar is hidden (H), so never on camera | never guess chemistry |
+| `_shared/ink/shapes.js` (new) | — → straight lines, arrows (one stroke, or line + separate head), circles/ellipses, boxes and triangles are neatened; inside a line of writing: → ⇌ ↑ ↓ Δ ✓ ✗ become symbols; big or unclear drawings stay ink | diagrams stay diagrams |
+| `_shared/ink/chem-format.js` (new) | — → H2O → H₂O, NH4Cl → NH₄Cl, Fe3+ → Fe³⁺, SO42- → SO₄²⁻, NO3- → NO₃⁻, cm3 → cm³, dm3 → dm³, -> → →, <=> → ⇌, 2e- → 2e⁻, state symbols kept | chemistry formatting |
+| `_shared/ink/corrections.js` (new) | — → Sakib's own list of misread → meant, plus extra formulas | his common misreads |
+| `_shared/ink/helper/ink-helper.ps1` | — → also serves the decks read-only at http://localhost:5071/ (deck list at /); `Start Ink Helper.cmd` opens it | the page and helper on one address: no browser "local network" blocking (Sakib's test page could not save from file://) |
+| Ch3 help panel | — → C, hold Space, Ctrl+Z text-to-ink lines | new keys |
+
+### Stage 4: fonts, PDF export, all 12 decks (2026-12-11)
+
+| Where | Old → new | Reason |
+|---|---|---|
+| `_shared/ink/fonts/` (new) | — → Caveat, Patrick Hand, Kalam, Architects Daughter (.ttf, SIL OFL 1.1, licence files beside them, from github.com/google/fonts) + `fonts.css`; slot for Sakib's own `my-handwriting.ttf` | 4 free handwriting fonts, offline; Sakib OK'd the download ("go Stage 4") |
+| `_shared/ink/ink.js` | Ink Free only → **Ff** button picks the font for new text (default Caveat) | look |
+| `_shared/ink/ink.js`, `tools/export-pdf.js` (new), helper `/export` | — → **PDF** button: whole lesson, every slide in its final state with ink (+ added whiteboards), saved to `chNN-…/exports/chNN-…-annotated-<date>.pdf` | export per lesson |
+| `_shared/ink/ink.js` | toolbar one column → two columns when the screen is short | it no longer ran off a 720 px screen |
+| `_shared/ink/ink.js` | pen drew on `.ctrl` panels → pen works the controls there (as the old pen did) | Ch1–Ch12 sliders |
+| `_shared/ink/chem-pick.js` | "2NH3+ H2O" → NH₃⁺ → "2NH₃ + H₂O" (a + stuck to a known neutral formula before another species is the plus sign) | seen in the PDF test |
+| `ch01`, `ch02`, `ch04`–`ch12` `slides/index.html` | old built-in pen (canvas#ink, laser, pen buttons, P M E L V Z C keys) → removed; Catalyze Ink loaded with one line; help panel lists the new keys. C (was clear) → X clears; C converts | one shared pen for every deck |
+| `_shared/ink/tools/swap-old-pen.py` | — → also handles Ch1's older layout and Ch2's laser line inside its animation loop | rollout |
+| `_shared/ink/README.md` (new) | — → how to start, keys, conversion, corrections, fonts, PDF, saving | README |

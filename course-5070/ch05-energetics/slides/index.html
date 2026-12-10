@@ -17,7 +17,6 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;background:#dfe3ea;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-#stage.pen{cursor:crosshair}
 .slide{position:absolute;inset:0;padding:54px 80px 100px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .slide.active{opacity:1;visibility:visible}
 .slide.blank{background-image:linear-gradient(#0021410d 1px,transparent 1px),linear-gradient(90deg,#0021410d 1px,transparent 1px);background-size:50px 50px}
@@ -154,8 +153,6 @@ svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 #help div{background:#fff;border-radius:18px;padding:28px 34px;max-width:min(700px,92vw);font-size:16px;line-height:1.9;color:var(--text)}
 #help kbd{display:inline-block;min-width:28px;text-align:center;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin-right:6px;font-family:inherit}
 #help h3{font-size:22px}
-#ink,#laser{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
-#ink{z-index:50}#laser{z-index:51}
 @media (prefers-reduced-motion:reduce){.slide,.f{transition:none}.spin,.bub{animation:none}}
 .we{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:0 0 12px}
 .spec{transition:color .4s}
@@ -570,23 +567,9 @@ svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
   <p class="tag">Worked examples and notes</p>
 </section>
 
-<canvas id="ink" width="3200" height="1800"></canvas>
-<canvas id="laser" width="3200" height="1800"></canvas>
 </div>
 
 <div id="bar">
-  <button data-t="cursor" title="Cursor (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
-  <button data-t="pen" title="Pen (P)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
-  <button data-t="hl" title="Highlighter (M)"><svg viewBox="0 0 24 24"><path d="M9 15l-3 3h5l1-1"/><path d="M9 15l8-11 4 3-8 11z"/></svg></button>
-  <button data-t="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/></svg></button>
-  <button data-t="laser" title="Laser pointer (L)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
-  <span class="sep"></span>
-  <span id="colors" style="display:flex;gap:2px"></span>
-  <span class="sep"></span>
-  <span id="sizes" style="display:flex;gap:2px"></span>
-  <span class="sep"></span>
-  <button id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
-  <button id="clear" title="Clear this slide (C)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
   <button id="addBlank" title="New blank board after this slide (B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 9v6M9 12h6"/></svg></button>
   <span class="sep"></span>
   <button id="home" title="Contents (Home)"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
@@ -601,11 +584,12 @@ svg text{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 <div id="help"><div>
   <h3>Recording shortcuts</h3>
   <kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next step or slide &nbsp; <kbd>←</kbd><kbd>PgUp</kbd> back &nbsp; <kbd>Home</kbd> contents<br>
-  <kbd>P</kbd> pen &nbsp; <kbd>M</kbd> highlighter &nbsp; <kbd>E</kbd> eraser &nbsp; <kbd>L</kbd> laser &nbsp; <kbd>V</kbd> cursor<br>
-  <kbd>1</kbd>–<kbd>5</kbd> pen colour &nbsp; <kbd>[</kbd> <kbd>]</kbd> thinner / thicker<br>
-  <kbd>Z</kbd> undo &nbsp; <kbd>C</kbd> clear slide &nbsp; <kbd>B</kbd> new blank board<br>
+  <kbd>P</kbd> pen on/off &nbsp; <kbd>M</kbd> gold highlighter &nbsp; <kbd>E</kbd> eraser (or the pen's back end) &nbsp; <kbd>L</kbd> laser<br>
+  <kbd>1</kbd>–<kbd>5</kbd> navy, gold, red, black, white &nbsp; <kbd>[</kbd> <kbd>]</kbd> thinner / thicker<br>
+  <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo (also text back to ink) &nbsp; <kbd>X</kbd> clear slide &nbsp; <kbd>B</kbd> new blank board<br>
+  Writing turns into neat text after a 1 s pause &nbsp; <kbd>C</kbd> convert now &nbsp; hold <kbd>Space</kbd> while writing = keep it as ink<br>
   <kbd>F</kbd> full screen &nbsp; <kbd>H</kbd> hide or show toolbar &nbsp; <kbd>?</kbd> this help<br>
-  <span style="color:var(--mute)">Buttons, sliders and 3D models keep working while the pen is on. In a multiple-choice question, press → to reveal the answer, or tap an option. Writing stays on each slide until you reload.</span>
+  <span style="color:var(--mute)">Only the pen writes; the mouse still clicks buttons, sliders and 3D models. Tap the pen on the left or right edge of the slide to go back or forward. Writing is saved per slide and comes back after a reload (Catalyze Ink).</span>
 </div></div>
 
 <script>
@@ -864,7 +848,7 @@ function go(i,all){
   slides[cur].classList.remove('active');cur=i;const s=slides[cur];s.classList.add('active');
   frags(s).forEach(f=>f.classList.toggle('on',!!all));
   if(s.querySelector('#cfgGrid'))syncCfg();
-  refresh();renderInk();
+  refresh();
 }
 function syncCfg(){const cards=$$('#cfgGrid .card');cards.forEach((c,i)=>{if(i%5){const lead=cards[i-i%5];c.style.opacity=lead.classList.contains('on')?1:0;c.style.transition='opacity .45s'}})}
 function next(){const f=slides[cur].querySelector('.f:not(.on)');if(f){f.classList.add('on');syncCfg()}else go(cur+1,false)}
@@ -873,61 +857,13 @@ refresh();slides[0].classList.add('active');
 const goId=id=>{const i=slides.findIndex(s=>s.id===id);if(i>=0)go(i,false)};
 $$('[data-go]').forEach(b=>b.onclick=()=>goId(b.dataset.go));
 
-/* ---------- ink ---------- */
-const ink=$('#ink'),ic=ink.getContext('2d'),las=$('#laser'),lc=las.getContext('2d');
-ic.setTransform(2,0,0,2,0,0);lc.setTransform(2,0,0,2,0,0);
-const COLORS=['#002141','#d6342c','#1f6feb','#16935a','#c1954b'],SIZES=[3,5,9];
-let tool='pen',color=COLORS[0],size=SIZES[1],drawing=null,erasing=false,laserPts=[];
-const inks={},undos={};
-const sid=()=>slides[cur].dataset.id;
-const strokes=()=>inks[sid()]||(inks[sid()]=[]);
-const snap=()=>(undos[sid()]||(undos[sid()]=[])).push(strokes().slice());
-function drawStroke(s){
-  const P=s.pts;ic.save();ic.lineCap=ic.lineJoin='round';ic.strokeStyle=ic.fillStyle=s.c;
-  if(s.t==='hl'){ic.globalAlpha=.35;ic.lineWidth=s.s*5;ic.beginPath();ic.moveTo(P[0][0],P[0][1]);for(const p of P)ic.lineTo(p[0],p[1]);ic.stroke()}
-  else if(P.length<2){ic.beginPath();ic.arc(P[0][0],P[0][1],s.s*(0.35+P[0][2]*1.3)/2,0,6.283);ic.fill()}
-  else for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];ic.lineWidth=s.s*(0.35+(a[2]+b[2])*0.65);ic.beginPath();ic.moveTo(a[0],a[1]);ic.lineTo(b[0],b[1]);ic.stroke()}
-  ic.restore();
-}
-function renderInk(){ic.clearRect(0,0,1600,900);for(const s of strokes())drawStroke(s)}
-const pt=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*900,e.pointerType==='pen'&&e.pressure>0?e.pressure:0.5]};
-function eraseAt(p){const S=strokes(),keep=S.filter(s=>!s.pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<18+s.s));if(keep.length!==S.length){inks[sid()]=keep;renderInk()}}
-stage.addEventListener('pointerdown',e=>{
-  if(tool==='cursor'||e.target.closest('.ctrl'))return;
-  e.preventDefault();stage.setPointerCapture(e.pointerId);const p=pt(e);
-  if(tool==='pen'||tool==='hl'){snap();drawing={t:tool,c:tool==='hl'?(color===COLORS[0]?'#ffd400':color):color,s:size,pts:[p]};strokes().push(drawing);renderInk()}
-  else if(tool==='eraser'){snap();erasing=true;eraseAt(p)}
-});
-stage.addEventListener('pointermove',e=>{
-  if(tool==='laser'){laserPts.push([...pt(e),performance.now()]);return}
-  if(drawing){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)drawing.pts.push(pt(ev));renderInk()}
-  else if(erasing)eraseAt(pt(e));
-});
-const end=()=>{drawing=null;erasing=false};
-stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
-stage.addEventListener('pointerleave',()=>{if(tool==='laser')laserPts=[]});
-function drawLaser(t){
-  lc.clearRect(0,0,1600,900);laserPts=laserPts.filter(p=>t-p[3]<350);if(!laserPts.length)return;
-  lc.lineCap='round';for(let i=1;i<laserPts.length;i++){const a=laserPts[i-1],b=laserPts[i],k=1-(t-b[3])/350;lc.strokeStyle=`rgba(230,40,40,${k*.7})`;lc.lineWidth=10*k;lc.beginPath();lc.moveTo(a[0],a[1]);lc.lineTo(b[0],b[1]);lc.stroke()}
-  const h=laserPts[laserPts.length-1];lc.fillStyle='rgba(230,40,40,.3)';lc.beginPath();lc.arc(h[0],h[1],18,0,6.283);lc.fill();lc.fillStyle='#e62828';lc.beginPath();lc.arc(h[0],h[1],8,0,6.283);lc.fill();
-}
-
-/* ---------- toolbar ---------- */
-$('#colors').innerHTML=COLORS.map((c,i)=>`<button data-c="${i}" title="Colour ${i+1}"><span class="sw" style="background:${c}"></span></button>`).join('');
-$('#sizes').innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" title="Size"><span class="sz" style="width:${4+s*1.4}px;height:${4+s*1.4}px"></span></button>`).join('');
-function setTool(t){tool=t;stage.classList.toggle('pen',t!=='cursor');if(t!=='laser')laserPts=[];$$('#bar [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
-function setColor(i){color=COLORS[i];$$('#bar [data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));if(tool!=='hl')setTool('pen')}
-function setSize(i){size=SIZES[i];$$('#bar [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===i))}
-function undo(){const u=undos[sid()];if(u&&u.length){inks[sid()]=u.pop();renderInk()}}
-function clearInk(){if(!strokes().length)return;snap();inks[sid()]=[];renderInk()}
+/* ---------- toolbar (pen tools now live in Catalyze Ink: _shared/ink/ink.js) ---------- */
 function addBlank(){const s=document.createElement('section');s.className='slide blank';s.innerHTML='<p class="tag">Whiteboard</p>';slides[cur].after(s);refresh();go(cur+1,false)}
 function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 $('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.t)setTool(b.dataset.t);else if(b.dataset.c)setColor(+b.dataset.c);else if(b.dataset.s)setSize(+b.dataset.s);
-  else ({undo,clear:clearInk,addBlank,prev,next,home:()=>go(0,false),fs:fullscreen,hideBar:()=>$('#bar').classList.add('hide'),helpBtn:()=>$('#help').classList.toggle('on')})[b.id]?.();
+  ({addBlank,prev,next,home:()=>go(0,false),fs:fullscreen,hideBar:()=>$('#bar').classList.add('hide'),helpBtn:()=>$('#help').classList.toggle('on')})[b.id]?.();
   b.blur()});
 $('#help').onclick=()=>$('#help').classList.remove('on');
-setTool('pen');setColor(0);setSize(1);
 document.addEventListener('pointerup',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')a.blur()});
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT')return;
@@ -935,13 +871,8 @@ document.addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
   else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
   else if(k==='Home'){e.preventDefault();go(0,false)}
-  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();undo()}
   else if(e.ctrlKey||e.metaKey||e.altKey)return;
-  else if(k==='p'||k==='P')setTool('pen');else if(k==='m'||k==='M')setTool('hl');else if(k==='e'||k==='E')setTool('eraser');
-  else if(k==='l'||k==='L')setTool('laser');else if(k==='v'||k==='V')setTool('cursor');
-  else if(k>='1'&&k<='5')setColor(+k-1);
-  else if(k==='[')setSize(Math.max(0,SIZES.indexOf(size)-1));else if(k===']')setSize(Math.min(2,SIZES.indexOf(size)+1));
-  else if(k==='z'||k==='Z')undo();else if(k==='c'||k==='C')clearInk();else if(k==='b'||k==='B')addBlank();
+  else if(k==='b'||k==='B')addBlank();
   else if(k==='f'||k==='F')fullscreen();else if(k==='h'||k==='H')$('#bar').classList.toggle('hide');
   else if(k==='?'||k==='/')$('#help').classList.toggle('on');else if(k==='Escape')$('#help').classList.remove('on');
 });
@@ -949,9 +880,10 @@ document.addEventListener('keydown',e=>{
 if(location.hash)goId(location.hash.slice(1));
 addEventListener('hashchange',()=>goId(location.hash.slice(1)));
 /* ---------- loop ---------- */
-function loop(t){drawLaser(t);TICK.forEach(f=>f(t));requestAnimationFrame(loop)}
+function loop(t){TICK.forEach(f=>f(t));requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 }
 </script>
+<script src="../../_shared/ink/ink.js"></script>
 </body>
 </html>

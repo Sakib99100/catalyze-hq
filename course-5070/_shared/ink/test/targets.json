@@ -1,0 +1,11 @@
+[
+  {"id": "h2o",       "target": "H2O",                                   "markup": "H_2O"},
+  {"id": "equation",  "target": "CaO + 2NH4Cl → CaCl2 + 2NH3 + H2O",     "markup": "CaO + 2NH_4Cl -> CaCl_2 + 2NH_3 + H_2O"},
+  {"id": "mol",       "target": "0.0400 mol",                            "markup": "0.0400 mol"},
+  {"id": "volume",    "target": "24 000 cm3",                            "markup": "24 000 cm^3"},
+  {"id": "iron-ion",  "target": "Fe3+",                                  "markup": "Fe^3+"},
+  {"id": "ph",        "target": "pH = 7",                                "markup": "pH = 7"},
+  {"id": "endo",      "target": "endothermic",                           "markup": "endothermic"},
+  {"id": "rtp",       "target": "r.t.p.",                                "markup": "r.t.p."},
+  {"id": "sentence",  "target": "Magnesium burns with a bright white flame", "markup": "Magnesium burns with a bright white flame"}
+]

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalyze Ink: handwriting test</title>
+<style>
+:root{--navy:#002141;--gold:#E3B55B;--cream:#F6F1E7}
+html,body{height:100%;margin:0;background:#dfe3ea;font-family:system-ui,"Segoe UI",sans-serif;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:#fbfaf7;touch-action:none;user-select:none}
+#top{position:absolute;left:60px;right:60px;top:34px;display:flex;align-items:baseline;gap:24px;color:var(--navy)}
+#top .n{font-size:22px;color:#946c2c;font-weight:600;min-width:120px}
+#top .w{font-size:24px}
+#top .t{font-size:46px;font-weight:800}
+#lines{position:absolute;left:60px;right:60px;top:250px;height:400px;background-image:linear-gradient(#00214114 1px,transparent 1px);background-size:100% 100px;border-top:1px solid #00214114}
+canvas{position:absolute;left:0;top:0;width:1600px;height:900px}
+#res{position:absolute;left:60px;right:60px;bottom:110px;font-size:22px;color:#5d6779;min-height:30px}
+#res b{color:var(--navy)}
+#bar{position:absolute;left:60px;right:60px;bottom:34px;display:flex;gap:14px;align-items:center}
+button{font:600 22px system-ui,sans-serif;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:12px 26px;cursor:pointer}
+button.pri{background:var(--navy);color:#fff}
+#bar .sp{flex:1}
+#status{font-size:18px;color:#5d6779}
+#help{position:absolute;inset:0;background:#fbfaf7;display:flex;flex-direction:column;justify-content:center;padding:0 140px;color:var(--navy);font-size:28px;line-height:1.5}
+#help h1{font-size:52px;margin:0 0 20px}
+#help.hide{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="top"><span class="n" id="num"></span><span class="w">Write:</span><span class="t" id="tgt"></span></div>
+  <div id="lines"></div>
+  <canvas id="cv" width="3200" height="1800"></canvas>
+  <div id="res"></div>
+  <div id="bar">
+    <button id="back">← Back</button><button id="clear">Clear (X)</button><span class="sp"></span>
+    <span id="status"></span><button id="mouse">Mouse draws: off</button><button id="next" class="pri">Done, next →</button>
+  </div>
+  <div id="help">
+    <h1>Handwriting test</h1>
+    <p>You will see 9 short things to write, twice each (18 in all, about 5 minutes).</p>
+    <p>Write each one <b>the way you write on the slides while teaching</b>: same size, same speed, same habits (your arrows, subscripts, charges). Don't write extra neatly.</p>
+    <p>Write on the lines. Then tap <b>Done, next</b> (or press →). <b>X</b> clears if you make a mistake.</p>
+    <p style="font-size:22px;color:#5d6779">The Ink helper must be running (Start Ink Helper.cmd). Your writing is saved in course-5070/_shared/ink/test/samples/.</p>
+    <p><button class="pri" id="go">Start</button></p>
+  </div>
+</div>
+<script src="../vocab.js"></script>
+<script src="../chem-pick.js"></script>
+<script>
+const TARGETS = [
+  ['h2o', 'H2O', 'H<sub>2</sub>O'],
+  ['equation', 'CaO + 2NH4Cl → CaCl2 + 2NH3 + H2O', 'CaO + 2NH<sub>4</sub>Cl → CaCl<sub>2</sub> + 2NH<sub>3</sub> + H<sub>2</sub>O'],
+  ['mol', '0.0400 mol', '0.0400 mol'],
+  ['volume', '24 000 cm3', '24 000 cm<sup>3</sup>'],
+  ['iron-ion', 'Fe3+', 'Fe<sup>3+</sup>'],
+  ['ph', 'pH = 7', 'pH = 7'],
+  ['endo', 'endothermic', 'endothermic'],
+  ['rtp', 'r.t.p.', 'r.t.p.'],
+  ['sentence', 'Magnesium burns with a bright white flame', 'Magnesium burns with a bright white flame']];
+const ROUNDS = 2, HELPER = 'http://localhost:5071';
+const order = []; for (let r = 0; r < ROUNDS; r++) TARGETS.forEach(t => order.push(t));
+const name = 'sakib-' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+const data = { writer: 'sakib', kind: 'real', started: new Date().toISOString(), samples: order.map(t => ({ id: t[0], target: t[1], strokes: [] })) };
+let i = 0, live = null, mouseDraws = false;
+const stage = document.getElementById('stage'), cv = document.getElementById('cv'), x = cv.getContext('2d');
+x.setTransform(2, 0, 0, 2, 0, 0); x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#002141';
+function fit() { const s = Math.min(innerWidth / 1600, innerHeight / 900); stage.style.transform = `translate(${(innerWidth - 1600 * s) / 2}px,${(innerHeight - 900 * s) / 2}px) scale(${s})` }
+addEventListener('resize', fit); fit();
+const $ = id => document.getElementById(id);
+function show() {
+  const t = order[i]; $('num').textContent = `${i + 1} of ${order.length}`; $('tgt').innerHTML = t[2];
+  x.clearRect(0, 0, 1600, 900); for (const s of data.samples[i].strokes) draw(s); $('res').innerHTML = '';
+  $('next').textContent = i === order.length - 1 ? 'Done, finish ✓' : 'Done, next →';
+}
+function draw(s) { x.lineWidth = 3.2; x.beginPath(); x.moveTo(s[0], s[1]); for (let k = 2; k < s.length; k += 2) x.lineTo(s[k], s[k + 1]); if (s.length === 2) x.lineTo(s[0] + .1, s[1]); x.stroke() }
+function pt(e) { const r = stage.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 16000) / 10, Math.round((e.clientY - r.top) / r.height * 9000) / 10] }
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('button') || !$('help').classList.contains('hide')) return;
+  if (!(e.pointerType === 'pen' || (e.pointerType === 'mouse' && mouseDraws))) return;
+  e.preventDefault(); stage.setPointerCapture(e.pointerId); live = pt(e); data.samples[i].strokes.push(live); draw(live);
+});
+stage.addEventListener('pointermove', e => {
+  if (!live) return; for (const ev of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) { const p = pt(ev); const n = live.length;
+    if (Math.abs(p[0] - live[n - 2]) + Math.abs(p[1] - live[n - 1]) < 1) continue;
+    x.lineWidth = 3.2; x.beginPath(); x.moveTo(live[n - 2], live[n - 1]); x.lineTo(p[0], p[1]); x.stroke(); live.push(p[0], p[1]) }
+});
+const up = () => { live = null }; stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+async function save() {
+  try { const r = await fetch(HELPER + '/samples?name=' + name, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(data) });
+    $('status').textContent = r.ok ? 'saved ✓' : 'not saved (helper error)' }
+  catch (e) { $('status').textContent = 'NOT saved: start the Ink helper'; localStorage.setItem('cink-samples-' + name, JSON.stringify(data)) }
+}
+async function recognise(k) {
+  const s = data.samples[k]; if (!s.strokes.length) return;
+  try {
+    const t0 = performance.now();
+    const r = await (await fetch(HELPER + '/recognize', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ strokes: s.strokes, modes: ['dict', 'nodict', 'winrt'] }) })).json();
+    const p = CatalyzeChemPick.pick(r), ms = Math.round(performance.now() - t0);
+    s.read = { winrt: r.winrt?.top, dict: r.dict?.top, nodict: r.nodict?.top, chooser: p.text, sure: p.sure, ms };
+    if (k === i - 1 || k === i) $('res').innerHTML = `Last one read as: <b>${p.text.replace(/</g, '&lt;')}</b> ${p.sure ? '' : '(not sure: would stay as ink)'} · ${ms} ms`;
+  } catch (e) { $('res').textContent = 'Could not reach the Ink helper.' }
+}
+async function next() {
+  const k = i; if (i < order.length - 1) { i++; show() } else { finish() }
+  await recognise(k); save();
+}
+function finish() {
+  $('tgt').textContent = 'All done, thank you!'; $('num').textContent = '';
+  x.clearRect(0, 0, 1600, 900); $('next').style.display = 'none'; $('back').style.display = 'none'; $('clear').style.display = 'none';
+  $('res').innerHTML = 'Saved as <b>' + name + '.json</b>. Tell Claude you have finished.';
+}
+/* re-send any test that could not be saved earlier (kept in this browser) */
+(async () => {
+  let keys = []; try { keys = Object.keys(localStorage).filter(k => k.startsWith('cink-samples-')) } catch (e) { return }
+  if (!keys.length) return;
+  let ok = 0;
+  for (const k of keys) {
+    try { const r = await fetch(HELPER + '/samples?name=' + k.slice(13), { method: 'POST', headers: { 'content-type': 'text/plain' }, body: localStorage.getItem(k) });
+      if (r.ok) { ok++; localStorage.removeItem(k) } } catch (e) {}
+  }
+  const box = document.querySelector('#help p:last-child');
+  box.insertAdjacentHTML('beforebegin', ok === keys.length
+    ? `<p style="color:#16935a"><b>✓ Found your earlier test (${ok}) and saved it. Tell Claude; no need to write again.</b></p>`
+    : `<p style="color:#D64545"><b>An earlier test is kept in this browser but the Ink helper is not reachable. Start the helper, then reload this page.</b></p>`);
+})();
+$('next').onclick = next;
+$('back').onclick = () => { if (i > 0) { i--; show() } };
+$('clear').onclick = () => { data.samples[i].strokes = []; show() };
+$('mouse').onclick = () => { mouseDraws = !mouseDraws; $('mouse').textContent = 'Mouse draws: ' + (mouseDraws ? 'on' : 'off') };
+$('go').onclick = () => { $('help').classList.add('hide'); show() };
+addEventListener('keydown', e => {
+  if (!$('help').classList.contains('hide')) return;
+  if (e.key === 'ArrowRight' || e.key === 'Enter') next(); else if (e.key === 'ArrowLeft') $('back').click(); else if (e.key.toLowerCase() === 'x') $('clear').click();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* Catalyze Ink handwriting fonts, bundled for offline use.
+   All four are licensed under the SIL Open Font License 1.1 (see the OFL-*.txt files next to them):
+   free to use, bundle and embed; not to be sold on their own.
+   Source: github.com/google/fonts (ofl/caveat, ofl/patrickhand, ofl/kalam, ofl/architectsdaughter), downloaded 2026-12-11.
+
+   Your own handwriting font: save it in this folder as  my-handwriting.ttf  and pick
+   "My handwriting" with the font button on the Ink toolbar. */
+@font-face { font-family: 'Catalyze Caveat'; src: url('Caveat.ttf') format('truetype'); font-weight: 400 700; font-display: block }
+@font-face { font-family: 'Catalyze Patrick Hand'; src: url('PatrickHand-Regular.ttf') format('truetype'); font-display: block }
+@font-face { font-family: 'Catalyze Kalam'; src: url('Kalam-Regular.ttf') format('truetype'); font-display: block }
+@font-face { font-family: 'Catalyze Architects Daughter'; src: url('ArchitectsDaughter-Regular.ttf') format('truetype'); font-display: block }
+@font-face { font-family: 'Catalyze My Hand'; src: url('my-handwriting.ttf') format('truetype'); font-display: block }

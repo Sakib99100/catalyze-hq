@@ -21,3 +21,8 @@ social/templates/.render-*.html
 
 # Third-party Cambridge mark schemes (31 MB, kept locally only)
 course-5070/00-sources/mark-schemes/
+
+# Catalyze Ink: writing saved while teaching stays on this PC
+course-5070/*/slides/ink.json
+course-5070/*/slides/ink-backups/
+course-5070/*/exports/.export-status.json
