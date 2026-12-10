@@ -46,7 +46,7 @@ Not changed: graphite "delocalised electrons move along the layers" (slide 47). 
 
 | Slide | Old → new | Reason | Source |
 |---|---|---|---|
-| NEW after 41 (before the summary) | "Significant figures, units, working": 3 rules + a worked titration (0.0625 mol/dm³, 3 s.f.) + what ECF saves | your instruction | SYL p. 45 ("number of significant figures for calculated quantities should be the same as the least number … in the raw data"; "a calculated quantity must be accompanied by a correct unit"); MS s26 21 p. 3, general principle 4 (ECF) and "Calculation specific guidance" (missing/wrong unit normally loses the final mark; correct answer with no working gets full credit unless "show your working") |
+| NEW after 41 (before the summary) | "Significant figures, units, working": 3 rules + a worked titration (0.0625 mol/dm³, 3 s.f.) + what ECF saves | your instruction | SYL p. 45 ("number of significant figures for calculated quantities should be the same as the least number … in the raw data"; "a calculated quantity must be accompanied by a correct unit"); MS s26 21 p. 3, general principle 4 (ECF); p. 4, "Calculation specific guidance" (page corrected in Phase 4) (missing/wrong unit normally loses the final mark; correct answer with no working gets full credit unless "show your working") |
 
 Note: the brief said "always 3 s.f.". The syllabus rule is "same s.f. as the least precise data", which is usually 3 in 5070 questions, so the slide says that.
 
@@ -179,3 +179,26 @@ Hand checks: R<sub>f</sub> values 3.6/8.0 = 0.45, 6.4/8.0 = 0.80, 1.6/8.0 = 0.20
 ### Phase 3 check (browser)
 
 The Ch12 deck opened in headless Chromium at 1600×900 and 390×844: **0 console errors, 0 page errors**, 26 slides, all content above the footer. Every interactive part was clicked through (titration steps, chromatogram run + locating agent + R<sub>f</sub> + mistake, all four separation diagrams, Cu²⁺/NH₃ excess, NH₄⁺ warming, Fe²⁺, four anion tests, flame test) and screenshotted. Fixed during the check: a flask-liquid drawing bug, a negative burner height, and overlapping labels on the titration and anion slides.
+
+## Phase 4: premium notes, model chapter Ch3 (`ch03-stoichiometry/`)
+
+All files are new and marked "NEW (Phase 4)". Ch3 is the model chapter for approval before other chapters.
+
+| File | What it is |
+|---|---|
+| `_shared/notes.css`, `_shared/notes.js` | Shared component library: navy bar with logo, sidebar contents with progress ticks (saved in the browser), definition / exam-wording / common-mistakes / tip boxes, worked-example steppers, quick checks, quiz engine with instant feedback, mobile drawer, A4 print styles |
+| `_shared/brand/` | Copies of the Catalyze logos (dark version on navy, plain version in print) |
+| `ch03-stoichiometry/notes-interactive/index.html` | Interactive notes for 3.1–3.3: 21 contents entries, 9 worked examples, 7 tools (atom counter / M<sub>r</sub>, formula builder, equation balancer, mole calculator, gas and concentration converters, limiting reactant, empirical formula solver), SVG diagrams, 15-question quiz |
+| `ch03-stoichiometry/notes-pdf/ch03-stoichiometry-notes.pdf` | 15 A4 pages printed from the same page (tools replaced by worked text, quiz answer key at the end) |
+| `ch03-stoichiometry/practice/ch03-practice.html` | Source for the practice paper (open with `#answers` for the mark scheme) |
+| `ch03-stoichiometry/practice/ch03-practice.pdf`, `ch03-practice-answers.pdf` | 20 original questions, 60 marks; separate answers PDF |
+
+Sources: definitions are syllabus wording (SYL p. 14, 3.1.2–3.1.3; p. 15, 3.2.1–3.2.2, 3.3). Exam-wording boxes: MS s26 21 p. 3 (general principle 4, ECF), p. 4 ("Calculation specific guidance"; "Guidance for chemical equations"), Q2(a) p. 8 (3 s.f.). No past-paper text is used in the practice questions.
+
+Hand checks (notes and practice): M<sub>r</sub> Ca(NO₃)₂ 164, CaCO₃ 100, (NH₄)₂SO₄ 132, CuSO₄·5H₂O 250; % N in NH₄NO₃ 35.0%; 25.0 g CaCO₃ → 14.0 g CaO; 11.0 g CO₂ = 0.250 mol = 1.51 × 10²³ molecules = 6.00 dm³; 5.85 g NaCl in 500 cm³ = 0.200 mol/dm³ (11.7 g/dm³); 0.480 g Mg → 480 cm³ H₂; 2.70 g Al + 7.10 g Cl₂ → Cl₂ limiting, 8.90 g AlCl₃; KOH titration 0.200 mol/dm³; CH₃ → C₂H₆; ZnSO₄·7H₂O; yield 80.0%; purity 80.0%; 40 cm³ CO + 30 cm³ O₂ → 50 cm³.
+
+Correction: the Phase 1 row "Significant figures, units, working" cited "Calculation specific guidance" as p. 3; it is on p. 4 (ECF stays p. 3). Fixed in that row.
+
+### Phase 4 check
+
+Notes page opened in headless Chromium at 1440×900 and 390×844: 0 console errors, 0 page errors, no page wider than the screen (wide diagrams scroll sideways inside their box on phones). Every tool and diagram was screenshotted. All three PDFs were rendered to images and checked. Fixed during the check: mobile overflow from a 4-column grid and a no-wrap equation, overlapping mole-map labels, limiting-reactant labels cut off, formula-builder drawing too small on phones and missing in print, practice paper missing answer space in Q1, 5, 6, 7.

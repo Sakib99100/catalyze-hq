@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 Stoichiometry · Interactive notes · Catalyze Academy</title>
+<link rel="icon" href="../../_shared/brand/catalyze-icon.svg">
+<link rel="stylesheet" href="../../_shared/notes.css">
+<style>
+/* Chapter 3 only */
+.fb-svg text{font-family:inherit}
+.bal-tab td,.bal-tab th{text-align:center}
+.bal-sp{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #d5dae2;border-radius:12px;padding:4px 6px;margin:3px 0}
+.bal-sp button{width:28px;height:28px;border-radius:8px;border:1px solid #cfd5de;background:var(--cream);font:inherit;font-weight:700;cursor:pointer;color:var(--navy)}
+.bal-sp .c{min-width:22px;text-align:center;font-weight:700;color:var(--goldd);font-size:19px}
+.bal-sp .f{font-weight:600;color:var(--navy);font-size:18px;padding:0 4px}
+.bal-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:20px;color:var(--navy)}
+.emp-row{display:flex;gap:8px;align-items:center;margin:4px 0}
+.emp-row select{width:90px}
+.emp-row input{width:110px!important}
+</style>
+</head>
+<body data-page="5070-ch03-notes">
+<!-- NEW (Phase 4): Chapter 3 interactive notes, the model chapter. Content follows the 5070 syllabus 2026-2028, 3.1-3.3 (pp. 14-15). -->
+<header class="nt-top">
+  <img class="logo" src="../../_shared/brand/catalyze-logo-horizontal-dark.svg" alt="Catalyze Academy">
+  <div class="t"><small>O Level Chemistry 5070</small>Chapter 3 · Stoichiometry</div>
+  <span class="pct nt-pct"></span>
+  <button class="nt-menu" type="button">Contents</button>
+  <div class="nt-prog"></div>
+</header>
+
+<div class="nt-wrap">
+<nav class="nt-toc" aria-label="Contents">
+  <h4>Contents</h4>
+  <ol id="nt-toc-list"></ol>
+  <div class="meter"><i class="nt-meter-i"></i></div>
+  <div class="mtxt nt-meter-t"></div>
+  <button class="reset" type="button">Reset progress</button>
+</nav>
+
+<main>
+<div class="nt-print-head"><img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy"><span>O Level Chemistry 5070 · Chapter 3 Stoichiometry · Notes</span></div>
+
+<div class="nt-hero">
+  <div class="k">Cambridge O Level Chemistry 5070 · Chapter 3</div>
+  <h1>Stoichiometry</h1>
+  <p>Formulae and equations, relative masses, and the mole. Every chemical calculation in the exam goes through one idea: <b style="color:var(--gold)">moles</b>.</p>
+  <div class="chips"><span>3.1 Formulae</span><span>3.2 Relative masses</span><span>3.3 The mole</span><span>Exam wording</span><span>15-question quiz</span></div>
+  <div class="nt-credit">Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</div>
+</div>
+
+<!-- ======================= 3.1 ======================= -->
+<section id="s31" data-toc="3.1 Formulae">
+  <h2><span class="no">3.1</span>Formulae</h2>
+  <p class="lead">Read a formula, build one from ion charges, and write balanced equations with state symbols.</p>
+  <span class="nt-syl">Syllabus 3.1.1–3.1.7 · p. 14</span>
+
+  <h3 id="s31a" data-toc="Reading a formula">Reading a formula</h3>
+  <p>A formula tells you which elements are present and how many atoms of each. Three rules:</p>
+  <ul>
+    <li>A small number <b>after a symbol</b> counts that atom only: in H₂O there are 2 H and 1 O.</li>
+    <li>A small number <b>after a bracket</b> multiplies everything inside: Ca(OH)₂ has 1 Ca, 2 O and 2 H.</li>
+    <li>A big number <b>in front</b> multiplies the whole formula: 3H₂O is 6 H and 3 O.</li>
+  </ul>
+  <div class="nt-int" id="atomInt">
+    <div class="h">Try it · atom counter and formula mass calculator</div>
+    <div class="nt-row"><label for="atF">Formula</label><input type="text" id="atF" value="Ca(OH)2" style="width:200px" autocomplete="off" spellcheck="false">
+      <button class="nt-btn" type="button" data-f="H2SO4">H₂SO₄</button><button class="nt-btn" type="button" data-f="(NH4)2SO4">(NH₄)₂SO₄</button><button class="nt-btn" type="button" data-f="Al2(SO4)3">Al₂(SO₄)₃</button><button class="nt-btn" type="button" data-f="CuSO4.5H2O">CuSO₄·5H₂O</button></div>
+    <div class="nt-out" id="atOut"></div>
+    <p class="nt-print-only">Online, type any formula (e.g. Al₂(SO₄)₃) to count its atoms and work out its M<sub>r</sub>.</p>
+  </div>
+
+  <h3 id="s31b" data-toc="Molecular and empirical formulae">Molecular and empirical formulae</h3>
+  <div class="nt-box nt-key"><div class="h">Definitions</div>
+    <p><b>Molecular formula:</b> the number and type of different atoms in one molecule.</p>
+    <p><b>Empirical formula:</b> the simplest whole number ratio of the different atoms or ions in a compound.</p>
+    <span class="nt-src">Syllabus wording, 3.1.2–3.1.3, p. 14</span></div>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Compound</th><th>Molecular formula</th><th>Divide by</th><th>Empirical formula</th></tr>
+    <tr><td>butane</td><td>C₄H₁₀</td><td>2</td><td>C₂H₅</td></tr>
+    <tr><td>glucose</td><td>C₆H₁₂O₆</td><td>6</td><td>CH₂O</td></tr>
+    <tr><td>ethanoic acid</td><td>C₂H₄O₂</td><td>2</td><td>CH₂O</td></tr>
+    <tr><td>ethene</td><td>C₂H₄</td><td>2</td><td>CH₂</td></tr>
+    <tr><td>water</td><td>H₂O</td><td>—</td><td>H₂O (already simplest)</td></tr>
+  </table></div>
+  <p>Ionic compounds are giant lattices, not molecules, so their formula is always the empirical formula: NaCl, MgO, CaF₂.</p>
+
+  <h3 id="s31c" data-toc="Formula from a model">Formula from a model or diagram</h3>
+  <p>Count each kind of atom or ion in the diagram, then write the simplest ratio.</p>
+  <figure class="wide">
+    <svg viewBox="0 0 760 230" width="760" role="img" aria-label="Left: a ball model of a molecule with 2 carbon, 6 hydrogen and 1 oxygen atoms. Right: part of an ionic lattice with 4 calcium ions and 8 fluoride ions.">
+      <rect x="0" y="0" width="760" height="230" rx="16" fill="#fbf8f1"/>
+      <g stroke="#5d6779" stroke-width="4">
+        <path d="M130 115H210M210 115H290M130 115L90 70M130 115L90 160M130 115L130 50M210 115L210 50M210 115L210 180M290 115L330 70"/>
+      </g>
+      <g stroke="#002141" stroke-width="2">
+        <circle cx="130" cy="115" r="24" fill="#2b2f38"/><circle cx="210" cy="115" r="24" fill="#2b2f38"/><circle cx="290" cy="115" r="22" fill="#D95B4F"/>
+        <circle cx="90" cy="70" r="14" fill="#fff"/><circle cx="90" cy="160" r="14" fill="#fff"/><circle cx="130" cy="50" r="14" fill="#fff"/><circle cx="210" cy="50" r="14" fill="#fff"/><circle cx="210" cy="180" r="14" fill="#fff"/><circle cx="330" cy="70" r="14" fill="#fff"/>
+      </g>
+      <g font-size="15" font-weight="700" text-anchor="middle" fill="#fff"><text x="130" y="120">C</text><text x="210" y="120">C</text><text x="290" y="120">O</text></g>
+      <g font-size="12" font-weight="700" text-anchor="middle" fill="#002141"><text x="90" y="74">H</text><text x="90" y="164">H</text><text x="130" y="54">H</text><text x="210" y="54">H</text><text x="210" y="184">H</text><text x="330" y="74">H</text></g>
+      <text x="210" y="218" text-anchor="middle" font-size="15" fill="#5d6779">A: a molecule</text>
+      <g>
+        <circle cx="470" cy="70" r="22" fill="#6F8EB1"/><circle cx="590" cy="70" r="22" fill="#6F8EB1"/><circle cx="470" cy="160" r="22" fill="#6F8EB1"/><circle cx="590" cy="160" r="22" fill="#6F8EB1"/>
+        <g fill="#E3B55B" stroke="#9a7128" stroke-width="1.5"><circle cx="530" cy="70" r="13"/><circle cx="650" cy="70" r="13"/><circle cx="530" cy="160" r="13"/><circle cx="650" cy="160" r="13"/><circle cx="470" cy="115" r="13"/><circle cx="590" cy="115" r="13"/><circle cx="530" cy="115" r="13"/><circle cx="650" cy="115" r="13"/></g>
+        <g font-size="12" font-weight="700" text-anchor="middle" fill="#fff"><text x="470" y="74">Ca²⁺</text><text x="590" y="74">Ca²⁺</text><text x="470" y="164">Ca²⁺</text><text x="590" y="164">Ca²⁺</text></g>
+        <g font-size="10" font-weight="700" text-anchor="middle" fill="#002141"><text x="530" y="74">F⁻</text><text x="650" y="74">F⁻</text><text x="530" y="164">F⁻</text><text x="650" y="164">F⁻</text><text x="470" y="119">F⁻</text><text x="590" y="119">F⁻</text><text x="530" y="119">F⁻</text><text x="650" y="119">F⁻</text></g>
+      </g>
+      <text x="560" y="218" text-anchor="middle" font-size="15" fill="#5d6779">B: part of an ionic lattice</text>
+    </svg>
+    <figcaption>Count, then simplify. A molecule keeps its real numbers; a lattice gives a ratio.</figcaption>
+  </figure>
+  <div class="nt-check"><span class="lbl">Quick check</span>Write the formula for A and for B.
+    <div class="nt-ans">A: 2 C, 6 H, 1 O → <b>C₂H₆O</b> (ethanol). B: 4 Ca²⁺ and 8 F⁻ → ratio 1 : 2 → <b>CaF₂</b> (charges: +2 and 2 × −1 = 0 ✓).</div></div>
+
+  <h3 id="s31d" data-toc="Ions and ionic formulae">Ions and ionic formulae</h3>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Charge</th><th>Positive ions</th><th>Negative ions</th></tr>
+    <tr><td>1</td><td>Li⁺, Na⁺, K⁺, Ag⁺, ammonium NH₄⁺</td><td>F⁻, Cl⁻, Br⁻, I⁻, hydroxide OH⁻, nitrate NO₃⁻</td></tr>
+    <tr><td>2</td><td>Mg²⁺, Ca²⁺, Ba²⁺, Cu²⁺, Zn²⁺, Fe²⁺</td><td>oxide O²⁻, sulfide S²⁻, sulfate SO₄²⁻, carbonate CO₃²⁻</td></tr>
+    <tr><td>3</td><td>Al³⁺, Fe³⁺</td><td>nitride N³⁻, phosphate PO₄³⁻</td></tr>
+  </table></div>
+  <p>The total positive charge must equal the total negative charge. A Roman numeral gives the charge on the metal ion: iron(III) is Fe³⁺. A group ion such as SO₄²⁻ stays together; put it in brackets when you need more than one: Al₂(SO₄)₃.</p>
+  <div class="nt-int" id="fbInt">
+    <div class="h">Try it · formula builder</div>
+    <div class="nt-row"><label for="fbC">Positive ion</label><select id="fbC"></select><label for="fbA">Negative ion</label><select id="fbA"></select></div>
+    <svg id="fbSvg" class="fb-svg nt-keep" viewBox="0 0 760 200" width="760" role="img" aria-label="Charge blocks for the chosen ions"></svg>
+    <div class="nt-out" id="fbOut"></div>
+    <p class="nt-print-only">Example: Al³⁺ and SO₄²⁻. Lowest common multiple of 3 and 2 is 6: 2 × (+3) = +6 and 3 × (−2) = −6, so the formula is Al₂(SO₄)₃.</p>
+  </div>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>Write the formula of <b>aluminium sulfide</b>.</div><div class="steps">
+    <div class="nt-step">Ions: aluminium is in Group III → Al³⁺; sulfur is in Group VI → S²⁻.</div>
+    <div class="nt-step">Lowest common multiple of 3 and 2 is 6. Al: 6 ÷ 3 = 2 ions. S: 6 ÷ 2 = 3 ions.</div>
+    <div class="nt-step">Check: 2 × (+3) + 3 × (−2) = +6 − 6 = 0 ✓</div>
+    <div class="nt-step ans"><b>Al₂S₃</b></div></div></div>
+
+  <h3 id="s31e" data-toc="Names and word equations">Names and word equations</h3>
+  <ul>
+    <li><b>Metal + non-metal:</b> metal first; the non-metal ends in <b>-ide</b>: sodium chloride, magnesium oxide.</li>
+    <li><b>Group ions keep their names:</b> calcium carbonate CaCO₃, copper(II) sulfate CuSO₄, potassium nitrate KNO₃.</li>
+    <li><b>Word equation:</b> reactants → products. <span style="color:var(--navy);font-weight:600">magnesium + hydrochloric acid → magnesium chloride + hydrogen</span></li>
+  </ul>
+
+  <h3 id="s31f" data-toc="Balancing equations">Balancing equations</h3>
+  <p>Atoms are not created or destroyed, so each element must have the same number of atoms on both sides. Change only the <b>big numbers in front</b>, never the small numbers inside a formula.</p>
+  <div class="nt-int" id="balInt">
+    <div class="h">Try it · equation balancer</div>
+    <div class="nt-row" id="balPick"></div>
+    <div class="bal-line" id="balEq" style="margin:10px 0"></div>
+    <div class="nt-scroll"><table class="nt-table bal-tab" id="balTab"></table></div>
+    <div class="nt-out" id="balOut"></div>
+    <p class="nt-print-only">Online, press + and − in front of each formula until every element balances. Example: CH₄ + 2O₂ → CO₂ + 2H₂O (C 1 = 1, H 4 = 4, O 4 = 2 + 2).</p>
+  </div>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>Aluminium burns in chlorine to form aluminium chloride. Write the balanced equation with state symbols.</div><div class="steps">
+    <div class="nt-step">Formulae: aluminium is Al(s); chlorine is diatomic, Cl₂(g); Al³⁺ + Cl⁻ gives AlCl₃(s).</div>
+    <div class="nt-step">Unbalanced: Al + Cl₂ → AlCl₃. Chlorine: 2 on the left, 3 on the right. Make both 6: 3Cl₂ and 2AlCl₃.</div>
+    <div class="nt-step">Now 2 Al on the right, so put 2Al on the left.</div>
+    <div class="nt-step ans"><b>2Al(s) + 3Cl₂(g) → 2AlCl₃(s)</b></div></div></div>
+
+  <h3 id="s31g" data-toc="State symbols and ionic equations">State symbols and ionic equations</h3>
+  <div class="nt-grid4">
+    <div class="nt-card"><h4>(s) solid</h4>metals, most ionic compounds, precipitates</div>
+    <div class="nt-card"><h4>(l) liquid</h4>water, bromine, pure ethanol</div>
+    <div class="nt-card"><h4>(g) gas</h4>O₂, CO₂, H₂, Cl₂</div>
+    <div class="nt-card"><h4>(aq) aqueous</h4>dissolved in water: acids, alkalis, soluble salts</div>
+  </div>
+  <p>An <b>ionic equation</b> shows only the particles that change. Split soluble ionic compounds into ions, then cross out the <b>spectator ions</b> that are the same on both sides.</p>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>Write the ionic equation for: AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)</div><div class="steps">
+    <div class="nt-step">Split the aqueous ionic compounds: Ag⁺(aq) + NO₃⁻(aq) + Na⁺(aq) + Cl⁻(aq) → AgCl(s) + Na⁺(aq) + NO₃⁻(aq). The precipitate AgCl(s) stays together.</div>
+    <div class="nt-step">Na⁺ and NO₃⁻ are unchanged on both sides: they are spectator ions. Cross them out.</div>
+    <div class="nt-step ans"><b>Ag⁺(aq) + Cl⁻(aq) → AgCl(s)</b></div></div></div>
+
+  <div class="nt-box nt-exam"><div class="h">Exam wording · equations</div>
+    <ul>
+      <li>Correct <b>multiples or fractions</b> of the coefficients are accepted unless the mark scheme says otherwise (e.g. 4Al + 6Cl₂ → 4AlCl₃ still balances).</li>
+      <li>State symbols are <b>ignored unless the question asks for them</b>. If the question says “include state symbols”, they are marked: learn them.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 21, “Guidance for chemical equations”, p. 4</span></div>
+  <div class="nt-box nt-mistake"><div class="h">Common mistakes</div>
+    <ul>
+      <li><span class="x">✗</span> Balancing by changing a formula (H₂O → H₂O₂). <span class="y">✓</span> Only change the numbers in front.</li>
+      <li><span class="x">✗</span> Writing hydrogen or oxygen as H or O. <span class="y">✓</span> H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂ are diatomic.</li>
+      <li><span class="x">✗</span> Forgetting brackets: AlSO₄₃. <span class="y">✓</span> Al₂(SO₄)₃.</li>
+      <li><span class="x">✗</span> Writing a precipitate as (aq). <span class="y">✓</span> A precipitate is (s).</li>
+    </ul></div>
+</section>
+
+<!-- ======================= 3.2 ======================= -->
+<section id="s32" data-toc="3.2 Relative masses">
+  <h2><span class="no">3.2</span>Relative masses of atoms and molecules</h2>
+  <p class="lead">Atoms are far too light to weigh one by one, so we compare them with carbon-12.</p>
+  <span class="nt-syl">Syllabus 3.2.1–3.2.2 · p. 15</span>
+  <div class="nt-box nt-key"><div class="h">Definitions</div>
+    <p><b>Relative atomic mass, A<sub>r</sub>:</b> the average mass of the isotopes of an element compared to 1/12th of the mass of an atom of <sup>12</sup>C.</p>
+    <p><b>Relative molecular mass, M<sub>r</sub>:</b> the sum of the relative atomic masses. For ionic compounds the same sum is called the <b>relative formula mass</b>, M<sub>r</sub>.</p>
+    <span class="nt-src">Syllabus wording, 3.2.1–3.2.2, p. 15</span></div>
+  <p>A<sub>r</sub> and M<sub>r</sub> are ratios, so they have <b>no units</b>. A<sub>r</sub> values used here: H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27, S 32, Cl 35.5, K 39, Ca 40, Fe 56, Cu 64, Zn 65.</p>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>Calculate the M<sub>r</sub> of calcium nitrate, Ca(NO₃)₂.</div><div class="steps">
+    <div class="nt-step">Count the atoms: 1 Ca, 2 N, 6 O (the bracket doubles N and O₃).</div>
+    <div class="nt-step">40 + (2 × 14) + (6 × 16) = 40 + 28 + 96</div>
+    <div class="nt-step ans">M<sub>r</sub> = <b>164</b> (no units)</div></div></div>
+  <h3 id="s32a" data-toc="Reacting masses">Reacting masses</h3>
+  <p>Mass is conserved: the total mass of reactants equals the total mass of products. So a balanced equation gives a fixed <b>mass ratio</b>, in any unit (g, kg or tonnes).</p>
+  <div class="nt-eq">2Ca + O₂ → 2CaO &nbsp;&nbsp;|&nbsp;&nbsp; 2 × 40 = 80 &nbsp;+&nbsp; 2 × 16 = 32 &nbsp;→&nbsp; 2 × 56 = 112</div>
+  <div class="nt-check"><span class="lbl">Quick check</span>What mass of calcium oxide is made from 20 g of calcium?
+    <div class="nt-ans">80 g Ca → 112 g CaO, so 20 g (a quarter) → 112 ÷ 4 = <b>28 g</b>.</div></div>
+  <div class="nt-box nt-mistake"><div class="h">Common mistakes</div>
+    <ul>
+      <li><span class="x">✗</span> Using 16 for oxygen gas. <span class="y">✓</span> O₂ has M<sub>r</sub> 32; only the atom is 16.</li>
+      <li><span class="x">✗</span> Forgetting the bracket in Ca(OH)₂ (giving 57). <span class="y">✓</span> 40 + 2 × (16 + 1) = 74.</li>
+      <li><span class="x">✗</span> Giving M<sub>r</sub> a unit such as g. <span class="y">✓</span> M<sub>r</sub> has no units; molar mass is in g/mol.</li>
+    </ul></div>
+</section>
+
+<!-- ======================= 3.3 ======================= -->
+<section id="s33" data-toc="3.3 The mole">
+  <h2><span class="no">3.3</span>The mole and the Avogadro constant</h2>
+  <p class="lead">The mole lets you count particles by weighing them.</p>
+  <span class="nt-syl">Syllabus 3.3.1–3.3.8 · p. 15</span>
+  <div class="nt-box nt-key"><div class="h">Definition</div>
+    <p>The <b>mole</b>, mol, is the unit of amount of substance. One mole contains <b>6.02 × 10²³</b> particles (atoms, ions or molecules). This number is the <b>Avogadro constant</b>.</p>
+    <span class="nt-src">Syllabus 3.3.1, p. 15</span></div>
+  <p>The mass of one mole is the <b>molar mass</b>, in g/mol. It is numerically equal to A<sub>r</sub> or M<sub>r</sub>: 1 mol of carbon = 12 g; 1 mol of water = 18 g; 1 mol of CO₂ = 44 g.</p>
+
+  <h3 id="s33a" data-toc="Moles, mass and molar mass">Moles, mass and molar mass</h3>
+  <div class="nt-grid2" style="align-items:center">
+    <figure style="margin:0">
+      <svg viewBox="0 0 320 250" width="320" role="img" aria-label="Mole triangle: mass on top, moles and molar mass on the bottom">
+        <path d="M160 14L306 236H14z" fill="#fbf3df" stroke="#002141" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M70 150H250M160 150V236" stroke="#002141" stroke-width="3"/>
+        <text x="160" y="112" text-anchor="middle" font-size="24" font-weight="800" fill="#002141">mass</text><text x="160" y="134" text-anchor="middle" font-size="14" fill="#5d6779">g</text>
+        <text x="106" y="200" text-anchor="middle" font-size="20" font-weight="800" fill="#002141">moles</text><text x="106" y="220" text-anchor="middle" font-size="14" fill="#5d6779">mol</text>
+        <text x="216" y="196" text-anchor="middle" font-size="18" font-weight="800" fill="#002141">molar mass</text><text x="216" y="218" text-anchor="middle" font-size="14" fill="#5d6779">g/mol</text>
+      </svg>
+      <figcaption>Cover the one you want.</figcaption>
+    </figure>
+    <div>
+      <div class="nt-eq">moles = <span class="nt-frac"><span>mass (g)</span><span>molar mass (g/mol)</span></span></div>
+      <div class="nt-eq">mass = moles × molar mass</div>
+      <div class="nt-eq">number of particles = moles × 6.02 × 10²³</div>
+    </div>
+  </div>
+  <div class="nt-int" id="molInt">
+    <div class="h">Try it · mole calculator</div>
+    <div class="nt-row"><label>Find</label><button class="nt-btn sel" type="button" data-find="n">moles</button><button class="nt-btn" type="button" data-find="m">mass</button><button class="nt-btn" type="button" data-find="M">molar mass</button></div>
+    <div class="nt-row"><label for="molF">Substance</label><input type="text" id="molF" value="CO2" style="width:130px" spellcheck="false"><label for="molM">molar mass (g/mol)</label><input type="number" id="molM" step="any"><label for="molm">mass (g)</label><input type="number" id="molm" value="11" step="any"><label for="moln">moles</label><input type="number" id="moln" step="any"></div>
+    <div class="nt-out" id="molOut"></div>
+    <p class="nt-print-only">Example: 11 g of CO₂ (M<sub>r</sub> 44) → 11 ÷ 44 = 0.25 mol → 0.25 × 6.02 × 10²³ = 1.51 × 10²³ molecules.</p>
+  </div>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>How many <b>atoms</b> are in 9.0 g of water?</div><div class="steps">
+    <div class="nt-step">M<sub>r</sub> of H₂O = 2 + 16 = 18, so moles = 9.0 ÷ 18 = 0.50 mol of molecules.</div>
+    <div class="nt-step">Molecules = 0.50 × 6.02 × 10²³ = 3.01 × 10²³.</div>
+    <div class="nt-step">Each H₂O molecule has 3 atoms: 3 × 3.01 × 10²³.</div>
+    <div class="nt-step ans"><b>9.03 × 10²³ atoms</b></div></div></div>
+
+  <h3 id="s33b" data-toc="Gas volumes">Gas volumes</h3>
+  <p>One mole of <b>any gas</b> occupies <b>24 dm³</b> at room temperature and pressure (r.t.p.). 24 dm³ = 24 000 cm³.</p>
+  <div class="nt-grid2">
+    <div class="nt-eq">moles = <span class="nt-frac"><span>volume (dm³)</span><span>24</span></span></div>
+    <div class="nt-eq">moles = <span class="nt-frac"><span>volume (cm³)</span><span>24 000</span></span></div>
+  </div>
+  <p>Gases at the same temperature and pressure react in the same <b>volume ratio</b> as the mole ratio in the equation: in 2H₂ + O₂ → 2H₂O, 100 cm³ of H₂ needs 50 cm³ of O₂.</p>
+  <div class="nt-int" id="gasInt">
+    <div class="h">Try it · gas volume converter</div>
+    <div class="nt-row"><label for="gasN">moles</label><input type="number" id="gasN" value="0.25" step="any"><span>⇄</span><label for="gasV">volume</label><input type="number" id="gasV" step="any"><select id="gasU"><option value="dm">dm³</option><option value="cm">cm³</option></select></div>
+    <div class="nt-out" id="gasOut"></div>
+    <p class="nt-print-only">Example: 0.25 mol × 24 = 6.0 dm³ = 6000 cm³.</p>
+  </div>
+
+  <h3 id="s33c" data-toc="Concentration">Concentration of solutions</h3>
+  <p>Concentration can be measured in <b>g/dm³</b> or <b>mol/dm³</b>. Always change cm³ into dm³ first: divide by 1000.</p>
+  <div class="nt-grid2">
+    <div class="nt-eq">concentration (mol/dm³) = <span class="nt-frac"><span>moles</span><span>volume (dm³)</span></span></div>
+    <div class="nt-eq">g/dm³ = mol/dm³ × M<sub>r</sub></div>
+  </div>
+  <div class="nt-int" id="conInt">
+    <div class="h">Try it · concentration calculator</div>
+    <div class="nt-row"><label for="conMass">mass of solute (g)</label><input type="number" id="conMass" value="4.0" step="any"><label for="conMr">M<sub>r</sub></label><input type="number" id="conMr" value="40" step="any"><label for="conV">volume (cm³)</label><input type="number" id="conV" value="250" step="any"></div>
+    <div class="nt-out" id="conOut"></div>
+    <p class="nt-print-only">Example: 4.0 g NaOH (M<sub>r</sub> 40) in 250 cm³: 0.10 mol ÷ 0.250 dm³ = 0.40 mol/dm³ = 16 g/dm³.</p>
+  </div>
+
+  <h3 id="s33d" data-toc="Reacting masses with moles">Reacting masses with moles</h3>
+  <figure class="wide">
+    <svg viewBox="0 0 780 150" width="780" role="img" aria-label="The mole bridge: mass of A, divide by molar mass, moles of A, use the equation ratio, moles of B, multiply by molar mass, mass of B">
+      <defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a7128"/></marker></defs>
+      <g font-weight="800" text-anchor="middle">
+        <rect x="10" y="40" width="130" height="64" rx="14" fill="#fff" stroke="#002141" stroke-width="2.5"/><text x="75" y="70" font-size="17" fill="#002141">mass of A</text><text x="75" y="92" font-size="13" fill="#5d6779" font-weight="400">grams</text>
+        <rect x="225" y="40" width="130" height="64" rx="14" fill="#002141"/><text x="290" y="70" font-size="17" fill="#fff">moles of A</text><text x="290" y="92" font-size="13" fill="#E3B55B" font-weight="400">mol</text>
+        <rect x="430" y="40" width="130" height="64" rx="14" fill="#002141"/><text x="495" y="70" font-size="17" fill="#fff">moles of B</text><text x="495" y="92" font-size="13" fill="#E3B55B" font-weight="400">mol</text>
+        <rect x="640" y="40" width="130" height="64" rx="14" fill="#fff" stroke="#002141" stroke-width="2.5"/><text x="705" y="70" font-size="17" fill="#002141">mass of B</text><text x="705" y="92" font-size="13" fill="#5d6779" font-weight="400">grams</text>
+      </g>
+      <g stroke="#9a7128" stroke-width="3" marker-end="url(#arw)"><path d="M142 72H220"/><path d="M357 72H425"/><path d="M562 72H635"/></g>
+      <g font-size="14" text-anchor="middle" fill="#9a7128" font-weight="700"><text x="182" y="30">÷ M<tspan baseline-shift="sub" font-size="10">r</tspan>(A)</text><text x="392" y="30">× ratio</text><text x="392" y="128">from the equation</text><text x="598" y="30">× M<tspan baseline-shift="sub" font-size="10">r</tspan>(B)</text></g>
+    </svg>
+    <figcaption>The mole bridge: never jump straight from grams of A to grams of B.</figcaption>
+  </figure>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>What mass of magnesium oxide forms when 6.0 g of magnesium burns? 2Mg + O₂ → 2MgO</div><div class="steps">
+    <div class="nt-step">Moles of Mg = 6.0 ÷ 24 = 0.25 mol</div>
+    <div class="nt-step">Ratio Mg : MgO = 2 : 2 = 1 : 1, so 0.25 mol MgO</div>
+    <div class="nt-step">M<sub>r</sub> of MgO = 24 + 16 = 40; mass = 0.25 × 40</div>
+    <div class="nt-step ans"><b>10 g</b></div></div></div>
+
+  <h3 id="s33e" data-toc="Limiting reactant">Limiting reactant</h3>
+  <p>The reactant that runs out first is the <b>limiting reactant</b>: it decides how much product forms. The other is <b>in excess</b>. Work out the moles of each, then use the equation ratio to see which one runs out.</p>
+  <div class="nt-int" id="limInt">
+    <div class="h">Try it · limiting reactant</div>
+    <div class="nt-row"><label for="limR">Reaction</label><select id="limR"></select></div>
+    <div class="nt-row"><label for="limA" id="limAl">mass A (g)</label><input type="number" id="limA" step="any"><label for="limB" id="limBl">mass B (g)</label><input type="number" id="limB" step="any"></div>
+    <svg id="limSvg" viewBox="0 0 760 150" width="760" role="img" aria-label="Bars comparing the moles available with the moles used"></svg>
+    <div class="nt-out" id="limOut"></div>
+    <p class="nt-print-only">Example: 9.2 g Na + 8.0 g S (2Na + S → Na₂S). Na: 0.40 mol, S: 0.25 mol. 0.40 mol Na needs only 0.20 mol S, so sodium is limiting; 0.20 mol Na₂S (15.6 g) forms.</p>
+  </div>
+
+  <h3 id="s33f" data-toc="Titration calculations">Titration calculations</h3>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>25.0 cm³ of aqueous sodium hydroxide is neutralised by 20.0 cm³ of 0.100 mol/dm³ sulfuric acid. Find the concentration of the sodium hydroxide. 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O</div><div class="steps">
+    <div class="nt-step">Moles of H₂SO₄ = 0.100 × 20.0 ÷ 1000 = 0.00200 mol</div>
+    <div class="nt-step">Ratio NaOH : H₂SO₄ = 2 : 1, so moles of NaOH = 2 × 0.00200 = 0.00400 mol</div>
+    <div class="nt-step">Volume of NaOH = 25.0 ÷ 1000 = 0.0250 dm³; concentration = 0.00400 ÷ 0.0250</div>
+    <div class="nt-step ans"><b>0.160 mol/dm³</b> (3 s.f., with the unit)</div></div></div>
+
+  <h3 id="s33g" data-toc="Empirical and molecular formulae">Empirical and molecular formulae from data</h3>
+  <p>Mass (or %) → ÷ A<sub>r</sub> → moles → ÷ the smallest → whole-number ratio. If a ratio ends in .5, multiply everything by 2; .33 or .67, by 3; .25 or .75, by 4.</p>
+  <div class="nt-int" id="empInt">
+    <div class="h">Try it · empirical formula solver</div>
+    <div id="empRows"></div>
+    <div class="nt-row"><button class="nt-btn" type="button" id="empAdd">+ element</button><button class="nt-btn" type="button" id="empEx1">Example: 40.0% C, 6.7% H, 53.3% O</button><button class="nt-btn" type="button" id="empEx2">Example: 70% Fe, 30% O</button><label for="empMr">M<sub>r</sub> (optional)</label><input type="number" id="empMr" step="any" style="width:90px"></div>
+    <div class="nt-out" id="empOut"></div>
+    <p class="nt-print-only">Example: 70% Fe, 30% O → Fe 70 ÷ 56 = 1.25, O 30 ÷ 16 = 1.875 → 1 : 1.5 → × 2 → Fe₂O₃.</p>
+  </div>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>A hydrocarbon has the empirical formula CH₂ and M<sub>r</sub> 56. Find its molecular formula.</div><div class="steps">
+    <div class="nt-step">M<sub>r</sub> of CH₂ = 12 + 2 = 14</div>
+    <div class="nt-step">56 ÷ 14 = 4, so multiply every number by 4</div>
+    <div class="nt-step ans"><b>C₄H₈</b></div></div></div>
+  <div class="nt-we"><div class="q"><span class="lbl">Worked example</span>5.00 g of hydrated copper(II) sulfate, CuSO₄·xH₂O, is heated until all the water is lost. 3.20 g of CuSO₄ remains. Find x.</div><div class="steps">
+    <div class="nt-step">Mass of water lost = 5.00 − 3.20 = 1.80 g</div>
+    <div class="nt-step">CuSO₄: 3.20 ÷ 160 = 0.0200 mol. H₂O: 1.80 ÷ 18 = 0.100 mol</div>
+    <div class="nt-step">Ratio H₂O : CuSO₄ = 0.100 ÷ 0.0200 = 5</div>
+    <div class="nt-step ans"><b>x = 5</b>: CuSO₄·5H₂O</div></div></div>
+
+  <h3 id="s33h" data-toc="Yield, composition and purity">Percentage yield, composition and purity</h3>
+  <div class="nt-grid3">
+    <div class="nt-card"><h4>% yield</h4><div class="nt-frac" style="font-size:15px"><span>actual yield</span><span>theoretical yield</span></div> × 100<p style="margin:8px 0 0;font-size:15px">6.0 g made, 8.0 g expected → <b>75%</b></p></div>
+    <div class="nt-card"><h4>% by mass of an element</h4><div class="nt-frac" style="font-size:15px"><span>A<sub>r</sub> × number of atoms</span><span>M<sub>r</sub></span></div> × 100<p style="margin:8px 0 0;font-size:15px">Fe in Fe₂O₃: 112 ÷ 160 × 100 = <b>70%</b></p></div>
+    <div class="nt-card"><h4>% purity</h4><div class="nt-frac" style="font-size:15px"><span>mass of pure substance</span><span>mass of sample</span></div> × 100<p style="margin:8px 0 0;font-size:15px">4.5 g pure in a 5.0 g sample → <b>90%</b></p></div>
+  </div>
+  <p>The theoretical yield comes from a reacting-mass calculation. The actual yield is lower because some product is lost in filtering and transferring, the reaction may not go to completion, or other reactions happen.</p>
+
+  <div class="nt-box nt-exam"><div class="h">Exam wording · calculations</div>
+    <ul>
+      <li>A correct answer gets full credit even with no working, unless the question says “show your working”.</li>
+      <li>Unless the unit has its own mark, a missing or wrong <b>unit</b> normally loses the final calculation mark.</li>
+      <li>If you use a wrong earlier answer correctly in a later step, the later marks can still be given (<b>error carried forward</b>). So always show working.</li>
+      <li>Significant figures can matter: in 2026 Paper 21 Q2(a), a gas-volume answer needed <b>three significant figures</b> for the last mark; the same value to other s.f. scored 2 of 3.</li>
+    </ul>
+    <span class="nt-src">Source: 5070 mark scheme May/June 2026 Paper 21, general marking principle 4 (p. 3), “Calculation specific guidance” (p. 4), Q2(a) (p. 8)</span></div>
+  <div class="nt-box nt-mistake"><div class="h">Common mistakes</div>
+    <ul>
+      <li><span class="x">✗</span> Using cm³ in a mol/dm³ calculation. <span class="y">✓</span> Divide cm³ by 1000 first.</li>
+      <li><span class="x">✗</span> Ignoring the equation ratio (2NaOH : 1H₂SO₄). <span class="y">✓</span> Always go through the mole ratio.</li>
+      <li><span class="x">✗</span> Rounding 1.5 to 2 in an empirical formula. <span class="y">✓</span> Multiply everything by 2 instead.</li>
+      <li><span class="x">✗</span> Using 24 dm³ for a solid or a solution. <span class="y">✓</span> Molar volume is for gases only.</li>
+      <li><span class="x">✗</span> A percentage yield above 100%. <span class="y">✓</span> You divided the wrong way round: actual ÷ theoretical.</li>
+      <li><span class="x">✗</span> Rounding in the middle of a calculation. <span class="y">✓</span> Keep the full calculator value and round only the final answer.</li>
+    </ul></div>
+</section>
+
+<!-- ======================= Summary ======================= -->
+<section id="sum" data-toc="Summary: the mole map">
+  <h2><span class="no">★</span>Summary: the mole map</h2>
+  <p class="lead">Every Chapter 3 calculation passes through the centre: moles.</p>
+  <figure class="wide">
+    <svg viewBox="0 0 760 360" width="760" role="img" aria-label="Mole map: moles in the centre, linked to mass, number of particles, gas volume and solution concentration">
+      <defs><marker id="mm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9a7128"/></marker></defs>
+      <rect x="0" y="0" width="760" height="360" rx="18" fill="#fbf8f1"/>
+      <circle cx="380" cy="180" r="70" fill="#002141"/><text x="380" y="176" text-anchor="middle" font-size="26" font-weight="800" fill="#E3B55B">MOLES</text><text x="380" y="202" text-anchor="middle" font-size="15" fill="#fff">mol</text>
+      <g stroke="#9a7128" stroke-width="3" fill="none" marker-start="url(#mm)" marker-end="url(#mm)"><path d="M310 160L190 90"/><path d="M450 160L570 90"/><path d="M310 200L190 270"/><path d="M450 200L570 270"/></g>
+      <g font-weight="800" text-anchor="middle" fill="#002141" font-size="18">
+        <rect x="40" y="40" width="160" height="70" rx="14" fill="#fff" stroke="#002141" stroke-width="2"/><text x="120" y="70">mass</text><text x="120" y="94" font-size="13" font-weight="400" fill="#5d6779">g</text>
+        <rect x="560" y="40" width="160" height="70" rx="14" fill="#fff" stroke="#002141" stroke-width="2"/><text x="640" y="70">particles</text><text x="640" y="94" font-size="13" font-weight="400" fill="#5d6779">atoms, ions, molecules</text>
+        <rect x="40" y="250" width="160" height="70" rx="14" fill="#fff" stroke="#002141" stroke-width="2"/><text x="120" y="280">gas volume</text><text x="120" y="304" font-size="13" font-weight="400" fill="#5d6779">dm³ at r.t.p.</text>
+        <rect x="560" y="250" width="160" height="70" rx="14" fill="#fff" stroke="#002141" stroke-width="2"/><text x="640" y="280">solution</text><text x="640" y="304" font-size="13" font-weight="400" fill="#5d6779">mol/dm³ and dm³</text>
+      </g>
+      <g font-size="14" font-weight="700" fill="#9a7128" text-anchor="middle" stroke="#fbf8f1" stroke-width="7" paint-order="stroke" stroke-linejoin="round">
+        <text x="250" y="130">÷ M<tspan baseline-shift="sub" font-size="10">r</tspan> | × M<tspan baseline-shift="sub" font-size="10">r</tspan></text>
+        <text x="510" y="130">× 6.02 × 10²³ | ÷</text>
+        <text x="250" y="240">÷ 24 | × 24</text>
+        <text x="510" y="240">× conc. × vol. | ÷</text>
+      </g>
+    </svg>
+    <figcaption>Between two substances, cross the bridge with the mole ratio from the balanced equation.</figcaption>
+  </figure>
+  <div class="nt-scroll"><table class="nt-table">
+    <tr><th>Quantity</th><th>Formula</th><th>Unit</th></tr>
+    <tr><td>moles from mass</td><td>mass ÷ molar mass</td><td>mol</td></tr>
+    <tr><td>particles</td><td>moles × 6.02 × 10²³</td><td>—</td></tr>
+    <tr><td>gas volume at r.t.p.</td><td>moles × 24</td><td>dm³</td></tr>
+    <tr><td>concentration</td><td>moles ÷ volume in dm³</td><td>mol/dm³</td></tr>
+    <tr><td>% yield</td><td>actual ÷ theoretical × 100</td><td>%</td></tr>
+    <tr><td>% by mass</td><td>(A<sub>r</sub> × atoms) ÷ M<sub>r</sub> × 100</td><td>%</td></tr>
+    <tr><td>% purity</td><td>pure mass ÷ sample mass × 100</td><td>%</td></tr>
+  </table></div>
+</section>
+
+<!-- ======================= Quiz ======================= -->
+<section id="quiz" data-toc="Quiz: 15 questions">
+  <h2><span class="no">?</span>Check yourself: 15 questions</h2>
+  <p class="lead">Tap an answer, or type a number and press Check. You get feedback straight away. A<sub>r</sub>: H 1, C 12, N 14, O 16, Na 23, Mg 24, S 32, Cl 35.5, Ca 40, Fe 56.</p>
+  <div class="nt-quiz" data-quiz="quizData"></div>
+</section>
+</main>
+</div>
+
+<footer class="nt-foot">
+  <img src="../../_shared/brand/catalyze-logo-horizontal.svg" alt="Catalyze Academy">
+  <span>Compiled and written by H. M. Sakib, Instructor, Chemistry, Catalyze Academy</span>
+  <span>O Level Chemistry 5070 · Understand Deeper. Connect Faster.</span>
+</footer>
+
+<script type="application/json" id="quizData">[
+ {"q":"What is the empirical formula of glucose, C₆H₁₂O₆?","o":["C₆H₁₂O₆","CH₂O","C₃H₆O₃","CHO"],"a":1,"x":"Divide by 6: 1 : 2 : 1."},
+ {"q":"What is the formula of aluminium sulfate?","o":["AlSO₄","Al₃(SO₄)₂","Al₂(SO₄)₃","Al₂SO₄"],"a":2,"x":"Al³⁺ and SO₄²⁻: 2 × (+3) = 3 × (−2)."},
+ {"q":"Fe₂O₃ + …CO → 2Fe + 3CO₂. What number goes in front of CO?","o":["1","2","3","4"],"a":2,"x":"3 C and 6 O on the right: 3CO gives 3 C and, with Fe₂O₃, 3 + 3 = 6 O."},
+ {"q":"Which is the ionic equation for AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)?","o":["Na⁺(aq) + NO₃⁻(aq) → NaNO₃(aq)","Ag⁺(aq) + Cl⁻(aq) → AgCl(s)","AgNO₃(aq) → Ag⁺(aq) + NO₃⁻(aq)","Ag(s) + Cl₂(g) → AgCl(s)"],"a":1,"x":"Na⁺ and NO₃⁻ are spectator ions."},
+ {"q":"Calculate the M<sub>r</sub> of calcium nitrate, Ca(NO₃)₂.","ans":164,"unit":"","x":"40 + 2 × 14 + 6 × 16 = 164."},
+ {"q":"How many moles are in 9.0 g of water?","ans":0.5,"unit":"mol","x":"9.0 ÷ 18 = 0.50 mol."},
+ {"q":"What is the mass of 0.20 mol of calcium carbonate, CaCO₃?","ans":20,"unit":"g","x":"M<sub>r</sub> = 100; 0.20 × 100 = 20 g."},
+ {"q":"How many atoms are in 1 mol of ammonia, NH₃?","o":["6.02 × 10²³","1.20 × 10²⁴","1.81 × 10²⁴","2.41 × 10²⁴"],"a":3,"x":"Each molecule has 4 atoms: 4 × 6.02 × 10²³."},
+ {"q":"What volume does 0.25 mol of carbon dioxide occupy at r.t.p.?","ans":6,"unit":"dm³","x":"0.25 × 24 = 6.0 dm³."},
+ {"q":"4.0 g of sodium hydroxide (M<sub>r</sub> 40) is dissolved to make 250 cm³ of solution. What is the concentration?","ans":0.4,"unit":"mol/dm³","x":"0.10 mol ÷ 0.250 dm³ = 0.40 mol/dm³."},
+ {"q":"What mass of magnesium oxide forms from 4.8 g of magnesium? 2Mg + O₂ → 2MgO","ans":8,"unit":"g","x":"4.8 ÷ 24 = 0.20 mol Mg → 0.20 mol MgO × 40 = 8.0 g."},
+ {"q":"3 mol of H₂ is mixed with 2 mol of O₂. 2H₂ + O₂ → 2H₂O. Which statement is correct?","o":["H₂ is limiting; 3 mol of H₂O form","O₂ is limiting; 4 mol of H₂O form","H₂ is limiting; 2 mol of H₂O form","neither is in excess"],"a":0,"x":"3 mol H₂ needs only 1.5 mol O₂, so H₂ runs out first and makes 3 mol H₂O; 0.5 mol O₂ is left."},
+ {"q":"25.0 cm³ of NaOH(aq) is neutralised by 20.0 cm³ of 0.100 mol/dm³ HCl. NaOH + HCl → NaCl + H₂O. What is the concentration of the NaOH?","ans":0.08,"unit":"mol/dm³","x":"0.00200 mol HCl = 0.00200 mol NaOH; ÷ 0.0250 dm³ = 0.0800 mol/dm³."},
+ {"q":"A compound is 40.0% C, 6.7% H and 53.3% O by mass. What is its empirical formula?","o":["CHO","CH₂O","C₂H₄O","CH₃O"],"a":1,"x":"C 3.33, H 6.7, O 3.33 → 1 : 2 : 1."},
+ {"q":"8.0 g of a product was expected, but only 6.0 g was made. What is the percentage yield?","ans":75,"unit":"%","x":"6.0 ÷ 8.0 × 100 = 75%."}
+]</script>
+<script src="../../_shared/notes.js"></script>
+<script>
+/* ================= Chapter 3 interactive parts ================= */
+(function(){
+const {$,$$,fmt,trim}=window.NT;
+const AR={H:1,He:4,Li:7,Be:9,B:11,C:12,N:14,O:16,F:19,Ne:20,Na:23,Mg:24,Al:27,Si:28,P:31,S:32,Cl:35.5,Ar:40,K:39,Ca:40,Cr:52,Mn:55,Fe:56,Co:59,Ni:59,Cu:64,Zn:65,Br:80,Ag:108,Sn:119,I:127,Ba:137,Pb:207};
+const SUBS='₀₁₂₃₄₅₆₇₈₉';
+const pretty=f=>f.replace(/(\d+)/g,(m,d,i,s)=>i>0&&/[A-Za-z)]/.test(s[i-1])?m.split('').map(c=>SUBS[+c]).join(''):m).replace(/\./g,'·');
+const norm=f=>String(f).replace(/\s/g,'').replace(/[₀-₉]/g,c=>SUBS.indexOf(c)).replace(/[·•*]/g,'.');
+function parse(f){f=norm(f);if(!f)throw 'Type a formula';const tot={};
+  f.split('.').forEach((p,k)=>{let mult=1;const m=p.match(/^(\d+)/);if(m&&k>0){mult=+m[1];p=p.slice(m[1].length)}
+    const st=[{}];let i=0;
+    while(i<p.length){const c=p[i];
+      if(c==='('){st.push({});i++}
+      else if(c===')'){i++;let n='';while(/\d/.test(p[i]||''))n+=p[i++];const g=st.pop();if(!st.length)throw 'Brackets do not match';const top=st[st.length-1];for(const e in g)top[e]=(top[e]||0)+g[e]*(n?+n:1)}
+      else if(/[A-Z]/.test(c)){let e=c;i++;if(/[a-z]/.test(p[i]||''))e+=p[i++];if(!(e in AR))throw `I don't know the element “${e}”`;let n='';while(/\d/.test(p[i]||''))n+=p[i++];const top=st[st.length-1];top[e]=(top[e]||0)+(n?+n:1)}
+      else throw `I can't read “${c}”`}
+    if(st.length!==1)throw 'Brackets do not match';
+    for(const e in st[0])tot[e]=(tot[e]||0)+st[0][e]*mult});
+  return tot}
+const mr=c=>Object.entries(c).reduce((a,[e,n])=>a+AR[e]*n,0);
+
+/* ---------- atom counter ---------- */
+{const inp=$('#atF'),out=$('#atOut');
+ const run=()=>{try{const c=parse(inp.value),M=mr(c);
+   out.innerHTML=`<div class="big">${pretty(norm(inp.value))}</div>`+Object.entries(c).map(([e,n])=>`<b>${n}</b> ${e}`).join(' · ')+
+   `<div style="margin-top:6px">M<sub>r</sub> = ${Object.entries(c).map(([e,n])=>n>1?`(${n} × ${AR[e]})`:AR[e]).join(' + ')} = <b>${trim(M,6)}</b></div>`}
+   catch(e){out.innerHTML=`<span class="nt-no">${e}</span>`}};
+ inp.addEventListener('input',run);$$('#atomInt [data-f]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.f;run()});run()}
+
+/* ---------- formula builder ---------- */
+{const C=[['sodium','Na',1],['potassium','K',1],['lithium','Li',1],['silver','Ag',1],['ammonium','NH₄',1,1],['magnesium','Mg',2],['calcium','Ca',2],['barium','Ba',2],['copper(II)','Cu',2],['zinc','Zn',2],['iron(II)','Fe',2],['aluminium','Al',3],['iron(III)','Fe',3]];
+ const A=[['chloride','Cl',1],['bromide','Br',1],['iodide','I',1],['hydroxide','OH',1,1],['nitrate','NO₃',1,1],['oxide','O',2],['sulfide','S',2],['sulfate','SO₄',2,1],['carbonate','CO₃',2,1],['phosphate','PO₄',3,1]];
+ const sup=n=>n===1?'':String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+ $('#fbC').innerHTML=C.map((c,i)=>`<option value="${i}">${c[0]}, ${c[1]}${sup(c[2])}⁺</option>`).join('');
+ $('#fbA').innerHTML=A.map((a,i)=>`<option value="${i}">${a[0]}, ${a[1]}${sup(a[2])}⁻</option>`).join('');
+ $('#fbC').value=11;$('#fbA').value=7;
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ const part=(sym,n,poly)=>n===1?sym:(poly?`(${sym})`:sym)+String(n).split('').map(c=>SUBS[+c]).join('');
+ function run(){const c=C[+$('#fbC').value],a=A[+$('#fbA').value],l=c[2]*a[2]/gcd(c[2],a[2]),nc=l/c[2],na=l/a[2];
+  const sv=$('#fbSvg'),VW=Math.max(300,Math.min(760,Math.round(sv.getBoundingClientRect().width)||760));sv.setAttribute('viewBox',`0 0 ${VW} 200`);const U=Math.min(56,(VW-70)/l),FS=U<44?14:17;let s='';const x0=Math.max(56,(VW-l*U)/2);
+  for(let k=0;k<nc;k++){const x=x0+k*c[2]*U;s+=`<rect x="${x+2}" y="30" width="${c[2]*U-4}" height="54" rx="10" fill="#002141"/><text x="${x+c[2]*U/2}" y="58" text-anchor="middle" font-size="${FS}" font-weight="800" fill="#fff">${c[1]}${sup(c[2])}⁺</text><text x="${x+c[2]*U/2}" y="76" text-anchor="middle" font-size="13" fill="#E3B55B">${'+'.repeat(c[2])}</text>`}
+  for(let k=0;k<na;k++){const x=x0+k*a[2]*U;s+=`<rect x="${x+2}" y="96" width="${a[2]*U-4}" height="54" rx="10" fill="#D95B4F"/><text x="${x+a[2]*U/2}" y="124" text-anchor="middle" font-size="${FS}" font-weight="800" fill="#fff">${a[1]}${sup(a[2])}⁻</text><text x="${x+a[2]*U/2}" y="142" text-anchor="middle" font-size="13" fill="#fff">${'−'.repeat(a[2])}</text>`}
+  s+=`<text x="${x0-12}" y="62" text-anchor="end" font-size="15" font-weight="700" fill="#002141">+${l}</text><text x="${x0-12}" y="128" text-anchor="end" font-size="15" font-weight="700" fill="#D95B4F">−${l}</text>`;
+  s+=`<text x="${VW/2}" y="186" text-anchor="middle" font-size="14" fill="#5d6779">Same length: total charge = 0</text>`;
+  $('#fbSvg').innerHTML=s;
+  $('#fbOut').innerHTML=`<span class="big">${part(c[1],nc,c[3])}${part(a[1],na,a[3])}</span> &nbsp; ${c[0]} ${a[0]} &nbsp;·&nbsp; ${nc} × (+${c[2]}) + ${na} × (−${a[2]}) = 0`}
+ $('#fbC').onchange=run;$('#fbA').onchange=run;addEventListener('resize',run);run()}
+
+/* ---------- equation balancer ---------- */
+{const EQ=[[['H2','O2'],['H2O'],[2,1,2]],[['Mg','O2'],['MgO'],[2,1,2]],[['CH4','O2'],['CO2','H2O'],[1,2,1,2]],[['Al','Cl2'],['AlCl3'],[2,3,2]],[['Na','H2O'],['NaOH','H2'],[2,2,2,1]],[['Fe2O3','CO'],['Fe','CO2'],[1,3,2,3]],[['C3H8','O2'],['CO2','H2O'],[1,5,3,4]],[['Ca(OH)2','HCl'],['CaCl2','H2O'],[1,2,1,2]]];
+ let ei=2,co=[];
+ $('#balPick').innerHTML=EQ.map((e,i)=>`<button class="nt-btn" type="button" data-e="${i}">${e[0].map(pretty).join(' + ')}</button>`).join('');
+ function load(i){ei=i;co=EQ[i][0].concat(EQ[i][1]).map(()=>1);$$('#balPick [data-e]').forEach(b=>b.classList.toggle('sel',+b.dataset.e===i));draw()}
+ function draw(){const [L,R]=EQ[ei],all=L.concat(R);
+  const sp=(f,k)=>`<span class="bal-sp"><button type="button" data-k="${k}" data-d="-1" aria-label="less">−</button><span class="c">${co[k]}</span><button type="button" data-k="${k}" data-d="1" aria-label="more">+</button><span class="f">${pretty(f)}</span></span>`;
+  $('#balEq').innerHTML=L.map((f,k)=>sp(f,k)).join(' + ')+' <span style="color:var(--goldd)">→</span> '+R.map((f,k)=>sp(f,k+L.length)).join(' + ');
+  const cnt=(fs,off)=>{const t={};fs.forEach((f,k)=>{const c=parse(f);for(const e in c)t[e]=(t[e]||0)+c[e]*co[k+off]});return t};
+  const l=cnt(L,0),r=cnt(R,L.length),els=[...new Set(Object.keys(l).concat(Object.keys(r)))];
+  let ok=true;$('#balTab').innerHTML=`<tr><th>Element</th><th>Left</th><th>Right</th><th></th></tr>`+els.map(e=>{const g=l[e]===r[e];ok=ok&&g;return `<tr><td>${e}</td><td>${l[e]||0}</td><td>${r[e]||0}</td><td>${g?'<span class="nt-ok">✓</span>':'<span class="nt-no">✗</span>'}</td></tr>`}).join('');
+  const g=co.reduce((a,b)=>{const f=(x,y)=>y?f(y,x%y):x;return f(a,b)});
+  $('#balOut').innerHTML=ok?(g>1?`<span class="nt-ok">Balanced.</span> Exams accept correct multiples, but the simplest numbers are ${co.map(x=>x/g).join(', ')}.`:`<span class="nt-ok">Balanced!</span> ${L.map((f,k)=>(co[k]>1?co[k]:'')+pretty(f)).join(' + ')} → ${R.map((f,k)=>(co[k+L.length]>1?co[k+L.length]:'')+pretty(f)).join(' + ')}`):'Change the numbers in front until every row has a ✓.'}
+ $('#balEq').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k;co[k]=Math.max(1,Math.min(12,co[k]+(+b.dataset.d)));draw()});
+ $('#balPick').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)load(+b.dataset.e)});load(2)}
+
+/* ---------- mole calculator ---------- */
+{let find='n';const F=$('#molF'),M=$('#molM'),m=$('#molm'),n=$('#moln'),out=$('#molOut');
+ const setFind=f=>{find=f;$$('#molInt [data-find]').forEach(b=>b.classList.toggle('sel',b.dataset.find===f));[[M,'M'],[m,'m'],[n,'n']].forEach(([el,k])=>{el.disabled=k===f;if(k===f)el.value=''});run()};
+ function run(){let Mv=parseFloat(M.value),mv=parseFloat(m.value),nv=parseFloat(n.value),note='';
+  if(F.value.trim()&&find!=='M'){try{Mv=mr(parse(F.value));M.value=+Mv.toFixed(2);note=`M<sub>r</sub> of ${pretty(norm(F.value))} = ${trim(Mv,6)}, so molar mass = ${trim(Mv,6)} g/mol. `}catch(e){note=`<span class="nt-no">${e}</span> `}}
+  let s='';
+  if(find==='n'){if(isFinite(mv)&&isFinite(Mv)&&Mv>0){nv=mv/Mv;s=`moles = ${mv} ÷ ${trim(Mv,6)} = <span class="big">${fmt(nv,3)} mol</span>`}else s='Enter a mass and a substance (or molar mass).'}
+  if(find==='m'){if(isFinite(nv)&&isFinite(Mv)){mv=nv*Mv;s=`mass = ${nv} × ${trim(Mv,6)} = <span class="big">${fmt(mv,3)} g</span>`}else s='Enter the moles and a substance (or molar mass).'}
+  if(find==='M'){if(isFinite(mv)&&isFinite(nv)&&nv>0){Mv=mv/nv;s=`molar mass = ${mv} ÷ ${nv} = <span class="big">${fmt(Mv,3)} g/mol</span> (so M<sub>r</sub> = ${fmt(Mv,3)})`}else s='Enter a mass and the moles.'}
+  const nn=find==='n'?nv:parseFloat(n.value);
+  if(isFinite(nn)&&nn>0)s+=`<div style="margin-top:6px">particles = ${fmt(nn,3)} × 6.02 × 10²³ = <b>${fmt(nn*6.02e23,3)}</b></div>`;
+  out.innerHTML=note+'<br>'+s}
+ [F,M,m,n].forEach(el=>el.addEventListener('input',run));$$('#molInt [data-find]').forEach(b=>b.onclick=()=>setFind(b.dataset.find));setFind('n')}
+
+/* ---------- gas converter ---------- */
+{const N=$('#gasN'),V=$('#gasV'),U=$('#gasU'),out=$('#gasOut');let from='n';
+ const run=()=>{const k=U.value==='dm'?24:24000;
+  if(from==='n'){const n=parseFloat(N.value);if(!isFinite(n)){out.textContent='Enter moles or a volume.';return}V.value=+(n*k).toPrecision(4);out.innerHTML=`volume = ${n} × ${k} = <span class="big">${trim(n*k,4)} ${U.value==='dm'?'dm³':'cm³'}</span>`}
+  else{const v=parseFloat(V.value);if(!isFinite(v)){out.textContent='Enter moles or a volume.';return}N.value=+(v/k).toPrecision(4);out.innerHTML=`moles = ${v} ÷ ${k} = <span class="big">${fmt(v/k,3)} mol</span>`}};
+ N.addEventListener('input',()=>{from='n';run()});V.addEventListener('input',()=>{from='v';run()});U.onchange=run;run()}
+
+/* ---------- concentration ---------- */
+{const run=()=>{const m=parseFloat($('#conMass').value),M=parseFloat($('#conMr').value),v=parseFloat($('#conV').value),out=$('#conOut');
+  if(!(m>=0&&M>0&&v>0)){out.textContent='Enter a mass, an Mr and a volume.';return}
+  const n=m/M,d=v/1000;
+  out.innerHTML=`moles = ${m} ÷ ${M} = ${fmt(n,3)} mol · volume = ${v} ÷ 1000 = ${trim(d,4)} dm³<br>concentration = ${fmt(n,3)} ÷ ${trim(d,4)} = <span class="big">${fmt(n/d,3)} mol/dm³</span> = ${fmt(m/d,3)} g/dm³`};
+ ['#conMass','#conMr','#conV'].forEach(s=>$(s).addEventListener('input',run));run()}
+
+/* ---------- limiting reactant ---------- */
+{const R=[{t:'2Na + S → Na₂S',A:['Na',2],B:['S',1],P:['Na2S',1],m:[9.2,8.0]},{t:'2Mg + O₂ → 2MgO',A:['Mg',2],B:['O2',1],P:['MgO',2],m:[12,10]},{t:'2H₂ + O₂ → 2H₂O',A:['H2',2],B:['O2',1],P:['H2O',2],m:[6,32]},{t:'CuO + H₂SO₄ → CuSO₄ + H₂O',A:['CuO',1],B:['H2SO4',1],P:['CuSO4',1],m:[8,4.9]}];
+ const sel=$('#limR');sel.innerHTML=R.map((r,i)=>`<option value="${i}">${r.t}</option>`).join('');
+ const load=()=>{const r=R[+sel.value];$('#limA').value=r.m[0];$('#limB').value=r.m[1];$('#limAl').innerHTML=`mass of ${pretty(r.A[0])} (g)`;$('#limBl').innerHTML=`mass of ${pretty(r.B[0])} (g)`;run()};
+ function run(){const r=R[+sel.value],MA=mr(parse(r.A[0])),MB=mr(parse(r.B[0])),MP=mr(parse(r.P[0]));
+  const mA=parseFloat($('#limA').value),mB=parseFloat($('#limB').value);if(!(mA>0&&mB>0)){$('#limOut').textContent='Enter both masses.';$('#limSvg').innerHTML='';return}
+  const nA=mA/MA,nB=mB/MB,ext=Math.min(nA/r.A[1],nB/r.B[1]),uA=ext*r.A[1],uB=ext*r.B[1],nP=ext*r.P[1];
+  const lim=nA/r.A[1]<nB/r.B[1]-1e-12?'A':nB/r.B[1]<nA/r.A[1]-1e-12?'B':'none';
+  const sv=$('#limSvg'),VW=Math.max(300,Math.min(760,Math.round(sv.getBoundingClientRect().width)||760)),nar=VW<600,X0=nar?10:200,W=nar?VW-20:400;sv.setAttribute('viewBox',`0 0 ${VW} ${nar?170:150}`);
+  const mx=Math.max(nA,nB),bar=(y,lab,have,used,col)=>{const by=nar?y+8:y;return `<text x="10" y="${nar?y:y+24}" font-size="${nar?14:16}" font-weight="700" fill="#002141">${lab}${nar?` <tspan font-weight="400" fill="#5d6779">${fmt(used,2)} of ${fmt(have,2)} mol used</tspan>`:''}</text><rect x="${X0}" y="${by}" width="${W*have/mx}" height="${nar?24:34}" rx="8" fill="#e9eef5"/><rect x="${X0}" y="${by}" width="${W*used/mx}" height="${nar?24:34}" rx="8" fill="${col}"/>`+(nar?'':`<text x="${X0+6+W*have/mx}" y="${y+23}" font-size="14" fill="#5d6779">${fmt(used,2)} of ${fmt(have,2)} mol used</text>`)};
+  $('#limSvg').innerHTML=bar(nar?24:20,pretty(r.A[0])+(lim==='A'?' (limiting)':''),nA,uA,lim==='A'?'#D95B4F':'#002141')+bar(nar?94:80,pretty(r.B[0])+(lim==='B'?' (limiting)':''),nB,uB,lim==='B'?'#D95B4F':'#002141');
+  const need=nA*r.B[1]/r.A[1];
+  $('#limOut').innerHTML=`${pretty(r.A[0])}: ${mA} ÷ ${trim(MA,5)} = ${fmt(nA,3)} mol · ${pretty(r.B[0])}: ${mB} ÷ ${trim(MB,5)} = ${fmt(nB,3)} mol<br>`+
+   `${fmt(nA,3)} mol ${pretty(r.A[0])} needs ${fmt(need,3)} mol ${pretty(r.B[0])} (ratio ${r.A[1]} : ${r.B[1]}). `+
+   (lim==='none'?'<b>Exactly the right amounts</b>: nothing is in excess.':`<b>${pretty(lim==='A'?r.A[0]:r.B[0])} is limiting</b>; ${pretty(lim==='A'?r.B[0]:r.A[0])} is in excess.`)+
+   `<br>${pretty(r.P[0])} formed = ${fmt(nP,3)} mol × ${trim(MP,5)} = <span class="big">${fmt(nP*MP,3)} g</span>`}
+ sel.onchange=load;['#limA','#limB'].forEach(s=>$(s).addEventListener('input',run));addEventListener('resize',run);load()}
+
+/* ---------- empirical formula solver ---------- */
+{const host=$('#empRows'),EL=['C','H','O','N','S','Na','Mg','Al','Ca','Fe','Cu','Cl','K','P'];
+ const row=(e='C',v='')=>{const d=document.createElement('div');d.className='emp-row nt-row';d.innerHTML=`<select aria-label="element">${EL.map(x=>`<option${x===e?' selected':''}>${x}</option>`).join('')}</select><input type="number" step="any" value="${v}" aria-label="percentage or mass"><span class="mute" style="color:var(--mute)">% or g</span><button class="nt-btn" type="button" aria-label="remove">×</button>`;
+  d.querySelector('button').onclick=()=>{d.remove();run()};d.addEventListener('input',run);host.appendChild(d)};
+ const set=rows=>{host.innerHTML='';rows.forEach(r=>row(...r));$('#empMr').value='';run()};
+ function run(){const rs=$$('.emp-row',host).map(d=>[d.querySelector('select').value,parseFloat(d.querySelector('input').value)]).filter(r=>r[1]>0);const out=$('#empOut');
+  if(rs.length<2){out.textContent='Enter at least two elements.';return}
+  const mol=rs.map(([e,v])=>v/AR[e]),min=Math.min(...mol),rat=mol.map(x=>x/min);
+  let k=1;for(;k<=6;k++)if(rat.every(r=>Math.abs(r*k-Math.round(r*k))<0.1))break;if(k>6)k=1;
+  const whole=rat.map(r=>Math.round(r*k)),ef=rs.map(([e],i)=>e+(whole[i]>1?String(whole[i]).split('').map(c=>SUBS[+c]).join(''):'')).join('');
+  let h=`<div class="nt-scroll"><table class="nt-table" style="margin:0 0 8px"><tr><th>Step</th>${rs.map(r=>`<th>${r[0]}</th>`).join('')}</tr>`+
+   `<tr><td>÷ A<sub>r</sub> → moles</td>${rs.map(([e,v],i)=>`<td>${v} ÷ ${AR[e]} = ${trim(mol[i],3)}</td>`).join('')}</tr>`+
+   `<tr><td>÷ smallest (${trim(min,3)})</td>${rat.map(r=>`<td>${trim(r,3)}</td>`).join('')}</tr>`+
+   (k>1?`<tr><td>× ${k}</td>${rat.map(r=>`<td>${trim(r*k,3)}</td>`).join('')}</tr>`:'')+`</table></div>Empirical formula: <span class="big">${ef}</span>`;
+  const M=parseFloat($('#empMr').value);
+  if(M>0){const Me=rs.reduce((a,[e],i)=>a+AR[e]*whole[i],0),f=M/Me;h+=`<br>M<sub>r</sub> of ${ef} = ${trim(Me,5)}; ${M} ÷ ${trim(Me,5)} = ${trim(f,3)}`+(Math.abs(f-Math.round(f))<0.05&&Math.round(f)>=1?` → molecular formula <b>${rs.map(([e],i)=>{const n=whole[i]*Math.round(f);return e+(n>1?String(n).split('').map(c=>SUBS[+c]).join(''):'')}).join('')}</b>`:' (not a whole number: check the data)')}
+  out.innerHTML=h}
+ $('#empAdd').onclick=()=>{row('O','');run()};$('#empEx1').onclick=()=>set([['C',40.0],['H',6.7],['O',53.3]]);$('#empEx2').onclick=()=>set([['Fe',70],['O',30]]);$('#empMr').addEventListener('input',run);
+ set([['C',40.0],['H',6.7],['O',53.3]])}
+})();
+</script>
+</body>
+</html>
